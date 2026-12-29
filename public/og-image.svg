@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F4F1EA"/>
+  <!-- Subtle architectural grid lines -->
+  <line x1="80" y1="80" x2="1120" y2="80" stroke="#CFC8B8" stroke-width="1"/>
+  <line x1="80" y1="550" x2="1120" y2="550" stroke="#CFC8B8" stroke-width="1"/>
+  <line x1="80" y1="80" x2="80" y2="550" stroke="#CFC8B8" stroke-width="1"/>
+  <line x1="1120" y1="80" x2="1120" y2="550" stroke="#CFC8B8" stroke-width="1"/>
+
+  <!-- Brand mark -->
+  <g transform="translate(120, 128)">
+    <rect width="56" height="56" rx="10" fill="#17362A"/>
+    <path d="M14 18H28L35 28H42" stroke="#F4F1EA" stroke-width="4.2" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M14 38H21L28 28H42" stroke="#F4F1EA" stroke-width="4.2" stroke-linecap="square" stroke-linejoin="miter" opacity="0.55"/>
+    <rect x="38" y="24.5" width="7" height="7" fill="#B56E2C"/>
+    <text x="76" y="38" fill="#171B18" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.02em">Sanchara Works</text>
+  </g>
+
+  <!-- Main headline -->
+  <text x="120" y="295" fill="#171B18" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="700" letter-spacing="-0.03em">Better systems for the way</text>
+  <text x="120" y="365" fill="#17362A" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="700" letter-spacing="-0.03em">businesses actually work.</text>
+
+  <!-- Supporting metadata -->
+  <text x="120" y="455" fill="#525B54" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="400">Business systems &amp; operational automation — Kerala, India</text>
+
+  <!-- Small flow diagram on bottom right -->
+  <g transform="translate(860, 420)">
+    <line x1="0" y1="26" x2="180" y2="26" stroke="#CFC8B8" stroke-width="2"/>
+    <rect x="0" y="16" width="20" height="20" fill="#EAE5D9" stroke="#17362A" stroke-width="2"/>
+    <rect x="80" y="16" width="20" height="20" fill="#17362A"/>
+    <rect x="160" y="16" width="20" height="20" fill="#B56E2C"/>
+  </g>
+</svg>

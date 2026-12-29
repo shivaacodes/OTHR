@@ -1,82 +1,134 @@
 ---
+import BrandMark from '../ui/BrandMark.astro';
 import Icon from '../ui/Icon.astro';
+import { siteConfig, getWhatsappUrl } from '../../config/site';
 
-const navLinks = [
-  { href: '/#services', targetId: 'services', label: 'Services' },
-  { href: '/#pricing', targetId: 'pricing', label: 'Pricing' },
-  { href: '/#faq', targetId: 'faq', label: 'FAQs' },
-  { href: '/start', label: 'Enquire' }
-];
+const whatsappHref = getWhatsappUrl();
 ---
 
-<footer class="bg-[#0B3C85] text-[#F5F2EB] border-t border-white/10 py-10 sm:py-12 relative" id="footer">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 sm:gap-8 pb-8 border-b border-white/10">
-      
-      <!-- Brand & Coordinates -->
-      <div class="space-y-2">
-        <a href="/" class="flex items-center gap-2.5 group focus:outline-none" aria-label="Nira Studio">
-          <img
-            src="/nira-studio.png"
-            alt="Nira Studio Logo"
-            class="h-7 w-auto object-contain brightness-0 invert transition-transform group-hover:scale-105"
-            width="134"
-            height="117"
-          />
-          <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-[#F5F2EB]">
-            Nira Studio
-          </span>
+<footer id="footer" class="dark-band bg-[#0F251C] text-[#F4F1EA] border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-18 pb-10">
+    <!-- Main columns -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/12">
+      <!-- Brand Summary -->
+      <div class="sm:col-span-2 lg:col-span-4 space-y-4">
+        <a href="/" aria-label="Sanchara Works — Home" class="inline-flex">
+          <BrandMark variant="light" />
         </a>
-        <p class="text-xs text-[#F5F2EB]/70 font-body max-w-sm leading-relaxed">
-          Thoughtful websites. Smarter business software. Built for businesses that want better.
+        <p class="font-body text-sm text-[#D1D8D2] leading-relaxed max-w-xs">
+          Business systems and operational automation built around how companies actually run. Based in {siteConfig.location}.
         </p>
-        <div class="flex items-center gap-2.5 text-xs pt-0.5">
-          <a
-            href="mailto:shivasajay23@gmail.com"
-            class="text-[#F5F2EB]/90 hover:text-white transition-colors font-medium"
-          >
-            shivasajay23@gmail.com
-          </a>
-          <span class="text-[#F5F2EB]/30">•</span>
-          <a
-            href="tel:+919995228904"
-            class="text-[#F5F2EB]/80 hover:text-white transition-colors font-mono"
-          >
-            +91 99952 28904
-          </a>
-        </div>
+
+        {siteConfig.socials.length > 0 && (
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            {siteConfig.socials.map((social) => (
+              <a
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-xs font-mono text-[#D1D8D2] hover:text-[#F4F1EA] border border-white/15 hover:border-white/35 px-2.5 py-1 rounded-[3px] transition-colors"
+              >
+                <span>{social.label}</span>
+                <Icon name="ArrowUpRight" size={12} />
+              </a>
+            ))}
+          </div>
+        )}
       </div>
 
-      <!-- Navigation & X Handle -->
-      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7">
-        <div class="flex flex-wrap items-center gap-4 sm:gap-5">
-          {navLinks.map((link) => (
-            <a
-              href={link.href}
-              data-scroll-to={link.targetId}
-              class="text-xs sm:text-sm font-semibold text-[#F5F2EB]/80 hover:text-white transition-colors cursor-pointer"
-            >
-              {link.label}
-            </a>
+      <!-- Navigation -->
+      <div class="lg:col-span-2 space-y-3">
+        <h3 class="eyebrow-label text-[#9FB0A4]">Navigation</h3>
+        <ul class="space-y-2.5 text-sm">
+          {siteConfig.nav.map((item) => (
+            <li>
+              <a href={item.href} class="text-[#D1D8D2] hover:text-[#F4F1EA] transition-colors">
+                {item.label}
+              </a>
+            </li>
           ))}
-        </div>
-        <a
-          href="https://x.com/NiraaStudio"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-xs font-bold text-[#F5F2EB] bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-1 rounded-full flex items-center gap-1 transition-colors"
-        >
-          <span>@NiraaStudio</span>
-          <Icon name="ArrowUpRight" size={12} />
-        </a>
+        </ul>
       </div>
 
+      <!-- Services -->
+      <div class="lg:col-span-2 space-y-3">
+        <h3 class="eyebrow-label text-[#9FB0A4]">What We Do</h3>
+        <ul class="space-y-2.5 text-sm">
+          {siteConfig.services.map((service) => (
+            <li>
+              <a href={`/#${service.id}`} class="text-[#D1D8D2] hover:text-[#F4F1EA] transition-colors">
+                {service.shortLabel}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Industries -->
+      <div class="lg:col-span-2 space-y-3">
+        <h3 class="eyebrow-label text-[#9FB0A4]">Industries</h3>
+        <ul class="space-y-2.5 text-sm">
+          {siteConfig.industries.map((industry) => (
+            <li>
+              <a href={`/#${industry.id}`} class="text-[#D1D8D2] hover:text-[#F4F1EA] transition-colors">
+                {industry.shortLabel}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="lg:col-span-2 space-y-3">
+        <h3 class="eyebrow-label text-[#9FB0A4]">Contact</h3>
+        <ul class="space-y-2.5 text-sm">
+          {siteConfig.contactEmail && (
+            <li>
+              <a
+                href={`mailto:${siteConfig.contactEmail}`}
+                class="text-[#D1D8D2] hover:text-[#F4F1EA] transition-colors break-all"
+              >
+                {siteConfig.contactEmail}
+              </a>
+            </li>
+          )}
+          {siteConfig.contactPhone && (
+            <li>
+              <a
+                href={siteConfig.contactPhoneTel}
+                class="text-[#D1D8D2] hover:text-[#F4F1EA] transition-colors font-mono text-[13px]"
+              >
+                {siteConfig.contactPhoneDisplay}
+              </a>
+            </li>
+          )}
+          {siteConfig.whatsappNumber && (
+            <li>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-[#F4F1EA] hover:text-[#DCE3DD] transition-colors"
+              >
+                <span>WhatsApp</span>
+                <Icon name="ArrowUpRight" size={13} />
+              </a>
+            </li>
+          )}
+          <li class="text-[#9FB0A4] text-xs font-mono pt-1">{siteConfig.location}</li>
+        </ul>
+      </div>
     </div>
 
-    <!-- Bottom Copyright -->
-    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-[#F5F2EB]/50">
-      <div>© {new Date().getFullYear()} Nira Studio. All rights reserved.</div>
-      <div>Kochi, India</div>
+    <!-- Bottom bar -->
+    <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#9FB0A4]">
+      <div class="font-mono">
+        © {siteConfig.copyrightYear} {siteConfig.name}. All rights reserved.
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="/privacy" class="hover:text-[#F4F1EA] transition-colors">Privacy Policy</a>
+        <a href="/terms" class="hover:text-[#F4F1EA] transition-colors">Terms of Use</a>
+      </div>
     </div>
   </div>
 </footer>

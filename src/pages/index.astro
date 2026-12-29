@@ -1,28 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/hero/Hero.astro';
-import TrustSection from '../components/home/TrustSection.astro';
+import HeroSection from '../components/home/HeroSection.astro';
+import ProblemSection from '../components/home/ProblemSection.astro';
 import ServicesSection from '../components/home/ServicesSection.astro';
-import PricingSection from '../components/home/PricingSection.astro';
-import FaqSection from '../components/home/FaqSection.astro';
+import IndustriesSection from '../components/home/IndustriesSection.astro';
+import FeaturedSolutionSection from '../components/home/FeaturedSolutionSection.astro';
+import ApproachSection from '../components/home/ApproachSection.astro';
+import WhySection from '../components/home/WhySection.astro';
+import ContactSection from '../components/home/ContactSection.astro';
+import { siteConfig } from '../config/site';
 ---
 
-<BaseLayout
-  title="Nira Studio | Thoughtful Websites. Smarter Business Software."
-  description="Websites, custom software, and automation for small businesses and growing teams that want better."
->
-  <!-- 1. Hero: What we build and who we help -->
-  <Hero />
-
-  <!-- 2. Trust: Deep Blue (#0B3C85), Cream Text (#F5F2EB) -->
-  <TrustSection />
-
-  <!-- 3. Services: 3 Core launch offerings in everyday language -->
+<BaseLayout title={siteConfig.title} description={siteConfig.description}>
+  <HeroSection />
+  <ProblemSection />
   <ServicesSection />
-
-  <!-- 4. Pricing: Simple, transparent starting packages -->
-  <PricingSection />
-
-  <!-- 5. FAQs: Crisp underlined accordion with top-right inclined arrows -->
-  <FaqSection />
+  <IndustriesSection />
+  <FeaturedSolutionSection />
+  <ApproachSection />
+  <WhySection />
+  <ContactSection />
 </BaseLayout>

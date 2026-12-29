@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Sitemaps
-Sitemap: https://nirastudio.com/sitemap.xml
+# Configure Sitemap URL once PUBLIC_SITE_URL is attached in production.

@@ -1,5 +1,7 @@
 ---
+import BrandMark from '../ui/BrandMark.astro';
 import Icon from '../ui/Icon.astro';
+import { siteConfig } from '../../config/site';
 
 export interface Props {
   minimal?: boolean;
@@ -8,42 +10,165 @@ export interface Props {
 const { minimal = false } = Astro.props;
 ---
 
-<header class="relative w-full bg-[#F5F2EB]" id="site-header">
-  <!-- Top Overscroll Floor (Guarantees seamless cream background when rubber-banding down at top) -->
-  <div class="absolute bottom-full left-0 right-0 h-[100vh] bg-[#F5F2EB] pointer-events-none -z-10" aria-hidden="true"></div>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-    <!-- Left: Nira Studio Wordmark with Official nira-studio.png Logo -->
-    <a href="/" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none" aria-label="Nira Studio Homepage">
-      <img
-        src="/nira-studio.png"
-        alt="Nira Studio Logo"
-        class="h-7 sm:h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-        width="134"
-        height="117"
-      />
-      <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-[#0D111C] group-hover:text-[#0B3C85] transition-colors">
-        Nira Studio
-      </span>
+<header
+  id="site-header"
+  class="sticky top-0 z-50 w-full bg-[#F4F1EA]/95 backdrop-blur-sm border-b border-[#CFC8B8]"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+    <!-- Brand -->
+    <a
+      href="/"
+      class="inline-flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4"
+      aria-label="Sanchara Works — Home"
+    >
+      <BrandMark variant="dark" />
     </a>
 
-    <!-- Right: Enquire CTA or Back to home -->
     {minimal ? (
       <a
         href="/"
-        class="inline-flex items-center gap-2 px-4 py-2 bg-[#EDE9DF] hover:bg-white text-[#0D111C] hover:text-[#0B3C85] border border-[#D1CABE] text-xs font-bold rounded-xl transition-all active:scale-95 shadow-sm"
+        class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#171B18] hover:text-[#17362A] border border-[#CFC8B8] hover:border-[#17362A] bg-[#FBFAF6] px-3.5 py-2 rounded-[4px] transition-colors"
       >
-        <span>← Back to home</span>
+        <Icon name="ArrowLeft" size={14} />
+        <span>Back to home</span>
       </a>
     ) : (
-      <!-- One single unified button with text and arrow -->
-      <a
-        href="/start"
-        class="inline-flex items-center gap-2 px-5 sm:px-6 py-2 sm:py-2.5 bg-[#0B3C85] hover:bg-[#082D64] text-[#F5F2EB] text-xs sm:text-sm font-bold rounded-full transition-all shadow-sm active:scale-95 cursor-pointer group"
-        aria-label="Enquire"
-      >
-        <span>Enquire</span>
-        <Icon name="ArrowUpRight" size={14} class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-      </a>
+      <>
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-7 xl:gap-8">
+          {siteConfig.nav.map((item) => (
+            <a
+              href={item.href}
+              class="text-[13.5px] font-medium text-[#525B54] hover:text-[#17362A] transition-colors whitespace-nowrap"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <!-- Desktop CTA + Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <a
+            href="/#contact"
+            class="hidden sm:inline-flex items-center gap-2 bg-[#17362A] hover:bg-[#0F251C] text-[#F4F1EA] text-xs sm:text-[13px] font-medium px-4 py-2.5 rounded-[4px] transition-colors group whitespace-nowrap"
+          >
+            <span>Discuss a Workflow</span>
+            <Icon
+              name="ArrowRight"
+              size={14}
+              class="transition-transform duration-200 group-hover:translate-x-0.5"
+            />
+          </a>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="lg:hidden inline-flex items-center justify-center w-10 h-10 border border-[#CFC8B8] bg-[#FBFAF6] text-[#171B18] rounded-[4px] hover:border-[#17362A] transition-colors cursor-pointer"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+          >
+            <span id="mobile-menu-icon-open" class="inline-flex">
+              <Icon name="Menu" size={20} />
+            </span>
+            <span id="mobile-menu-icon-close" class="hidden">
+              <Icon name="X" size={20} />
+            </span>
+          </button>
+        </div>
+      </>
     )}
   </div>
+
+  <!-- Mobile Navigation Drawer -->
+  {!minimal && (
+    <div
+      id="mobile-nav-drawer"
+      class="hidden lg:hidden border-t border-[#CFC8B8] bg-[#F4F1EA]"
+      aria-label="Mobile navigation"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-1">
+        {siteConfig.nav.map((item, idx) => (
+          <a
+            href={item.href}
+            data-mobile-nav-link
+            class="flex items-center justify-between py-3 border-b border-[#DFD9CC] text-[15px] font-medium text-[#171B18] hover:text-[#17362A] transition-colors"
+          >
+            <span>{item.label}</span>
+            <span class="font-mono text-[11px] text-[#6F7871]">0{idx + 1}</span>
+          </a>
+        ))}
+
+        <div class="pt-4">
+          <a
+            href="/#contact"
+            data-mobile-nav-link
+            class="w-full inline-flex items-center justify-center gap-2 bg-[#17362A] hover:bg-[#0F251C] text-[#F4F1EA] text-sm font-medium px-5 py-3.5 rounded-[4px] transition-colors"
+          >
+            <span>Discuss a Workflow</span>
+            <Icon name="ArrowRight" size={16} />
+          </a>
+        </div>
+      </div>
+    </div>
+  )}
 </header>
+
+<script>
+  let escapeBound = false;
+
+  function initMobileMenu() {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    const openIcon = document.getElementById('mobile-menu-icon-open');
+    const closeIcon = document.getElementById('mobile-menu-icon-close');
+    if (!toggle || !drawer || !openIcon || !closeIcon) return;
+
+    const setOpen = (isOpen: boolean) => {
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      drawer.classList.toggle('hidden', !isOpen);
+      openIcon.classList.toggle('hidden', isOpen);
+      closeIcon.classList.toggle('hidden', !isOpen);
+    };
+
+    setOpen(false);
+
+    toggle.onclick = () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      setOpen(!expanded);
+    };
+
+    drawer.querySelectorAll<HTMLElement>('[data-mobile-nav-link]').forEach((link) => {
+      link.onclick = () => setOpen(false);
+    });
+
+    if (!escapeBound) {
+      escapeBound = true;
+      document.addEventListener('keydown', (e) => {
+        const activeToggle = document.getElementById('mobile-menu-toggle');
+        const activeDrawer = document.getElementById('mobile-nav-drawer');
+        const activeOpen = document.getElementById('mobile-menu-icon-open');
+        const activeClose = document.getElementById('mobile-menu-icon-close');
+        if (
+          e.key === 'Escape' &&
+          activeToggle &&
+          activeDrawer &&
+          activeOpen &&
+          activeClose &&
+          activeToggle.getAttribute('aria-expanded') === 'true'
+        ) {
+          activeToggle.setAttribute('aria-expanded', 'false');
+          activeToggle.setAttribute('aria-label', 'Open navigation menu');
+          activeDrawer.classList.add('hidden');
+          activeOpen.classList.remove('hidden');
+          activeClose.classList.add('hidden');
+          activeToggle.focus();
+        }
+      });
+    }
+  }
+
+  initMobileMenu();
+  document.addEventListener('astro:page-load', initMobileMenu);
+</script>

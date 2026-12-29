@@ -1,4 +1,5 @@
-// Cloudflare Pages Function: /api/inquiry
+// Cloudflare Pages Function: POST /api/inquiry
+// Handles workflow enquiry submissions for Sanchara Works.
 
 interface Env {
   RESEND_API_KEY?: string;
@@ -7,57 +8,88 @@ interface Env {
   CF_TURNSTILE_SECRET_KEY?: string;
 }
 
+const JSON_HEADERS = { 'Content-Type': 'application/json' };
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export async function onRequestPost(context: { request: Request; env: Env }): Promise<Response> {
   const { request, env } = context;
 
   try {
     const ip = request.headers.get('cf-connecting-ip') || '127.0.0.1';
-    const body = await request.json() as Record<string, any>;
+    const body = (await request.json()) as Record<string, unknown>;
 
-    const {
-      name,
-      email,
-      company = '',
-      projectType,
-      budget,
-      timeline,
-      description,
-      consent,
-      turnstileToken
-    } = body;
+    const name = typeof body.name === 'string' ? body.name.trim() : '';
+    const businessName = typeof body.businessName === 'string' ? body.businessName.trim() : '';
+    const email = typeof body.email === 'string' ? body.email.trim() : '';
+    const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
+    const industry = typeof body.industry === 'string' ? body.industry.trim() : '';
+    const problem = typeof body.problem === 'string' ? body.problem.trim() : '';
+    const consent = Boolean(body.consent);
+    const turnstileToken = typeof body.turnstileToken === 'string' ? body.turnstileToken : '';
 
     // Server-side validation
-    if (!name || typeof name !== 'string' || name.trim().length === 0 || name.length > 100) {
+    if (!name || name.length > 100) {
       return new Response(
-        JSON.stringify({ error: 'Please provide a valid name (maximum 100 characters).' }),
-        { status: 400, headers: { 'Content-Type': 'application/json' } }
+        JSON.stringify({ error: 'Please provide your name (maximum 100 characters).' }),
+        { status: 400, headers: JSON_HEADERS }
+      );
+    }
+
+    if (!businessName || businessName.length > 140) {
+      return new Response(
+        JSON.stringify({ error: 'Please provide your business name (maximum 140 characters).' }),
+        { status: 400, headers: JSON_HEADERS }
       );
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email || typeof email !== 'string' || !emailRegex.test(email) || email.length > 150) {
+    if (!email || !emailRegex.test(email) || email.length > 150) {
       return new Response(
-        JSON.stringify({ error: 'Please provide a valid work email address.' }),
-        { status: 400, headers: { 'Content-Type': 'application/json' } }
+        JSON.stringify({ error: 'Please provide a valid email address.' }),
+        { status: 400, headers: JSON_HEADERS }
       );
     }
 
-    if (!description || typeof description !== 'string' || description.trim().length < 10) {
+    if (phone && phone.length > 30) {
       return new Response(
-        JSON.stringify({ error: 'Please describe your project (minimum 10 characters).' }),
-        { status: 400, headers: { 'Content-Type': 'application/json' } }
+        JSON.stringify({ error: 'Please provide a valid phone number.' }),
+        { status: 400, headers: JSON_HEADERS }
+      );
+    }
+
+    if (!problem || problem.length < 15 || problem.length > 3000) {
+      return new Response(
+        JSON.stringify({
+          error: 'Please briefly describe the operational problem (at least 15 characters).'
+        }),
+        { status: 400, headers: JSON_HEADERS }
       );
     }
 
     if (!consent) {
       return new Response(
-        JSON.stringify({ error: 'You must agree to the processing of your contact details.' }),
-        { status: 400, headers: { 'Content-Type': 'application/json' } }
+        JSON.stringify({ error: 'Please confirm that we may use these details to respond to your enquiry.' }),
+        { status: 400, headers: JSON_HEADERS }
       );
     }
 
-    // Optional Cloudflare Turnstile Spam Check
-    if (env.CF_TURNSTILE_SECRET_KEY && turnstileToken) {
+    // Optional Cloudflare Turnstile verification
+    if (env.CF_TURNSTILE_SECRET_KEY) {
+      if (!turnstileToken) {
+        return new Response(
+          JSON.stringify({ error: 'Verification challenge missing. Please try again.' }),
+          { status: 403, headers: JSON_HEADERS }
+        );
+      }
+
       const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -68,49 +100,46 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
         })
       });
 
-      const verifyData = await verifyRes.json() as { success: boolean };
+      const verifyData = (await verifyRes.json()) as { success: boolean };
       if (!verifyData.success) {
         return new Response(
           JSON.stringify({ error: 'Spam verification failed. Please try again.' }),
-          { status: 403, headers: { 'Content-Type': 'application/json' } }
+          { status: 403, headers: JSON_HEADERS }
         );
       }
     }
 
-    const referenceId = `INQ-${Date.now().toString(36).toUpperCase()}`;
+    const referenceId = `SW-${Date.now().toString(36).toUpperCase()}`;
 
-    // Safe Development Mode (when Resend is not configured)
-    if (!env.RESEND_API_KEY) {
-      console.log(`[SAFE_DEV_MODE] Cloudflare Pages inquiry received: ${referenceId}`);
-      console.log(`From: ${name} <${email}>`);
-
+    // Honest unconfigured state when Resend email delivery credentials are missing
+    if (!env.RESEND_API_KEY || !env.CONTACT_EMAIL_TO || !env.CONTACT_EMAIL_FROM) {
+      console.log(`[UNCONFIGURED_BACKEND] Sanchara Works enquiry validated: ${referenceId}`);
       return new Response(
         JSON.stringify({
-          success: true,
-          simulated: true,
+          success: false,
+          unconfigured: true,
           referenceId,
-          message: 'Inquiry received in development mode. (RESEND_API_KEY not configured).'
+          error:
+            'Email delivery is not configured on this environment yet (set RESEND_API_KEY, CONTACT_EMAIL_TO, and CONTACT_EMAIL_FROM). Please send your enquiry via WhatsApp or email below.'
         }),
-        { status: 200, headers: { 'Content-Type': 'application/json' } }
+        { status: 503, headers: JSON_HEADERS }
       );
     }
 
-    // Production Resend Email Dispatch
-    const sender = env.CONTACT_EMAIL_FROM || 'inquiries@othr.engineering';
-    const recipient = env.CONTACT_EMAIL_TO || 'studio@othr.engineering';
-
     const emailHtml = `
-      <div style="font-family: monospace; background: #080B0A; color: #F5F6F0; padding: 32px; border: 1px solid #1D2620;">
-        <h2 style="color: #C6FF3D; margin-top: 0;">NEW PROJECT INQUIRY // ${referenceId}</h2>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> <a href="mailto:${email}" style="color: #C6FF3D;">${email}</a></p>
-        <p><strong>Company:</strong> ${company || 'N/A'}</p>
-        <p><strong>Project Type:</strong> ${projectType || 'Not specified'}</p>
-        <p><strong>Budget Range:</strong> ${budget || 'Not specified'}</p>
-        <p><strong>Timeline:</strong> ${timeline || 'Not specified'}</p>
-        <hr style="border: none; border-top: 1px solid #1D2620; margin: 24px 0;" />
-        <h3 style="color: #F5F6F0;">Project Description:</h3>
-        <p style="white-space: pre-wrap; color: #A5A9A3;">${description}</p>
+      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #F4F1EA; color: #171B18; padding: 32px; border: 1px solid #CFC8B8;">
+        <div style="border-bottom: 2px solid #17362A; padding-bottom: 16px; margin-bottom: 24px;">
+          <strong style="color: #17362A; font-size: 16px; letter-spacing: 0.04em;">SANCHARA WORKS — WORKFLOW ENQUIRY</strong>
+          <div style="color: #525B54; font-size: 12px; margin-top: 4px;">Reference: ${escapeHtml(referenceId)}</div>
+        </div>
+        <p style="margin: 6px 0;"><strong>Name:</strong> ${escapeHtml(name)}</p>
+        <p style="margin: 6px 0;"><strong>Business:</strong> ${escapeHtml(businessName)}</p>
+        <p style="margin: 6px 0;"><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}" style="color: #17362A;">${escapeHtml(email)}</a></p>
+        <p style="margin: 6px 0;"><strong>Phone:</strong> ${escapeHtml(phone || 'Not provided')}</p>
+        <p style="margin: 6px 0;"><strong>Industry:</strong> ${escapeHtml(industry || 'Not specified')}</p>
+        <hr style="border: none; border-top: 1px solid #CFC8B8; margin: 20px 0;" />
+        <p style="margin: 0 0 8px 0;"><strong>Operational Problem:</strong></p>
+        <p style="white-space: pre-wrap; color: #171B18; background: #FBFAF6; padding: 16px; border: 1px solid #DFD9CC; margin: 0;">${escapeHtml(problem)}</p>
       </div>
     `;
 
@@ -121,35 +150,35 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        from: sender,
-        to: recipient,
+        from: env.CONTACT_EMAIL_FROM,
+        to: env.CONTACT_EMAIL_TO,
         reply_to: email,
-        subject: `[OTHR INQUIRY] ${projectType || 'Project'} from ${name} (${referenceId})`,
+        subject: `[Sanchara Works] Workflow enquiry — ${businessName} (${referenceId})`,
         html: emailHtml
       })
     });
 
     if (!resendRes.ok) {
-      const errText = await resendRes.text();
       return new Response(
-        JSON.stringify({ error: 'Failed to deliver email notification. Please email studio@othr.engineering directly.' }),
-        { status: 502, headers: { 'Content-Type': 'application/json' } }
+        JSON.stringify({
+          error: 'Could not deliver your enquiry through the mail service. Please try WhatsApp or email directly.'
+        }),
+        { status: 502, headers: JSON_HEADERS }
       );
     }
 
     return new Response(
       JSON.stringify({
         success: true,
-        simulated: false,
         referenceId,
-        message: 'Inquiry dispatched to OTHR engineering team.'
+        message: 'Your enquiry has been sent to Sanchara Works.'
       }),
-      { status: 200, headers: { 'Content-Type': 'application/json' } }
+      { status: 200, headers: JSON_HEADERS }
     );
-  } catch (err: any) {
+  } catch {
     return new Response(
-      JSON.stringify({ error: err.message || 'An unexpected error occurred.' }),
-      { status: 500, headers: { 'Content-Type': 'application/json' } }
+      JSON.stringify({ error: 'Unable to process your enquiry right now. Please try again.' }),
+      { status: 500, headers: JSON_HEADERS }
     );
   }
 }

@@ -1,47 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-primary: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-manrope: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: 'Space Grotesk', 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: 'IBM Plex Sans', 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: 'IBM Plex Sans', 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-canvas: #F5F2EB;
-  --color-cream: #F5F2EB;
-  --color-cream-deep: #EDE9DF;
-  --color-electric-blue: #0B3C85;
-  --color-mystic-blue: #0B3C85;
-  --color-ink: #0D111C;
-  --color-ink-muted: #555D6E;
-  --color-border-warm: #E2DDD1;
+  /* Sanchara Works Palette: Refined Industrial / Editorial */
+  --color-ivory: #F4F1EA;
+  --color-ivory-deep: #EAE5D9;
+  --color-paper: #FBFAF6;
+  --color-forest: #17362A;
+  --color-forest-deep: #0F251C;
+  --color-forest-mid: #234E3D;
+  --color-sage: #587265;
+  --color-sage-soft: #DCE3DD;
+  --color-ink: #171B18;
+  --color-ink-muted: #525B54;
+  --color-ink-subtle: #6F7871;
+  --color-rule: #CFC8B8;
+  --color-rule-light: #DFD9CC;
+  --color-ochre: #B56E2C;
+  --color-ochre-soft: #F3E6D8;
 }
 
-/* ==========================================================================
-   Manrope Font Family (Indian Type Foundry / Mikhail Sharanda)
-   Primary modern geometric typeface for OTHR
-   ========================================================================== */
+/* Local Manrope fallback so text renders crisply even on slow connections */
 @font-face {
   font-family: 'Manrope';
   src: url('/fonts/Manrope-Variable.woff2') format('woff2-variations'),
        url('/fonts/Manrope-Variable.woff2') format('woff2');
   font-weight: 200 800;
-  font-display: swap;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Manrope';
-  src: url('/fonts/Manrope-ExtraLight.woff2') format('woff2');
-  font-weight: 200;
-  font-display: swap;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Manrope';
-  src: url('/fonts/Manrope-Light.woff2') format('woff2');
-  font-weight: 300;
   font-display: swap;
   font-style: normal;
 }
@@ -56,373 +44,124 @@
 
 @font-face {
   font-family: 'Manrope';
-  src: url('/fonts/Manrope-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Manrope';
-  src: url('/fonts/Manrope-SemiBold.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Manrope';
   src: url('/fonts/Manrope-Bold.woff2') format('woff2');
   font-weight: 700;
   font-display: swap;
   font-style: normal;
 }
 
-@font-face {
-  font-family: 'Manrope';
-  src: url('/fonts/Manrope-ExtraBold.woff2') format('woff2');
-  font-weight: 800;
-  font-display: swap;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Manrope-Variable';
-  src: url('/fonts/Manrope-Variable.woff2') format('woff2');
-  font-weight: 200 800;
-  font-display: swap;
-  font-style: normal;
-}
-
-/* ==========================================================================
-   Panchang Font Family (Indian Type Foundry)
-   Technical, wide, geometric display typeface for OTHR
-   ========================================================================== */
-@font-face {
-  font-family: 'Panchang';
-  src: url('/fonts/Panchang-Variable.woff2') format('woff2-variations'),
-       url('/fonts/Panchang-Variable.woff2') format('woff2');
-  font-weight: 200 800;
-  font-display: swap;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Panchang';
-  src: url('/fonts/Panchang-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Panchang';
-  src: url('/fonts/Panchang-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Panchang';
-  src: url('/fonts/Panchang-Semibold.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Panchang';
-  src: url('/fonts/Panchang-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-display: swap;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Panchang';
-  src: url('/fonts/Panchang-Extrabold.woff2') format('woff2');
-  font-weight: 800;
-  font-display: swap;
-  font-style: normal;
-}
-
 @layer base {
   :root {
-    --bg-primary: #F5F2EB;
-    --bg-surface: #EDE9DF;
-    --bg-surface-elevated: #FFFFFF;
-    --bg-card: #FFFFFF;
-    --border-subtle: #E2DDD1;
-    --border-medium: #D1CABE;
-    --border-accent: rgba(7, 23, 76, 0.25);
-
-    --text-primary: #0D111C;
-    --text-secondary: #555D6E;
-    --text-muted: #828B9E;
-
-    --accent: #0B3C85;
-    --accent-muted: rgba(11, 60, 133, 0.08);
-    --accent-glow: rgba(11, 60, 133, 0.25);
-    --accent-contrast: #F5F2EB;
-
-    --font-primary: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-mono: 'Inter', monospace;
-  }
-
-  [data-theme="deep-blue"] {
-    --bg-primary: #0B3C85;
-    --bg-surface: #082D64;
-    --bg-surface-elevated: #0E4399;
-    --bg-card: #082D64;
-    --border-subtle: rgba(245, 242, 235, 0.15);
-    --border-medium: rgba(245, 242, 235, 0.25);
-    --border-accent: rgba(245, 242, 235, 0.4);
-
-    --text-primary: #F5F2EB;
-    --text-secondary: #D8D4C8;
-    --text-muted: #ABA698;
-
-    --accent: #F5F2EB;
-    --accent-muted: rgba(245, 242, 235, 0.15);
-    --accent-glow: rgba(245, 242, 235, 0.35);
-    --accent-contrast: #0B3C85;
+    --bg-canvas: #F4F1EA;
+    --bg-band: #EAE5D9;
+    --bg-paper: #FBFAF6;
+    --brand: #17362A;
+    --brand-deep: #0F251C;
+    --brand-mid: #234E3D;
+    --secondary: #587265;
+    --secondary-soft: #DCE3DD;
+    --accent: #B56E2C;
+    --accent-soft: #F3E6D8;
+    --text-primary: #171B18;
+    --text-secondary: #525B54;
+    --text-subtle: #6F7871;
+    --border-rule: #CFC8B8;
+    --border-rule-light: #DFD9CC;
   }
 
   * {
-    border-color: var(--border-subtle);
+    border-color: var(--border-rule);
   }
 
   html {
-    background-color: #0B3C85;
+    background-color: var(--brand-deep);
     color: var(--text-primary);
-    font-family: var(--font-primary);
+    font-family: var(--font-body);
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: #0B3C85;
+    background-color: var(--brand-deep);
     color: var(--text-primary);
     min-height: 100vh;
-    overflow-x: hidden;
-    position: relative;
-    selection-background-color: var(--accent);
+    overflow-x: clip;
   }
 
   ::selection {
-    background-color: var(--accent);
-    color: var(--accent-contrast);
+    background-color: var(--brand);
+    color: var(--bg-canvas);
   }
 
-  /* Custom scrollbar */
+  /* Subtle accessible focus outlines */
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  footer :focus-visible,
+  .dark-band :focus-visible {
+    outline-color: var(--bg-canvas);
+  }
+
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #F5F2EB;
+    background: var(--bg-canvas);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #D1CABE;
-    border-radius: 3px;
+    background: var(--border-rule);
+    border-radius: 4px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--accent);
+    background: var(--brand);
   }
 }
 
-/* Typography Utility Classes */
-.font-primary {
-  font-family: var(--font-primary);
+/* Editorial technical grid background — ultra subtle */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 54, 42, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 54, 42, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
-.font-manrope {
-  font-family: 'Manrope', var(--font-primary);
+.bg-tech-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(244, 241, 234, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 241, 234, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
-.font-display {
-  font-family: var(--font-display);
-}
-
-.font-panchang {
-  font-family: 'Panchang', var(--font-display);
-}
-
-.font-body {
-  font-family: var(--font-body);
-}
-
-.font-mono {
+/* Section index / monospace label styling */
+.eyebrow-label {
   font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-/* Framer-style active toggle state: guaranteed cream on electric blue backgrounds */
-[data-active="true"],
-.hero-inquiry-pill[data-active="true"],
-.what-currency-btn[data-active="true"],
-.service-currency-btn[data-active="true"],
-.mockgen-currency-btn[data-active="true"],
-.contact-type-pill[data-active="true"] {
-  color: #F5F2EB !important;
-}
-
-[data-active="true"]:hover,
-.hero-inquiry-pill[data-active="true"]:hover,
-.what-currency-btn[data-active="true"]:hover,
-.service-currency-btn[data-active="true"]:hover,
-.mockgen-currency-btn[data-active="true"]:hover,
-.contact-type-pill[data-active="true"]:hover {
-  color: #F5F2EB !important;
-}
-
-/* Custom interactive accents and borders */
-.border-subtle {
-  border-color: var(--border-subtle);
-}
-
-.border-accent-subtle {
-  border-color: var(--border-accent);
-}
-
-.bg-surface {
-  background-color: var(--bg-surface);
-}
-
-.bg-surface-elevated {
-  background-color: var(--bg-surface-elevated);
-}
-
-.bg-card {
-  background-color: var(--bg-card);
-}
-
-.text-accent {
-  color: var(--accent);
-}
-
-.text-secondary {
-  color: var(--text-secondary);
-}
-
-.text-muted {
-  color: var(--text-muted);
-}
-
-.bg-accent {
-  background-color: var(--accent);
-}
-
-.bg-accent-muted {
-  background-color: var(--accent-muted);
-}
-
-/* Micro-interactions & Visual Effects */
-.glass-panel {
-  background: rgba(245, 242, 235, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-subtle);
-}
-
-.glow-box {
-  box-shadow: 0 0 35px -10px var(--accent-glow);
-}
-
-.glow-text {
-  text-shadow: 0 0 20px var(--accent-glow);
-}
-
-/* Neon Orange Theme for Flagship Product (MockGen) */
-:root {
-  --neon-orange: #FF5500;
-  --neon-orange-glow: rgba(255, 85, 0, 0.45);
-  --neon-orange-subtle: rgba(255, 85, 0, 0.12);
-  --neon-orange-border: rgba(255, 85, 0, 0.35);
-}
-
-.text-neon-orange {
-  color: #FF5500;
-}
-
-.bg-neon-orange {
-  background-color: #FF5500;
-}
-
-.border-neon-orange {
-  border-color: rgba(255, 85, 0, 0.4);
-}
-
-.glow-orange {
-  box-shadow: 0 0 35px -8px rgba(255, 85, 0, 0.45);
-}
-
-.glow-text-orange {
-  text-shadow: 0 0 20px rgba(255, 85, 0, 0.5);
-}
-
-/* Refined input and surface controls */
-input,
-textarea,
-select {
-  border-radius: 8px;
-}
-
-/* HEX-style Tactile Showcase Cards */
-.hex-card {
-  border-radius: 24px;
-  padding: 24px;
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@media (min-width: 640px) {
-  .hex-card {
-    border-radius: 28px;
-    padding: 28px;
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-}
 
-.hex-card:hover {
-  transform: translateY(-4px);
-}
-
-.hex-media {
-  border-radius: 18px;
-  overflow: hidden;
-  background-color: #000000;
-  position: relative;
-}
-
-/* Clean Button Arrow Transition */
-.hover-reveal-arrow svg {
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.hover-reveal-arrow:hover svg {
-  transform: translate(3px, -3px);
-}
-
-/* Marquee infinite scroll */
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 28s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

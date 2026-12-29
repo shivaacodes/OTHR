@@ -5,42 +5,44 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
+/**
+ * Restrained editorial scroll-reveal animations.
+ * Keeps content immediately readable if reduced motion is requested
+ * or if GSAP fails to initialize.
+ */
 export function initScrollAnimations(): () => void {
   if (typeof window === 'undefined') return () => {};
 
-  // Check prefers-reduced-motion
+  const allTargets = document.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-item]');
+
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('[data-reveal], [data-reveal-item]').forEach((el) => {
-      (el as HTMLElement).style.opacity = '1';
-      (el as HTMLElement).style.transform = 'none';
+    allTargets.forEach((el) => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
     });
     return () => {};
   }
 
   const triggers: ScrollTrigger[] = [];
 
-  // 1. Individual text & block reveals: [data-reveal]
   const revealElements = document.querySelectorAll<HTMLElement>('[data-reveal]');
   revealElements.forEach((el) => {
     const delay = parseFloat(el.getAttribute('data-delay') || '0');
-    const yOffset = parseInt(el.getAttribute('data-y') || '16', 10);
+    const yOffset = parseInt(el.getAttribute('data-y') || '12', 10);
 
     const tween = gsap.fromTo(
       el,
-      {
-        opacity: 0,
-        y: yOffset
-      },
+      { opacity: 0, y: yOffset },
       {
         opacity: 1,
         y: 0,
-        duration: 0.65,
+        duration: 0.55,
         delay,
-        ease: 'power3.out',
+        ease: 'power2.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: el,
-          start: 'top 92%',
+          start: 'top 93%',
           once: true
         }
       }
@@ -51,7 +53,6 @@ export function initScrollAnimations(): () => void {
     }
   });
 
-  // 2. Staggered groups: [data-reveal-group] > [data-reveal-item]
   const groupContainers = document.querySelectorAll<HTMLElement>('[data-reveal-group]');
   groupContainers.forEach((container) => {
     const items = container.querySelectorAll<HTMLElement>('[data-reveal-item]');
@@ -59,20 +60,17 @@ export function initScrollAnimations(): () => void {
 
     const tween = gsap.fromTo(
       items,
-      {
-        opacity: 0,
-        y: 16
-      },
+      { opacity: 0, y: 12 },
       {
         opacity: 1,
         y: 0,
-        duration: 0.6,
-        stagger: 0.08,
-        ease: 'power3.out',
+        duration: 0.5,
+        stagger: 0.06,
+        ease: 'power2.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: container,
-          start: 'top 88%',
+          start: 'top 90%',
           once: true
         }
       }

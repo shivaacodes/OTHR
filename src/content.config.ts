@@ -8,7 +8,7 @@ const journal = defineCollection({
     description: z.string(),
     publishDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    author: z.string().default('OTHR Engineering Studio'),
+    author: z.string().default('Sanchara Works'),
     tags: z.array(z.string()),
     readingTime: z.string(),
     draft: z.boolean().default(false),

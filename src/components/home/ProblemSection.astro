@@ -1,0 +1,146 @@
+---
+import Icon from '../ui/Icon.astro';
+
+const fragmentedSteps = [
+  { step: '01', label: 'WhatsApp', note: 'Messages & voice notes' },
+  { step: '02', label: 'Paper', note: 'Handwritten registers' },
+  { step: '03', label: 'Excel', note: 'Separate sheets' },
+  { step: '04', label: 'Manual Entry', note: 'Retyping key fields' },
+  { step: '05', label: 'Follow-up', note: 'Repeated phone calls' },
+  { step: '06', label: 'Reporting', note: 'End-of-week catch-up' }
+];
+
+const frictionPoints = [
+  {
+    label: 'Scattered evidence',
+    detail: 'Photos, bills and confirmations sit across personal chats and folders.'
+  },
+  {
+    label: 'Duplicate effort',
+    detail: 'The same quantities, dates and party names get typed two or three times.'
+  },
+  {
+    label: 'Delayed visibility',
+    detail: 'Owners only see issues once someone asks for a status summary.'
+  }
+];
+---
+
+<section id="problem" class="bg-[#EAE5D9] border-b border-[#CFC8B8] py-16 sm:py-22 lg:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Editorial Header Split -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12 sm:mb-16">
+      <div class="lg:col-span-7 space-y-4" data-reveal data-y="12">
+        <div class="eyebrow-label text-[#587265]">The Problem We Solve</div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-[2.85rem] tracking-[-0.028em] leading-[1.1] text-[#171B18]">
+          Your business already has a workflow. It just might not have a system.
+        </h2>
+      </div>
+      <div class="lg:col-span-5" data-reveal data-y="12" data-delay="0.06">
+        <p class="font-body text-[15px] sm:text-base text-[#525B54] leading-[1.65]">
+          In most operational businesses, information still moves across chats, paper slips, spreadsheets and quick phone calls. It works until volume grows—then things get delayed, lost or retyped. Our goal is not to force teams to abandon their existing habits overnight, but to structure the workflow underneath with minimal disruption.
+        </p>
+      </div>
+    </div>
+
+    <!-- Visual Flow Diagram: Fragmented vs Structured -->
+    <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[6px] overflow-hidden" data-reveal data-y="14">
+      <!-- Top Row: Current Reality -->
+      <div class="p-6 sm:p-8 lg:p-10 border-b border-[#CFC8B8]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-[#B56E2C]" aria-hidden="true"></span>
+            <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#8B4F18]">
+              Typical operational flow today
+            </span>
+          </div>
+          <span class="font-mono text-[11px] text-[#6F7871]">
+            Human-dependent handoffs
+          </span>
+        </div>
+
+        <!-- Horizontal Step Flow -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 lg:gap-0 relative" data-reveal-group>
+          {fragmentedSteps.map((item, idx) => (
+            <div class="relative flex flex-col lg:pr-5" data-reveal-item>
+              <div class="bg-[#F4F1EA] border border-[#DFD9CC] lg:border-l-[#B56E2C]/60 lg:border-l-2 p-3.5 sm:p-4 rounded-[3px] h-full flex flex-col justify-between">
+                <span class="font-mono text-[10px] text-[#8B4F18] mb-2">{item.step}</span>
+                <div>
+                  <div class="font-display font-semibold text-sm text-[#171B18] leading-tight">
+                    {item.label}
+                  </div>
+                  <div class="font-body text-[11.5px] text-[#6F7871] mt-1 leading-snug">
+                    {item.note}
+                  </div>
+                </div>
+              </div>
+              {idx < fragmentedSteps.length - 1 && (
+                <span
+                  class="hidden lg:flex items-center justify-center absolute right-1 top-1/2 -translate-y-1/2 text-[#B56E2C]"
+                  aria-hidden="true"
+                >
+                  <Icon name="ArrowRight" size={13} strokeWidth={2} />
+                </span>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <!-- Friction annotations underneath -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8 pt-6 border-t border-dashed border-[#CFC8B8]">
+          {frictionPoints.map((fp) => (
+            <div class="flex items-start gap-3">
+              <Icon name="CircleAlert" size={16} class="text-[#B56E2C] shrink-0 mt-0.5" />
+              <div>
+                <div class="font-display font-semibold text-[13.5px] text-[#171B18]">{fp.label}</div>
+                <p class="font-body text-[13px] text-[#525B54] mt-0.5 leading-relaxed">{fp.detail}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Bottom Row: Structured Layer with Minimal Disruption -->
+      <div class="bg-[#17362A] text-[#F4F1EA] p-6 sm:p-8 lg:px-10 lg:py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-[#DCE3DD]" aria-hidden="true"></span>
+              <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#DCE3DD]">
+                With Sanchara Works underneath
+              </span>
+            </div>
+            <p class="font-body text-sm text-[#D1D8D2] leading-relaxed">
+              Your team keeps familiar channels where it makes sense. Behind the scenes, data is captured once, validated with human checks, linked to original proof and organised for management.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-2">
+              <div class="flex-1 bg-white/8 border border-white/15 px-3.5 py-3 rounded-[3px]">
+                <div class="font-mono text-[10px] text-[#9FB0A4] uppercase tracking-wider">Keep habits</div>
+                <div class="font-display font-semibold text-[13px] text-[#F4F1EA] mt-0.5">Structured intake</div>
+              </div>
+              <span class="hidden sm:inline-flex text-[#9FB0A4]" aria-hidden="true">
+                <Icon name="ArrowRight" size={14} />
+              </span>
+              <div class="flex-1 bg-white/8 border border-white/15 px-3.5 py-3 rounded-[3px]">
+                <div class="font-mono text-[10px] text-[#9FB0A4] uppercase tracking-wider">Verify once</div>
+                <div class="font-display font-semibold text-[13px] text-[#F4F1EA] mt-0.5">Traceable records</div>
+              </div>
+              <span class="hidden sm:inline-flex text-[#9FB0A4]" aria-hidden="true">
+                <Icon name="ArrowRight" size={14} />
+              </span>
+              <div class="flex-1 bg-[#B56E2C]/20 border border-[#B56E2C]/50 px-3.5 py-3 rounded-[3px]">
+                <div class="font-mono text-[10px] text-[#F3E6D8] uppercase tracking-wider">Clear state</div>
+                <div class="font-display font-semibold text-[13px] text-[#F4F1EA] mt-0.5">Live visibility</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

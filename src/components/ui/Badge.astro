@@ -1,33 +1,30 @@
 ---
 export interface Props {
-  variant?: 'lime' | 'blue' | 'primary' | 'muted' | 'outline' | 'alert' | 'orange' | 'yellow';
-  size?: 'sm' | 'md';
-  class?: string;
+  variant?: 'default' | 'forest' | 'ochre' | 'dark';
   dot?: boolean;
+  class?: string;
 }
 
-const { variant = 'muted', size = 'sm', class: className = '', dot = false } = Astro.props;
+const { variant = 'default', dot = false, class: className = '' } = Astro.props;
 
 const variantStyles = {
-  primary: 'bg-[#0B3C85]/10 text-[#0B3C85] border-[#0B3C85]/25',
-  lime: 'bg-[#0B3C85]/10 text-[#0B3C85] border-[#0B3C85]/25',
-  blue: 'bg-[#0B3C85]/10 text-[#0B3C85] border-[#0B3C85]/25',
-  muted: 'bg-[#EDE9DF] text-neutral-700 border-[#D1CABE]',
-  outline: 'bg-transparent text-neutral-600 border-[#D1CABE]',
-  alert: 'bg-amber-500/15 text-amber-700 border-amber-500/30',
-  orange: 'bg-[#FF5500]/15 text-[#FF5500] border-[#FF5500]/40',
-  yellow: 'bg-[#FFE500]/25 text-amber-900 border-amber-400/40'
+  default: 'bg-[#EAE5D9] text-[#171B18] border-[#CFC8B8]',
+  forest: 'bg-[#DCE3DD] text-[#17362A] border-[#B8C6BA]',
+  ochre: 'bg-[#F3E6D8] text-[#8B4F18] border-[#DEC3A6]',
+  dark: 'bg-white/10 text-[#F4F1EA] border-white/20'
 };
 
-const sizeStyles = {
-  sm: 'text-xs px-3 py-1',
-  md: 'text-xs px-3.5 py-1.5'
+const dotColors = {
+  default: 'bg-[#587265]',
+  forest: 'bg-[#17362A]',
+  ochre: 'bg-[#B56E2C]',
+  dark: 'bg-[#F4F1EA]'
 };
 ---
 
-<span class={`inline-flex items-center gap-1.5 font-body font-semibold rounded-full border ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}>
-  {dot && (
-    <span class={`w-1.5 h-1.5 rounded-full ${variant === 'primary' || variant === 'lime' || variant === 'blue' ? 'bg-[#0B3C85]' : variant === 'yellow' ? 'bg-[#FFE500]' : variant === 'orange' ? 'bg-[#FF5500]' : 'bg-current'}`} />
-  )}
+<span
+  class={`inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] px-2.5 py-1 rounded-[3px] border ${variantStyles[variant]} ${className}`}
+>
+  {dot && <span class={`w-1.5 h-1.5 rounded-full shrink-0 ${dotColors[variant]}`} aria-hidden="true" />}
   <slot />
 </span>

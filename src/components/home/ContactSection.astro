@@ -1,0 +1,501 @@
+---
+import Icon from '../ui/Icon.astro';
+import { siteConfig, getWhatsappUrl } from '../../config/site';
+
+export interface Props {
+  compactHeading?: boolean;
+}
+
+const { compactHeading = false } = Astro.props;
+
+const industryOptions = [
+  'Import & Export',
+  'Logistics & Supply Chain',
+  'Retail & Distribution',
+  'Seafood Processing & Export',
+  'Manufacturing / Operations',
+  'Other'
+];
+
+const directWhatsappUrl = getWhatsappUrl();
+---
+
+<section id="contact" class="bg-[#EAE5D9] py-16 sm:py-22 lg:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+      <!-- Left: Context & Direct Options -->
+      <div class="lg:col-span-5 space-y-6" data-reveal data-y="12">
+        <div class="eyebrow-label text-[#17362A]">Contact</div>
+        {compactHeading ? (
+          <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-[2.85rem] tracking-[-0.028em] leading-[1.08] text-[#171B18]">
+            Let's make your operations work better.
+          </h1>
+        ) : (
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-[2.85rem] tracking-[-0.028em] leading-[1.08] text-[#171B18]">
+            Let's make your operations work better.
+          </h2>
+        )}
+
+        <p class="font-body text-[15px] sm:text-base text-[#525B54] leading-[1.65]">
+          Tell us how your business currently handles its workflows. We'll help identify where a practical software system can make a difference.
+        </p>
+
+        <!-- Direct Contact Channels -->
+        <div class="border-t border-[#CFC8B8] divide-y divide-[#CFC8B8] pt-1">
+          {siteConfig.whatsappNumber && (
+            <a
+              href={directWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-4 flex items-center justify-between gap-4 group"
+            >
+              <div class="space-y-0.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#587265]">
+                  WhatsApp
+                </div>
+                <div class="font-display font-semibold text-base text-[#171B18] group-hover:text-[#17362A] transition-colors">
+                  Message on WhatsApp
+                </div>
+                <div class="font-mono text-xs text-[#525B54]">
+                  {siteConfig.contactPhoneDisplay}
+                </div>
+              </div>
+              <span class="w-9 h-9 rounded-[4px] border border-[#CFC8B8] bg-[#FBFAF6] group-hover:bg-[#17362A] group-hover:text-[#F4F1EA] group-hover:border-[#17362A] flex items-center justify-center text-[#171B18] transition-colors shrink-0">
+                <Icon name="ArrowUpRight" size={16} />
+              </span>
+            </a>
+          )}
+
+          {siteConfig.contactEmail && (
+            <a
+              href={`mailto:${siteConfig.contactEmail}`}
+              class="py-4 flex items-center justify-between gap-4 group"
+            >
+              <div class="space-y-0.5">
+                <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#587265]">
+                  Email
+                </div>
+                <div class="font-display font-semibold text-base text-[#171B18] group-hover:text-[#17362A] transition-colors break-all">
+                  {siteConfig.contactEmail}
+                </div>
+              </div>
+              <span class="w-9 h-9 rounded-[4px] border border-[#CFC8B8] bg-[#FBFAF6] group-hover:bg-[#17362A] group-hover:text-[#F4F1EA] group-hover:border-[#17362A] flex items-center justify-center text-[#171B18] transition-colors shrink-0">
+                <Icon name="Mail" size={15} />
+              </span>
+            </a>
+          )}
+
+          <div class="py-4 flex items-center justify-between gap-4">
+            <div class="space-y-0.5">
+              <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#587265]">
+                Location
+              </div>
+              <div class="font-display font-semibold text-base text-[#171B18]">
+                {siteConfig.location}
+              </div>
+            </div>
+            <span class="w-9 h-9 rounded-[4px] border border-[#CFC8B8] bg-[#FBFAF6] flex items-center justify-center text-[#525B54] shrink-0">
+              <Icon name="MapPin" size={15} />
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Validated Workflow Enquiry Form -->
+      <div class="lg:col-span-7" data-reveal data-y="14" data-delay="0.06">
+        <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[6px] p-6 sm:p-8 lg:p-10">
+          <div class="flex items-center justify-between pb-4 mb-6 border-b border-[#DFD9CC]">
+            <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#17362A]">
+              Workflow Enquiry Form
+            </span>
+            <span class="font-mono text-[10px] text-[#6F7871]">* Required fields</span>
+          </div>
+
+          <form id="sanchara-inquiry-form" class="space-y-5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inq-name" class="block text-xs font-medium text-[#171B18] mb-1.5">
+                  Name <span class="text-[#B56E2C]">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="inq-name"
+                  name="name"
+                  required
+                  autocomplete="name"
+                  maxlength="100"
+                  placeholder="Your full name"
+                  class="w-full px-3.5 py-2.5 bg-[#F4F1EA] border border-[#CFC8B8] focus:border-[#17362A] focus:bg-white rounded-[4px] text-sm text-[#171B18] placeholder:text-[#7D857E] focus:outline-none transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="inq-business" class="block text-xs font-medium text-[#171B18] mb-1.5">
+                  Business name <span class="text-[#B56E2C]">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="inq-business"
+                  name="businessName"
+                  required
+                  autocomplete="organization"
+                  maxlength="140"
+                  placeholder="Company or unit name"
+                  class="w-full px-3.5 py-2.5 bg-[#F4F1EA] border border-[#CFC8B8] focus:border-[#17362A] focus:bg-white rounded-[4px] text-sm text-[#171B18] placeholder:text-[#7D857E] focus:outline-none transition-colors"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inq-email" class="block text-xs font-medium text-[#171B18] mb-1.5">
+                  Email <span class="text-[#B56E2C]">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="inq-email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  maxlength="150"
+                  placeholder="you@company.com"
+                  class="w-full px-3.5 py-2.5 bg-[#F4F1EA] border border-[#CFC8B8] focus:border-[#17362A] focus:bg-white rounded-[4px] text-sm text-[#171B18] placeholder:text-[#7D857E] focus:outline-none transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="inq-phone" class="block text-xs font-medium text-[#171B18] mb-1.5">
+                  Phone number <span class="text-[#6F7871] font-normal">(optional)</span>
+                </label>
+                <input
+                  type="tel"
+                  id="inq-phone"
+                  name="phone"
+                  autocomplete="tel"
+                  maxlength="30"
+                  placeholder="+91 98765 43210"
+                  class="w-full px-3.5 py-2.5 bg-[#F4F1EA] border border-[#CFC8B8] focus:border-[#17362A] focus:bg-white rounded-[4px] text-sm font-mono text-[#171B18] placeholder:text-[#7D857E] focus:outline-none transition-colors"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="inq-industry" class="block text-xs font-medium text-[#171B18] mb-1.5">
+                Industry <span class="text-[#B56E2C]">*</span>
+              </label>
+              <select
+                id="inq-industry"
+                name="industry"
+                required
+                class="w-full px-3.5 py-2.5 bg-[#F4F1EA] border border-[#CFC8B8] focus:border-[#17362A] focus:bg-white rounded-[4px] text-sm text-[#171B18] focus:outline-none transition-colors"
+              >
+                <option value="">Select an industry</option>
+                {industryOptions.map((opt) => (
+                  <option value={opt}>{opt}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label for="inq-problem" class="block text-xs font-medium text-[#171B18] mb-1.5">
+                Short description of the operational problem <span class="text-[#B56E2C]">*</span>
+              </label>
+              <textarea
+                id="inq-problem"
+                name="problem"
+                required
+                minlength="15"
+                maxlength="3000"
+                rows={4}
+                placeholder="Describe where information currently gets stuck, retyped, delayed or tracked manually..."
+                class="w-full px-3.5 py-2.5 bg-[#F4F1EA] border border-[#CFC8B8] focus:border-[#17362A] focus:bg-white rounded-[4px] text-sm text-[#171B18] placeholder:text-[#7D857E] focus:outline-none transition-colors resize-y leading-relaxed"
+              ></textarea>
+            </div>
+
+            <label class="flex items-start gap-2.5 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                id="inq-consent"
+                name="consent"
+                required
+                class="mt-0.5 w-4 h-4 accent-[#17362A] rounded-[2px] border border-[#CFC8B8]"
+              />
+              <span class="text-xs text-[#525B54] leading-relaxed">
+                I agree that Sanchara Works may use these details to respond to this enquiry. See our <a href="/privacy" class="underline text-[#17362A] hover:text-[#0F251C]">Privacy Policy</a>.
+              </span>
+            </label>
+
+            <!-- Inline Error State -->
+            <div
+              id="inq-error-box"
+              role="alert"
+              class="hidden px-4 py-3 bg-[#F3E6D8] border border-[#B56E2C]/50 rounded-[4px] text-xs sm:text-[13px] text-[#7A4414] leading-relaxed"
+            ></div>
+
+            <!-- Action Row -->
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-3">
+              <button
+                type="submit"
+                id="inq-submit-btn"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#17362A] hover:bg-[#0F251C] disabled:opacity-60 disabled:cursor-not-allowed text-[#F4F1EA] text-sm font-medium px-6 py-3 rounded-[4px] transition-colors cursor-pointer"
+              >
+                <span id="inq-submit-label">Send Workflow Enquiry</span>
+                <Icon name="ArrowRight" size={15} />
+              </button>
+
+              {siteConfig.whatsappNumber && (
+                <a
+                  href={directWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-transparent hover:bg-[#EAE5D9] text-[#171B18] border border-[#CFC8B8] text-sm font-medium px-5 py-3 rounded-[4px] transition-colors"
+                >
+                  <Icon name="MessageSquare" size={15} class="text-[#17362A]" />
+                  <span>Or use WhatsApp</span>
+                </a>
+              )}
+            </div>
+          </form>
+
+          <!-- Verified Server Success State -->
+          <div id="inq-success-panel" class="hidden space-y-4 py-4" role="status" aria-live="polite">
+            <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#17362A] bg-[#DCE3DD] px-2.5 py-1 rounded-[3px]">
+              <Icon name="CircleCheck" size={13} />
+              <span>Enquiry sent</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-[#171B18]">
+              Thank you. Your enquiry has been received.
+            </h3>
+            <p class="font-body text-sm text-[#525B54] leading-relaxed">
+              Reference ID: <span id="inq-success-ref" class="font-mono text-[#171B18]"></span>. We'll review your workflow description and get back to you directly.
+            </p>
+            <button
+              type="button"
+              id="inq-reset-btn"
+              class="text-xs font-mono uppercase tracking-wider text-[#17362A] underline hover:text-[#0F251C] cursor-pointer pt-2"
+            >
+              Submit another enquiry
+            </button>
+          </div>
+
+          <!-- Honest Fallback Panel (when email backend isn't configured / reachable) -->
+          <div id="inq-fallback-panel" class="hidden space-y-4 py-2" role="status" aria-live="polite">
+            <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#8B4F18] bg-[#F3E6D8] border border-[#DEC3A6] px-2.5 py-1 rounded-[3px]">
+              <Icon name="CircleAlert" size={13} />
+              <span>Direct dispatch required</span>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-[#171B18]">
+              Your enquiry is validated, but automated email isn't active here yet.
+            </h3>
+            <p id="inq-fallback-reason" class="font-body text-sm text-[#525B54] leading-relaxed"></p>
+            <div class="flex flex-col sm:flex-row flex-wrap gap-2.5 pt-2">
+              <a
+                id="inq-fallback-whatsapp"
+                href={directWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 bg-[#17362A] hover:bg-[#0F251C] text-[#F4F1EA] text-xs sm:text-sm font-medium px-5 py-2.5 rounded-[4px] transition-colors"
+              >
+                <span>Send via WhatsApp</span>
+                <Icon name="ArrowUpRight" size={14} />
+              </a>
+              <a
+                id="inq-fallback-email"
+                href={`mailto:${siteConfig.contactEmail}`}
+                class="inline-flex items-center justify-center gap-2 bg-[#F4F1EA] hover:bg-[#EAE5D9] text-[#171B18] border border-[#CFC8B8] text-xs sm:text-sm font-medium px-5 py-2.5 rounded-[4px] transition-colors"
+              >
+                <span>Open in Email App</span>
+                <Icon name="Mail" size={14} />
+              </a>
+              <button
+                type="button"
+                id="inq-fallback-copy"
+                class="inline-flex items-center justify-center gap-2 bg-transparent hover:bg-[#F4F1EA] text-[#171B18] border border-[#CFC8B8] text-xs sm:text-sm font-medium px-4 py-2.5 rounded-[4px] transition-colors cursor-pointer"
+              >
+                <span id="inq-fallback-copy-label">Copy Details</span>
+              </button>
+            </div>
+            <button
+              type="button"
+              id="inq-fallback-back"
+              class="block text-xs font-mono uppercase tracking-wider text-[#525B54] underline hover:text-[#171B18] cursor-pointer pt-2"
+            >
+              ← Edit form
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ whatsappNumber: siteConfig.whatsappNumber, contactEmail: siteConfig.contactEmail }}>
+  function initSancharaForm() {
+    const form = document.getElementById('sanchara-inquiry-form');
+    if (!form) return;
+
+    const errorBox = document.getElementById('inq-error-box');
+    const submitBtn = document.getElementById('inq-submit-btn');
+    const submitLabel = document.getElementById('inq-submit-label');
+    const successPanel = document.getElementById('inq-success-panel');
+    const successRef = document.getElementById('inq-success-ref');
+    const resetBtn = document.getElementById('inq-reset-btn');
+    const fallbackPanel = document.getElementById('inq-fallback-panel');
+    const fallbackReason = document.getElementById('inq-fallback-reason');
+    const fallbackWhatsapp = document.getElementById('inq-fallback-whatsapp');
+    const fallbackEmail = document.getElementById('inq-fallback-email');
+    const fallbackCopy = document.getElementById('inq-fallback-copy');
+    const fallbackCopyLabel = document.getElementById('inq-fallback-copy-label');
+    const fallbackBack = document.getElementById('inq-fallback-back');
+
+    const showError = (message) => {
+      if (!errorBox) return;
+      errorBox.textContent = message;
+      errorBox.classList.remove('hidden');
+    };
+
+    const clearError = () => {
+      if (!errorBox) return;
+      errorBox.textContent = '';
+      errorBox.classList.add('hidden');
+    };
+
+    const showFallback = (reason, payload) => {
+      const summary = [
+        'Sanchara Works — Workflow Enquiry',
+        '',
+        `Name: ${payload.name}`,
+        `Business: ${payload.businessName}`,
+        `Email: ${payload.email}`,
+        `Phone: ${payload.phone || 'Not provided'}`,
+        `Industry: ${payload.industry}`,
+        '',
+        'Operational problem:',
+        payload.problem
+      ].join('\n');
+
+      if (fallbackReason) fallbackReason.textContent = reason;
+      if (fallbackWhatsapp && whatsappNumber) {
+        fallbackWhatsapp.setAttribute(
+          'href',
+          `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(summary)}`
+        );
+      }
+      if (fallbackEmail && contactEmail) {
+        fallbackEmail.setAttribute(
+          'href',
+          `mailto:${contactEmail}?subject=${encodeURIComponent(
+            `Workflow enquiry — ${payload.businessName}`
+          )}&body=${encodeURIComponent(summary)}`
+        );
+      }
+      if (fallbackCopy && fallbackCopyLabel) {
+        fallbackCopy.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(summary);
+            fallbackCopyLabel.textContent = 'Copied';
+            setTimeout(() => {
+              fallbackCopyLabel.textContent = 'Copy Details';
+            }, 2500);
+          } catch {
+            fallbackCopyLabel.textContent = 'Copy manually';
+          }
+        };
+      }
+
+      form.classList.add('hidden');
+      successPanel?.classList.add('hidden');
+      fallbackPanel?.classList.remove('hidden');
+    };
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      clearError();
+
+      const data = new FormData(form);
+      const payload = {
+        name: String(data.get('name') || '').trim(),
+        businessName: String(data.get('businessName') || '').trim(),
+        email: String(data.get('email') || '').trim(),
+        phone: String(data.get('phone') || '').trim(),
+        industry: String(data.get('industry') || '').trim(),
+        problem: String(data.get('problem') || '').trim(),
+        consent: data.get('consent') === 'on'
+      };
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!payload.name) return showError('Please enter your name.');
+      if (!payload.businessName) return showError('Please enter your business name.');
+      if (!emailRegex.test(payload.email)) return showError('Please enter a valid email address.');
+      if (!payload.industry) return showError('Please select your industry.');
+      if (payload.problem.length < 15) {
+        return showError('Please briefly describe the operational problem (at least 15 characters).');
+      }
+      if (!payload.consent) {
+        return showError('Please confirm that we may use your details to reply to this enquiry.');
+      }
+
+      if (submitBtn) submitBtn.setAttribute('disabled', 'true');
+      if (submitLabel) submitLabel.textContent = 'Sending...';
+
+      try {
+        const res = await fetch('/api/inquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const contentType = res.headers.get('content-type') || '';
+        const result = contentType.includes('application/json') ? await res.json() : null;
+
+        if (res.ok && result?.success) {
+          if (successRef) successRef.textContent = result.referenceId || 'Received';
+          form.classList.add('hidden');
+          fallbackPanel?.classList.add('hidden');
+          successPanel?.classList.remove('hidden');
+        } else if (res.status === 503 && result?.unconfigured) {
+          showFallback(
+            'The /api/inquiry email integration requires RESEND_API_KEY, CONTACT_EMAIL_TO and CONTACT_EMAIL_FROM environment variables. You can send the formatted enquiry directly via WhatsApp or email below.',
+            payload
+          );
+        } else if (res.status === 404 || !result) {
+          showFallback(
+            'This preview is running as a static build without the Cloudflare Pages Function active at /api/inquiry. You can send your formatted enquiry directly via WhatsApp or email below.',
+            payload
+          );
+        } else {
+          showError(result?.error || 'Could not submit your enquiry right now. Please try WhatsApp or email.');
+        }
+      } catch {
+        showFallback(
+          'Unable to reach the /api/inquiry endpoint right now. You can send your formatted enquiry directly via WhatsApp or email below.',
+          payload
+        );
+      } finally {
+        if (submitBtn) submitBtn.removeAttribute('disabled');
+        if (submitLabel) submitLabel.textContent = 'Send Workflow Enquiry';
+      }
+    };
+
+    if (resetBtn) {
+      resetBtn.onclick = () => {
+        form.reset();
+        clearError();
+        successPanel?.classList.add('hidden');
+        form.classList.remove('hidden');
+      };
+    }
+
+    if (fallbackBack) {
+      fallbackBack.onclick = () => {
+        fallbackPanel?.classList.add('hidden');
+        form.classList.remove('hidden');
+      };
+    }
+  }
+
+  initSancharaForm();
+  document.addEventListener('astro:page-load', initSancharaForm);
+</script>

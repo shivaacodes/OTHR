@@ -1,0 +1,54 @@
+---
+export interface Props {
+  variant?: 'dark' | 'light';
+  showWordmark?: boolean;
+  size?: 'sm' | 'md';
+  class?: string;
+}
+
+const {
+  variant = 'dark',
+  showWordmark = true,
+  size = 'md',
+  class: className = ''
+} = Astro.props;
+
+const boxFill = variant === 'light' ? '#F4F1EA' : '#17362A';
+const primaryPath = variant === 'light' ? '#17362A' : '#F4F1EA';
+const textColor = variant === 'light' ? 'text-[#F4F1EA]' : 'text-[#171B18]';
+const markSize = size === 'sm' ? 'w-6 h-6' : 'w-7 h-7 sm:w-8 sm:h-8';
+const textSize = size === 'sm' ? 'text-sm sm:text-base' : 'text-[15px] sm:text-base lg:text-[17px]';
+---
+
+<span class={`inline-flex items-center gap-2.5 select-none ${className}`}>
+  <svg
+    viewBox="0 0 32 32"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    class={`${markSize} shrink-0`}
+    aria-hidden="true"
+  >
+    <rect width="32" height="32" rx="6" fill={boxFill} />
+    <path
+      d="M7.5 10H16L20 16H24.5"
+      stroke={primaryPath}
+      stroke-width="2.5"
+      stroke-linecap="square"
+      stroke-linejoin="miter"
+    />
+    <path
+      d="M7.5 22H12L16 16H24.5"
+      stroke={primaryPath}
+      stroke-width="2.5"
+      stroke-linecap="square"
+      stroke-linejoin="miter"
+      opacity="0.55"
+    />
+    <rect x="22" y="13.75" width="4.5" height="4.5" fill="#B56E2C" />
+  </svg>
+  {showWordmark && (
+    <span class={`font-display font-bold tracking-[-0.025em] leading-none ${textSize} ${textColor}`}>
+      Sanchara Works
+    </span>
+  )}
+</span>

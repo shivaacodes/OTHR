@@ -1,3 +1,12 @@
 ---
-return Astro.redirect('/start');
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactSection from '../components/home/ContactSection.astro';
 ---
+
+<BaseLayout
+  title="Contact | Sanchara Works"
+  description="Get in touch with Sanchara Works to discuss workflow automation, document systems and operational software for your business."
+  minimalNav={true}
+>
+  <ContactSection compactHeading={true} />
+</BaseLayout>

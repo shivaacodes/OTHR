@@ -1,37 +1,31 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Button from '../components/ui/Button.astro';
 import Badge from '../components/ui/Badge.astro';
+import Button from '../components/ui/Button.astro';
 ---
 
 <BaseLayout
-  title="404 // Coordinate Not Found // OTHR"
-  description="The requested route does not exist in this reality."
+  title="Page Not Found | Sanchara Works"
+  description="The requested page could not be found."
+  minimalNav={true}
 >
-  <div class="min-h-[75vh] flex items-center justify-center py-20 relative overflow-hidden bg-[#F5F2EB]">
-    <div class="max-w-2xl mx-auto px-4 text-center relative z-10 space-y-8">
-      <Badge variant="alert" dot={true}>Error 404 • Not Found</Badge>
-
-      <h1 class="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl tracking-tight text-[#0D111C] leading-none">
-        404
+  <section class="min-h-[70vh] flex items-center bg-[#F4F1EA] py-20">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 text-center space-y-6">
+      <Badge variant="ochre" dot={true}>Error 404</Badge>
+      <h1 class="font-display font-bold text-5xl sm:text-7xl tracking-[-0.03em] text-[#171B18] leading-none">
+        Page not found.
       </h1>
-
-      <div class="text-sm font-semibold text-[#0232d4] tracking-wider uppercase">
-        Zero bytes found at this address
-      </div>
-
-      <p class="font-body text-base sm:text-lg text-neutral-600 max-w-lg mx-auto leading-relaxed">
-        The coordinate you are attempting to access has either been moved, updated, or does not exist.
+      <p class="font-body text-base text-[#525B54] max-w-md mx-auto leading-relaxed">
+        The address you opened may have been moved or removed during our website update.
       </p>
-
-      <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
         <Button href="/" variant="primary" size="md" showArrow={true}>
-          Return to Studio Base
+          Return to Homepage
         </Button>
-        <Button href="/products" variant="outline" size="md">
-          Explore Products
+        <Button href="/#contact" variant="secondary" size="md">
+          Discuss a Workflow
         </Button>
       </div>
     </div>
-  </div>
+  </section>
 </BaseLayout>

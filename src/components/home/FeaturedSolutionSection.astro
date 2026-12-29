@@ -1,0 +1,218 @@
+---
+import Badge from '../ui/Badge.astro';
+import Icon from '../ui/Icon.astro';
+
+const flowStages = [
+  'WhatsApp Input',
+  'Information Extraction',
+  'Validation',
+  'Confirmed Record',
+  'Search & Reporting'
+];
+
+const steps = [
+  {
+    n: '01',
+    title: 'Floor input via WhatsApp',
+    detail: 'A floor supervisor shares a voice note or photograph of a handwritten operational record through WhatsApp.'
+  },
+  {
+    n: '02',
+    title: 'Information extraction',
+    detail: 'The system reads the message and extracts the relevant operational fields into a draft entry.'
+  },
+  {
+    n: '03',
+    title: 'Validation & checks',
+    detail: 'Required fields and uncertain values are flagged clearly before anything enters the main register.'
+  },
+  {
+    n: '04',
+    title: 'Supervisor confirmation',
+    detail: 'The supervisor confirms or corrects flagged values quickly so accountability stays with the team.'
+  },
+  {
+    n: '05',
+    title: 'Structured record storage',
+    detail: 'The confirmed record is saved cleanly with consistent fields, dates and batch references.'
+  },
+  {
+    n: '06',
+    title: 'Original evidence retained',
+    detail: 'The original voice note or photograph stays linked to the record for future verification.'
+  },
+  {
+    n: '07',
+    title: 'Retrieval & summaries',
+    detail: 'Management can search past records and receive clear operational summaries without waiting on manual compilation.'
+  }
+];
+
+const values = [
+  'Less repetitive manual transcription',
+  'Better record organisation',
+  'Faster information retrieval',
+  'Improved traceability',
+  'Reduced dependency on scattered documents'
+];
+---
+
+<section id="featured-solution" class="bg-[#F4F1EA] border-b border-[#CFC8B8] py-16 sm:py-22 lg:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Honest Header Framing -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
+      <div class="lg:col-span-8 space-y-4" data-reveal data-y="12">
+        <div class="flex flex-wrap items-center gap-3">
+          <Badge variant="ochre" dot={true}>Working Concept</Badge>
+          <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#525B54]">
+            Initial product direction · Seafood processing &amp; export
+          </span>
+        </div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-[2.85rem] tracking-[-0.028em] leading-[1.1] text-[#171B18]">
+          Operational Intake &amp; Record Automation
+        </h2>
+      </div>
+      <div class="lg:col-span-4" data-reveal data-y="12" data-delay="0.06">
+        <p class="font-body text-sm sm:text-[14.5px] text-[#525B54] leading-[1.6]">
+          An example of the type of operational problem we are actively designing around. Shown here as a working concept—not a multi-factory deployed product.
+        </p>
+      </div>
+    </div>
+
+    <!-- Primary 5-Stage Visual Flow Strip -->
+    <div class="bg-[#17362A] text-[#F4F1EA] p-5 sm:p-6 rounded-[4px] mb-10 sm:mb-12" data-reveal data-y="10">
+      <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9FB0A4] mb-4">
+        Concept workflow pipeline
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 sm:gap-2 items-center">
+        {flowStages.map((stage, idx) => (
+          <div class="relative flex items-center gap-2">
+            <div
+              class={`w-full px-3.5 py-3 rounded-[3px] border text-center ${
+                idx === 2
+                  ? 'bg-[#B56E2C]/25 border-[#B56E2C]/60 text-[#F4F1EA]'
+                  : idx === 4
+                    ? 'bg-[#F4F1EA] border-[#F4F1EA] text-[#17362A]'
+                    : 'bg-white/8 border-white/15 text-[#F4F1EA]'
+              }`}
+            >
+              <div class={`font-mono text-[10px] ${idx === 4 ? 'text-[#587265]' : 'text-[#9FB0A4]'}`}>
+                0{idx + 1}
+              </div>
+              <div class="font-display font-semibold text-xs sm:text-[13px] mt-0.5 leading-snug">
+                {stage}
+              </div>
+            </div>
+            {idx < flowStages.length - 1 && (
+              <span class="hidden sm:inline-flex text-[#9FB0A4] shrink-0" aria-hidden="true">
+                <Icon name="ArrowRight" size={13} />
+              </span>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Split: 7-Step Process + Illustrative Concept Preview -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+      <!-- Left: 7-Step Operational Sequence -->
+      <div class="lg:col-span-7 border-t border-[#CFC8B8] divide-y divide-[#DFD9CC]" data-reveal-group>
+        {steps.map((s) => (
+          <div class="py-4 sm:py-5 grid grid-cols-12 gap-4 items-start" data-reveal-item>
+            <div class="col-span-2 sm:col-span-1 font-mono text-xs font-medium text-[#17362A] pt-0.5">
+              {s.n}
+            </div>
+            <div class="col-span-10 sm:col-span-11">
+              <h3 class="font-display font-semibold text-[15px] sm:text-base text-[#171B18]">
+                {s.title}
+              </h3>
+              <p class="font-body text-[13.5px] sm:text-sm text-[#525B54] leading-relaxed mt-1">
+                {s.detail}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Right: Concept Record Preview + Business Value -->
+      <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-24" data-reveal data-y="14" data-delay="0.08">
+        <!-- Illustrative Concept Mockup -->
+        <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[6px] overflow-hidden">
+          <div class="px-5 py-3 bg-[#EAE5D9] border-b border-[#CFC8B8] flex items-center justify-between">
+            <span class="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#17362A]">
+              Concept trace · Example record
+            </span>
+            <span class="font-mono text-[10px] text-[#8B4F18]">ILLUSTRATIVE</span>
+          </div>
+
+          <div class="p-5 space-y-4">
+            <!-- Input bubble -->
+            <div class="bg-[#F4F1EA] border border-[#DFD9CC] p-3.5 rounded-[4px] space-y-1.5">
+              <div class="flex items-center justify-between font-mono text-[10px] text-[#6F7871]">
+                <span class="inline-flex items-center gap-1.5">
+                  <Icon name="Camera" size={12} class="text-[#B56E2C]" />
+                  <span>Handwritten intake sheet / voice note</span>
+                </span>
+                <span>WhatsApp</span>
+              </div>
+              <p class="font-mono text-[11.5px] text-[#171B18] leading-snug">
+                “Lot received morning shift — grade, crate count and supplier note attached.”
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-[#587265]">
+              <span class="h-px flex-1 bg-[#CFC8B8]"></span>
+              <span>Extracted &amp; checked</span>
+              <span class="h-px flex-1 bg-[#CFC8B8]"></span>
+            </div>
+
+            <!-- Structured draft rows -->
+            <div class="border border-[#DFD9CC] divide-y divide-[#DFD9CC] rounded-[3px] font-mono text-[11.5px]">
+              <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 bg-[#FBFAF6]">
+                <span class="text-[#6F7871]">Record type</span>
+                <span class="text-[#171B18] font-medium">Intake Log</span>
+              </div>
+              <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 bg-[#FBFAF6]">
+                <span class="text-[#6F7871]">Batch ref</span>
+                <span class="text-[#171B18] font-medium">Verified by supervisor</span>
+              </div>
+              <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 bg-[#F3E6D8]/60">
+                <span class="text-[#8B4F18] inline-flex items-center gap-1.5">
+                  <Icon name="CircleAlert" size={12} />
+                  <span>Uncertain value</span>
+                </span>
+                <span class="text-[#8B4F18] font-medium">Flagged for review</span>
+              </div>
+              <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 bg-[#DCE3DD]/50">
+                <span class="text-[#17362A] inline-flex items-center gap-1.5">
+                  <Icon name="CircleCheck" size={12} />
+                  <span>Original photo/audio</span>
+                </span>
+                <span class="text-[#17362A] font-medium">Linked to entry</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Business Value Ledger -->
+        <div class="bg-[#EAE5D9] border border-[#CFC8B8] rounded-[6px] p-5 sm:p-6">
+          <div class="eyebrow-label text-[#17362A] mb-3.5">Intended business value</div>
+          <ul class="space-y-2.5">
+            {values.map((val) => (
+              <li class="flex items-start gap-2.5 text-sm text-[#171B18]">
+                <Icon name="Check" size={15} class="text-[#17362A] shrink-0 mt-0.5" strokeWidth={2.25} />
+                <span>{val}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="font-body text-xs text-[#525B54] mt-4 pt-3 border-t border-[#CFC8B8]">
+            While seafood processing and export is an important initial market for this concept, the same pattern applies to many document-heavy operational floors.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
