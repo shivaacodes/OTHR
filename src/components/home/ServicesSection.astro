@@ -11,12 +11,12 @@ import Icon from '../ui/Icon.astro';
       <div class="lg:col-span-7 space-y-3" data-reveal data-y="12">
         <div class="eyebrow-label text-[#17362A]">What We Do</div>
         <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-[2.85rem] tracking-[-0.028em] leading-[1.1] text-[#171B18]">
-          Four focused capabilities for operational clarity.
+          Four simple ways we help you run work better.
         </h2>
       </div>
       <div class="lg:col-span-5" data-reveal data-y="12" data-delay="0.06">
         <p class="font-body text-[15px] sm:text-base text-[#525B54] leading-[1.65]">
-          We start with the operational bottleneck, not a technology checklist. Each engagement focuses on practical systems your team can actually run every day.
+          We start with where work slows down—not fancy buzzwords. Every tool is built so your staff can actually use it every day.
         </p>
       </div>
     </div>
@@ -63,27 +63,27 @@ import Icon from '../ui/Icon.astro';
             {service.id === 'workflow-automation' && (
               <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[4px] p-4 sm:p-5">
                 <div class="flex items-center justify-between font-mono text-[10px] text-[#6F7871] uppercase tracking-wider mb-3.5 pb-2 border-b border-[#DFD9CC]">
-                  <span>Schematic / Flow Control</span>
+                  <span>Example / Auto updates</span>
                   <span>01</span>
                 </div>
                 <div class="space-y-2 font-mono text-[11px]">
                   <div class="flex items-center gap-2.5 px-3 py-2 bg-[#F4F1EA] border border-[#DFD9CC] rounded-[2px]">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#17362A]"></span>
-                    <span class="text-[#171B18]">Trigger: Status updated</span>
+                    <span class="text-[#171B18]">Order status changes</span>
                   </div>
                   <div class="flex justify-center text-[#587265]" aria-hidden="true">↓</div>
                   <div class="grid grid-cols-2 gap-2">
                     <div class="px-2.5 py-2 bg-[#DCE3DD]/55 border border-[#B8C6BA] rounded-[2px] text-[#17362A] text-center">
-                      Route approval
+                      Ask approval
                     </div>
                     <div class="px-2.5 py-2 bg-[#F3E6D8] border border-[#DEC3A6] rounded-[2px] text-[#8B4F18] text-center">
-                      Flag delay
+                      Alert if late
                     </div>
                   </div>
                   <div class="flex justify-center text-[#587265]" aria-hidden="true">↓</div>
                   <div class="flex items-center justify-between px-3 py-2 bg-[#17362A] text-[#F4F1EA] rounded-[2px]">
-                    <span>Notify team lead</span>
-                    <span class="text-[10px] text-[#DCE3DD]">LOGGED</span>
+                    <span>Update supervisor</span>
+                    <span class="text-[10px] text-[#DCE3DD]">SAVED</span>
                   </div>
                 </div>
               </div>
@@ -92,28 +92,31 @@ import Icon from '../ui/Icon.astro';
             {service.id === 'document-data-systems' && (
               <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[4px] p-4 sm:p-5">
                 <div class="flex items-center justify-between font-mono text-[10px] text-[#6F7871] uppercase tracking-wider mb-3.5 pb-2 border-b border-[#DFD9CC]">
-                  <span>Schematic / Record Structure</span>
+                  <span>Example / Saved records</span>
                   <span>02</span>
                 </div>
-                <div class="grid grid-cols-12 gap-2 items-center font-mono text-[10.5px]">
-                  <div class="col-span-5 bg-[#F4F1EA] border border-dashed border-[#CFC8B8] p-2.5 rounded-[2px] space-y-1.5">
-                    <div class="text-[9px] text-[#8B4F18] uppercase">Raw source</div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-2 items-center font-mono text-[10.5px]">
+                  <div class="sm:col-span-5 bg-[#F4F1EA] border border-dashed border-[#CFC8B8] p-3 sm:p-2.5 rounded-[2px] space-y-1.5">
+                    <div class="text-[9px] text-[#8B4F18] uppercase">Photo / slip</div>
                     <div class="h-1.5 bg-[#CFC8B8] w-4/5 rounded-[1px]"></div>
                     <div class="h-1.5 bg-[#CFC8B8] w-3/5 rounded-[1px]"></div>
                     <div class="h-1.5 bg-[#CFC8B8] w-full rounded-[1px]"></div>
                     <div class="h-1.5 bg-[#CFC8B8] w-2/3 rounded-[1px]"></div>
                   </div>
-                  <div class="col-span-2 flex justify-center text-[#17362A]" aria-hidden="true">→</div>
-                  <div class="col-span-5 bg-[#DCE3DD]/45 border border-[#B8C6BA] p-2.5 rounded-[2px] space-y-1.5 text-[#171B18]">
-                    <div class="flex justify-between text-[10px]">
+                  <div class="sm:col-span-2 flex justify-center text-[#17362A]" aria-hidden="true">
+                    <span class="hidden sm:inline">→</span>
+                    <span class="sm:hidden">↓</span>
+                  </div>
+                  <div class="sm:col-span-5 bg-[#DCE3DD]/45 border border-[#B8C6BA] p-3 sm:p-2.5 rounded-[2px] space-y-1.5 text-[#171B18]">
+                    <div class="flex justify-between gap-2 text-[10px]">
                       <span class="text-[#525B54]">REF</span>
                       <span>#4082</span>
                     </div>
-                    <div class="flex justify-between text-[10px]">
+                    <div class="flex justify-between gap-2 text-[10px]">
                       <span class="text-[#525B54]">DATE</span>
                       <span>14 NOV</span>
                     </div>
-                    <div class="flex justify-between text-[10px]">
+                    <div class="flex justify-between gap-2 text-[10px]">
                       <span class="text-[#525B54]">QTY</span>
                       <span>420 KG</span>
                     </div>
@@ -128,13 +131,13 @@ import Icon from '../ui/Icon.astro';
             {service.id === 'operational-software' && (
               <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[4px] p-4 sm:p-5">
                 <div class="flex items-center justify-between font-mono text-[10px] text-[#6F7871] uppercase tracking-wider mb-3.5 pb-2 border-b border-[#DFD9CC]">
-                  <span>Schematic / Internal Workspace</span>
+                  <span>Example / Team screen</span>
                   <span>03</span>
                 </div>
                 <div class="border border-[#DFD9CC] rounded-[2px] overflow-hidden font-mono text-[10.5px]">
                   <div class="bg-[#EAE5D9] px-3 py-1.5 flex items-center justify-between text-[#525B54] border-b border-[#DFD9CC]">
                     <span>Daily Register</span>
-                    <span>Role View</span>
+                    <span>Status</span>
                   </div>
                   <div class="divide-y divide-[#DFD9CC] bg-[#F4F1EA]">
                     <div class="px-3 py-2 flex items-center justify-between">
@@ -157,21 +160,21 @@ import Icon from '../ui/Icon.astro';
             {service.id === 'system-integration' && (
               <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[4px] p-4 sm:p-5">
                 <div class="flex items-center justify-between font-mono text-[10px] text-[#6F7871] uppercase tracking-wider mb-3.5 pb-2 border-b border-[#DFD9CC]">
-                  <span>Schematic / Connected Systems</span>
+                  <span>Example / Connected apps</span>
                   <span>04</span>
                 </div>
-                <div class="grid grid-cols-3 gap-2 items-center font-mono text-[10px] text-center">
-                  <div class="space-y-2">
-                    <div class="py-2 px-1.5 bg-[#F4F1EA] border border-[#DFD9CC] rounded-[2px] text-[#171B18]">Messaging</div>
-                    <div class="py-2 px-1.5 bg-[#F4F1EA] border border-[#DFD9CC] rounded-[2px] text-[#171B18]">Sheets</div>
+                <div class="grid grid-cols-3 gap-1.5 sm:gap-2 items-center font-mono text-[9.5px] sm:text-[10px] text-center">
+                  <div class="space-y-2 min-w-0">
+                    <div class="py-2 px-1 sm:px-1.5 bg-[#F4F1EA] border border-[#DFD9CC] rounded-[2px] text-[#171B18] break-words">WhatsApp</div>
+                    <div class="py-2 px-1 sm:px-1.5 bg-[#F4F1EA] border border-[#DFD9CC] rounded-[2px] text-[#171B18] break-words">Sheets</div>
                   </div>
-                  <div class="flex flex-col items-center justify-center py-3 px-1 bg-[#17362A] text-[#F4F1EA] rounded-[2px]">
+                  <div class="flex flex-col items-center justify-center py-3 px-1 bg-[#17362A] text-[#F4F1EA] rounded-[2px] min-w-0">
                     <Icon name="GitBranch" size={14} class="mb-1 text-[#DCE3DD]" />
-                    <span class="text-[9.5px] uppercase tracking-wider">Sync Layer</span>
+                    <span class="text-[9px] sm:text-[9.5px] uppercase tracking-wider leading-tight">Synced</span>
                   </div>
-                  <div class="space-y-2">
-                    <div class="py-2 px-1.5 bg-[#DCE3DD]/50 border border-[#B8C6BA] rounded-[2px] text-[#17362A]">Database</div>
-                    <div class="py-2 px-1.5 bg-[#DCE3DD]/50 border border-[#B8C6BA] rounded-[2px] text-[#17362A]">Accounts</div>
+                  <div class="space-y-2 min-w-0">
+                    <div class="py-2 px-1 sm:px-1.5 bg-[#DCE3DD]/50 border border-[#B8C6BA] rounded-[2px] text-[#17362A] break-words">Records</div>
+                    <div class="py-2 px-1 sm:px-1.5 bg-[#DCE3DD]/50 border border-[#B8C6BA] rounded-[2px] text-[#17362A] break-words">Accounts</div>
                   </div>
                 </div>
               </div>

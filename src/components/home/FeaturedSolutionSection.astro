@@ -4,56 +4,56 @@ import Icon from '../ui/Icon.astro';
 
 const flowStages = [
   'WhatsApp Input',
-  'Information Extraction',
-  'Validation',
-  'Confirmed Record',
-  'Search & Reporting'
+  'Read Details',
+  'Staff Check',
+  'Saved Record',
+  'Search & Reports'
 ];
 
 const steps = [
   {
     n: '01',
-    title: 'Floor input via WhatsApp',
-    detail: 'A floor supervisor shares a voice note or photograph of a handwritten operational record through WhatsApp.'
+    title: 'Send on WhatsApp',
+    detail: 'A supervisor sends a voice note or photo of a handwritten sheet on WhatsApp.'
   },
   {
     n: '02',
-    title: 'Information extraction',
-    detail: 'The system reads the message and extracts the relevant operational fields into a draft entry.'
+    title: 'Details pulled out',
+    detail: 'Key items like date, lot, grade and weight are read into a draft entry.'
   },
   {
     n: '03',
-    title: 'Validation & checks',
-    detail: 'Required fields and uncertain values are flagged clearly before anything enters the main register.'
+    title: 'Mistakes flagged',
+    detail: 'Missing fields or unclear writing are highlighted before anything is saved.'
   },
   {
     n: '04',
-    title: 'Supervisor confirmation',
-    detail: 'The supervisor confirms or corrects flagged values quickly so accountability stays with the team.'
+    title: 'Supervisor confirms',
+    detail: 'The supervisor approves or fixes any flagged item in seconds.'
   },
   {
     n: '05',
-    title: 'Structured record storage',
-    detail: 'The confirmed record is saved cleanly with consistent fields, dates and batch references.'
+    title: 'Saved cleanly',
+    detail: 'The confirmed entry goes into one organised register with consistent fields.'
   },
   {
     n: '06',
-    title: 'Original evidence retained',
-    detail: 'The original voice note or photograph stays linked to the record for future verification.'
+    title: 'Proof stays attached',
+    detail: 'The original photo or voice note stays linked so you can double-check anytime.'
   },
   {
     n: '07',
-    title: 'Retrieval & summaries',
-    detail: 'Management can search past records and receive clear operational summaries without waiting on manual compilation.'
+    title: 'Easy reports for owners',
+    detail: 'Search past lots and view daily summaries without waiting for someone to type them up.'
   }
 ];
 
 const values = [
-  'Less repetitive manual transcription',
-  'Better record organisation',
-  'Faster information retrieval',
-  'Improved traceability',
-  'Reduced dependency on scattered documents'
+  'Less typing from paper into Excel',
+  'Neater, easier-to-read records',
+  'Find any past entry in seconds',
+  'Original photo or note always attached',
+  'Less chasing across scattered chats'
 ];
 ---
 
@@ -66,16 +66,16 @@ const values = [
         <div class="flex flex-wrap items-center gap-3">
           <Badge variant="ochre" dot={true}>Working Concept</Badge>
           <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#525B54]">
-            Initial product direction · Seafood processing &amp; export
+            Example solution · Seafood processing &amp; export
           </span>
         </div>
         <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-[2.85rem] tracking-[-0.028em] leading-[1.1] text-[#171B18]">
-          Operational Intake &amp; Record Automation
+          Turning WhatsApp notes into clean records.
         </h2>
       </div>
       <div class="lg:col-span-4" data-reveal data-y="12" data-delay="0.06">
         <p class="font-body text-sm sm:text-[14.5px] text-[#525B54] leading-[1.6]">
-          An example of the type of operational problem we are actively designing around. Shown here as a working concept—not a multi-factory deployed product.
+          A look at the kind of problem we are building for right now. This is a working concept—not a finished product claimed across factories.
         </p>
       </div>
     </div>
@@ -83,13 +83,13 @@ const values = [
     <!-- Primary 5-Stage Visual Flow Strip -->
     <div class="bg-[#17362A] text-[#F4F1EA] p-5 sm:p-6 rounded-[4px] mb-10 sm:mb-12" data-reveal data-y="10">
       <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9FB0A4] mb-4">
-        Concept workflow pipeline
+        How this idea works
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 sm:gap-2 items-center">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 lg:gap-2 items-stretch">
         {flowStages.map((stage, idx) => (
-          <div class="relative flex items-center gap-2">
+          <div class={`relative flex items-center gap-2 ${idx === flowStages.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''}`}>
             <div
-              class={`w-full px-3.5 py-3 rounded-[3px] border text-center ${
+              class={`w-full h-full px-3.5 py-3 rounded-[3px] border text-left lg:text-center flex lg:flex-col items-center lg:justify-center gap-3 lg:gap-0 ${
                 idx === 2
                   ? 'bg-[#B56E2C]/25 border-[#B56E2C]/60 text-[#F4F1EA]'
                   : idx === 4
@@ -97,15 +97,15 @@ const values = [
                     : 'bg-white/8 border-white/15 text-[#F4F1EA]'
               }`}
             >
-              <div class={`font-mono text-[10px] ${idx === 4 ? 'text-[#587265]' : 'text-[#9FB0A4]'}`}>
+              <div class={`font-mono text-[10px] shrink-0 ${idx === 4 ? 'text-[#587265]' : 'text-[#9FB0A4]'}`}>
                 0{idx + 1}
               </div>
-              <div class="font-display font-semibold text-xs sm:text-[13px] mt-0.5 leading-snug">
+              <div class="font-display font-semibold text-[13px] lg:mt-0.5 leading-snug">
                 {stage}
               </div>
             </div>
             {idx < flowStages.length - 1 && (
-              <span class="hidden sm:inline-flex text-[#9FB0A4] shrink-0" aria-hidden="true">
+              <span class="hidden lg:inline-flex text-[#9FB0A4] shrink-0" aria-hidden="true">
                 <Icon name="ArrowRight" size={13} />
               </span>
             )}
@@ -140,57 +140,57 @@ const values = [
       <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-24" data-reveal data-y="14" data-delay="0.08">
         <!-- Illustrative Concept Mockup -->
         <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[6px] overflow-hidden">
-          <div class="px-5 py-3 bg-[#EAE5D9] border-b border-[#CFC8B8] flex items-center justify-between">
+          <div class="px-5 py-3 bg-[#EAE5D9] border-b border-[#CFC8B8] flex flex-wrap items-center justify-between gap-2">
             <span class="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#17362A]">
-              Concept trace · Example record
+              Sample record
             </span>
-            <span class="font-mono text-[10px] text-[#8B4F18]">ILLUSTRATIVE</span>
+            <span class="font-mono text-[10px] text-[#8B4F18]">EXAMPLE</span>
           </div>
 
           <div class="p-5 space-y-4">
             <!-- Input bubble -->
             <div class="bg-[#F4F1EA] border border-[#DFD9CC] p-3.5 rounded-[4px] space-y-1.5">
-              <div class="flex items-center justify-between font-mono text-[10px] text-[#6F7871]">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#6F7871]">
                 <span class="inline-flex items-center gap-1.5">
                   <Icon name="Camera" size={12} class="text-[#B56E2C]" />
-                  <span>Handwritten intake sheet / voice note</span>
+                  <span>Photo of sheet / voice note</span>
                 </span>
                 <span>WhatsApp</span>
               </div>
               <p class="font-mono text-[11.5px] text-[#171B18] leading-snug">
-                “Lot received morning shift — grade, crate count and supplier note attached.”
+                “Morning lot received — grade, crates and supplier note sent in.”
               </p>
             </div>
 
             <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-[#587265]">
               <span class="h-px flex-1 bg-[#CFC8B8]"></span>
-              <span>Extracted &amp; checked</span>
+              <span>Read &amp; checked</span>
               <span class="h-px flex-1 bg-[#CFC8B8]"></span>
             </div>
 
             <!-- Structured draft rows -->
             <div class="border border-[#DFD9CC] divide-y divide-[#DFD9CC] rounded-[3px] font-mono text-[11.5px]">
-              <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 bg-[#FBFAF6]">
-                <span class="text-[#6F7871]">Record type</span>
-                <span class="text-[#171B18] font-medium">Intake Log</span>
+              <div class="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 bg-[#FBFAF6]">
+                <span class="text-[#6F7871]">Entry</span>
+                <span class="text-[#171B18] font-medium">Morning Lot Log</span>
               </div>
-              <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 bg-[#FBFAF6]">
-                <span class="text-[#6F7871]">Batch ref</span>
-                <span class="text-[#171B18] font-medium">Verified by supervisor</span>
+              <div class="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 bg-[#FBFAF6]">
+                <span class="text-[#6F7871]">Batch number</span>
+                <span class="text-[#171B18] font-medium">Checked by supervisor</span>
               </div>
-              <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 bg-[#F3E6D8]/60">
+              <div class="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 bg-[#F3E6D8]/60">
                 <span class="text-[#8B4F18] inline-flex items-center gap-1.5">
                   <Icon name="CircleAlert" size={12} />
-                  <span>Uncertain value</span>
+                  <span>Unclear number</span>
                 </span>
-                <span class="text-[#8B4F18] font-medium">Flagged for review</span>
+                <span class="text-[#8B4F18] font-medium">Marked to double-check</span>
               </div>
-              <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 bg-[#DCE3DD]/50">
+              <div class="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 bg-[#DCE3DD]/50">
                 <span class="text-[#17362A] inline-flex items-center gap-1.5">
                   <Icon name="CircleCheck" size={12} />
                   <span>Original photo/audio</span>
                 </span>
-                <span class="text-[#17362A] font-medium">Linked to entry</span>
+                <span class="text-[#17362A] font-medium">Saved with entry</span>
               </div>
             </div>
           </div>
@@ -198,7 +198,7 @@ const values = [
 
         <!-- Business Value Ledger -->
         <div class="bg-[#EAE5D9] border border-[#CFC8B8] rounded-[6px] p-5 sm:p-6">
-          <div class="eyebrow-label text-[#17362A] mb-3.5">Intended business value</div>
+          <div class="eyebrow-label text-[#17362A] mb-3.5">Why this helps</div>
           <ul class="space-y-2.5">
             {values.map((val) => (
               <li class="flex items-start gap-2.5 text-sm text-[#171B18]">
@@ -208,7 +208,7 @@ const values = [
             ))}
           </ul>
           <p class="font-body text-xs text-[#525B54] mt-4 pt-3 border-t border-[#CFC8B8]">
-            While seafood processing and export is an important initial market for this concept, the same pattern applies to many document-heavy operational floors.
+            We are exploring this first for seafood processing and export—but the same idea helps any business that runs on handwritten slips and WhatsApp updates.
           </p>
         </div>
       </div>

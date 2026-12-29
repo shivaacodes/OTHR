@@ -38,7 +38,7 @@ export const siteConfig = {
   tagline: 'We build systems that make business operations work better.',
   title: 'Sanchara Works | Business Systems & Operational Automation',
   description:
-    'Sanchara Works builds practical software, workflow automation and connected business systems for import-export, logistics and retail operations.',
+    'Sanchara Works builds simple software and automation that helps import-export, logistics and retail businesses cut manual work and keep daily records organised.',
   category: 'Business Systems & Operational Automation',
 
   // Set PUBLIC_SITE_URL when your production domain is connected (e.g. https://sancharaworks.com).
@@ -79,13 +79,13 @@ export const siteConfig = {
       number: '01',
       title: 'Workflow Automation',
       shortLabel: 'Workflow Automation',
-      summary: 'Automate repetitive operational tasks, approvals, notifications and information transfers.',
+      summary: 'Stop doing the same updates, reminders and follow-ups by hand.',
       detail:
-        'When staff spend hours forwarding updates, chasing confirmations or copying status between channels, delays become routine. We map those handoffs and automate the predictable parts while keeping exceptions visible to the right person.',
+        'When your staff spend hours forwarding messages, chasing approvals or copying updates between groups, work slows down. We automate the routine steps and alert the right person when something needs attention.',
       outcomes: [
-        'Scheduled status updates and exception alerts',
-        'Structured approval steps with clear ownership',
-        'Reliable handoffs between teams without repeated calls'
+        'Automatic updates and late-task alerts',
+        'Simple approvals so everyone knows what is cleared',
+        'Fewer repeated phone calls between teams'
       ]
     },
     {
@@ -93,13 +93,13 @@ export const siteConfig = {
       number: '02',
       title: 'Document & Data Systems',
       shortLabel: 'Document & Data Systems',
-      summary: 'Convert unstructured documents, messages and manual records into structured, searchable business information.',
+      summary: 'Turn photos, bills, voice notes and paper logs into clean, searchable records.',
       detail:
-        'Critical operational history often sits inside WhatsApp threads, handwritten sheets, PDFs and shared folders. We organise intake, validation and storage so records can be verified quickly and found months later without digging through chats.',
+        'Important details often get buried in WhatsApp chats, handwritten books and random folders. We put everything into one organised place so records are checked once and easy to find later.',
       outcomes: [
-        'Guided capture from messages, photos and forms',
-        'Validation checks with human review for uncertain entries',
-        'Searchable record archives linked to original evidence'
+        'Easy entry from messages, photos and simple forms',
+        'Quick staff check whenever a number looks unclear',
+        'Every record linked to its original photo or bill'
       ]
     },
     {
@@ -107,13 +107,13 @@ export const siteConfig = {
       number: '03',
       title: 'Operational Software',
       shortLabel: 'Operational Software',
-      summary: 'Build internal applications and workflow-specific tools for teams that have outgrown spreadsheets and disconnected systems.',
+      summary: 'Custom internal tools for teams that have outgrown Excel sheets.',
       detail:
-        'Generic tools rarely fit how a trade desk, warehouse or processing floor actually runs. We build focused internal software around your roles, registers and decision points so daily work stays fast and consistent.',
+        'Off-the-shelf software rarely matches how a real office, godown or processing floor works. We build clean, easy-to-use tools around your daily tasks and staff roles.',
       outcomes: [
-        'Role-appropriate views for floor staff and management',
-        'Central operational registers replacing scattered spreadsheets',
-        'Clean reporting designed around everyday decisions'
+        'Simple screens built separately for staff and owners',
+        'One live register instead of scattered Excel files',
+        'Clear summaries made for daily decisions'
       ]
     },
     {
@@ -121,13 +121,13 @@ export const siteConfig = {
       number: '04',
       title: 'System Integration',
       shortLabel: 'System Integration',
-      summary: 'Connect existing tools, databases, communication platforms and business applications so information moves reliably between systems.',
+      summary: 'Make your existing tools, sheets and messages talk to each other.',
       detail:
-        'Most businesses do not need to replace everything they already use. We bridge messaging platforms, spreadsheets, accounting exports and internal databases so information is entered once and stays consistent everywhere.',
+        'You do not need to throw away everything you already use. We connect WhatsApp, spreadsheets, accounting tools and databases so data is entered once and stays up to date everywhere.',
       outcomes: [
-        'Structured sync between spreadsheets, databases and tools',
-        'Connected WhatsApp, email and internal notification flows',
-        'Auditable logs showing what moved, when and where it failed'
+        'Data synced between sheets, databases and other apps',
+        'Automatic WhatsApp and email updates to the right people',
+        'Clear history showing what updated and if anything failed'
       ]
     }
   ] as ServiceItem[],
@@ -139,14 +139,14 @@ export const siteConfig = {
       number: '01',
       title: 'Import & Export',
       shortLabel: 'Import & Export',
-      summary: 'Systems for documentation, shipment coordination, record management and operational visibility.',
+      summary: 'Keep shipment papers, purchase logs and export updates in one place.',
       areas: [
-        'Shipment documentation tracking',
-        'Purchase and sales record systems',
-        'Document collection and verification',
-        'Operational data capture',
-        'Export workflow tracking',
-        'Information retrieval and reporting'
+        'Shipment document tracking',
+        'Purchase and sales logs',
+        'Checking and filing papers',
+        'Daily data capture',
+        'Export step tracking',
+        'Quick search and reports'
       ]
     },
     {
@@ -154,14 +154,14 @@ export const siteConfig = {
       number: '02',
       title: 'Logistics & Supply Chain',
       shortLabel: 'Logistics & Supply Chain',
-      summary: 'Tools for tracking operational activity, coordinating teams and managing information across processes.',
+      summary: 'Track loads, deliveries and delays without constant phone calls.',
       areas: [
-        'Movement and milestone tracking',
-        'Operational status updates',
-        'Delivery coordination',
-        'Document and proof-of-delivery management',
-        'Workflow automation',
-        'Exception notifications'
+        'Load and delivery tracking',
+        'Automatic status updates',
+        'Team coordination',
+        'Delivery slips and proof',
+        'Routine task automation',
+        'Alerts when something is delayed'
       ]
     },
     {
@@ -169,13 +169,13 @@ export const siteConfig = {
       number: '03',
       title: 'Retail & Distribution',
       shortLabel: 'Retail & Distribution',
-      summary: 'Software for stock workflows, order processing, reporting and internal business coordination.',
+      summary: 'Stay on top of stock, orders and branch updates from one screen.',
       areas: [
-        'Stock and inventory workflows',
-        'Sales and order processing',
-        'Internal branch coordination',
-        'Reporting and operational visibility',
-        'Repetitive administrative task automation'
+        'Stock and godown tracking',
+        'Sales and order lists',
+        'Branch coordination',
+        'Daily sales and stock summaries',
+        'Less manual paperwork'
       ]
     }
   ] as IndustryItem[],

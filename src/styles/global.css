@@ -10,9 +10,9 @@
   --color-ivory: #F4F1EA;
   --color-ivory-deep: #EAE5D9;
   --color-paper: #FBFAF6;
-  --color-forest: #17362A;
-  --color-forest-deep: #0F251C;
-  --color-forest-mid: #234E3D;
+  --color-forest: #10312A;
+  --color-forest-deep: #071B18;
+  --color-forest-mid: #1B473D;
   --color-sage: #587265;
   --color-sage-soft: #DCE3DD;
   --color-ink: #171B18;
@@ -55,9 +55,9 @@
     --bg-canvas: #F4F1EA;
     --bg-band: #EAE5D9;
     --bg-paper: #FBFAF6;
-    --brand: #17362A;
-    --brand-deep: #0F251C;
-    --brand-mid: #234E3D;
+    --brand: #10312A;
+    --brand-deep: #071B18;
+    --brand-mid: #1B473D;
     --secondary: #587265;
     --secondary-soft: #DCE3DD;
     --accent: #B56E2C;

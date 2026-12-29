@@ -12,16 +12,16 @@ const fragmentedSteps = [
 
 const frictionPoints = [
   {
-    label: 'Scattered evidence',
+    label: 'Scattered records',
     detail: 'Photos, bills and confirmations sit across personal chats and folders.'
   },
   {
-    label: 'Duplicate effort',
-    detail: 'The same quantities, dates and party names get typed two or three times.'
+    label: 'Typing the same thing twice',
+    detail: 'The same weights, dates and party names get copied into multiple places.'
   },
   {
-    label: 'Delayed visibility',
-    detail: 'Owners only see issues once someone asks for a status summary.'
+    label: 'Late updates',
+    detail: 'Owners only find out about a problem after calling around for a status.'
   }
 ];
 ---
@@ -39,7 +39,7 @@ const frictionPoints = [
       </div>
       <div class="lg:col-span-5" data-reveal data-y="12" data-delay="0.06">
         <p class="font-body text-[15px] sm:text-base text-[#525B54] leading-[1.65]">
-          In most operational businesses, information still moves across chats, paper slips, spreadsheets and quick phone calls. It works until volume grows—then things get delayed, lost or retyped. Our goal is not to force teams to abandon their existing habits overnight, but to structure the workflow underneath with minimal disruption.
+          Most businesses run on chats, paper slips, Excel and phone calls. As work grows, things get missed or retyped. We do not force your team to change everything overnight—we quietly put a clear system behind what already works.
         </p>
       </div>
     </div>
@@ -47,24 +47,24 @@ const frictionPoints = [
     <!-- Visual Flow Diagram: Fragmented vs Structured -->
     <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[6px] overflow-hidden" data-reveal data-y="14">
       <!-- Top Row: Current Reality -->
-      <div class="p-6 sm:p-8 lg:p-10 border-b border-[#CFC8B8]">
+      <div class="p-5 sm:p-8 lg:p-10 border-b border-[#CFC8B8]">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
           <div class="flex items-center gap-2.5">
-            <span class="w-2 h-2 rounded-full bg-[#B56E2C]" aria-hidden="true"></span>
+            <span class="w-2 h-2 rounded-full bg-[#B56E2C] shrink-0" aria-hidden="true"></span>
             <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#8B4F18]">
-              Typical operational flow today
+              How work moves today
             </span>
           </div>
           <span class="font-mono text-[11px] text-[#6F7871]">
-            Human-dependent handoffs
+            Passed person to person
           </span>
         </div>
 
         <!-- Horizontal Step Flow -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 lg:gap-0 relative" data-reveal-group>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 lg:gap-0 relative" data-reveal-group>
           {fragmentedSteps.map((item, idx) => (
             <div class="relative flex flex-col lg:pr-5" data-reveal-item>
-              <div class="bg-[#F4F1EA] border border-[#DFD9CC] lg:border-l-[#B56E2C]/60 lg:border-l-2 p-3.5 sm:p-4 rounded-[3px] h-full flex flex-col justify-between">
+              <div class="bg-[#F4F1EA] border border-[#DFD9CC] border-l-2 border-l-[#B56E2C]/60 p-3 sm:p-4 rounded-[3px] h-full flex flex-col justify-between">
                 <span class="font-mono text-[10px] text-[#8B4F18] mb-2">{item.step}</span>
                 <div>
                   <div class="font-display font-semibold text-sm text-[#171B18] leading-tight">
@@ -112,29 +112,31 @@ const frictionPoints = [
               </span>
             </div>
             <p class="font-body text-sm text-[#D1D8D2] leading-relaxed">
-              Your team keeps familiar channels where it makes sense. Behind the scenes, data is captured once, validated with human checks, linked to original proof and organised for management.
+              Your team keeps familiar habits like WhatsApp. Behind the scenes, details are saved once, checked by staff, linked to the original photo or bill and ready whenever you need them.
             </p>
           </div>
 
           <div class="lg:col-span-7">
-            <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-2">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2">
               <div class="flex-1 bg-white/8 border border-white/15 px-3.5 py-3 rounded-[3px]">
-                <div class="font-mono text-[10px] text-[#9FB0A4] uppercase tracking-wider">Keep habits</div>
-                <div class="font-display font-semibold text-[13px] text-[#F4F1EA] mt-0.5">Structured intake</div>
+                <div class="font-mono text-[10px] text-[#9FB0A4] uppercase tracking-wider">Easy start</div>
+                <div class="font-display font-semibold text-[13px] text-[#F4F1EA] mt-0.5">Simple daily entry</div>
               </div>
-              <span class="hidden sm:inline-flex text-[#9FB0A4]" aria-hidden="true">
+              <span class="hidden sm:inline-flex text-[#9FB0A4] justify-center" aria-hidden="true">
                 <Icon name="ArrowRight" size={14} />
               </span>
+              <span class="inline-flex sm:hidden text-[#9FB0A4] justify-center text-xs font-mono" aria-hidden="true">↓</span>
               <div class="flex-1 bg-white/8 border border-white/15 px-3.5 py-3 rounded-[3px]">
-                <div class="font-mono text-[10px] text-[#9FB0A4] uppercase tracking-wider">Verify once</div>
-                <div class="font-display font-semibold text-[13px] text-[#F4F1EA] mt-0.5">Traceable records</div>
+                <div class="font-mono text-[10px] text-[#9FB0A4] uppercase tracking-wider">Checked once</div>
+                <div class="font-display font-semibold text-[13px] text-[#F4F1EA] mt-0.5">Organised records</div>
               </div>
-              <span class="hidden sm:inline-flex text-[#9FB0A4]" aria-hidden="true">
+              <span class="hidden sm:inline-flex text-[#9FB0A4] justify-center" aria-hidden="true">
                 <Icon name="ArrowRight" size={14} />
               </span>
+              <span class="inline-flex sm:hidden text-[#9FB0A4] justify-center text-xs font-mono" aria-hidden="true">↓</span>
               <div class="flex-1 bg-[#B56E2C]/20 border border-[#B56E2C]/50 px-3.5 py-3 rounded-[3px]">
-                <div class="font-mono text-[10px] text-[#F3E6D8] uppercase tracking-wider">Clear state</div>
-                <div class="font-display font-semibold text-[13px] text-[#F4F1EA] mt-0.5">Live visibility</div>
+                <div class="font-mono text-[10px] text-[#F3E6D8] uppercase tracking-wider">No guesswork</div>
+                <div class="font-display font-semibold text-[13px] text-[#F4F1EA] mt-0.5">Clear view anytime</div>
               </div>
             </div>
           </div>

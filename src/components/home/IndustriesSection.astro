@@ -2,25 +2,25 @@
 import Icon from '../ui/Icon.astro';
 
 const importExportDocs = [
-  { code: 'PO', title: 'Purchase record', state: 'Captured' },
-  { code: 'QC', title: 'Verification sheet', state: 'Checked' },
-  { code: 'CI', title: 'Commercial invoice', state: 'Matched' },
-  { code: 'BL', title: 'Shipping dossier', state: 'Filed' },
+  { code: 'PO', title: 'Purchase log', state: 'Saved' },
+  { code: 'QC', title: 'Check sheet', state: 'Checked' },
+  { code: 'CI', title: 'Invoice copy', state: 'Matched' },
+  { code: 'BL', title: 'Shipping papers', state: 'Filed' },
   { code: 'SUM', title: 'Export summary', state: 'Ready' }
 ];
 
 const logisticsCheckpoints = [
-  { time: 'STAGE 01', label: 'Dispatch recorded', detail: 'Load details logged from site', status: 'done' },
-  { time: 'STAGE 02', label: 'In-transit update', detail: 'Automated status shared with desk', status: 'done' },
-  { time: 'STAGE 03', label: 'Delay flagged', detail: 'Exception alert sent to supervisor', status: 'alert' },
-  { time: 'STAGE 04', label: 'Delivery confirmed', detail: 'Signed document linked to job', status: 'pending' }
+  { time: 'STEP 01', label: 'Load sent out', detail: 'Details entered from the site', status: 'done' },
+  { time: 'STEP 02', label: 'On the way', detail: 'Office gets an automatic update', status: 'done' },
+  { time: 'STEP 03', label: 'Delay spotted', detail: 'Supervisor gets an alert right away', status: 'alert' },
+  { time: 'STEP 04', label: 'Delivered', detail: 'Signed slip saved with the job', status: 'pending' }
 ];
 
 const retailRows = [
-  { item: 'Branch Stock Check', input: 'Daily count', output: 'Synced balance' },
-  { item: 'Wholesale Orders', input: 'Order messages', output: 'Structured queue' },
-  { item: 'Dispatch Sheet', input: 'Manual list', output: 'Pack & verify log' },
-  { item: 'Owner Summary', input: '3 spreadsheets', output: 'Single view' }
+  { item: 'Branch stock count', input: 'Daily notes', output: 'One live count' },
+  { item: 'Wholesale orders', input: 'Chat messages', output: 'Clear order list' },
+  { item: 'Dispatch sheet', input: 'Paper list', output: 'Checked pack log' },
+  { item: 'Owner summary', input: '3 Excel files', output: 'One daily view' }
 ];
 ---
 
@@ -32,12 +32,12 @@ const retailRows = [
         <div class="lg:col-span-7 space-y-3" data-reveal data-y="12">
           <div class="eyebrow-label text-[#587265]">Industries</div>
           <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-[2.85rem] tracking-[-0.028em] leading-[1.1] text-[#171B18]">
-            Built for operationally complex businesses.
+            Built for businesses with real daily movement.
           </h2>
         </div>
         <div class="lg:col-span-5" data-reveal data-y="12" data-delay="0.06">
           <p class="font-body text-[15px] sm:text-base text-[#525B54] leading-[1.65]">
-            We focus first on three sectors where accurate records, tight coordination and timely visibility directly affect day-to-day execution.
+            We focus first on three kinds of businesses where missed papers, slow updates and scattered records cost real time every week.
           </p>
         </div>
       </div>
@@ -54,31 +54,31 @@ const retailRows = [
             <span>01 / IMPORT &amp; EXPORT</span>
           </div>
           <h3 class="font-display font-bold text-2xl sm:text-3xl lg:text-[2.1rem] tracking-[-0.025em] text-[#171B18] leading-tight">
-            Shipment records and documentation that stay connected.
+            All your shipment papers in one place.
           </h3>
         </div>
         <div class="lg:col-span-7 space-y-5">
           <p class="font-body text-[15px] sm:text-base text-[#525B54] leading-[1.65] max-w-2xl">
-            Systems for documentation, shipment coordination, record management and operational visibility—so your export desk spends less time chasing missing papers across chats and folders.
+            Stop digging through chats and folders for missing invoices or shipping bills. Keep every record linked to its shipment from purchase to export.
           </p>
           <div class="flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-medium text-[#171B18]">
-            <span>• Shipment documentation</span>
-            <span>• Purchase &amp; sales records</span>
-            <span>• Document verification</span>
-            <span>• Operational data capture</span>
-            <span>• Export workflow tracking</span>
-            <span>• Retrieval &amp; reporting</span>
+            <span>• Shipment papers</span>
+            <span>• Purchase &amp; sales logs</span>
+            <span>• Checking documents</span>
+            <span>• Daily data entry</span>
+            <span>• Export tracking</span>
+            <span>• Fast search &amp; reports</span>
           </div>
         </div>
       </div>
 
       <!-- Horizontal Dossier Track -->
       <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[4px] p-5 sm:p-7">
-        <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-[#6F7871] mb-5">
-          <span>Shipment File Structure</span>
-          <span>Single reference per consignment</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6F7871] mb-5">
+          <span>Example shipment folder</span>
+          <span>Everything under one number</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
           {importExportDocs.map((doc, idx) => (
             <div class="relative bg-[#F4F1EA] border border-[#DFD9CC] p-4 rounded-[3px] flex flex-col justify-between gap-4">
               <div class="flex items-center justify-between">
@@ -105,13 +105,13 @@ const retailRows = [
         <!-- Left Timeline Visual -->
         <div class="lg:col-span-6 order-2 lg:order-1" data-reveal data-y="12">
           <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[4px] p-6 sm:p-7">
-            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-[#6F7871] pb-3 mb-5 border-b border-[#DFD9CC]">
-              <span>Movement &amp; Exception Trace</span>
-              <span>Illustrative flow</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6F7871] pb-3 mb-5 border-b border-[#DFD9CC]">
+              <span>Example delivery tracking</span>
+              <span>Sample flow</span>
             </div>
             <div class="relative space-y-5 before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-px before:bg-[#CFC8B8]">
               {logisticsCheckpoints.map((cp) => (
-                <div class="relative pl-7 flex items-start justify-between gap-4">
+                <div class="relative pl-7 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-4">
                   <span
                     class={`absolute left-0 top-1.5 w-[15px] h-[15px] rounded-full border-2 ${
                       cp.status === 'done'
@@ -122,15 +122,15 @@ const retailRows = [
                     }`}
                     aria-hidden="true"
                   ></span>
-                  <div>
+                  <div class="min-w-0">
                     <div class="font-display font-semibold text-sm text-[#171B18]">{cp.label}</div>
                     <p class="font-body text-[13px] text-[#525B54] mt-0.5">{cp.detail}</p>
                   </div>
                   <span
-                    class={`font-mono text-[10px] uppercase tracking-wider shrink-0 mt-0.5 px-2 py-0.5 rounded-[2px] ${
+                    class={`self-start font-mono text-[10px] uppercase tracking-wider shrink-0 sm:mt-0.5 px-2 py-0.5 rounded-[2px] ${
                       cp.status === 'alert'
                         ? 'bg-[#F3E6D8] text-[#8B4F18]'
-                        : 'text-[#6F7871]'
+                        : 'text-[#6F7871] bg-[#F4F1EA] sm:bg-transparent'
                     }`}
                   >
                     {cp.time}
@@ -151,15 +151,15 @@ const retailRows = [
             Clear updates without constant status calls.
           </h3>
           <p class="font-body text-[15px] sm:text-base text-[#525B54] leading-[1.65]">
-            Tools for tracking operational activity, coordinating teams and managing information across processes—so exceptions surface early instead of after a missed handoff.
+            Know where every load is, keep teams aligned and catch delays early—without calling ten people just to check progress.
           </p>
           <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 pt-2 text-[13.5px] text-[#171B18] border-t border-[#CFC8B8]">
-            <li class="pt-2">Movement tracking</li>
-            <li class="pt-2">Operational updates</li>
-            <li>Delivery coordination</li>
-            <li>Document management</li>
-            <li>Workflow automation</li>
-            <li>Exception notifications</li>
+            <li class="pt-2">Load tracking</li>
+            <li class="pt-2">Status updates</li>
+            <li>Delivery follow-up</li>
+            <li>Signed delivery slips</li>
+            <li>Routine task alerts</li>
+            <li>Delay notifications</li>
           </ul>
         </div>
       </div>
@@ -177,34 +177,36 @@ const retailRows = [
             <span>03 / RETAIL &amp; DISTRIBUTION</span>
           </div>
           <h3 class="font-display font-bold text-2xl sm:text-3xl lg:text-[2.1rem] tracking-[-0.025em] text-[#F4F1EA] leading-tight">
-            Stock, orders and branch coordination in one place.
+            Stock, orders and branches on one screen.
           </h3>
           <p class="font-body text-[15px] sm:text-base text-[#D1D8D2] leading-[1.65]">
-            Software for stock workflows, order processing, reporting and internal business coordination—reducing repetitive administrative work across counters, godowns and offices.
+            Cut down daily paperwork across counters, godowns and offices. See what is in stock, what is ordered and what needs action.
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-[13px] text-[#DCE3DD]">
-            <span>• Stock &amp; inventory workflows</span>
-            <span>• Sales &amp; order processing</span>
-            <span>• Internal coordination</span>
-            <span>• Operational reporting</span>
-            <span class="sm:col-span-2">• Administrative task automation</span>
+            <span>• Stock &amp; godown logs</span>
+            <span>• Sales &amp; order lists</span>
+            <span>• Branch updates</span>
+            <span>• Daily summaries</span>
+            <span class="sm:col-span-2">• Less manual office work</span>
           </div>
         </div>
 
         <!-- Coordination Matrix Table -->
         <div class="lg:col-span-7" data-reveal data-y="12" data-delay="0.06">
           <div class="border border-white/15 bg-[#0F251C]/75 rounded-[4px] overflow-hidden">
-            <div class="grid grid-cols-12 gap-2 px-5 py-3 border-b border-white/15 font-mono text-[10px] uppercase tracking-[0.12em] text-[#9FB0A4]">
-              <div class="col-span-5">Operational area</div>
-              <div class="col-span-3">Common input</div>
-              <div class="col-span-4 text-right">Structured output</div>
+            <div class="hidden sm:grid grid-cols-12 gap-2 px-5 py-3 border-b border-white/15 font-mono text-[10px] uppercase tracking-[0.12em] text-[#9FB0A4]">
+              <div class="col-span-5">Area</div>
+              <div class="col-span-3">Today</div>
+              <div class="col-span-4 text-right">With a system</div>
             </div>
             <div class="divide-y divide-white/10">
               {retailRows.map((row) => (
-                <div class="grid grid-cols-12 gap-2 px-5 py-4 items-center text-sm">
-                  <div class="col-span-5 font-display font-medium text-[#F4F1EA]">{row.item}</div>
-                  <div class="col-span-3 font-mono text-xs text-[#9FB0A4]">{row.input}</div>
-                  <div class="col-span-4 text-right font-mono text-xs text-[#DCE3DD]">
+                <div class="flex flex-col sm:grid sm:grid-cols-12 gap-1.5 sm:gap-2 px-4 sm:px-5 py-3.5 sm:py-4 sm:items-center text-sm">
+                  <div class="sm:col-span-5 font-display font-medium text-[#F4F1EA]">{row.item}</div>
+                  <div class="sm:col-span-3 font-mono text-xs text-[#9FB0A4]">
+                    <span class="sm:hidden text-[#9FB0A4]/70">From: </span>{row.input}
+                  </div>
+                  <div class="sm:col-span-4 sm:text-right font-mono text-xs text-[#DCE3DD] pt-0.5 sm:pt-0">
                     <span class="inline-block bg-white/10 border border-white/15 px-2.5 py-1 rounded-[2px]">
                       {row.output}
                     </span>
@@ -214,7 +216,7 @@ const retailRows = [
             </div>
           </div>
           <p class="font-body text-xs text-[#9FB0A4] mt-4">
-            We are starting with import-export, logistics and retail operations—and building systems structured to expand into other operationally complex industries.
+            We are starting with import-export, logistics and retail—and can build the same kind of clear systems for other hands-on industries too.
           </p>
         </div>
       </div>

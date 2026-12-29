@@ -38,7 +38,7 @@ const directWhatsappUrl = getWhatsappUrl();
         )}
 
         <p class="font-body text-[15px] sm:text-base text-[#525B54] leading-[1.65]">
-          Tell us how your business currently handles its workflows. We'll help identify where a practical software system can make a difference.
+          Tell us how your team handles daily work right now. We'll point out where a simple software system can save time and cut mistakes.
         </p>
 
         <!-- Direct Contact Channels -->
@@ -50,7 +50,7 @@ const directWhatsappUrl = getWhatsappUrl();
               rel="noopener noreferrer"
               class="py-4 flex items-center justify-between gap-4 group"
             >
-              <div class="space-y-0.5">
+              <div class="space-y-0.5 min-w-0">
                 <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#587265]">
                   WhatsApp
                 </div>
@@ -72,7 +72,7 @@ const directWhatsappUrl = getWhatsappUrl();
               href={`mailto:${siteConfig.contactEmail}`}
               class="py-4 flex items-center justify-between gap-4 group"
             >
-              <div class="space-y-0.5">
+              <div class="space-y-0.5 min-w-0">
                 <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#587265]">
                   Email
                 </div>
@@ -104,12 +104,12 @@ const directWhatsappUrl = getWhatsappUrl();
 
       <!-- Right: Validated Workflow Enquiry Form -->
       <div class="lg:col-span-7" data-reveal data-y="14" data-delay="0.06">
-        <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[6px] p-6 sm:p-8 lg:p-10">
+        <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[6px] p-5 sm:p-8 lg:p-10">
           <div class="flex items-center justify-between pb-4 mb-6 border-b border-[#DFD9CC]">
             <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#17362A]">
-              Workflow Enquiry Form
+              Tell us about your work
             </span>
-            <span class="font-mono text-[10px] text-[#6F7871]">* Required fields</span>
+            <span class="font-mono text-[10px] text-[#6F7871]">* Required</span>
           </div>
 
           <form id="sanchara-inquiry-form" class="space-y-5" novalidate>
@@ -126,7 +126,7 @@ const directWhatsappUrl = getWhatsappUrl();
                   autocomplete="name"
                   maxlength="100"
                   placeholder="Your full name"
-                  class="w-full px-3.5 py-2.5 bg-[#F4F1EA] border border-[#CFC8B8] focus:border-[#17362A] focus:bg-white rounded-[4px] text-sm text-[#171B18] placeholder:text-[#7D857E] focus:outline-none transition-colors"
+                  class="w-full px-3.5 py-2.5 bg-[#F4F1EA] border border-[#CFC8B8] focus:border-[#17362A] focus:bg-white rounded-[4px] text-base sm:text-sm text-[#171B18] placeholder:text-[#7D857E] focus:outline-none transition-colors"
                 />
               </div>
 
@@ -142,7 +142,7 @@ const directWhatsappUrl = getWhatsappUrl();
                   autocomplete="organization"
                   maxlength="140"
                   placeholder="Company or unit name"
-                  class="w-full px-3.5 py-2.5 bg-[#F4F1EA] border border-[#CFC8B8] focus:border-[#17362A] focus:bg-white rounded-[4px] text-sm text-[#171B18] placeholder:text-[#7D857E] focus:outline-none transition-colors"
+                  class="w-full px-3.5 py-2.5 bg-[#F4F1EA] border border-[#CFC8B8] focus:border-[#17362A] focus:bg-white rounded-[4px] text-base sm:text-sm text-[#171B18] placeholder:text-[#7D857E] focus:outline-none transition-colors"
                 />
               </div>
             </div>
@@ -160,7 +160,7 @@ const directWhatsappUrl = getWhatsappUrl();
                   autocomplete="email"
                   maxlength="150"
                   placeholder="you@company.com"
-                  class="w-full px-3.5 py-2.5 bg-[#F4F1EA] border border-[#CFC8B8] focus:border-[#17362A] focus:bg-white rounded-[4px] text-sm text-[#171B18] placeholder:text-[#7D857E] focus:outline-none transition-colors"
+                  class="w-full px-3.5 py-2.5 bg-[#F4F1EA] border border-[#CFC8B8] focus:border-[#17362A] focus:bg-white rounded-[4px] text-base sm:text-sm text-[#171B18] placeholder:text-[#7D857E] focus:outline-none transition-colors"
                 />
               </div>
 
@@ -175,7 +175,7 @@ const directWhatsappUrl = getWhatsappUrl();
                   autocomplete="tel"
                   maxlength="30"
                   placeholder="+91 98765 43210"
-                  class="w-full px-3.5 py-2.5 bg-[#F4F1EA] border border-[#CFC8B8] focus:border-[#17362A] focus:bg-white rounded-[4px] text-sm font-mono text-[#171B18] placeholder:text-[#7D857E] focus:outline-none transition-colors"
+                  class="w-full px-3.5 py-2.5 bg-[#F4F1EA] border border-[#CFC8B8] focus:border-[#17362A] focus:bg-white rounded-[4px] text-base sm:text-sm font-mono text-[#171B18] placeholder:text-[#7D857E] focus:outline-none transition-colors"
                 />
               </div>
             </div>
@@ -188,7 +188,7 @@ const directWhatsappUrl = getWhatsappUrl();
                 id="inq-industry"
                 name="industry"
                 required
-                class="w-full px-3.5 py-2.5 bg-[#F4F1EA] border border-[#CFC8B8] focus:border-[#17362A] focus:bg-white rounded-[4px] text-sm text-[#171B18] focus:outline-none transition-colors"
+                class="w-full px-3.5 py-2.5 bg-[#F4F1EA] border border-[#CFC8B8] focus:border-[#17362A] focus:bg-white rounded-[4px] text-base sm:text-sm text-[#171B18] focus:outline-none transition-colors"
               >
                 <option value="">Select an industry</option>
                 {industryOptions.map((opt) => (
@@ -199,7 +199,7 @@ const directWhatsappUrl = getWhatsappUrl();
 
             <div>
               <label for="inq-problem" class="block text-xs font-medium text-[#171B18] mb-1.5">
-                Short description of the operational problem <span class="text-[#B56E2C]">*</span>
+                What takes too much manual work right now? <span class="text-[#B56E2C]">*</span>
               </label>
               <textarea
                 id="inq-problem"
@@ -208,8 +208,8 @@ const directWhatsappUrl = getWhatsappUrl();
                 minlength="15"
                 maxlength="3000"
                 rows={4}
-                placeholder="Describe where information currently gets stuck, retyped, delayed or tracked manually..."
-                class="w-full px-3.5 py-2.5 bg-[#F4F1EA] border border-[#CFC8B8] focus:border-[#17362A] focus:bg-white rounded-[4px] text-sm text-[#171B18] placeholder:text-[#7D857E] focus:outline-none transition-colors resize-y leading-relaxed"
+                placeholder="Tell us where details get stuck, retyped, delayed or chased on calls and WhatsApp..."
+                class="w-full px-3.5 py-2.5 bg-[#F4F1EA] border border-[#CFC8B8] focus:border-[#17362A] focus:bg-white rounded-[4px] text-base sm:text-sm text-[#171B18] placeholder:text-[#7D857E] focus:outline-none transition-colors resize-y leading-relaxed"
               ></textarea>
             </div>
 
@@ -219,7 +219,7 @@ const directWhatsappUrl = getWhatsappUrl();
                 id="inq-consent"
                 name="consent"
                 required
-                class="mt-0.5 w-4 h-4 accent-[#17362A] rounded-[2px] border border-[#CFC8B8]"
+                class="mt-0.5 w-4 h-4 shrink-0 accent-[#17362A] rounded-[2px] border border-[#CFC8B8]"
               />
               <span class="text-xs text-[#525B54] leading-relaxed">
                 I agree that Sanchara Works may use these details to respond to this enquiry. See our <a href="/privacy" class="underline text-[#17362A] hover:text-[#0F251C]">Privacy Policy</a>.
@@ -240,7 +240,7 @@ const directWhatsappUrl = getWhatsappUrl();
                 id="inq-submit-btn"
                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#17362A] hover:bg-[#0F251C] disabled:opacity-60 disabled:cursor-not-allowed text-[#F4F1EA] text-sm font-medium px-6 py-3 rounded-[4px] transition-colors cursor-pointer"
               >
-                <span id="inq-submit-label">Send Workflow Enquiry</span>
+                <span id="inq-submit-label">Send Message</span>
                 <Icon name="ArrowRight" size={15} />
               </button>
 
@@ -283,10 +283,10 @@ const directWhatsappUrl = getWhatsappUrl();
           <div id="inq-fallback-panel" class="hidden space-y-4 py-2" role="status" aria-live="polite">
             <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#8B4F18] bg-[#F3E6D8] border border-[#DEC3A6] px-2.5 py-1 rounded-[3px]">
               <Icon name="CircleAlert" size={13} />
-              <span>Direct dispatch required</span>
+              <span>Send directly</span>
             </div>
             <h3 class="font-display font-bold text-xl sm:text-2xl text-[#171B18]">
-              Your enquiry is validated, but automated email isn't active here yet.
+              Your details are ready to send.
             </h3>
             <p id="inq-fallback-reason" class="font-body text-sm text-[#525B54] leading-relaxed"></p>
             <div class="flex flex-col sm:flex-row flex-wrap gap-2.5 pt-2">
@@ -457,25 +457,25 @@ const directWhatsappUrl = getWhatsappUrl();
           successPanel?.classList.remove('hidden');
         } else if (res.status === 503 && result?.unconfigured) {
           showFallback(
-            'The /api/inquiry email integration requires RESEND_API_KEY, CONTACT_EMAIL_TO and CONTACT_EMAIL_FROM environment variables. You can send the formatted enquiry directly via WhatsApp or email below.',
+            'Online form email is not turned on yet. Tap WhatsApp or Email below to send your message straight to us.',
             payload
           );
         } else if (res.status === 404 || !result) {
           showFallback(
-            'This preview is running as a static build without the Cloudflare Pages Function active at /api/inquiry. You can send your formatted enquiry directly via WhatsApp or email below.',
+            'Online form delivery is not connected on this preview. Tap WhatsApp or Email below to send your message straight to us.',
             payload
           );
         } else {
-          showError(result?.error || 'Could not submit your enquiry right now. Please try WhatsApp or email.');
+          showError(result?.error || 'Could not send your message right now. Please try WhatsApp or email.');
         }
       } catch {
         showFallback(
-          'Unable to reach the /api/inquiry endpoint right now. You can send your formatted enquiry directly via WhatsApp or email below.',
+          'Could not connect right now. Tap WhatsApp or Email below to send your message straight to us.',
           payload
         );
       } finally {
         if (submitBtn) submitBtn.removeAttribute('disabled');
-        if (submitLabel) submitLabel.textContent = 'Send Workflow Enquiry';
+        if (submitLabel) submitLabel.textContent = 'Send Message';
       }
     };
 

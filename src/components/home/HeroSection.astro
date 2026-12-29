@@ -1,176 +1,211 @@
 ---
-import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 ---
 
-<section id="hero" class="relative bg-[#F4F1EA] border-b border-[#CFC8B8] overflow-hidden">
-  <!-- Subtle technical drafting grid across background -->
-  <div class="bg-tech-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true"></div>
+<!--
+  Full-bleed atmospheric deep sea-forest hero for Sanchara Works.
+  Optional drop-in photography: when you have a high-res aerial photo of a cargo port / vessel
+  saved at /public/hero-operations.jpg, add an <img> layer directly below the gradient background
+  with class="absolute inset-0 w-full h-full object-cover object-[72%_center] sm:object-right".
+-->
+<section
+  id="hero"
+  class="dark-band relative min-h-[100svh] sm:min-h-[680px] lg:min-h-[90vh] max-h-[980px] w-full flex flex-col justify-between overflow-hidden bg-[#061816] text-[#F4F1EA]"
+>
+  <!-- Atmospheric deep sea-teal directional lighting -->
+  <div
+    class="pointer-events-none absolute inset-0"
+    style="background: radial-gradient(75% 90% at 88% 30%, rgba(35, 98, 86, 0.58) 0%, rgba(14, 52, 46, 0.34) 42%, rgba(6, 24, 22, 0) 76%), linear-gradient(125deg, #041210 0%, #071D1A 45%, #0D332D 78%, #16483E 100%);"
+    aria-hidden="true"
+  ></div>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-14 sm:py-20 lg:py-24">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+  <!-- Right-side subtle architectural maritime / freight route topography -->
+  <svg
+    viewBox="0 0 1440 900"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    preserveAspectRatio="xMaxYMid slice"
+    class="pointer-events-none absolute inset-0 w-full h-full opacity-90"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="sw-wake" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#DCEAE4" stop-opacity="0" />
+        <stop offset="55%" stop-color="#DCEAE4" stop-opacity="0.16" />
+        <stop offset="100%" stop-color="#DCEAE4" stop-opacity="0.02" />
+      </linearGradient>
+      <linearGradient id="sw-line" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#9FBDB4" stop-opacity="0.04" />
+        <stop offset="50%" stop-color="#B9D1C9" stop-opacity="0.22" />
+        <stop offset="100%" stop-color="#B9D1C9" stop-opacity="0.06" />
+      </linearGradient>
+      <linearGradient id="sw-hull-shadow" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#020B09" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="#020B09" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="sw-left-fade" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#051614" stop-opacity="0.88" />
+        <stop offset="65%" stop-color="#051614" stop-opacity="0.52" />
+        <stop offset="100%" stop-color="#051614" stop-opacity="0" />
+      </linearGradient>
+    </defs>
 
-      <!-- Left: Editorial Proposition -->
-      <div class="lg:col-span-7 space-y-6 sm:space-y-8">
-        <div
-          data-reveal
-          data-y="10"
-          class="inline-flex items-center gap-2.5 eyebrow-label text-[#17362A]"
-        >
-          <span class="w-5 h-px bg-[#17362A]" aria-hidden="true"></span>
-          <span>Business Systems &amp; Operational Automation · Kerala, India</span>
-        </div>
+    <!-- Gentle water current / elevation contours -->
+    <g stroke="#B8D4CB" stroke-opacity="0.075" stroke-width="1">
+      <path d="M560 -20 C680 180, 740 310, 960 440 C1140 545, 1290 660, 1480 860" />
+      <path d="M640 -30 C760 175, 830 300, 1040 420 C1210 520, 1340 620, 1500 790" />
+      <path d="M720 -30 C850 165, 920 290, 1120 400 C1270 485, 1390 570, 1520 710" />
+      <path d="M480 140 C650 300, 780 420, 980 570 C1130 680, 1260 800, 1380 940" />
+      <path d="M420 260 C600 410, 740 530, 930 680 C1060 785, 1170 880, 1240 960" />
+    </g>
 
-        <h1
-          data-reveal
-          data-y="14"
-          data-delay="0.04"
-          class="font-display font-bold text-[2.25rem] sm:text-5xl lg:text-[3.75rem] xl:text-[4.15rem] tracking-[-0.032em] leading-[1.06] text-[#171B18] max-w-2xl"
-        >
-          Better systems for the way businesses <span class="text-[#17362A]">actually work.</span>
-        </h1>
+    <!-- Subtle latitude/longitude drafting rules -->
+    <g stroke="#DCEAE4" stroke-opacity="0.045" stroke-width="1">
+      <line x1="880" y1="0" x2="880" y2="900" />
+      <line x1="1120" y1="0" x2="1120" y2="900" />
+      <line x1="1360" y1="0" x2="1360" y2="900" />
+      <line x1="680" y1="240" x2="1440" y2="240" />
+      <line x1="680" y1="480" x2="1440" y2="480" />
+      <line x1="680" y1="720" x2="1440" y2="720" />
+    </g>
 
-        <p
-          data-reveal
-          data-y="12"
-          data-delay="0.1"
-          class="font-body text-base sm:text-lg text-[#525B54] leading-[1.65] max-w-xl"
-        >
-          We build practical software and automation systems that help businesses organise operations, reduce repetitive work and gain better visibility over everyday processes.
-        </p>
+    <!-- Diagonal freight wake sweeping from upper-center-right toward lower-right -->
+    <g transform="translate(880, 175) rotate(33)">
+      <path d="M0 30 C160 15, 340 -8, 680 -42 L680 198 C340 162, 160 135, 0 120 Z" fill="url(#sw-wake)" opacity="0.55" />
+      <ellipse cx="145" cy="112" rx="180" ry="38" fill="url(#sw-hull-shadow)" opacity="0.6" />
 
-        <div
-          data-reveal
-          data-y="10"
-          data-delay="0.15"
-          class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 pt-1"
-        >
-          <Button href="/#contact" variant="primary" size="lg" showArrow={true} class="w-full sm:w-auto">
-            Discuss a Workflow
-          </Button>
-          <Button href="/#what-we-do" variant="secondary" size="lg" class="w-full sm:w-auto">
-            Explore What We Do
-          </Button>
-        </div>
+      <!-- Fine route corridors -->
+      <line x1="-180" y1="75" x2="720" y2="75" stroke="url(#sw-line)" stroke-width="1" stroke-dasharray="4 6" />
 
-        <!-- Quiet grounded metadata strip -->
-        <div
-          data-reveal
-          data-y="8"
-          data-delay="0.2"
-          class="pt-6 border-t border-[#CFC8B8] flex flex-wrap gap-x-8 gap-y-2 text-xs font-mono text-[#525B54]"
-        >
-          <span>Import &amp; Export</span>
-          <span class="text-[#CFC8B8]" aria-hidden="true">/</span>
-          <span>Logistics &amp; Supply Chain</span>
-          <span class="text-[#CFC8B8]" aria-hidden="true">/</span>
-          <span>Retail &amp; Distribution</span>
-        </div>
+      <!-- Minimal top-down container blocks representing organised trade/freight flow -->
+      <g opacity="0.88">
+        <!-- Row outline frame -->
+        <rect x="30" y="18" width="404" height="114" rx="6" fill="#0B221E" stroke="#537B70" stroke-opacity="0.45" stroke-width="1.25" />
+
+        <!-- Group 1 -->
+        <rect x="48" y="31" width="54" height="22" rx="2" fill="#9E4A33" fill-opacity="0.82" />
+        <rect x="48" y="57" width="54" height="18" rx="2" fill="#C4833F" fill-opacity="0.78" />
+        <rect x="48" y="79" width="54" height="22" rx="2" fill="#2E5E53" fill-opacity="0.9" />
+        <rect x="48" y="105" width="54" height="14" rx="2" fill="#3B6274" fill-opacity="0.8" />
+
+        <!-- Group 2 -->
+        <rect x="112" y="31" width="60" height="26" rx="2" fill="#3B6274" fill-opacity="0.82" />
+        <rect x="112" y="61" width="60" height="22" rx="2" fill="#8C402C" fill-opacity="0.82" />
+        <rect x="112" y="87" width="60" height="32" rx="2" fill="#264C42" fill-opacity="0.92" />
+
+        <!-- Group 3 -->
+        <rect x="182" y="31" width="48" height="20" rx="2" fill="#C4833F" fill-opacity="0.76" />
+        <rect x="182" y="55" width="48" height="34" rx="2" fill="#9E4A33" fill-opacity="0.85" />
+        <rect x="182" y="93" width="48" height="26" rx="2" fill="#466F63" fill-opacity="0.82" />
+
+        <!-- Group 4 -->
+        <rect x="240" y="31" width="56" height="28" rx="2" fill="#2B5248" fill-opacity="0.9" />
+        <rect x="240" y="63" width="56" height="22" rx="2" fill="#3B6274" fill-opacity="0.78" />
+        <rect x="240" y="89" width="56" height="30" rx="2" fill="#C4833F" fill-opacity="0.72" />
+
+        <!-- Group 5 -->
+        <rect x="306" y="31" width="52" height="22" rx="2" fill="#8C402C" fill-opacity="0.76" />
+        <rect x="306" y="57" width="52" height="28" rx="2" fill="#254A41" fill-opacity="0.92" />
+        <rect x="306" y="89" width="52" height="30" rx="2" fill="#3B6274" fill-opacity="0.74" />
+
+        <!-- Control node marker at rear -->
+        <rect x="368" y="31" width="50" height="88" rx="3" fill="#173D35" stroke="#B9D1C9" stroke-opacity="0.3" stroke-width="1" />
+        <line x1="378" y1="48" x2="408" y2="48" stroke="#DCEAE4" stroke-opacity="0.35" stroke-width="2" />
+        <line x1="378" y1="60" x2="402" y2="60" stroke="#DCEAE4" stroke-opacity="0.22" stroke-width="1.5" />
+        <rect x="382" y="86" width="22" height="22" rx="2" fill="#B56E2C" fill-opacity="0.75" />
+      </g>
+
+      <!-- Subtle front-route waypoints -->
+      <circle cx="-12" cy="75" r="3" fill="#DCEAE4" fill-opacity="0.45" />
+      <circle cx="-90" cy="75" r="2.5" fill="#B56E2C" fill-opacity="0.75" />
+    </g>
+
+    <!-- Very soft left-side protective scrim so mobile/tablet white text always pops cleanly -->
+    <rect x="0" y="0" width="900" height="900" fill="url(#sw-left-fade)" />
+  </svg>
+
+  <!-- Extra protective vertical vignette for phones so text stays effortless over the graphic -->
+  <div
+    class="pointer-events-none absolute inset-0 lg:hidden"
+    style="background: linear-gradient(180deg, rgba(5, 22, 20, 0.72) 0%, rgba(5, 22, 20, 0.62) 55%, rgba(5, 22, 20, 0.88) 100%);"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Top spacer clearing the overlaid floating header -->
+  <div class="h-20 sm:h-24 shrink-0" aria-hidden="true"></div>
+
+  <!-- Main Middle-Left Hero Block -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 py-10 sm:py-14 lg:py-16">
+    <div class="max-w-2xl space-y-6 sm:space-y-7">
+      <!-- Quiet pill label -->
+      <div
+        data-reveal
+        data-y="10"
+        class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/8 border border-white/14 backdrop-blur-xs text-[11px] sm:text-xs font-medium text-[#E5ECE8]"
+      >
+        <span class="w-1.5 h-1.5 rounded-full bg-[#B56E2C] shrink-0" aria-hidden="true"></span>
+        <span>Business Systems · Kerala, India</span>
       </div>
 
-      <!-- Right: Architectural Operational Flow Schematic -->
-      <div class="lg:col-span-5" data-reveal data-y="16" data-delay="0.12">
-        <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[6px] overflow-hidden">
-          <!-- Diagram Header Bar -->
-          <div class="px-4 sm:px-5 py-3 bg-[#EAE5D9] border-b border-[#CFC8B8] flex items-center justify-between">
-            <span class="font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] text-[#17362A]">
-              FIG 01 — Operational Routing
-            </span>
-            <span class="font-mono text-[10px] text-[#525B54]">INPUT → SYSTEM</span>
-          </div>
+      <!-- Display Headline with refined weight contrast -->
+      <h1
+        data-reveal
+        data-y="14"
+        data-delay="0.04"
+        class="font-display font-normal text-[2.35rem] sm:text-5xl lg:text-[3.85rem] xl:text-[4.2rem] tracking-[-0.03em] leading-[1.06] text-[#F4F1EA]"
+      >
+        Better systems for the way<br class="hidden sm:inline" />
+        businesses <strong class="font-bold text-white">actually work.</strong>
+      </h1>
 
-          <!-- Diagram Body -->
-          <div class="p-5 sm:p-6 space-y-5">
-            <!-- Stage A: Disconnected Sources -->
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.12em] text-[#6F7871]">
-                <span>Everyday inputs</span>
-                <span>Unstructured</span>
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div class="flex items-center gap-2 px-3 py-2.5 bg-[#F4F1EA] border border-[#DFD9CC] rounded-[3px] text-xs text-[#171B18]">
-                  <Icon name="MessageSquare" size={13} class="text-[#B56E2C] shrink-0" />
-                  <span class="truncate">WhatsApp &amp; voice</span>
-                </div>
-                <div class="flex items-center gap-2 px-3 py-2.5 bg-[#F4F1EA] border border-[#DFD9CC] rounded-[3px] text-xs text-[#171B18]">
-                  <Icon name="FileText" size={13} class="text-[#B56E2C] shrink-0" />
-                  <span class="truncate">Paper registers</span>
-                </div>
-                <div class="flex items-center gap-2 px-3 py-2.5 bg-[#F4F1EA] border border-[#DFD9CC] rounded-[3px] text-xs text-[#171B18]">
-                  <Icon name="Layers" size={13} class="text-[#B56E2C] shrink-0" />
-                  <span class="truncate">Excel sheets</span>
-                </div>
-                <div class="flex items-center gap-2 px-3 py-2.5 bg-[#F4F1EA] border border-[#DFD9CC] rounded-[3px] text-xs text-[#171B18]">
-                  <Icon name="Phone" size={13} class="text-[#B56E2C] shrink-0" />
-                  <span class="truncate">Phone follow-ups</span>
-                </div>
-              </div>
-            </div>
+      <!-- Action Row -->
+      <div
+        data-reveal
+        data-y="10"
+        data-delay="0.1"
+        class="flex flex-col sm:flex-row sm:items-center gap-4 pt-1"
+      >
+        <a
+          href="/#contact"
+          class="inline-flex items-center justify-center gap-2 bg-[#F4F1EA] hover:bg-white text-[#071B18] text-sm sm:text-[14.5px] font-semibold px-6 py-3.5 rounded-[4px] transition-colors w-full sm:w-auto"
+        >
+          <span>Discuss a Workflow</span>
+        </a>
 
-            <!-- Connector lines converging -->
-            <div class="relative flex flex-col items-center py-1" aria-hidden="true">
-              <svg viewBox="0 0 280 34" class="w-full h-8 text-[#CFC8B8]" fill="none">
-                <path d="M70 0V14C70 18 74 20 78 20H140" stroke="currentColor" stroke-width="1.25" />
-                <path d="M210 0V14C210 18 206 20 202 20H140" stroke="currentColor" stroke-width="1.25" />
-                <path d="M140 20V34" stroke="#17362A" stroke-width="1.5" />
-                <circle cx="140" cy="20" r="3" fill="#B56E2C" />
-              </svg>
-            </div>
-
-            <!-- Stage B: Sanchara Works Core Layer -->
-            <div class="bg-[#17362A] text-[#F4F1EA] p-4 rounded-[4px] border border-[#0F251C]">
-              <div class="flex items-center justify-between mb-2">
-                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#DCE3DD]">
-                  Sanchara System Layer
-                </span>
-                <span class="w-1.5 h-1.5 rounded-full bg-[#B56E2C]" aria-hidden="true"></span>
-              </div>
-              <div class="grid grid-cols-3 gap-2 pt-1 font-mono text-[10px] sm:text-[11px]">
-                <div class="bg-white/10 border border-white/12 px-2 py-1.5 rounded-[2px] text-center">
-                  Capture
-                </div>
-                <div class="bg-white/10 border border-white/12 px-2 py-1.5 rounded-[2px] text-center">
-                  Verify
-                </div>
-                <div class="bg-white/10 border border-white/12 px-2 py-1.5 rounded-[2px] text-center">
-                  Connect
-                </div>
-              </div>
-            </div>
-
-            <!-- Connector arrow down -->
-            <div class="flex justify-center" aria-hidden="true">
-              <svg viewBox="0 0 24 24" class="w-5 h-5 text-[#17362A]" fill="none">
-                <line x1="12" y1="0" x2="12" y2="20" stroke="currentColor" stroke-width="1.5" />
-                <polyline points="7,15 12,20 17,15" stroke="currentColor" stroke-width="1.5" fill="none" />
-              </svg>
-            </div>
-
-            <!-- Stage C: Structured Outputs -->
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.12em] text-[#17362A]">
-                <span>Operational visibility</span>
-                <span>Traceable</span>
-              </div>
-              <div class="border border-[#B8C6BA] bg-[#DCE3DD]/45 divide-y divide-[#B8C6BA]/70 rounded-[3px]">
-                <div class="px-3.5 py-2.5 flex items-center justify-between text-xs">
-                  <span class="font-medium text-[#171B18]">Structured records</span>
-                  <span class="font-mono text-[10px] text-[#17362A]">LINKED TO SOURCE</span>
-                </div>
-                <div class="px-3.5 py-2.5 flex items-center justify-between text-xs">
-                  <span class="font-medium text-[#171B18]">Automated follow-ups</span>
-                  <span class="font-mono text-[10px] text-[#17362A]">ON SCHEDULE</span>
-                </div>
-                <div class="px-3.5 py-2.5 flex items-center justify-between text-xs">
-                  <span class="font-medium text-[#171B18]">Live status &amp; summaries</span>
-                  <span class="font-mono text-[10px] text-[#17362A]">SEARCHABLE</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <a
+          href="/#what-we-do"
+          class="inline-flex items-center justify-center sm:justify-start gap-2 text-sm text-[#DCE5E0] hover:text-white transition-colors group py-2 sm:py-0"
+        >
+          <span>See what we do</span>
+          <Icon
+            name="ArrowRight"
+            size={15}
+            class="transition-transform duration-200 group-hover:translate-x-0.5"
+          />
+        </a>
       </div>
+    </div>
+  </div>
 
+  <!-- Bottom Anchored Quiet Supporting Strip -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 pb-10 sm:pb-12 lg:pb-14 pt-6">
+    <div
+      data-reveal
+      data-y="10"
+      data-delay="0.16"
+      class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-t border-white/10 pt-6"
+    >
+      <p class="font-body text-sm sm:text-[15px] text-[#C8D4CE] leading-[1.65] max-w-md">
+        Simple software and automation that cuts manual typing, organises daily records and helps owners see what is going on across every part of their business.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#9FB8B0]">
+        <span>Import &amp; Export</span>
+        <span class="hidden sm:inline text-white/20" aria-hidden="true">·</span>
+        <span>Logistics</span>
+        <span class="hidden sm:inline text-white/20" aria-hidden="true">·</span>
+        <span>Retail &amp; Distribution</span>
+      </div>
     </div>
   </div>
 </section>

@@ -5,78 +5,93 @@ import { siteConfig } from '../../config/site';
 
 export interface Props {
   minimal?: boolean;
+  transparentOverHero?: boolean;
 }
 
-const { minimal = false } = Astro.props;
+const { minimal = false, transparentOverHero = false } = Astro.props;
 ---
 
 <header
   id="site-header"
-  class="sticky top-0 z-50 w-full bg-[#F4F1EA]/95 backdrop-blur-sm border-b border-[#CFC8B8]"
+  data-over-hero={transparentOverHero ? 'true' : 'false'}
+  data-scrolled="false"
+  class={`w-full z-50 transition-colors duration-300 ${
+    transparentOverHero
+      ? 'fixed top-0 left-0 right-0 bg-transparent border-b border-transparent data-[scrolled=true]:bg-[#071B18]/92 data-[scrolled=true]:backdrop-blur-md data-[scrolled=true]:border-white/10'
+      : 'sticky top-0 bg-[#F4F1EA]/95 backdrop-blur-sm border-b border-[#CFC8B8]'
+  }`}
 >
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
-    <!-- Brand -->
-    <a
-      href="/"
-      class="inline-flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4"
-      aria-label="Sanchara Works — Home"
-    >
-      <BrandMark variant="dark" />
-    </a>
-
-    {minimal ? (
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-4">
+    <!-- Left: Brand + Nav (matching calm editorial top bar) -->
+    <div class="flex items-center gap-8 xl:gap-10 min-w-0">
       <a
         href="/"
-        class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#171B18] hover:text-[#17362A] border border-[#CFC8B8] hover:border-[#17362A] bg-[#FBFAF6] px-3.5 py-2 rounded-[4px] transition-colors"
+        class="inline-flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4"
+        aria-label="Sanchara Works — Home"
       >
-        <Icon name="ArrowLeft" size={14} />
-        <span>Back to home</span>
+        <BrandMark variant={transparentOverHero ? 'light' : 'dark'} />
       </a>
-    ) : (
-      <>
-        <!-- Desktop Navigation -->
-        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-7 xl:gap-8">
+
+      {!minimal && (
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6 xl:gap-7">
           {siteConfig.nav.map((item) => (
             <a
               href={item.href}
-              class="text-[13.5px] font-medium text-[#525B54] hover:text-[#17362A] transition-colors whitespace-nowrap"
+              class={`text-[13.5px] font-medium transition-colors whitespace-nowrap ${
+                transparentOverHero
+                  ? 'text-[#E7ECE8]/80 hover:text-white'
+                  : 'text-[#525B54] hover:text-[#17362A]'
+              }`}
             >
               {item.label}
             </a>
           ))}
         </nav>
+      )}
+    </div>
 
-        <!-- Desktop CTA + Mobile Menu Toggle -->
-        <div class="flex items-center gap-3">
-          <a
-            href="/#contact"
-            class="hidden sm:inline-flex items-center gap-2 bg-[#17362A] hover:bg-[#0F251C] text-[#F4F1EA] text-xs sm:text-[13px] font-medium px-4 py-2.5 rounded-[4px] transition-colors group whitespace-nowrap"
-          >
-            <span>Discuss a Workflow</span>
-            <Icon
-              name="ArrowRight"
-              size={14}
-              class="transition-transform duration-200 group-hover:translate-x-0.5"
-            />
-          </a>
+    <!-- Right: CTA or Back Link + Mobile Toggle -->
+    {minimal ? (
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#171B18] hover:text-[#17362A] border border-[#CFC8B8] hover:border-[#17362A] bg-[#FBFAF6] px-3.5 py-2 rounded-[4px] transition-colors shrink-0"
+      >
+        <Icon name="ArrowLeft" size={14} />
+        <span>Back to home</span>
+      </a>
+    ) : (
+      <div class="flex items-center gap-3 shrink-0">
+        <a
+          href="/#contact"
+          class={`hidden sm:inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold px-4 sm:px-5 py-2.5 rounded-[4px] transition-colors group whitespace-nowrap ${
+            transparentOverHero
+              ? 'bg-[#F4F1EA] hover:bg-white text-[#071B18]'
+              : 'bg-[#17362A] hover:bg-[#071B18] text-[#F4F1EA]'
+          }`}
+        >
+          <span>Discuss a Workflow</span>
+        </a>
 
-          <button
-            type="button"
-            id="mobile-menu-toggle"
-            class="lg:hidden inline-flex items-center justify-center w-10 h-10 border border-[#CFC8B8] bg-[#FBFAF6] text-[#171B18] rounded-[4px] hover:border-[#17362A] transition-colors cursor-pointer"
-            aria-label="Open navigation menu"
-            aria-expanded="false"
-            aria-controls="mobile-nav-drawer"
-          >
-            <span id="mobile-menu-icon-open" class="inline-flex">
-              <Icon name="Menu" size={20} />
-            </span>
-            <span id="mobile-menu-icon-close" class="hidden">
-              <Icon name="X" size={20} />
-            </span>
-          </button>
-        </div>
-      </>
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class={`lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-[4px] transition-colors cursor-pointer border ${
+            transparentOverHero
+              ? 'border-white/25 bg-white/10 text-white hover:bg-white/20'
+              : 'border-[#CFC8B8] bg-[#FBFAF6] text-[#171B18] hover:border-[#17362A]'
+          }`}
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          <span id="mobile-menu-icon-open" class="inline-flex">
+            <Icon name="Menu" size={20} />
+          </span>
+          <span id="mobile-menu-icon-close" class="hidden">
+            <Icon name="X" size={20} />
+          </span>
+        </button>
+      </div>
     )}
   </div>
 
@@ -84,7 +99,11 @@ const { minimal = false } = Astro.props;
   {!minimal && (
     <div
       id="mobile-nav-drawer"
-      class="hidden lg:hidden border-t border-[#CFC8B8] bg-[#F4F1EA]"
+      class={`hidden lg:hidden border-t ${
+        transparentOverHero
+          ? 'bg-[#071B18]/97 backdrop-blur-md border-white/10 text-[#F4F1EA]'
+          : 'bg-[#F4F1EA] border-[#CFC8B8] text-[#171B18]'
+      }`}
       aria-label="Mobile navigation"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-1">
@@ -92,10 +111,16 @@ const { minimal = false } = Astro.props;
           <a
             href={item.href}
             data-mobile-nav-link
-            class="flex items-center justify-between py-3 border-b border-[#DFD9CC] text-[15px] font-medium text-[#171B18] hover:text-[#17362A] transition-colors"
+            class={`flex items-center justify-between py-3 border-b text-[15px] font-medium transition-colors ${
+              transparentOverHero
+                ? 'border-white/10 text-[#F4F1EA] hover:text-white'
+                : 'border-[#DFD9CC] text-[#171B18] hover:text-[#17362A]'
+            }`}
           >
             <span>{item.label}</span>
-            <span class="font-mono text-[11px] text-[#6F7871]">0{idx + 1}</span>
+            <span class={`font-mono text-[11px] ${transparentOverHero ? 'text-white/45' : 'text-[#6F7871]'}`}>
+              0{idx + 1}
+            </span>
           </a>
         ))}
 
@@ -103,7 +128,11 @@ const { minimal = false } = Astro.props;
           <a
             href="/#contact"
             data-mobile-nav-link
-            class="w-full inline-flex items-center justify-center gap-2 bg-[#17362A] hover:bg-[#0F251C] text-[#F4F1EA] text-sm font-medium px-5 py-3.5 rounded-[4px] transition-colors"
+            class={`w-full inline-flex items-center justify-center gap-2 text-sm font-semibold px-5 py-3.5 rounded-[4px] transition-colors ${
+              transparentOverHero
+                ? 'bg-[#F4F1EA] hover:bg-white text-[#071B18]'
+                : 'bg-[#17362A] hover:bg-[#071B18] text-[#F4F1EA]'
+            }`}
           >
             <span>Discuss a Workflow</span>
             <Icon name="ArrowRight" size={16} />
@@ -115,36 +144,51 @@ const { minimal = false } = Astro.props;
 </header>
 
 <script>
-  let escapeBound = false;
+  let headerListenersBound = false;
 
-  function initMobileMenu() {
+  function syncHeaderScroll() {
+    const header = document.getElementById('site-header');
+    if (!header || header.getAttribute('data-over-hero') !== 'true') return;
+    header.setAttribute('data-scrolled', window.scrollY > 36 ? 'true' : 'false');
+  }
+
+  function initHeader() {
     const toggle = document.getElementById('mobile-menu-toggle');
     const drawer = document.getElementById('mobile-nav-drawer');
     const openIcon = document.getElementById('mobile-menu-icon-open');
     const closeIcon = document.getElementById('mobile-menu-icon-close');
-    if (!toggle || !drawer || !openIcon || !closeIcon) return;
 
-    const setOpen = (isOpen: boolean) => {
-      toggle.setAttribute('aria-expanded', String(isOpen));
-      toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
-      drawer.classList.toggle('hidden', !isOpen);
-      openIcon.classList.toggle('hidden', isOpen);
-      closeIcon.classList.toggle('hidden', !isOpen);
-    };
+    syncHeaderScroll();
 
-    setOpen(false);
+    if (toggle && drawer && openIcon && closeIcon) {
+      const setOpen = (isOpen: boolean) => {
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        drawer.classList.toggle('hidden', !isOpen);
+        openIcon.classList.toggle('hidden', isOpen);
+        closeIcon.classList.toggle('hidden', !isOpen);
 
-    toggle.onclick = () => {
-      const expanded = toggle.getAttribute('aria-expanded') === 'true';
-      setOpen(!expanded);
-    };
+        const header = document.getElementById('site-header');
+        if (header && header.getAttribute('data-over-hero') === 'true') {
+          header.setAttribute('data-scrolled', isOpen || window.scrollY > 36 ? 'true' : 'false');
+        }
+      };
 
-    drawer.querySelectorAll<HTMLElement>('[data-mobile-nav-link]').forEach((link) => {
-      link.onclick = () => setOpen(false);
-    });
+      setOpen(false);
 
-    if (!escapeBound) {
-      escapeBound = true;
+      toggle.onclick = () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        setOpen(!expanded);
+      };
+
+      drawer.querySelectorAll<HTMLElement>('[data-mobile-nav-link]').forEach((link) => {
+        link.onclick = () => setOpen(false);
+      });
+    }
+
+    if (!headerListenersBound) {
+      headerListenersBound = true;
+      window.addEventListener('scroll', syncHeaderScroll, { passive: true });
       document.addEventListener('keydown', (e) => {
         const activeToggle = document.getElementById('mobile-menu-toggle');
         const activeDrawer = document.getElementById('mobile-nav-drawer');
@@ -163,12 +207,13 @@ const { minimal = false } = Astro.props;
           activeDrawer.classList.add('hidden');
           activeOpen.classList.remove('hidden');
           activeClose.classList.add('hidden');
+          syncHeaderScroll();
           activeToggle.focus();
         }
       });
     }
   }
 
-  initMobileMenu();
-  document.addEventListener('astro:page-load', initMobileMenu);
+  initHeader();
+  document.addEventListener('astro:page-load', initHeader);
 </script>
