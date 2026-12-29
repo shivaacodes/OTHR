@@ -1,185 +1,61 @@
 ---
-import { siteConfig } from '../../config/site';
-import Icon from '../ui/Icon.astro';
+const services = [
+  {
+    id: 'workflow-automation',
+    number: '01',
+    title: 'Workflow Automation',
+    summary: 'Automate routine updates, approvals and late-task alerts so staff stop chasing on calls.'
+  },
+  {
+    id: 'document-data-systems',
+    number: '02',
+    title: 'Document & Data Systems',
+    summary: 'Turn WhatsApp photos, voice notes and paper logs into clean, searchable records with proof attached.'
+  },
+  {
+    id: 'operational-software',
+    number: '03',
+    title: 'Operational Software',
+    summary: 'Custom internal tools with simple screens for staff and owners who have outgrown Excel.'
+  },
+  {
+    id: 'system-integration',
+    number: '04',
+    title: 'System Integration',
+    summary: 'Connect WhatsApp, spreadsheets, databases and accounts so details are entered once.'
+  }
+];
 ---
 
-<section id="what-we-do" class="bg-[#F4F1EA] border-b border-[#CFC8B8] py-16 sm:py-22 lg:py-28">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section id="what-we-do" class="bg-[#F4F1EA] border-b border-[#CFC8B8] py-14 sm:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
-    <!-- Section Header -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12 sm:mb-16">
-      <div class="lg:col-span-7 space-y-3" data-reveal data-y="12">
-        <div class="eyebrow-label text-[#17362A]">What We Do</div>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-[2.85rem] tracking-[-0.028em] leading-[1.1] text-[#171B18]">
-          Four simple ways we help you run work better.
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-reveal data-y="10">
+      <div class="space-y-2.5">
+        <div class="eyebrow-label text-[#10312A]">What We Do</div>
+        <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] leading-[1.12] text-[#171B18]">
+          Four ways we help.
         </h2>
       </div>
-      <div class="lg:col-span-5" data-reveal data-y="12" data-delay="0.06">
-        <p class="font-body text-[15px] sm:text-base text-[#525B54] leading-[1.65]">
-          We start with where work slows down—not fancy buzzwords. Every tool is built so your staff can actually use it every day.
-        </p>
-      </div>
+      <p class="font-body text-sm sm:text-[15px] text-[#525B54] max-w-sm">
+        Built around where daily work slows down—not buzzwords.
+      </p>
     </div>
 
-    <!-- Editorial Manifest Rows (not identical cards) -->
-    <div class="border-t border-[#CFC8B8] divide-y divide-[#CFC8B8]">
-      {siteConfig.services.map((service) => (
+    <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[#CFC8B8]" data-reveal-group>
+      {services.map((s) => (
         <article
-          id={service.id}
-          class="scroll-mt-24 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start"
-          data-reveal
-          data-y="12"
+          id={s.id}
+          class="scroll-mt-24 p-6 sm:p-9 border-r border-b border-[#CFC8B8] bg-[#F4F1EA] hover:bg-[#FBFAF6] transition-colors space-y-3"
+          data-reveal-item
         >
-          <!-- Index & Title -->
-          <div class="lg:col-span-4 space-y-2.5">
-            <div class="font-mono text-xs font-medium tracking-[0.14em] text-[#B56E2C]">
-              {service.number} / SERVICE
-            </div>
-            <h3 class="font-display font-bold text-2xl sm:text-[1.75rem] tracking-[-0.02em] text-[#171B18] leading-tight">
-              {service.title}
-            </h3>
-            <p class="font-body text-sm sm:text-[15px] text-[#17362A] font-medium leading-snug">
-              {service.summary}
-            </p>
-          </div>
-
-          <!-- Narrative & Outcomes -->
-          <div class="lg:col-span-4 space-y-4">
-            <p class="font-body text-sm sm:text-[14.5px] text-[#525B54] leading-[1.65]">
-              {service.detail}
-            </p>
-            <ul class="space-y-2 pt-1">
-              {service.outcomes.map((outcome) => (
-                <li class="flex items-start gap-2.5 text-[13.5px] text-[#171B18] leading-snug">
-                  <Icon name="Check" size={14} class="text-[#17362A] shrink-0 mt-0.5" strokeWidth={2.25} />
-                  <span>{outcome}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <!-- Bespoke Technical Schematic per Service -->
-          <div class="lg:col-span-4">
-            {service.id === 'workflow-automation' && (
-              <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[4px] p-4 sm:p-5">
-                <div class="flex items-center justify-between font-mono text-[10px] text-[#6F7871] uppercase tracking-wider mb-3.5 pb-2 border-b border-[#DFD9CC]">
-                  <span>Example / Auto updates</span>
-                  <span>01</span>
-                </div>
-                <div class="space-y-2 font-mono text-[11px]">
-                  <div class="flex items-center gap-2.5 px-3 py-2 bg-[#F4F1EA] border border-[#DFD9CC] rounded-[2px]">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#17362A]"></span>
-                    <span class="text-[#171B18]">Order status changes</span>
-                  </div>
-                  <div class="flex justify-center text-[#587265]" aria-hidden="true">↓</div>
-                  <div class="grid grid-cols-2 gap-2">
-                    <div class="px-2.5 py-2 bg-[#DCE3DD]/55 border border-[#B8C6BA] rounded-[2px] text-[#17362A] text-center">
-                      Ask approval
-                    </div>
-                    <div class="px-2.5 py-2 bg-[#F3E6D8] border border-[#DEC3A6] rounded-[2px] text-[#8B4F18] text-center">
-                      Alert if late
-                    </div>
-                  </div>
-                  <div class="flex justify-center text-[#587265]" aria-hidden="true">↓</div>
-                  <div class="flex items-center justify-between px-3 py-2 bg-[#17362A] text-[#F4F1EA] rounded-[2px]">
-                    <span>Update supervisor</span>
-                    <span class="text-[10px] text-[#DCE3DD]">SAVED</span>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {service.id === 'document-data-systems' && (
-              <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[4px] p-4 sm:p-5">
-                <div class="flex items-center justify-between font-mono text-[10px] text-[#6F7871] uppercase tracking-wider mb-3.5 pb-2 border-b border-[#DFD9CC]">
-                  <span>Example / Saved records</span>
-                  <span>02</span>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-2 items-center font-mono text-[10.5px]">
-                  <div class="sm:col-span-5 bg-[#F4F1EA] border border-dashed border-[#CFC8B8] p-3 sm:p-2.5 rounded-[2px] space-y-1.5">
-                    <div class="text-[9px] text-[#8B4F18] uppercase">Photo / slip</div>
-                    <div class="h-1.5 bg-[#CFC8B8] w-4/5 rounded-[1px]"></div>
-                    <div class="h-1.5 bg-[#CFC8B8] w-3/5 rounded-[1px]"></div>
-                    <div class="h-1.5 bg-[#CFC8B8] w-full rounded-[1px]"></div>
-                    <div class="h-1.5 bg-[#CFC8B8] w-2/3 rounded-[1px]"></div>
-                  </div>
-                  <div class="sm:col-span-2 flex justify-center text-[#17362A]" aria-hidden="true">
-                    <span class="hidden sm:inline">→</span>
-                    <span class="sm:hidden">↓</span>
-                  </div>
-                  <div class="sm:col-span-5 bg-[#DCE3DD]/45 border border-[#B8C6BA] p-3 sm:p-2.5 rounded-[2px] space-y-1.5 text-[#171B18]">
-                    <div class="flex justify-between gap-2 text-[10px]">
-                      <span class="text-[#525B54]">REF</span>
-                      <span>#4082</span>
-                    </div>
-                    <div class="flex justify-between gap-2 text-[10px]">
-                      <span class="text-[#525B54]">DATE</span>
-                      <span>14 NOV</span>
-                    </div>
-                    <div class="flex justify-between gap-2 text-[10px]">
-                      <span class="text-[#525B54]">QTY</span>
-                      <span>420 KG</span>
-                    </div>
-                    <div class="text-[9px] text-[#17362A] pt-1 border-t border-[#B8C6BA]">
-                      ✓ Source attached
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {service.id === 'operational-software' && (
-              <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[4px] p-4 sm:p-5">
-                <div class="flex items-center justify-between font-mono text-[10px] text-[#6F7871] uppercase tracking-wider mb-3.5 pb-2 border-b border-[#DFD9CC]">
-                  <span>Example / Team screen</span>
-                  <span>03</span>
-                </div>
-                <div class="border border-[#DFD9CC] rounded-[2px] overflow-hidden font-mono text-[10.5px]">
-                  <div class="bg-[#EAE5D9] px-3 py-1.5 flex items-center justify-between text-[#525B54] border-b border-[#DFD9CC]">
-                    <span>Daily Register</span>
-                    <span>Status</span>
-                  </div>
-                  <div class="divide-y divide-[#DFD9CC] bg-[#F4F1EA]">
-                    <div class="px-3 py-2 flex items-center justify-between">
-                      <span class="text-[#171B18]">Batch A-14</span>
-                      <span class="text-[#17362A] bg-[#DCE3DD] px-1.5 py-0.5 rounded-[2px] text-[9.5px]">Confirmed</span>
-                    </div>
-                    <div class="px-3 py-2 flex items-center justify-between">
-                      <span class="text-[#171B18]">Batch A-15</span>
-                      <span class="text-[#8B4F18] bg-[#F3E6D8] px-1.5 py-0.5 rounded-[2px] text-[9.5px]">Review</span>
-                    </div>
-                    <div class="px-3 py-2 flex items-center justify-between">
-                      <span class="text-[#171B18]">Batch A-16</span>
-                      <span class="text-[#525B54] bg-[#EAE5D9] px-1.5 py-0.5 rounded-[2px] text-[9.5px]">Pending</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {service.id === 'system-integration' && (
-              <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[4px] p-4 sm:p-5">
-                <div class="flex items-center justify-between font-mono text-[10px] text-[#6F7871] uppercase tracking-wider mb-3.5 pb-2 border-b border-[#DFD9CC]">
-                  <span>Example / Connected apps</span>
-                  <span>04</span>
-                </div>
-                <div class="grid grid-cols-3 gap-1.5 sm:gap-2 items-center font-mono text-[9.5px] sm:text-[10px] text-center">
-                  <div class="space-y-2 min-w-0">
-                    <div class="py-2 px-1 sm:px-1.5 bg-[#F4F1EA] border border-[#DFD9CC] rounded-[2px] text-[#171B18] break-words">WhatsApp</div>
-                    <div class="py-2 px-1 sm:px-1.5 bg-[#F4F1EA] border border-[#DFD9CC] rounded-[2px] text-[#171B18] break-words">Sheets</div>
-                  </div>
-                  <div class="flex flex-col items-center justify-center py-3 px-1 bg-[#17362A] text-[#F4F1EA] rounded-[2px] min-w-0">
-                    <Icon name="GitBranch" size={14} class="mb-1 text-[#DCE3DD]" />
-                    <span class="text-[9px] sm:text-[9.5px] uppercase tracking-wider leading-tight">Synced</span>
-                  </div>
-                  <div class="space-y-2 min-w-0">
-                    <div class="py-2 px-1 sm:px-1.5 bg-[#DCE3DD]/50 border border-[#B8C6BA] rounded-[2px] text-[#17362A] break-words">Records</div>
-                    <div class="py-2 px-1 sm:px-1.5 bg-[#DCE3DD]/50 border border-[#B8C6BA] rounded-[2px] text-[#17362A] break-words">Accounts</div>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
+          <span class="font-mono text-xs text-[#B56E2C] block">{s.number}</span>
+          <h3 class="font-display font-semibold text-xl sm:text-2xl text-[#171B18] tracking-[-0.02em]">
+            {s.title}
+          </h3>
+          <p class="font-body text-sm sm:text-[15px] text-[#525B54] leading-relaxed max-w-md">
+            {s.summary}
+          </p>
         </article>
       ))}
     </div>

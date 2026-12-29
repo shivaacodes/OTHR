@@ -1,84 +1,38 @@
 ---
 const phases = [
-  {
-    number: '01',
-    title: 'Understand',
-    description:
-      'See how your work actually runs today and where details get lost, delayed or typed twice.'
-  },
-  {
-    number: '02',
-    title: 'Pick what matters',
-    description:
-      'Choose the steps that are worth automating—and keep people in charge where judgement counts.'
-  },
-  {
-    number: '03',
-    title: 'Plan it out',
-    description:
-      'Agree on the simple flow, what gets saved, and how mistakes get caught before anything goes live.'
-  },
-  {
-    number: '04',
-    title: 'Build it',
-    description:
-      'Build the tool and connect it to the apps your team already uses every day.'
-  },
-  {
-    number: '05',
-    title: 'Keep improving',
-    description:
-      'Watch how your staff use it, listen to feedback, and adjust it as your business grows.'
-  }
+  { number: '01', title: 'Understand', text: 'See how work runs today.' },
+  { number: '02', title: 'Prioritise', text: 'Pick what saves the most time.' },
+  { number: '03', title: 'Plan', text: 'Agree on the flow and checks.' },
+  { number: '04', title: 'Build', text: 'Connect to tools you already use.' },
+  { number: '05', title: 'Improve', text: 'Refine from real staff feedback.' }
 ];
 ---
 
-<section id="approach" class="bg-[#EAE5D9] border-b border-[#CFC8B8] py-16 sm:py-22 lg:py-28">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12 sm:mb-16">
-      <div class="lg:col-span-7 space-y-3" data-reveal data-y="12">
-        <div class="eyebrow-label text-[#587265]">Our Approach</div>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-[2.85rem] tracking-[-0.028em] leading-[1.1] text-[#171B18]">
-          How we work, step by step.
-        </h2>
-      </div>
-      <div class="lg:col-span-5" data-reveal data-y="12" data-delay="0.06">
-        <p class="font-body text-[15px] sm:text-base text-[#525B54] leading-[1.65]">
-          We never rush into building software. First we learn how your team works on a normal busy day.
-        </p>
-      </div>
+<section id="approach" class="bg-[#EAE5D9] border-b border-[#CFC8B8] py-14 sm:py-18">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div class="space-y-2.5" data-reveal data-y="10">
+      <div class="eyebrow-label text-[#587265]">Our Approach</div>
+      <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] leading-[1.12] text-[#171B18]">
+        How we work.
+      </h2>
     </div>
 
-    <!-- Horizontal Ruled Progression Strip -->
-    <div class="relative border-t border-[#17362A]" data-reveal-group>
+    <div class="border-t border-[#10312A]" data-reveal-group>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 lg:divide-x divide-[#CFC8B8]">
-        {phases.map((phase, idx) => (
+        {phases.map((p, idx) => (
           <div
-            class={`py-7 sm:py-8 lg:px-6 first:lg:pl-0 last:lg:pr-0 border-b border-[#CFC8B8] lg:border-b-0 flex flex-col justify-between gap-4 relative ${
-              idx === phases.length - 1 ? 'sm:col-span-2 lg:col-span-1' : idx % 2 === 0 ? 'sm:pr-6 sm:border-r sm:border-r-[#CFC8B8] lg:border-r-0' : 'sm:pl-6'
+            class={`py-5 sm:py-6 lg:px-5 first:lg:pl-0 last:lg:pr-0 border-b border-[#CFC8B8] lg:border-b-0 space-y-1.5 ${
+              idx === phases.length - 1 ? 'sm:col-span-2 lg:col-span-1' : idx % 2 === 0 ? 'sm:pr-5 sm:border-r sm:border-r-[#CFC8B8] lg:border-r-0' : 'sm:pl-5'
             }`}
             data-reveal-item
           >
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-xs font-semibold text-[#17362A] tracking-[0.12em]">
-                  {phase.number}
-                </span>
-                <span class="w-2 h-2 rounded-full bg-[#17362A]" aria-hidden="true"></span>
-              </div>
-              <h3 class="font-display font-bold text-xl text-[#171B18] tracking-[-0.015em]">
-                {phase.title}
-              </h3>
-            </div>
-            <p class="font-body text-[13.5px] sm:text-sm text-[#525B54] leading-[1.6]">
-              {phase.description}
-            </p>
+            <span class="font-mono text-[11px] text-[#10312A]">{p.number}</span>
+            <h3 class="font-display font-semibold text-base text-[#171B18]">{p.title}</h3>
+            <p class="font-body text-sm text-[#525B54]">{p.text}</p>
           </div>
         ))}
       </div>
       <div class="hidden lg:block border-b border-[#CFC8B8]"></div>
     </div>
-
   </div>
 </section>

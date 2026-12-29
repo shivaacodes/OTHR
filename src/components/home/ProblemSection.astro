@@ -1,146 +1,51 @@
 ---
 import Icon from '../ui/Icon.astro';
 
-const fragmentedSteps = [
-  { step: '01', label: 'WhatsApp', note: 'Messages & voice notes' },
-  { step: '02', label: 'Paper', note: 'Handwritten registers' },
-  { step: '03', label: 'Excel', note: 'Separate sheets' },
-  { step: '04', label: 'Manual Entry', note: 'Retyping key fields' },
-  { step: '05', label: 'Follow-up', note: 'Repeated phone calls' },
-  { step: '06', label: 'Reporting', note: 'End-of-week catch-up' }
-];
-
-const frictionPoints = [
-  {
-    label: 'Scattered records',
-    detail: 'Photos, bills and confirmations sit across personal chats and folders.'
-  },
-  {
-    label: 'Typing the same thing twice',
-    detail: 'The same weights, dates and party names get copied into multiple places.'
-  },
-  {
-    label: 'Late updates',
-    detail: 'Owners only find out about a problem after calling around for a status.'
-  }
+const steps = [
+  'WhatsApp',
+  'Paper',
+  'Excel',
+  'Manual Entry',
+  'Follow-up',
+  'Reporting'
 ];
 ---
 
-<section id="problem" class="bg-[#EAE5D9] border-b border-[#CFC8B8] py-16 sm:py-22 lg:py-28">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section id="problem" class="bg-[#EAE5D9] border-b border-[#CFC8B8] py-14 sm:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
 
-    <!-- Editorial Header Split -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12 sm:mb-16">
-      <div class="lg:col-span-7 space-y-4" data-reveal data-y="12">
-        <div class="eyebrow-label text-[#587265]">The Problem We Solve</div>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-[2.85rem] tracking-[-0.028em] leading-[1.1] text-[#171B18]">
-          Your business already has a workflow. It just might not have a system.
-        </h2>
-      </div>
-      <div class="lg:col-span-5" data-reveal data-y="12" data-delay="0.06">
-        <p class="font-body text-[15px] sm:text-base text-[#525B54] leading-[1.65]">
-          Most businesses run on chats, paper slips, Excel and phone calls. As work grows, things get missed or retyped. We do not force your team to change everything overnight—we quietly put a clear system behind what already works.
-        </p>
-      </div>
+    <div class="max-w-2xl space-y-3" data-reveal data-y="10">
+      <div class="eyebrow-label text-[#587265]">The Problem</div>
+      <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] leading-[1.12] text-[#171B18]">
+        Your business already has a workflow. It just might not have a system.
+      </h2>
+      <p class="font-body text-[15px] text-[#525B54] leading-relaxed">
+        Details get buried in chats, books and Excel. We keep what already works and organise what happens underneath.
+      </p>
     </div>
 
-    <!-- Visual Flow Diagram: Fragmented vs Structured -->
-    <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[6px] overflow-hidden" data-reveal data-y="14">
-      <!-- Top Row: Current Reality -->
-      <div class="p-5 sm:p-8 lg:p-10 border-b border-[#CFC8B8]">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
-          <div class="flex items-center gap-2.5">
-            <span class="w-2 h-2 rounded-full bg-[#B56E2C] shrink-0" aria-hidden="true"></span>
-            <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#8B4F18]">
-              How work moves today
-            </span>
-          </div>
-          <span class="font-mono text-[11px] text-[#6F7871]">
-            Passed person to person
-          </span>
-        </div>
-
-        <!-- Horizontal Step Flow -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 lg:gap-0 relative" data-reveal-group>
-          {fragmentedSteps.map((item, idx) => (
-            <div class="relative flex flex-col lg:pr-5" data-reveal-item>
-              <div class="bg-[#F4F1EA] border border-[#DFD9CC] border-l-2 border-l-[#B56E2C]/60 p-3 sm:p-4 rounded-[3px] h-full flex flex-col justify-between">
-                <span class="font-mono text-[10px] text-[#8B4F18] mb-2">{item.step}</span>
-                <div>
-                  <div class="font-display font-semibold text-sm text-[#171B18] leading-tight">
-                    {item.label}
-                  </div>
-                  <div class="font-body text-[11.5px] text-[#6F7871] mt-1 leading-snug">
-                    {item.note}
-                  </div>
-                </div>
+    <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[4px] overflow-hidden" data-reveal data-y="10">
+      <div class="p-5 sm:p-6">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 lg:gap-0 relative">
+          {steps.map((label, idx) => (
+            <div class="relative flex items-center lg:pr-5">
+              <div class="w-full bg-[#F4F1EA] border border-[#DFD9CC] border-l-2 border-l-[#B56E2C]/70 px-3.5 py-3 rounded-[3px]">
+                <span class="block font-mono text-[10px] text-[#8B4F18]">0{idx + 1}</span>
+                <span class="block font-display font-semibold text-[13.5px] text-[#171B18] mt-0.5">{label}</span>
               </div>
-              {idx < fragmentedSteps.length - 1 && (
-                <span
-                  class="hidden lg:flex items-center justify-center absolute right-1 top-1/2 -translate-y-1/2 text-[#B56E2C]"
-                  aria-hidden="true"
-                >
+              {idx < steps.length - 1 && (
+                <span class="hidden lg:flex items-center justify-center absolute right-1 text-[#B56E2C]" aria-hidden="true">
                   <Icon name="ArrowRight" size={13} strokeWidth={2} />
                 </span>
               )}
             </div>
           ))}
         </div>
-
-        <!-- Friction annotations underneath -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8 pt-6 border-t border-dashed border-[#CFC8B8]">
-          {frictionPoints.map((fp) => (
-            <div class="flex items-start gap-3">
-              <Icon name="CircleAlert" size={16} class="text-[#B56E2C] shrink-0 mt-0.5" />
-              <div>
-                <div class="font-display font-semibold text-[13.5px] text-[#171B18]">{fp.label}</div>
-                <p class="font-body text-[13px] text-[#525B54] mt-0.5 leading-relaxed">{fp.detail}</p>
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
 
-      <!-- Bottom Row: Structured Layer with Minimal Disruption -->
-      <div class="bg-[#17362A] text-[#F4F1EA] p-6 sm:p-8 lg:px-10 lg:py-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-5 space-y-2">
-            <div class="flex items-center gap-2.5">
-              <span class="w-2 h-2 rounded-full bg-[#DCE3DD]" aria-hidden="true"></span>
-              <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#DCE3DD]">
-                With Sanchara Works underneath
-              </span>
-            </div>
-            <p class="font-body text-sm text-[#D1D8D2] leading-relaxed">
-              Your team keeps familiar habits like WhatsApp. Behind the scenes, details are saved once, checked by staff, linked to the original photo or bill and ready whenever you need them.
-            </p>
-          </div>
-
-          <div class="lg:col-span-7">
-            <div class="flex flex-col sm:flex-row sm:items-center gap-2">
-              <div class="flex-1 bg-white/8 border border-white/15 px-3.5 py-3 rounded-[3px]">
-                <div class="font-mono text-[10px] text-[#9FB0A4] uppercase tracking-wider">Easy start</div>
-                <div class="font-display font-semibold text-[13px] text-[#F4F1EA] mt-0.5">Simple daily entry</div>
-              </div>
-              <span class="hidden sm:inline-flex text-[#9FB0A4] justify-center" aria-hidden="true">
-                <Icon name="ArrowRight" size={14} />
-              </span>
-              <span class="inline-flex sm:hidden text-[#9FB0A4] justify-center text-xs font-mono" aria-hidden="true">↓</span>
-              <div class="flex-1 bg-white/8 border border-white/15 px-3.5 py-3 rounded-[3px]">
-                <div class="font-mono text-[10px] text-[#9FB0A4] uppercase tracking-wider">Checked once</div>
-                <div class="font-display font-semibold text-[13px] text-[#F4F1EA] mt-0.5">Organised records</div>
-              </div>
-              <span class="hidden sm:inline-flex text-[#9FB0A4] justify-center" aria-hidden="true">
-                <Icon name="ArrowRight" size={14} />
-              </span>
-              <span class="inline-flex sm:hidden text-[#9FB0A4] justify-center text-xs font-mono" aria-hidden="true">↓</span>
-              <div class="flex-1 bg-[#B56E2C]/20 border border-[#B56E2C]/50 px-3.5 py-3 rounded-[3px]">
-                <div class="font-mono text-[10px] text-[#F3E6D8] uppercase tracking-wider">No guesswork</div>
-                <div class="font-display font-semibold text-[13px] text-[#F4F1EA] mt-0.5">Clear view anytime</div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="bg-[#10312A] text-[#F4F1EA] px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+        <span class="font-medium">With Sanchara Works</span>
+        <span class="text-[#DCE3DD] font-mono text-xs">Entered once · Checked by staff · Proof attached</span>
       </div>
     </div>
 

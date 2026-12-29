@@ -2,217 +2,70 @@
 import Badge from '../ui/Badge.astro';
 import Icon from '../ui/Icon.astro';
 
-const flowStages = [
-  'WhatsApp Input',
-  'Read Details',
-  'Staff Check',
-  'Saved Record',
-  'Search & Reports'
-];
-
-const steps = [
-  {
-    n: '01',
-    title: 'Send on WhatsApp',
-    detail: 'A supervisor sends a voice note or photo of a handwritten sheet on WhatsApp.'
-  },
-  {
-    n: '02',
-    title: 'Details pulled out',
-    detail: 'Key items like date, lot, grade and weight are read into a draft entry.'
-  },
-  {
-    n: '03',
-    title: 'Mistakes flagged',
-    detail: 'Missing fields or unclear writing are highlighted before anything is saved.'
-  },
-  {
-    n: '04',
-    title: 'Supervisor confirms',
-    detail: 'The supervisor approves or fixes any flagged item in seconds.'
-  },
-  {
-    n: '05',
-    title: 'Saved cleanly',
-    detail: 'The confirmed entry goes into one organised register with consistent fields.'
-  },
-  {
-    n: '06',
-    title: 'Proof stays attached',
-    detail: 'The original photo or voice note stays linked so you can double-check anytime.'
-  },
-  {
-    n: '07',
-    title: 'Easy reports for owners',
-    detail: 'Search past lots and view daily summaries without waiting for someone to type them up.'
-  }
-];
-
-const values = [
-  'Less typing from paper into Excel',
-  'Neater, easier-to-read records',
-  'Find any past entry in seconds',
-  'Original photo or note always attached',
-  'Less chasing across scattered chats'
+const stages = [
+  'WhatsApp note',
+  'Read details',
+  'Staff check',
+  'Saved record',
+  'Reports'
 ];
 ---
 
-<section id="featured-solution" class="bg-[#F4F1EA] border-b border-[#CFC8B8] py-16 sm:py-22 lg:py-28">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section id="featured-solution" class="bg-[#F4F1EA] border-b border-[#CFC8B8] py-14 sm:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
 
-    <!-- Honest Header Framing -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
-      <div class="lg:col-span-8 space-y-4" data-reveal data-y="12">
-        <div class="flex flex-wrap items-center gap-3">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end" data-reveal data-y="10">
+      <div class="lg:col-span-7 space-y-3">
+        <div class="flex flex-wrap items-center gap-2.5">
           <Badge variant="ochre" dot={true}>Working Concept</Badge>
-          <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#525B54]">
-            Example solution · Seafood processing &amp; export
+          <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-[#525B54]">
+            Seafood &amp; export
           </span>
         </div>
-        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-[2.85rem] tracking-[-0.028em] leading-[1.1] text-[#171B18]">
+        <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] leading-[1.12] text-[#171B18]">
           Turning WhatsApp notes into clean records.
         </h2>
       </div>
-      <div class="lg:col-span-4" data-reveal data-y="12" data-delay="0.06">
-        <p class="font-body text-sm sm:text-[14.5px] text-[#525B54] leading-[1.6]">
-          A look at the kind of problem we are building for right now. This is a working concept—not a finished product claimed across factories.
+      <div class="lg:col-span-5">
+        <p class="font-body text-sm text-[#525B54] leading-relaxed">
+          An early product direction we are designing now—shown as a working concept, not a deployed factory system.
         </p>
       </div>
     </div>
 
-    <!-- Primary 5-Stage Visual Flow Strip -->
-    <div class="bg-[#17362A] text-[#F4F1EA] p-5 sm:p-6 rounded-[4px] mb-10 sm:mb-12" data-reveal data-y="10">
-      <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9FB0A4] mb-4">
-        How this idea works
+    <!-- Compact 5-step flow -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2" data-reveal data-y="10">
+      {stages.map((stage, idx) => (
+        <div
+          class={`px-4 py-3 rounded-[3px] border flex items-center gap-3 ${
+            idx === 2
+              ? 'bg-[#F3E6D8] border-[#DEC3A6] text-[#8B4F18]'
+              : idx === 4
+                ? 'bg-[#10312A] border-[#10312A] text-[#F4F1EA]'
+                : 'bg-[#FBFAF6] border-[#CFC8B8] text-[#171B18]'
+          } ${idx === 4 ? 'sm:col-span-2 lg:col-span-1' : ''}`}
+        >
+          <span class={`font-mono text-[10px] ${idx === 4 ? 'text-[#9FB0A4]' : 'text-[#6F7871]'}`}>0{idx + 1}</span>
+          <span class="font-display font-medium text-sm">{stage}</span>
+        </div>
+      ))}
+    </div>
+
+    <!-- Single crisp summary row -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2 text-sm text-[#171B18]" data-reveal data-y="8">
+      <div class="flex items-start gap-2.5">
+        <Icon name="Check" size={15} class="text-[#10312A] shrink-0 mt-0.5" strokeWidth={2.25} />
+        <span>Supervisors send a photo or voice note like they already do.</span>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 lg:gap-2 items-stretch">
-        {flowStages.map((stage, idx) => (
-          <div class={`relative flex items-center gap-2 ${idx === flowStages.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''}`}>
-            <div
-              class={`w-full h-full px-3.5 py-3 rounded-[3px] border text-left lg:text-center flex lg:flex-col items-center lg:justify-center gap-3 lg:gap-0 ${
-                idx === 2
-                  ? 'bg-[#B56E2C]/25 border-[#B56E2C]/60 text-[#F4F1EA]'
-                  : idx === 4
-                    ? 'bg-[#F4F1EA] border-[#F4F1EA] text-[#17362A]'
-                    : 'bg-white/8 border-white/15 text-[#F4F1EA]'
-              }`}
-            >
-              <div class={`font-mono text-[10px] shrink-0 ${idx === 4 ? 'text-[#587265]' : 'text-[#9FB0A4]'}`}>
-                0{idx + 1}
-              </div>
-              <div class="font-display font-semibold text-[13px] lg:mt-0.5 leading-snug">
-                {stage}
-              </div>
-            </div>
-            {idx < flowStages.length - 1 && (
-              <span class="hidden lg:inline-flex text-[#9FB0A4] shrink-0" aria-hidden="true">
-                <Icon name="ArrowRight" size={13} />
-              </span>
-            )}
-          </div>
-        ))}
+      <div class="flex items-start gap-2.5">
+        <Icon name="Check" size={15} class="text-[#10312A] shrink-0 mt-0.5" strokeWidth={2.25} />
+        <span>Unclear entries are flagged for a quick human check before saving.</span>
+      </div>
+      <div class="flex items-start gap-2.5">
+        <Icon name="Check" size={15} class="text-[#10312A] shrink-0 mt-0.5" strokeWidth={2.25} />
+        <span>The original photo stays attached and searchable for owners.</span>
       </div>
     </div>
 
-    <!-- Split: 7-Step Process + Illustrative Concept Preview -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-
-      <!-- Left: 7-Step Operational Sequence -->
-      <div class="lg:col-span-7 border-t border-[#CFC8B8] divide-y divide-[#DFD9CC]" data-reveal-group>
-        {steps.map((s) => (
-          <div class="py-4 sm:py-5 grid grid-cols-12 gap-4 items-start" data-reveal-item>
-            <div class="col-span-2 sm:col-span-1 font-mono text-xs font-medium text-[#17362A] pt-0.5">
-              {s.n}
-            </div>
-            <div class="col-span-10 sm:col-span-11">
-              <h3 class="font-display font-semibold text-[15px] sm:text-base text-[#171B18]">
-                {s.title}
-              </h3>
-              <p class="font-body text-[13.5px] sm:text-sm text-[#525B54] leading-relaxed mt-1">
-                {s.detail}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <!-- Right: Concept Record Preview + Business Value -->
-      <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-24" data-reveal data-y="14" data-delay="0.08">
-        <!-- Illustrative Concept Mockup -->
-        <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[6px] overflow-hidden">
-          <div class="px-5 py-3 bg-[#EAE5D9] border-b border-[#CFC8B8] flex flex-wrap items-center justify-between gap-2">
-            <span class="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#17362A]">
-              Sample record
-            </span>
-            <span class="font-mono text-[10px] text-[#8B4F18]">EXAMPLE</span>
-          </div>
-
-          <div class="p-5 space-y-4">
-            <!-- Input bubble -->
-            <div class="bg-[#F4F1EA] border border-[#DFD9CC] p-3.5 rounded-[4px] space-y-1.5">
-              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#6F7871]">
-                <span class="inline-flex items-center gap-1.5">
-                  <Icon name="Camera" size={12} class="text-[#B56E2C]" />
-                  <span>Photo of sheet / voice note</span>
-                </span>
-                <span>WhatsApp</span>
-              </div>
-              <p class="font-mono text-[11.5px] text-[#171B18] leading-snug">
-                “Morning lot received — grade, crates and supplier note sent in.”
-              </p>
-            </div>
-
-            <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-[#587265]">
-              <span class="h-px flex-1 bg-[#CFC8B8]"></span>
-              <span>Read &amp; checked</span>
-              <span class="h-px flex-1 bg-[#CFC8B8]"></span>
-            </div>
-
-            <!-- Structured draft rows -->
-            <div class="border border-[#DFD9CC] divide-y divide-[#DFD9CC] rounded-[3px] font-mono text-[11.5px]">
-              <div class="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 bg-[#FBFAF6]">
-                <span class="text-[#6F7871]">Entry</span>
-                <span class="text-[#171B18] font-medium">Morning Lot Log</span>
-              </div>
-              <div class="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 bg-[#FBFAF6]">
-                <span class="text-[#6F7871]">Batch number</span>
-                <span class="text-[#171B18] font-medium">Checked by supervisor</span>
-              </div>
-              <div class="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 bg-[#F3E6D8]/60">
-                <span class="text-[#8B4F18] inline-flex items-center gap-1.5">
-                  <Icon name="CircleAlert" size={12} />
-                  <span>Unclear number</span>
-                </span>
-                <span class="text-[#8B4F18] font-medium">Marked to double-check</span>
-              </div>
-              <div class="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2 bg-[#DCE3DD]/50">
-                <span class="text-[#17362A] inline-flex items-center gap-1.5">
-                  <Icon name="CircleCheck" size={12} />
-                  <span>Original photo/audio</span>
-                </span>
-                <span class="text-[#17362A] font-medium">Saved with entry</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Business Value Ledger -->
-        <div class="bg-[#EAE5D9] border border-[#CFC8B8] rounded-[6px] p-5 sm:p-6">
-          <div class="eyebrow-label text-[#17362A] mb-3.5">Why this helps</div>
-          <ul class="space-y-2.5">
-            {values.map((val) => (
-              <li class="flex items-start gap-2.5 text-sm text-[#171B18]">
-                <Icon name="Check" size={15} class="text-[#17362A] shrink-0 mt-0.5" strokeWidth={2.25} />
-                <span>{val}</span>
-              </li>
-            ))}
-          </ul>
-          <p class="font-body text-xs text-[#525B54] mt-4 pt-3 border-t border-[#CFC8B8]">
-            We are exploring this first for seafood processing and export—but the same idea helps any business that runs on handwritten slips and WhatsApp updates.
-          </p>
-        </div>
-      </div>
-
-    </div>
   </div>
 </section>
