@@ -38,7 +38,7 @@ export const siteConfig = {
   tagline: 'We build systems that make business operations work better.',
   title: 'Sanchara Works | Business Systems & Operational Automation',
   description:
-    'Sanchara Works builds simple software and automation that helps import-export, logistics and retail businesses cut manual work and keep daily records organised.',
+    'Sanchara Works builds practical software and operational automation for cashew, dry fruits, spices, food distribution, seafood, logistics and growing businesses in Kerala, India.',
   category: 'Business Systems & Operational Automation',
 
   // Set PUBLIC_SITE_URL in Cloudflare when your Pages or custom domain is attached.
@@ -81,7 +81,7 @@ export const siteConfig = {
       number: '01',
       title: 'Workflow Automation',
       shortLabel: 'Workflow Automation',
-      summary: 'Stop doing the same updates, reminders and follow-ups by hand.',
+      summary: 'Stop chasing routine updates, approvals and late tasks by hand.',
       detail:
         'When your staff spend hours forwarding messages, chasing approvals or copying updates between groups, work slows down. We automate the routine steps and alert the right person when something needs attention.',
       outcomes: [
@@ -95,7 +95,7 @@ export const siteConfig = {
       number: '02',
       title: 'Document & Data Systems',
       shortLabel: 'Document & Data Systems',
-      summary: 'Turn photos, bills, voice notes and paper logs into clean, searchable records.',
+      summary: 'Turn photos, bills, voice notes and paper slips into searchable records.',
       detail:
         'Important details often get buried in WhatsApp chats, handwritten books and random folders. We put everything into one organised place so records are checked once and easy to find later.',
       outcomes: [
@@ -109,7 +109,7 @@ export const siteConfig = {
       number: '03',
       title: 'Operational Software',
       shortLabel: 'Operational Software',
-      summary: 'Custom internal tools for teams that have outgrown Excel sheets.',
+      summary: 'Replace scattered spreadsheets with simple tools built for daily work.',
       detail:
         'Off-the-shelf software rarely matches how a real office, godown or processing floor works. We build clean, easy-to-use tools around your daily tasks and staff roles.',
       outcomes: [
@@ -123,7 +123,7 @@ export const siteConfig = {
       number: '04',
       title: 'System Integration',
       shortLabel: 'System Integration',
-      summary: 'Make your existing tools, sheets and messages talk to each other.',
+      summary: 'Keep spreadsheets, messages and business records in sync without retyping.',
       detail:
         'You do not need to throw away everything you already use. We connect WhatsApp, spreadsheets, accounting tools and databases so data is entered once and stays up to date everywhere.',
       outcomes: [
@@ -134,50 +134,90 @@ export const siteConfig = {
     }
   ] as ServiceItem[],
 
-  // Initial priority industries
+  // Target industries we explore and serve
   industries: [
     {
-      id: 'import-export',
+      id: 'cashew',
       number: '01',
-      title: 'Import & Export',
-      shortLabel: 'Import & Export',
-      summary: 'Keep shipment papers, purchase logs and export updates in one place.',
+      title: 'Cashew Processing & Trading',
+      shortLabel: 'Cashew Processing',
+      summary: 'From raw cashew intake and grading to batch records and dispatch.',
       areas: [
-        'Shipment document tracking',
-        'Purchase and sales logs',
-        'Checking and filing papers',
-        'Daily data capture',
-        'Export step tracking',
-        'Quick search and reports'
+        'Raw cashew intake',
+        'Supplier and purchase records',
+        'Weight and grade tracking',
+        'Processing and batch records',
+        'Stock movement and dispatch'
       ]
     },
     {
-      id: 'logistics-supply-chain',
+      id: 'dry-fruits',
       number: '02',
-      title: 'Logistics & Supply Chain',
-      shortLabel: 'Logistics & Supply Chain',
-      summary: 'Track loads, deliveries and delays without constant phone calls.',
+      title: 'Dry Fruits & Imported Nuts',
+      shortLabel: 'Dry Fruits & Nuts',
+      summary: 'Manage bulk receiving, repacking inventory and wholesale orders cleanly.',
       areas: [
-        'Load and delivery tracking',
-        'Automatic status updates',
-        'Team coordination',
-        'Delivery slips and proof',
-        'Routine task automation',
-        'Alerts when something is delayed'
+        'Bulk goods receiving',
+        'Product and supplier records',
+        'Grade and quantity tracking',
+        'Repacking and inventory',
+        'Wholesale order processing'
       ]
     },
     {
-      id: 'retail-distribution',
+      id: 'spices',
       number: '03',
-      title: 'Retail & Distribution',
-      shortLabel: 'Retail & Distribution',
-      summary: 'Stay on top of stock, orders and branch updates from one screen.',
+      title: 'Spices & Agricultural Products',
+      shortLabel: 'Spices & Agri',
+      summary: 'Keep raw material intake, grading checks and dispatch papers together.',
       areas: [
-        'Stock and godown tracking',
-        'Sales and order lists',
-        'Branch coordination',
-        'Daily sales and stock summaries',
-        'Less manual paperwork'
+        'Raw material intake',
+        'Quality and grading records',
+        'Supplier information',
+        'Batch tracking',
+        'Dispatch documentation'
+      ]
+    },
+    {
+      id: 'food-distribution',
+      number: '04',
+      title: 'Food Import & Distribution',
+      shortLabel: 'Food Distribution',
+      summary: 'Track goods receiving, warehouse transfers and order fulfilment.',
+      areas: [
+        'Goods receiving',
+        'Purchase and stock records',
+        'Warehouse transfers',
+        'Order processing',
+        'Distribution documentation'
+      ]
+    },
+    {
+      id: 'seafood',
+      number: '05',
+      title: 'Seafood Processing & Export',
+      shortLabel: 'Seafood Export',
+      summary: 'Organise lot intake, species weights, quality checks and traceability.',
+      areas: [
+        'Lot intake',
+        'Species and grade records',
+        'Weight tracking',
+        'Quality documentation',
+        'Batch traceability'
+      ]
+    },
+    {
+      id: 'logistics',
+      number: '06',
+      title: 'Logistics & Distribution',
+      shortLabel: 'Logistics & Supply',
+      summary: 'Coordinate dispatches, delivery updates and job documents with fewer calls.',
+      areas: [
+        'Dispatch records',
+        'Delivery coordination',
+        'Operational updates',
+        'Document management',
+        'Workflow tracking'
       ]
     }
   ] as IndustryItem[],

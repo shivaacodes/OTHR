@@ -1,15 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/ui/Icon.astro';
-import { getWhatsappUrl } from '../config/site';
+import { siteConfig, getWhatsappUrl } from '../config/site';
 
-const importExportDocs = [
-  { code: 'PO', title: 'Purchase log' },
-  { code: 'QC', title: 'Check sheet' },
-  { code: 'CI', title: 'Invoice copy' },
-  { code: 'BL', title: 'Shipping papers' },
-  { code: 'SUM', title: 'Export summary' }
-];
+const iconMap: Record<string, string> = {
+  cashew: 'Sprout',
+  'dry-fruits': 'Boxes',
+  spices: 'Leaf',
+  'food-distribution': 'Warehouse',
+  seafood: 'Fish',
+  logistics: 'Truck'
+};
 
 const logisticsStops = [
   { step: '01', label: 'Sent out', detail: 'Load details entered from the site.', state: 'done' },
@@ -17,18 +18,11 @@ const logisticsStops = [
   { step: '03', label: 'Delay alert', detail: 'Supervisor notified right away.', state: 'alert' },
   { step: '04', label: 'Delivered', detail: 'Signed delivery slip saved with the job.', state: 'pending' }
 ];
-
-const retailRows = [
-  { area: 'Branch stock count', before: 'Daily paper notes', after: 'One live count' },
-  { area: 'Wholesale orders', before: 'Scattered chat messages', after: 'Clear order queue' },
-  { area: 'Dispatch sheet', before: 'Handwritten pack list', after: 'Checked dispatch log' },
-  { area: 'Owner summary', before: 'Multiple Excel files', after: 'One daily view' }
-];
 ---
 
 <BaseLayout
-  title="Industries | Import-Export, Logistics & Retail | Sanchara Works"
-  description="Practical software and workflow systems built first for import-export, logistics and retail businesses in Kerala and across India."
+  title="Industries | Cashew, Dry Fruits, Spices, Seafood & Logistics | Sanchara Works"
+  description="Adaptable operational software built around the realities of cashew, dry fruits, spices, food distribution, seafood and logistics businesses."
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Industries', path: '/industries' }
@@ -36,85 +30,73 @@ const retailRows = [
 >
   <!-- Opening Header -->
   <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] pt-12 sm:pt-20 pb-12 sm:pb-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5" data-reveal data-y="12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-5" data-reveal data-y="12">
       <h1 class="font-display font-semibold text-[2.1rem] sm:text-5xl lg:text-[3.5rem] tracking-[-0.03em] leading-[1.05] text-[#0D261C] max-w-3xl">
-        Built for businesses with real daily <span class="text-[#6B7E2B]">movement.</span>
+        Built around the realities of different <span class="text-[#6B7E2B]">industries.</span>
       </h1>
       <p class="font-body text-[15px] sm:text-lg text-[#4B574F] leading-relaxed max-w-2xl">
-        We focus first on three areas where missed papers, slow updates and scattered Excel files cost real time every week.
+        Different industries have different operational requirements. We build adaptable software systems around the way each business receives, processes, records and moves information.
       </p>
     </div>
   </section>
 
-  <!-- 01 Import & Export -->
-  <section id="import-export" class="scroll-mt-20 bg-[#EFECE4] border-b border-[#D6D2C4] py-14 sm:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8" data-reveal data-y="10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-        <div class="lg:col-span-5 space-y-2.5">
-          <div class="inline-flex items-center gap-2 font-mono text-[11px] font-medium text-[#0D2E21] uppercase tracking-[0.12em]">
-            <Icon name="Ship" size={14} />
-            <span>01 / Import &amp; Export</span>
-          </div>
-          <h2 class="font-display font-semibold text-2xl sm:text-3xl text-[#0D261C] tracking-[-0.02em] leading-tight">
-            All shipment papers under one number.
-          </h2>
-        </div>
-        <p class="lg:col-span-7 font-body text-[15px] text-[#4B574F] leading-relaxed max-w-2xl">
-          Stop digging through WhatsApp threads and desktop folders for invoices, quality checks or shipping bills. Keep purchase logs, verification sheets and export records tied to the same shipment reference.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        {importExportDocs.map((doc, i) => (
-          <div
-            class={`p-4 rounded-[4px] border flex flex-col justify-between gap-4 ${
-              i === importExportDocs.length - 1
-                ? 'bg-[#082016] border-[#082016] text-[#F5F3EC]'
-                : 'bg-[#FBFAF6] border-[#D6D2C4] text-[#0E2219]'
-            }`}
-          >
-            <div class="flex items-center justify-between font-mono text-[10px]">
-              <span class={i === importExportDocs.length - 1 ? 'text-[#A8B86A]' : 'text-[#6B7E2B]'}>
-                {doc.code}
+  <!-- 6 Industry Breakdowns -->
+  <section class="bg-[#EFECE4] border-b border-[#D6D2C4] py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#C9C1B0]" data-reveal-group>
+      {siteConfig.industries.map((ind) => (
+        <article
+          id={ind.id}
+          data-reveal-item
+          class="scroll-mt-24 p-6 sm:p-8 border-r border-b border-[#C9C1B0] bg-[#FBFAF6] space-y-5 flex flex-col justify-between"
+        >
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded-[5px] bg-[#E3E7DC] text-[#0D2E21] flex items-center justify-center shrink-0">
+                <Icon name={iconMap[ind.id] || 'Package'} size={18} />
               </span>
-              <span class={i === importExportDocs.length - 1 ? 'text-[#9FB8B0]' : 'text-[#6B766E]'}>
-                0{i + 1}
-              </span>
+              <span class="font-mono text-xs text-[#6B7E2B]">{ind.number}</span>
             </div>
-            <div class="font-display font-semibold text-sm">{doc.title}</div>
-          </div>
-        ))}
-      </div>
 
-      <div class="text-sm text-[#4B574F]">
-        Processing seafood, spices or cashew?{' '}
-        <a href="/product" class="font-medium text-[#0D2E21] underline underline-offset-4 hover:text-[#6B7E2B]">
-          See the intake workflow concept →
-        </a>
-      </div>
+            <div class="space-y-2">
+              <h2 class="font-display font-semibold text-xl text-[#0D261C] tracking-[-0.015em] leading-snug">
+                {ind.title}
+              </h2>
+              <p class="font-body text-sm text-[#4B574F] leading-relaxed">
+                {ind.summary}
+              </p>
+            </div>
+
+            <ul class="space-y-2 pt-3 border-t border-[#E4E0D4] text-[13.5px] text-[#0E2219]">
+              {ind.areas.map((area) => (
+                <li class="flex items-start gap-2.5 leading-snug">
+                  <Icon name="Check" size={14} strokeWidth={2.25} class="text-[#6B7E2B] shrink-0 mt-0.5" />
+                  <span>{area}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
     </div>
+
+    <p class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-6 font-body text-xs text-[#526356]">
+      These represent the sectors Sanchara Works is structured to explore and serve. Each system is scoped and adapted to the individual business's workflow rather than implying pre-existing deployments across every category.
+    </p>
   </section>
 
-  <!-- 02 Logistics & Supply Chain -->
-  <section id="logistics-supply-chain" class="scroll-mt-20 bg-[#F5F3EC] border-b border-[#D6D2C4] py-14 sm:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10" data-reveal data-y="10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-        <div class="lg:col-span-5 space-y-2.5">
-          <div class="inline-flex items-center gap-2 font-mono text-[11px] font-medium text-[#0D2E21] uppercase tracking-[0.12em]">
-            <Icon name="Truck" size={14} />
-            <span>02 / Logistics &amp; Supply Chain</span>
-          </div>
-          <h2 class="font-display font-semibold text-2xl sm:text-3xl text-[#0D261C] tracking-[-0.02em] leading-tight">
-            Clear updates without constant status calls.
-          </h2>
-        </div>
-        <p class="lg:col-span-7 font-body text-[15px] text-[#4B574F] leading-relaxed max-w-2xl">
-          Track loads from dispatch to delivery, attach signed proof-of-delivery slips to each job, and alert supervisors the moment a delay appears.
+  <!-- Centered Animated Logistics Route Tracker -->
+  <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-12">
+      <div class="max-w-2xl mx-auto text-center space-y-3" data-reveal data-y="10">
+        <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] text-[#0D261C]">
+          Dispatch to delivery, clearly tracked.
+        </h2>
+        <p class="font-body text-sm sm:text-[15px] text-[#4B574F]">
+          An example of how loads, alerts and signed delivery slips stay connected across teams.
         </p>
       </div>
 
-      <!-- Sleek Centered Animated Route Tracker (vertical on mobile, horizontal rail on desktop) -->
-      <div class="pt-4 max-w-sm mx-auto lg:max-w-none">
+      <div class="max-w-sm mx-auto lg:max-w-none">
         <!-- Mobile / Tablet centered animated vertical timeline -->
         <div class="lg:hidden flex flex-col items-center text-center" data-reveal-group>
           {logisticsStops.map((s, idx) => (
@@ -138,11 +120,7 @@ const retailRows = [
               </div>
 
               <div class="mt-2.5 space-y-1 max-w-[260px]">
-                <h3
-                  class={`font-display font-semibold text-base ${
-                    s.state === 'alert' ? 'text-[#8B4F18]' : 'text-[#0D261C]'
-                  }`}
-                >
+                <h3 class={`font-display font-semibold text-base ${s.state === 'alert' ? 'text-[#8B4F18]' : 'text-[#0D261C]'}`}>
                   {s.label}
                 </h3>
                 <p class="font-body text-[13.5px] text-[#4B574F] leading-snug">
@@ -152,23 +130,14 @@ const retailRows = [
 
               {idx < logisticsStops.length - 1 && (
                 <svg viewBox="0 0 8 40" class="w-2 h-10 my-2 text-[#6B7E2B]" fill="none" aria-hidden="true">
-                  <line
-                    x1="4"
-                    y1="0"
-                    x2="4"
-                    y2="40"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    class="sw-packet-down"
-                  />
+                  <line x1="4" y1="0" x2="4" y2="40" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="sw-packet-down" />
                 </svg>
               )}
             </div>
           ))}
         </div>
 
-        <!-- Desktop horizontal animated route rail (mathematically centered through nodes) -->
+        <!-- Desktop horizontal animated route rail -->
         <div class="hidden lg:block relative">
           <div class="grid grid-cols-4 gap-8 text-center relative" data-reveal-group>
             <div class="pointer-events-none absolute top-[17px] left-[12.5%] right-[12.5%] h-[2px] bg-[#D6D2C4]" aria-hidden="true">
@@ -199,11 +168,7 @@ const retailRows = [
                   )}
                 </div>
 
-                <h3
-                  class={`font-display font-semibold text-base mt-1 ${
-                    s.state === 'alert' ? 'text-[#8B4F18]' : 'text-[#0D261C]'
-                  }`}
-                >
+                <h3 class={`font-display font-semibold text-base mt-1 ${s.state === 'alert' ? 'text-[#8B4F18]' : 'text-[#0D261C]'}`}>
                   {s.label}
                 </h3>
                 <p class="font-body text-sm text-[#4B574F] leading-relaxed max-w-[200px]">
@@ -217,48 +182,15 @@ const retailRows = [
     </div>
   </section>
 
-  <!-- 03 Retail & Distribution -->
-  <section id="retail-distribution" class="dark-band scroll-mt-20 bg-[#082016] text-[#F5F3EC] py-14 sm:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start" data-reveal data-y="10">
-      <div class="lg:col-span-5 space-y-3">
-        <div class="inline-flex items-center gap-2 font-mono text-[11px] font-medium text-[#A8B86A] uppercase tracking-[0.12em]">
-          <Icon name="Package" size={14} />
-          <span>03 / Retail &amp; Distribution</span>
-        </div>
-        <h2 class="font-display font-semibold text-2xl sm:text-3xl text-white tracking-[-0.02em] leading-tight">
-          Stock, orders and branches on one screen.
-        </h2>
-        <p class="font-body text-[15px] text-[#C8D4CE] leading-relaxed">
-          Reduce repetitive office work across counters, godowns and branch teams so owners see stock and orders without chasing spreadsheets.
-        </p>
-      </div>
-
-      <div class="lg:col-span-7 border-t border-white/15 divide-y divide-white/12">
-        <div class="hidden sm:grid grid-cols-12 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#9FB8B0]">
-          <span class="col-span-4">Area</span>
-          <span class="col-span-4">Before</span>
-          <span class="col-span-4 text-right">With a system</span>
-        </div>
-        {retailRows.map((r) => (
-          <div class="py-4 flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-2 sm:items-center text-sm">
-            <span class="sm:col-span-4 font-display font-medium text-white">{r.area}</span>
-            <span class="sm:col-span-4 font-mono text-xs text-[#9FB8B0]">{r.before}</span>
-            <span class="sm:col-span-4 sm:text-right font-mono text-xs text-[#D5E0A8]">{r.after}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Simple Next Step -->
-  <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] py-12 sm:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+  <!-- Next Step Strip -->
+  <section class="bg-[#EFECE4] border-b border-[#D6D2C4] py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
       <div class="space-y-1.5">
         <h2 class="font-display font-semibold text-xl sm:text-2xl text-[#0D261C]">
-          Different industry, similar daily mess?
+          Working in another operational sector?
         </h2>
         <p class="font-body text-sm text-[#4B574F]">
-          Tell us where work slows down and we will look at it with you.
+          Tell us how your team tracks daily work and we will look at it together.
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-3 shrink-0">

@@ -1,28 +1,49 @@
 ---
 const phases = [
-  { number: '01', title: 'Understand', text: 'See how work runs today.' },
-  { number: '02', title: 'Prioritise', text: 'Pick what saves the most time.' },
-  { number: '03', title: 'Plan', text: 'Agree on the flow and checks.' },
-  { number: '04', title: 'Build', text: 'Connect to tools you already use.' },
-  { number: '05', title: 'Improve', text: 'Refine from real staff feedback.' }
+  {
+    number: '01',
+    title: 'Understand',
+    text: 'Understand the existing workflow and requirements.'
+  },
+  {
+    number: '02',
+    title: 'Design',
+    text: 'Define the appropriate software, data structure and integrations.'
+  },
+  {
+    number: '03',
+    title: 'Implement',
+    text: 'Configure, develop and deploy the agreed system.'
+  },
+  {
+    number: '04',
+    title: 'Handover',
+    text: 'Test, document and onboard the team.'
+  }
 ];
 ---
 
-<section id="approach" class="bg-[#EFECE4] border-b border-[#CFC8B8] py-16 sm:py-22">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+<section id="approach" class="bg-[#F5F3EC] border-b border-[#D6D2C4] py-14 sm:py-22">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
 
-    <div data-reveal data-y="10">
-      <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl lg:text-[2.75rem] tracking-[-0.025em] leading-[1.08] text-[#111714]">
-        How we work.
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-reveal data-y="10">
+      <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl lg:text-[2.65rem] tracking-[-0.025em] leading-[1.08] text-[#0D261C] max-w-2xl">
+        From operational challenges to working systems.
       </h2>
+      <a
+        href="/pricing"
+        class="font-mono text-xs uppercase tracking-[0.12em] text-[#0D2E21] hover:text-[#6B7E2B] transition-colors shrink-0"
+      >
+        From ₹12,999 one-time →
+      </a>
     </div>
 
     <div class="border-t-2 border-[#0D2E21]" data-reveal-group>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 lg:divide-x divide-[#C9C1B0]">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x divide-[#D6D2C4]">
         {phases.map((p, idx) => (
           <div
-            class={`relative py-6 sm:py-8 lg:px-6 first:lg:pl-0 last:lg:pr-0 border-b border-[#C9C1B0] lg:border-b-0 space-y-3 ${
-              idx === phases.length - 1 ? 'sm:col-span-2 lg:col-span-1' : idx % 2 === 0 ? 'sm:pr-6 sm:border-r sm:border-r-[#C9C1B0] lg:border-r-0' : 'sm:pl-6'
+            class={`py-6 sm:py-8 lg:px-6 first:lg:pl-0 last:lg:pr-0 border-b border-[#D6D2C4] lg:border-b-0 space-y-2.5 ${
+              idx % 2 === 0 ? 'sm:pr-6 sm:border-r sm:border-r-[#D6D2C4] lg:border-r-0' : 'sm:pl-6'
             }`}
             data-reveal-item
           >
@@ -32,16 +53,16 @@ const phases = [
               </span>
               <span class="w-1.5 h-1.5 rounded-full bg-[#6B7E2B]" aria-hidden="true"></span>
             </div>
-            <h3 class="font-display font-semibold text-lg text-[#111714] tracking-[-0.015em]">
+            <h3 class="font-display font-semibold text-lg text-[#0E2219] tracking-[-0.015em]">
               {p.title}
             </h3>
-            <p class="font-body text-sm text-[#4C554F] leading-relaxed">
+            <p class="font-body text-sm text-[#4B574F] leading-relaxed">
               {p.text}
             </p>
           </div>
         ))}
       </div>
-      <div class="hidden lg:block border-b border-[#C9C1B0]"></div>
+      <div class="hidden lg:block border-b border-[#D6D2C4]"></div>
     </div>
 
   </div>

@@ -1,6 +1,6 @@
 # Sanchara Works
 
-> Business systems and operational automation company based in Kerala, India. Practical software that simplifies everyday operations, connects information and reduces repetitive work.
+> Business software and operational automation company based in Kerala, India. Practical software for the way businesses actually work.
 
 ## Key Pages
 - Home: /
@@ -10,21 +10,24 @@
 - About & Approach: /about
 - Contact: /contact
 
-## Core Services
-- Workflow Automation: routine updates, approvals and late-task alerts.
-- Document & Data Systems: turning WhatsApp photos, voice notes and paper slips into searchable records with original proof attached.
-- Operational Software: focused internal tools replacing scattered Excel files.
-- System Integration: connecting WhatsApp, spreadsheets, databases and accounts.
+## Core Capabilities
+- Workflow Automation: automate routine updates, approvals and follow-ups.
+- Document & Data Systems: turn bills, photos, voice notes and paper logs into searchable records.
+- Operational Software: focused daily tools built to replace scattered spreadsheets.
+- System Integration: keep WhatsApp, spreadsheets and business records in sync.
 
-## Initial Focus Industries
-- Import & Export (including seafood, spices and cashew processing floors)
-- Logistics & Supply Chain
-- Retail & Distribution
+## Target Industries Explored & Served
+- Cashew Processing & Trading
+- Dry Fruits & Imported Nuts
+- Spices & Agricultural Products
+- Food Import & Distribution
+- Seafood Processing & Export
+- Logistics & Distribution
 
 ## Working Concept Status
-The operational intake automation workflow shown on /product is an early working concept and initial product direction. It is not presented as deployed across multiple factories.
+The operational intake workflow ("WhatsApp notes. Clean records.") is an adaptable working concept demonstrated with illustrative cashew, spices and seafood examples. It does not imply pre-existing deployments across all listed industries or perfect automated accuracy.
 
 ## Pricing
-- One-time implementation: ₹12,999 (defined small-to-medium scope, includes 30-day post-deployment bug-fix warranty; standard split 50% advance, 50% before handover).
+- One-time implementation: ₹12,999 starting package for a mutually agreed scope (includes 30-day post-deployment bug-fix warranty; standard split 50% advance, 50% before handover).
 - Optional monthly maintenance: ₹1,999/month (not compulsory; covers routine checks, bug fixes for existing functionality, updates and remote support).
-- Infrastructure, cloud hosting, database, storage, WhatsApp API, AI API and SMS charges are billed separately.
+- Additional customisation, substantial integrations, new modules, hosting, AI usage, WhatsApp charges and other third-party costs are quoted or billed separately.

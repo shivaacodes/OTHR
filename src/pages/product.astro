@@ -3,94 +3,78 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/ui/Icon.astro';
 import { getWhatsappUrl } from '../config/site';
 
-const sectors = [
-  {
-    num: '01',
-    title: 'Seafood',
-    detail: 'Boat and supplier lots, crate counts, grades, ice and weight slips, and processing floor records.'
-  },
-  {
-    num: '02',
-    title: 'Spices',
-    detail: 'Cardamom, pepper and clove lots, bag weights, moisture and quality checks, and drying or packing logs.'
-  },
-  {
-    num: '03',
-    title: 'Cashew',
-    detail: 'Raw nut intake, batch sorting, kernel grades, yield logs and carton packing records.'
-  }
-];
-
 const pipeline = [
   {
     num: '01',
-    title: 'Send on WhatsApp',
-    detail: 'Floor staff send a voice note or photo of a handwritten slip, the same way they already update the office.'
+    title: 'Employee sends a message',
+    detail: 'A voice note, photograph of a slip, or short text message is sent through WhatsApp.'
   },
   {
     num: '02',
-    title: 'Pull out key details',
-    detail: 'Fields like date, lot number, supplier, grade, bags or crates, and weight are read into a draft record.'
+    title: 'System processes the input',
+    detail: 'The incoming note or slip is prepared for field extraction without manual retyping.'
   },
   {
     num: '03',
-    title: 'Quick staff check',
-    detail: 'Missing fields or unclear handwriting pause and get highlighted so a supervisor confirms before saving.'
+    title: 'Relevant business fields extracted',
+    detail: 'Key items like supplier, weight, grade, quantity, lot ID or arrival date are pulled into a draft.'
   },
   {
     num: '04',
-    title: 'Saved with proof',
-    detail: 'The confirmed entry goes into one organised register with the original photo or voice note still attached.'
+    title: 'Missing or uncertain values flagged',
+    detail: 'Incomplete lines or unclear writing are highlighted clearly instead of being guessed silently.'
   },
   {
     num: '05',
-    title: 'Search and daily summary',
-    detail: 'Owners look up any past lot in seconds and view daily or batch totals without waiting for retyping.'
+    title: 'Employee confirms details',
+    detail: 'Staff review and correct any flagged field so responsibility stays with your team.'
+  },
+  {
+    num: '06',
+    title: 'Saved to records or spreadsheets',
+    detail: 'Confirmed entries are stored in structured business records or mapped into your spreadsheets.'
   }
 ];
 
 const examples = [
   {
-    sector: 'Seafood',
-    raw: '"Morning lot, 14 crates, grade M, supplier Rajan. One crate weight unclear on slip."',
-    record: 'Morning · 14 crates · Grade M · Rajan',
-    flag: '1 weight flagged · Photo linked'
+    sector: 'Cashew',
+    raw: '"Rajan suppliers, raw cashew 420 kg, W320 grade, arrived morning."',
+    fields: ['Supplier: Rajan Suppliers', 'Raw weight: 420 kg', 'Grade: W320', 'Arrival date: Morning entry']
   },
   {
     sector: 'Spices',
-    raw: '"Cardamom 18 bags, moisture 10.2%, estate Mani. Last bag tare note missing."',
-    record: 'Cardamom · 18 bags · 10.2% moisture · Mani',
-    flag: 'Tare note flagged · Slip linked'
+    raw: '"Cardamom from Mani estate, 18 bags, bold grade. Moisture note missing."',
+    fields: ['Product: Cardamom', 'Supplier: Mani Estate', 'Quantity: 18 bags', 'Quality grade: Bold (moisture flagged)']
   },
   {
-    sector: 'Cashew',
-    raw: '"Raw nut batch 22, 40 bags, W320 trial yield logged. 2 bags marked for recount."',
-    record: 'Batch 22 · 40 bags · W320 trial',
-    flag: 'Recount flagged · Photo linked'
+    sector: 'Seafood',
+    raw: '"Lot 14, prawns, 210 kg, harbour source. One crate weight unclear."',
+    fields: ['Lot ID: Lot 14', 'Species: Prawns', 'Weight: 210 kg (1 crate flagged)', 'Source: Harbour boat']
   }
 ];
 
 const deliverables = [
   'Workflow setup matched to your real slip and register format',
-  'Intake via WhatsApp photos, voice notes or a simple mobile form',
-  'Supervisor review screen for missing or unclear values',
-  'Searchable lot register with original proof attached',
-  'Daily summary view and Excel/CSV export',
-  'Basic staff and owner login access',
-  'Deployment, onboarding and handover documentation',
+  'Intake via WhatsApp messages, photos, voice notes or simple forms',
+  'Staff confirmation view for missing or uncertain values',
+  'Structured record storage or spreadsheet mapping',
+  'Searchable history with original source attached where supported',
+  'Basic staff and owner access control',
+  'Deployment, documentation and team onboarding',
   '30-day post-deployment bug-fix warranty'
 ];
 
 const separateItems = [
-  'WhatsApp Business API, AI usage, cloud hosting and storage charges (billed at cost on your own accounts where possible).',
-  'Complex integrations with existing accounting or ERP systems.',
-  'Extra modules beyond the agreed initial scope (quoted separately).'
+  'Hosting, cloud storage, database, WhatsApp API, AI usage and SMS charges are billed separately on customer-owned accounts where possible.',
+  'Extensive custom integrations with accounting or ERP software.',
+  'Additional modules beyond the mutually agreed scope.'
 ];
 ---
 
 <BaseLayout
-  title="Product Workflow | Seafood, Spices & Cashew | Sanchara Works"
-  description="Working concept: one simple intake and record pipeline designed for seafood, spices and cashew operations. From WhatsApp notes to clean, searchable records."
+  title="Product Workflow | WhatsApp Notes to Clean Records | Sanchara Works"
+  description="Working concept: turn WhatsApp voice notes, photos and text messages into structured business records for cashew, spices, seafood and distribution operations."
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Product Workflow', path: '/product' }
@@ -98,28 +82,29 @@ const separateItems = [
 >
   <!-- Opening Header -->
   <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] pt-12 sm:pt-20 pb-12 sm:pb-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5" data-reveal data-y="12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-5" data-reveal data-y="12">
       <div class="flex flex-wrap items-center gap-3">
         <span class="inline-flex items-center gap-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 rounded-[3px] bg-[#E9EDDC] text-[#4C5E18] border border-[#C8D3A8]">
           <span class="w-1.5 h-1.5 rounded-full bg-[#6B7E2B]" aria-hidden="true"></span>
           Working Concept
         </span>
         <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#526356]">
-          Not yet deployed across factories
+          Adaptable intake direction
         </span>
       </div>
 
       <h1 class="font-display font-semibold text-[2.1rem] sm:text-5xl lg:text-[3.5rem] tracking-[-0.03em] leading-[1.05] text-[#0D261C] max-w-3xl">
-        One workflow for seafood, spices &amp; <span class="text-[#6B7E2B]">cashew.</span>
+        WhatsApp notes.<br />
+        Clean <span class="text-[#6B7E2B]">records.</span>
       </h1>
 
       <p class="font-body text-[15px] sm:text-lg text-[#4B574F] leading-relaxed max-w-2xl">
-        All three run on lots, supplier slips, grades, weights and daily WhatsApp updates. This is the practical intake pipeline we are designing to turn those messy daily updates into clean, searchable records.
+        One reusable intake pipeline adapted to cashew, spices, seafood and other lot-based businesses. Every uncertain value stays flagged for human confirmation before it enters your records.
       </p>
 
       <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-5">
         <a
-          href={getWhatsappUrl("Hi Sanchara Works, I'd like to talk about the intake workflow for my business.")}
+          href={getWhatsappUrl("Hi Sanchara Works, I'd like to discuss the intake workflow for my business.")}
           target="_blank"
           rel="noopener noreferrer"
           class="sw-press inline-flex items-center justify-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-sm font-medium px-6 py-3.5 rounded-[5px] w-full sm:w-auto"
@@ -131,63 +116,35 @@ const separateItems = [
           href="/pricing"
           class="inline-flex items-center justify-center sm:justify-start gap-2 text-sm font-medium text-[#0E2219] hover:text-[#6B7E2B] transition-colors"
         >
-          <span>View pricing (₹12,999 one-time)</span>
+          <span>Starting at ₹12,999 one-time</span>
           <Icon name="ArrowRight" size={14} />
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Three Sectors, Same Pipeline -->
-  <section class="bg-[#EFECE4] border-b border-[#D6D2C4] py-12 sm:py-18">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-      <div data-reveal data-y="10">
-        <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] text-[#0D261C]">
-          Same pipeline. Different goods.
-        </h2>
-      </div>
+  <!-- 6-Step Workflow Detail -->
+  <section class="bg-[#EFECE4] border-b border-[#D6D2C4] py-14 sm:py-22">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
+      <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] text-[#0D261C]" data-reveal data-y="10">
+        Six steps, from message to record.
+      </h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 border-t-2 border-[#0D2E21]" data-reveal-group>
-        {sectors.map((s, idx) => (
-          <div
-            data-reveal-item
-            class={`py-6 md:py-8 border-b md:border-b-0 border-[#D6D2C4] space-y-2.5 ${
-              idx < sectors.length - 1 ? 'md:border-r md:border-[#D6D2C4] md:pr-8' : ''
-            } ${idx > 0 ? 'md:pl-8' : ''}`}
-          >
-            <span class="font-mono text-xs text-[#6B7E2B]">{s.num}</span>
-            <h3 class="font-display font-semibold text-xl text-[#0D261C]">{s.title}</h3>
-            <p class="font-body text-sm text-[#4B574F] leading-relaxed">{s.detail}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 5-Step Workflow Detail -->
-  <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] py-14 sm:py-22">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-      <div data-reveal data-y="10">
-        <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] text-[#0D261C]">
-          Step by step, from floor to office.
-        </h2>
-      </div>
-
-      <div class="border-t border-[#D6D2C4] divide-y divide-[#D6D2C4]" data-reveal-group>
+      <div class="border-t border-[#C9C1B0] divide-y divide-[#C9C1B0]" data-reveal-group>
         {pipeline.map((step) => (
           <div
             data-reveal-item
-            class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-start"
+            class="py-5 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-8 items-start"
           >
-            <div class="md:col-span-4 flex items-baseline gap-4">
+            <div class="md:col-span-5 flex items-baseline gap-4">
               <span class="font-display font-semibold text-2xl text-[#6B7E2B] tracking-[-0.03em] shrink-0">
                 {step.num}
               </span>
-              <h3 class="font-display font-semibold text-lg sm:text-xl text-[#0D261C]">
+              <h3 class="font-display font-semibold text-lg text-[#0D261C]">
                 {step.title}
               </h3>
             </div>
-            <p class="md:col-span-8 font-body text-sm sm:text-[15px] text-[#4B574F] leading-relaxed max-w-2xl">
+            <p class="md:col-span-7 font-body text-sm sm:text-[15px] text-[#4B574F] leading-relaxed max-w-2xl">
               {step.detail}
             </p>
           </div>
@@ -196,50 +153,50 @@ const separateItems = [
     </div>
   </section>
 
-  <!-- Real-world Before -> After Examples -->
+  <!-- Multi-Industry Examples -->
   <section class="dark-band bg-[#082016] text-[#F5F3EC] py-14 sm:py-22">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-reveal data-y="10">
         <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] text-white">
-          Messy update in. Clean entry out.
+          Adapted to your fields.
         </h2>
         <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#9FB8B0]">
-          Sample records for demonstration
+          Illustrative examples across sectors
         </p>
       </div>
 
-      <div class="space-y-4" data-reveal-group>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5" data-reveal-group>
         {examples.map((ex) => (
           <div
             data-reveal-item
-            class="border border-white/15 bg-white/4 rounded-[5px] p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center"
+            class="border border-white/15 bg-white/4 rounded-[5px] p-5 sm:p-6 flex flex-col justify-between gap-5"
           >
-            <div class="lg:col-span-2 font-mono text-xs uppercase tracking-[0.12em] text-[#A8B86A]">
-              {ex.sector}
-            </div>
-            <div class="lg:col-span-4 font-mono text-xs text-[#C8D4CE] leading-relaxed">
-              {ex.raw}
-            </div>
-            <div class="hidden lg:flex lg:col-span-1 justify-center text-[#A8B86A]" aria-hidden="true">
-              <Icon name="ArrowRight" size={16} />
-            </div>
-            <div class="lg:col-span-5 space-y-1 pt-3 lg:pt-0 border-t lg:border-t-0 border-white/10">
-              <div class="font-display font-medium text-sm sm:text-[15px] text-white">
-                {ex.record}
+            <div class="space-y-3">
+              <div class="font-mono text-xs uppercase tracking-[0.12em] text-[#A8B86A]">
+                {ex.sector}
               </div>
-              <div class="font-mono text-[11px] text-[#E6B88A]">
-                {ex.flag}
-              </div>
+              <p class="font-mono text-xs text-[#C8D4CE] leading-relaxed">
+                {ex.raw}
+              </p>
             </div>
+            <ul class="space-y-2 pt-4 border-t border-white/12 font-mono text-xs text-[#F5F3EC]">
+              {ex.fields.map((f) => (
+                <li class={f.includes('flagged') ? 'text-[#E6B88A]' : ''}>{f}</li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>
+
+      <p class="font-body text-xs text-[#9FB8B0]">
+        Shown to demonstrate how the same workflow adapts to different fields. Exact integrations are scoped per project and rely on human confirmation for uncertain inputs.
+      </p>
     </div>
   </section>
 
-  <!-- What We Provide & Boundaries -->
+  <!-- Deliverables & Commercial Summary -->
   <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] py-14 sm:py-22">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
       <div class="lg:col-span-7 space-y-6" data-reveal data-y="10">
         <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] text-[#0D261C]">
           Adapted to your business.
