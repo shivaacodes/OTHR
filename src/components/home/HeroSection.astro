@@ -4,147 +4,228 @@ import Icon from '../ui/Icon.astro';
 
 <section
   id="hero"
-  class="relative min-h-[92svh] sm:min-h-[680px] lg:min-h-[90vh] max-h-[940px] w-full flex flex-col justify-between overflow-hidden bg-[#F5F3EC] text-[#0E2219] border-b border-[#D6D2C4]"
+  class="relative min-h-[88svh] sm:min-h-[680px] lg:min-h-[90vh] max-h-[940px] w-full flex flex-col justify-between overflow-hidden bg-[#F5F3EC] text-[#0E2219] border-b border-[#D6D2C4]"
 >
-  <!-- Subtle light editorial grid & organic sage wash matching the brand logo -->
+  <!-- Desktop full-bleed architectural vessel illustration (hidden on mobile for crisp, intentional composition) -->
   <svg
     viewBox="0 0 1440 900"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     preserveAspectRatio="xMaxYMid slice"
-    class="pointer-events-none absolute inset-0 w-full h-full opacity-55 sm:opacity-65 lg:opacity-100"
+    class="pointer-events-none hidden lg:block absolute inset-0 w-full h-full"
     aria-hidden="true"
   >
     <defs>
-      <linearGradient id="sw-light-wake" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#0D2E21" stop-opacity="0" />
-        <stop offset="55%" stop-color="#0D2E21" stop-opacity="0.08" />
-        <stop offset="100%" stop-color="#6B7E2B" stop-opacity="0.02" />
+      <linearGradient id="sw-sea-wash" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#E8EDE1" stop-opacity="0.9" />
+        <stop offset="100%" stop-color="#D9E1D0" stop-opacity="0.65" />
       </linearGradient>
-      <linearGradient id="sw-route-light" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#6B7E2B" stop-opacity="0.25" />
-        <stop offset="60%" stop-color="#0D2E21" stop-opacity="0.48" />
-        <stop offset="100%" stop-color="#0D2E21" stop-opacity="0.18" />
+      <linearGradient id="sw-stern-wake" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#0D2E21" stop-opacity="0.11" />
+        <stop offset="55%" stop-color="#526356" stop-opacity="0.05" />
+        <stop offset="100%" stop-color="#526356" stop-opacity="0" />
       </linearGradient>
-      <linearGradient id="sw-hull-shadow-light" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#0D2E21" stop-opacity="0.14" />
+      <linearGradient id="sw-hull-shadow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0D2E21" stop-opacity="0.16" />
         <stop offset="100%" stop-color="#0D2E21" stop-opacity="0" />
       </linearGradient>
-      <linearGradient id="sw-canvas-wash" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#F5F3EC" stop-opacity="0.96" />
-        <stop offset="65%" stop-color="#F5F3EC" stop-opacity="0.6" />
+      <linearGradient id="sw-hull-deck" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#ECE9DE" />
+        <stop offset="50%" stop-color="#FBFAF6" />
+        <stop offset="100%" stop-color="#E5E2D6" />
+      </linearGradient>
+      <linearGradient id="sw-canvas-fade" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#F5F3EC" stop-opacity="1" />
+        <stop offset="68%" stop-color="#F5F3EC" stop-opacity="0.88" />
         <stop offset="100%" stop-color="#F5F3EC" stop-opacity="0" />
       </linearGradient>
+      <!-- Subtle container corrugation texture -->
+      <pattern id="sw-rib-dark" width="6" height="20" patternUnits="userSpaceOnUse">
+        <line x1="3" y1="0" x2="3" y2="20" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1" />
+      </pattern>
+      <pattern id="sw-rib-light" width="6" height="20" patternUnits="userSpaceOnUse">
+        <line x1="3" y1="0" x2="3" y2="20" stroke="#0D2E21" stroke-opacity="0.09" stroke-width="1" />
+      </pattern>
     </defs>
 
-    <!-- Soft organic sage backdrop shape on the right -->
-    <ellipse cx="1160" cy="430" rx="460" ry="370" transform="rotate(-18 1160 430)" fill="#E2E7DA" opacity="0.88" />
-    <circle cx="980" cy="360" r="240" fill="#EAEEDF" opacity="0.7" />
+    <!-- Soft organic sage backdrop framing the vessel -->
+    <ellipse cx="1130" cy="435" rx="455" ry="375" transform="rotate(-16 1130 435)" fill="url(#sw-sea-wash)" />
+    <circle cx="980" cy="390" r="245" fill="#EFF2E7" opacity="0.72" />
 
-    <!-- Delicate drafting rules -->
-    <g stroke="#0D2E21" stroke-opacity="0.055" stroke-width="1">
+    <!-- Subtle architectural grid rules -->
+    <g stroke="#0D2E21" stroke-opacity="0.05" stroke-width="1">
       <line x1="0" y1="150" x2="1440" y2="150" />
       <line x1="0" y1="740" x2="1440" y2="740" />
-      <line x1="880" y1="0" x2="880" y2="900" />
-      <line x1="1140" y1="0" x2="1140" y2="900" />
-      <line x1="1360" y1="0" x2="1360" y2="900" />
+      <line x1="900" y1="0" x2="900" y2="900" />
+      <line x1="1150" y1="0" x2="1150" y2="900" />
     </g>
 
-    <!-- Gentle water current lines in muted sage -->
-    <g stroke="#526356" stroke-opacity="0.14" stroke-width="1">
-      <path d="M580 -20 C690 175, 760 310, 975 438 C1150 542, 1300 660, 1490 860" />
-      <path d="M670 -30 C780 170, 850 300, 1055 420 C1225 518, 1355 620, 1510 785" />
-      <path d="M490 160 C660 315, 790 435, 990 582 C1135 690, 1265 805, 1385 940" />
-    </g>
+    <!-- Precision top-down container vessel heading upper-left -->
+    <g id="sw-ship-desktop" transform="translate(830, 175) rotate(29)">
+      <!-- Parallel gentle water flow lines matching heading -->
+      <g stroke="#526356" stroke-opacity="0.16" stroke-width="1">
+        <line x1="-220" y1="-48" x2="720" y2="-48" />
+        <line x1="-180" y1="196" x2="700" y2="196" />
+        <line x1="-120" y1="-78" x2="620" y2="-78" stroke-opacity="0.09" />
+      </g>
 
-    <!-- Diagonal cargo vessel re-colored in deep forest, olive, sage & warm stone -->
-    <g transform="translate(880, 185) rotate(33)">
-      <!-- Subtle wake -->
-      <path d="M0 30 C160 15, 340 -8, 680 -42 L680 198 C340 162, 160 135, 0 120 Z" fill="url(#sw-light-wake)" />
-      <ellipse cx="145" cy="116" rx="185" ry="38" fill="url(#sw-hull-shadow-light)" />
+      <!-- Symmetric Kelvin bow wave slicing ahead of the bow -->
+      <path d="M-24 72 C-2 52, 42 22, 130 -6" stroke="#0D2E21" stroke-opacity="0.18" stroke-width="1.25" fill="none" />
+      <path d="M-24 72 C-2 92, 42 122, 130 150" stroke="#0D2E21" stroke-opacity="0.18" stroke-width="1.25" fill="none" />
+      <path d="M-6 72 C14 58, 52 34, 108 14" stroke="#6B7E2B" stroke-opacity="0.28" stroke-width="1" fill="none" />
+      <path d="M-6 72 C14 86, 52 110, 108 130" stroke="#6B7E2B" stroke-opacity="0.28" stroke-width="1" fill="none" />
 
-      <!-- Route line entering the vessel -->
-      <line x1="-180" y1="75" x2="32" y2="75" stroke="url(#sw-route-light)" stroke-width="1.5" stroke-dasharray="4 6" />
-      <circle cx="-12" cy="75" r="4" fill="#0D2E21" />
-      <circle cx="-90" cy="75" r="4" fill="#6B7E2B" />
-      <circle cx="-168" cy="75" r="3" fill="#B56E2C" />
+      <!-- Dashed operational route line flowing straight into the bow -->
+      <line x1="-175" y1="72" x2="-30" y2="72" stroke="#0D2E21" stroke-opacity="0.35" stroke-width="1.25" stroke-dasharray="4 5" />
+      <circle cx="-170" cy="72" r="3" fill="#B56E2C" />
+      <circle cx="-105" cy="72" r="3.5" fill="#6B7E2B" />
 
-      <!-- Crisp alabaster hull with deep forest frame -->
+      <!-- Twin propeller wake fanning out from stern -->
+      <path d="M518 46 L790 4 L790 140 L518 98 Z" fill="url(#sw-stern-wake)" />
+      <path d="M522 58 L760 32" stroke="#0D2E21" stroke-opacity="0.14" stroke-width="1.25" stroke-dasharray="10 8" />
+      <path d="M522 86 L760 112" stroke="#0D2E21" stroke-opacity="0.14" stroke-width="1.25" stroke-dasharray="10 8" />
+
+      <!-- Soft directional hull shadow -->
+      <path
+        d="M-8 82 C20 34, 70 18, 128 18 L508 18 C524 18, 534 29, 534 45 L534 117 C534 133, 524 144, 508 144 L128 144 C70 144, 20 128, -8 82 Z"
+        fill="url(#sw-hull-shadow)"
+        opacity="0.7"
+      />
+
+      <!-- Outer tapered ship hull (bow -> parallel midbody -> rounded transom stern) -->
+      <path
+        d="M-16 72 C12 24, 64 8, 126 8 L504 8 C522 8, 532 20, 532 38 L532 106 C532 124, 522 136, 504 136 L126 136 C64 136, 12 120, -16 72 Z"
+        fill="#0D2E21"
+      />
+
+      <!-- Inner main deck with clean gunwale rim -->
+      <path
+        d="M-4 72 C20 31, 68 15, 126 15 L501 15 C516 15, 525 25, 525 40 L525 104 C525 119, 516 129, 501 129 L126 129 C68 129, 20 113, -4 72 Z"
+        fill="url(#sw-hull-deck)"
+        stroke="#2C4A3D"
+        stroke-opacity="0.35"
+        stroke-width="1"
+      />
+
+      <!-- Forecastle / bow deck details -->
+      <path d="M92 22 L92 122" stroke="#0D2E21" stroke-opacity="0.16" stroke-width="1" />
+      <path d="M6 72 L84 72" stroke="#0D2E21" stroke-opacity="0.14" stroke-width="1" />
+      <circle cx="34" cy="72" r="5" fill="#D6D2C4" stroke="#0D2E21" stroke-width="1.25" />
+      <rect x="48" y="49" width="22" height="10" rx="1.5" fill="#8C9E8C" fill-opacity="0.55" />
+      <rect x="48" y="85" width="22" height="10" rx="1.5" fill="#8C9E8C" fill-opacity="0.55" />
+
+      <!-- Bay divider tracks -->
+      <g stroke="#0D2E21" stroke-opacity="0.14" stroke-width="1">
+        <line x1="168" y1="22" x2="168" y2="122" />
+        <line x1="238" y1="22" x2="238" y2="122" />
+        <line x1="308" y1="22" x2="308" y2="122" />
+        <line x1="378" y1="22" x2="378" y2="122" />
+      </g>
+
+      <!-- Container Bay 1 -->
       <g>
-        <rect x="30" y="18" width="404" height="114" rx="8" fill="#FBFAF6" stroke="#0D2E21" stroke-width="2" />
+        <rect x="102" y="25" width="58" height="18" rx="1.5" fill="#0D2E21" />
+        <rect x="102" y="25" width="58" height="18" rx="1.5" fill="url(#sw-rib-dark)" />
+        <rect x="102" y="46" width="58" height="17" rx="1.5" fill="#6B7E2B" />
+        <rect x="102" y="46" width="58" height="17" rx="1.5" fill="url(#sw-rib-dark)" />
+        <rect x="102" y="66" width="58" height="18" rx="1.5" fill="#1F4A39" />
+        <rect x="102" y="66" width="58" height="18" rx="1.5" fill="url(#sw-rib-dark)" />
+        <rect x="102" y="87" width="58" height="15" rx="1.5" fill="#D2CCB9" />
+        <rect x="102" y="87" width="58" height="15" rx="1.5" fill="url(#sw-rib-light)" />
+        <rect x="102" y="105" width="58" height="14" rx="1.5" fill="#7D917F" />
+      </g>
 
-        <!-- Group 1 -->
-        <rect x="48" y="31" width="54" height="22" rx="2.5" fill="#0D2E21" />
-        <rect x="48" y="57" width="54" height="18" rx="2.5" fill="#6B7E2B" />
-        <rect x="48" y="79" width="54" height="22" rx="2.5" fill="#2A5844" />
-        <rect x="48" y="105" width="54" height="14" rx="2.5" fill="#C9C5B5" />
+      <!-- Container Bay 2 -->
+      <g>
+        <rect x="174" y="25" width="58" height="20" rx="1.5" fill="#8A9B89" />
+        <rect x="174" y="25" width="58" height="20" rx="1.5" fill="url(#sw-rib-light)" />
+        <rect x="174" y="48" width="58" height="18" rx="1.5" fill="#0D2E21" />
+        <rect x="174" y="48" width="58" height="18" rx="1.5" fill="url(#sw-rib-dark)" />
+        <rect x="174" y="69" width="58" height="15" rx="1.5" fill="#C49A6A" />
+        <rect x="174" y="69" width="58" height="15" rx="1.5" fill="url(#sw-rib-light)" />
+        <rect x="174" y="87" width="58" height="17" rx="1.5" fill="#6B7E2B" />
+        <rect x="174" y="87" width="58" height="17" rx="1.5" fill="url(#sw-rib-dark)" />
+        <rect x="174" y="107" width="58" height="12" rx="1.5" fill="#2A5844" />
+      </g>
 
-        <!-- Group 2 -->
-        <rect x="112" y="31" width="60" height="26" rx="2.5" fill="#8A9C8C" />
-        <rect x="112" y="61" width="60" height="22" rx="2.5" fill="#0D2E21" />
-        <rect x="112" y="87" width="60" height="32" rx="2.5" fill="#6B7E2B" fill-opacity="0.82" />
+      <!-- Container Bay 3 -->
+      <g>
+        <rect x="244" y="25" width="58" height="15" rx="1.5" fill="#6B7E2B" />
+        <rect x="244" y="43" width="58" height="20" rx="1.5" fill="#1F4A39" />
+        <rect x="244" y="43" width="58" height="20" rx="1.5" fill="url(#sw-rib-dark)" />
+        <rect x="244" y="66" width="58" height="18" rx="1.5" fill="#D5D1C1" />
+        <rect x="244" y="66" width="58" height="18" rx="1.5" fill="url(#sw-rib-light)" />
+        <rect x="244" y="87" width="58" height="16" rx="1.5" fill="#0D2E21" />
+        <rect x="244" y="87" width="58" height="16" rx="1.5" fill="url(#sw-rib-dark)" />
+        <rect x="244" y="106" width="58" height="13" rx="1.5" fill="#5D7465" />
+      </g>
 
-        <!-- Group 3 -->
-        <rect x="182" y="31" width="48" height="20" rx="2.5" fill="#B56E2C" fill-opacity="0.72" />
-        <rect x="182" y="55" width="48" height="34" rx="2.5" fill="#1F4A39" />
-        <rect x="182" y="93" width="48" height="26" rx="2.5" fill="#B8C3B6" />
+      <!-- Container Bay 4 -->
+      <g>
+        <rect x="314" y="25" width="58" height="18" rx="1.5" fill="#0D2E21" />
+        <rect x="314" y="25" width="58" height="18" rx="1.5" fill="url(#sw-rib-dark)" />
+        <rect x="314" y="46" width="58" height="16" rx="1.5" fill="#C49A6A" />
+        <rect x="314" y="46" width="58" height="16" rx="1.5" fill="url(#sw-rib-light)" />
+        <rect x="314" y="65" width="58" height="20" rx="1.5" fill="#7D917F" />
+        <rect x="314" y="65" width="58" height="20" rx="1.5" fill="url(#sw-rib-light)" />
+        <rect x="314" y="88" width="58" height="15" rx="1.5" fill="#1F4A39" />
+        <rect x="314" y="106" width="58" height="13" rx="1.5" fill="#6B7E2B" />
+      </g>
 
-        <!-- Group 4 -->
-        <rect x="240" y="31" width="56" height="28" rx="2.5" fill="#0D2E21" />
-        <rect x="240" y="63" width="56" height="22" rx="2.5" fill="#C9C5B5" />
-        <rect x="240" y="89" width="56" height="30" rx="2.5" fill="#6B7E2B" />
+      <!-- Bridge Superstructure with wings (tucked near stern) -->
+      <g>
+        <!-- Bridge wing bar -->
+        <rect x="394" y="18" width="16" height="108" rx="2.5" fill="#F5F3EC" stroke="#0D2E21" stroke-width="1.35" />
+        <!-- Tier 1 deckhouse -->
+        <rect x="404" y="28" width="54" height="88" rx="3" fill="#EAE6D9" stroke="#0D2E21" stroke-width="1.35" />
+        <!-- Tier 2 roof -->
+        <rect x="412" y="38" width="38" height="68" rx="2" fill="#FBFAF6" stroke="#0D2E21" stroke-opacity="0.45" stroke-width="1" />
+        <!-- Bridge glazing line -->
+        <line x1="400" y1="30" x2="400" y2="114" stroke="#0D2E21" stroke-opacity="0.55" stroke-width="2" />
+        <!-- Exhaust funnel stack matching official brand olive & forest -->
+        <rect x="466" y="54" width="24" height="36" rx="4" fill="#0D2E21" />
+        <rect x="470" y="62" width="16" height="20" rx="2.5" fill="#6B7E2B" />
+        <circle cx="430" cy="72" r="4" fill="#0D2E21" fill-opacity="0.25" />
+        <!-- Stern mooring lines -->
+        <line x1="504" y1="32" x2="504" y2="112" stroke="#0D2E21" stroke-opacity="0.16" stroke-width="1" />
+      </g>
 
-        <!-- Group 5 -->
-        <rect x="306" y="31" width="52" height="22" rx="2.5" fill="#52685B" />
-        <rect x="306" y="57" width="52" height="28" rx="2.5" fill="#0D2E21" />
-        <rect x="306" y="89" width="52" height="30" rx="2.5" fill="#8A9C8C" />
+      <!-- Precision anchor pins physically connecting route, cargo bay & bridge -->
+      <g>
+        <line x1="-105" y1="68" x2="-105" y2="14" stroke="#0D2E21" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="-105" cy="14" r="2.2" fill="#B56E2C" />
 
-        <!-- Bridge / control block -->
-        <rect x="368" y="31" width="50" height="88" rx="4" fill="#ECE9DF" stroke="#0D2E21" stroke-width="1.5" />
-        <line x1="378" y1="48" x2="408" y2="48" stroke="#0D2E21" stroke-opacity="0.55" stroke-width="2" />
-        <line x1="378" y1="60" x2="402" y2="60" stroke="#0D2E21" stroke-opacity="0.3" stroke-width="1.5" />
-        <rect x="382" y="86" width="22" height="22" rx="3" fill="#6B7E2B" />
+        <line x1="273" y1="25" x2="273" y2="-36" stroke="#0D2E21" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="273" cy="-36" r="2.2" fill="#0D2E21" />
+
+        <line x1="478" y1="54" x2="478" y2="-10" stroke="#0D2E21" stroke-opacity="0.35" stroke-width="1" />
+        <circle cx="478" cy="-10" r="2.2" fill="#6B7E2B" />
       </g>
     </g>
 
-    <!-- Desktop-only crisp upright markers -->
-    <g class="hidden lg:block" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" letter-spacing="0.12em">
-      <line x1="742" y1="220" x2="742" y2="178" stroke="#0D2E21" stroke-opacity="0.32" stroke-width="1" />
-      <circle cx="742" cy="220" r="3" fill="#B56E2C" />
-      <text x="742" y="166" fill="#0D2E21" text-anchor="middle">INPUT</text>
-
-      <line x1="948" y1="196" x2="948" y2="152" stroke="#0D2E21" stroke-opacity="0.32" stroke-width="1" />
-      <circle cx="948" cy="196" r="3" fill="#0D2E21" />
-      <text x="948" y="140" fill="#0D2E21" text-anchor="middle">CHECKED</text>
-
-      <line x1="1205" y1="312" x2="1205" y2="262" stroke="#0D2E21" stroke-opacity="0.32" stroke-width="1" />
-      <circle cx="1205" cy="312" r="3" fill="#6B7E2B" />
-      <text x="1205" y="250" fill="#0D2E21" text-anchor="middle">RECORDED</text>
+    <!-- Crisp upright labels mathematically aligned above each anchor tip -->
+    <g font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" letter-spacing="0.14em" fill="#0D2E21">
+      <text x="731" y="126" text-anchor="middle">INPUT</text>
+      <text x="1086" y="266" text-anchor="middle">CHECKED</text>
+      <text x="1253" y="388" text-anchor="middle">RECORDED</text>
     </g>
 
-    <!-- Protective left wash so copy stays razor-sharp -->
-    <rect x="0" y="0" width="820" height="900" fill="url(#sw-canvas-wash)" />
+    <!-- Soft left-edge protective fade behind headline text -->
+    <rect x="0" y="0" width="760" height="900" fill="url(#sw-canvas-fade)" />
   </svg>
-
-  <!-- Soft protective canvas fade on phones/tablets -->
-  <div
-    class="pointer-events-none absolute inset-0 lg:hidden"
-    style="background: linear-gradient(180deg, rgba(245, 243, 236, 0.88) 0%, rgba(245, 243, 236, 0.72) 55%, rgba(245, 243, 236, 0.94) 100%);"
-    aria-hidden="true"
-  ></div>
 
   <!-- Top spacer clearing the floating header -->
   <div class="h-16 sm:h-20 shrink-0" aria-hidden="true"></div>
 
   <!-- Main Focal Block -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 py-8 sm:py-12 lg:py-14">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 pt-7 pb-6 sm:py-12 lg:py-14">
     <div class="max-w-xl lg:max-w-[38rem] space-y-5 sm:space-y-7">
       <div
         data-reveal
         data-y="10"
-        class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#FBFAF6]/90 border border-[#C9C6B8] text-[11px] sm:text-xs font-medium text-[#0E2219]"
+        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FBFAF6] border border-[#C9C6B8] text-[11px] sm:text-xs font-medium text-[#0E2219]"
       >
-        <span class="w-2 h-2 rounded-full bg-[#6B7E2B] shrink-0" aria-hidden="true"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-[#6B7E2B] shrink-0" aria-hidden="true"></span>
         <span>Business Systems · Kerala, India</span>
       </div>
 
@@ -152,7 +233,7 @@ import Icon from '../ui/Icon.astro';
         data-reveal
         data-y="14"
         data-delay="0.04"
-        class="font-display font-semibold text-[2.25rem] sm:text-5xl lg:text-[3.85rem] xl:text-[4.25rem] tracking-[-0.032em] leading-[1.03] text-[#0D261C]"
+        class="font-display font-semibold text-[2.15rem] sm:text-5xl lg:text-[3.85rem] xl:text-[4.25rem] tracking-[-0.032em] leading-[1.04] text-[#0D261C]"
       >
         Better systems{' '}<br class="hidden lg:inline" />for the way businesses{' '}<br class="hidden lg:inline" />actually <span class="text-[#6B7E2B]">work.</span>
       </h1>
@@ -161,7 +242,7 @@ import Icon from '../ui/Icon.astro';
         data-reveal
         data-y="10"
         data-delay="0.1"
-        class="flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-6 pt-1"
+        class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 pt-1"
       >
         <a
           href="/#contact"
@@ -188,21 +269,76 @@ import Icon from '../ui/Icon.astro';
         </a>
       </div>
     </div>
+
+    <!-- Dedicated clean horizontal ship diagram for mobile & tablet (zero collision behind text) -->
+    <div class="lg:hidden mt-8 sm:mt-10 bg-[#E8EDE1]/70 border border-[#D1D8C8] rounded-[6px] p-4 sm:p-5 overflow-hidden">
+      <div class="flex items-center justify-between font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.12em] text-[#4B574F] mb-3">
+        <span>Input</span>
+        <span>Checked</span>
+        <span class="text-[#0D2E21] font-medium">Recorded</span>
+      </div>
+      <svg viewBox="0 0 420 96" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" aria-hidden="true">
+        <!-- Route dots leading in -->
+        <line x1="6" y1="48" x2="54" y2="48" stroke="#0D2E21" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 4" />
+        <circle cx="10" cy="48" r="3" fill="#B56E2C" />
+        <circle cx="32" cy="48" r="3" fill="#6B7E2B" />
+
+        <!-- Subtle bow wave -->
+        <path d="M52 48 C68 32, 92 18, 128 10" stroke="#0D2E21" stroke-opacity="0.16" stroke-width="1" />
+        <path d="M52 48 C68 64, 92 78, 128 86" stroke="#0D2E21" stroke-opacity="0.16" stroke-width="1" />
+
+        <!-- Stern wake -->
+        <path d="M368 34 L416 20 L416 76 L368 62 Z" fill="#0D2E21" fill-opacity="0.08" />
+
+        <!-- Tapered mobile hull -->
+        <path
+          d="M58 48 C74 18, 102 10, 134 10 L356 10 C366 10, 372 17, 372 28 L372 68 C372 79, 366 86, 356 86 L134 86 C102 86, 74 78, 58 48 Z"
+          fill="#0D2E21"
+        />
+        <path
+          d="M66 48 C80 23, 105 16, 134 16 L354 16 C361 16, 366 21, 366 29 L366 67 C366 75, 361 80, 354 80 L134 80 C105 80, 80 73, 66 48 Z"
+          fill="#FBFAF6"
+        />
+
+        <!-- Compact bays -->
+        <circle cx="94" cy="48" r="3.5" fill="#D6D2C4" stroke="#0D2E21" stroke-width="1" />
+        <rect x="116" y="23" width="44" height="14" rx="1.5" fill="#0D2E21" />
+        <rect x="116" y="40" width="44" height="15" rx="1.5" fill="#6B7E2B" />
+        <rect x="116" y="58" width="44" height="14" rx="1.5" fill="#C9C5B5" />
+
+        <rect x="166" y="23" width="44" height="16" rx="1.5" fill="#8A9B89" />
+        <rect x="166" y="42" width="44" height="14" rx="1.5" fill="#C49A6A" />
+        <rect x="166" y="59" width="44" height="13" rx="1.5" fill="#0D2E21" />
+
+        <rect x="216" y="23" width="44" height="13" rx="1.5" fill="#6B7E2B" />
+        <rect x="216" y="39" width="44" height="17" rx="1.5" fill="#1F4A39" />
+        <rect x="216" y="59" width="44" height="13" rx="1.5" fill="#D2CCB9" />
+
+        <rect x="266" y="23" width="32" height="22" rx="1.5" fill="#0D2E21" />
+        <rect x="266" y="49" width="32" height="23" rx="1.5" fill="#6B7E2B" />
+
+        <!-- Bridge + funnel -->
+        <rect x="308" y="18" width="10" height="60" rx="1.5" fill="#EAE6D9" stroke="#0D2E21" stroke-width="1" />
+        <rect x="316" y="25" width="30" height="46" rx="2" fill="#EAE6D9" stroke="#0D2E21" stroke-width="1" />
+        <rect x="328" y="37" width="13" height="22" rx="2.5" fill="#0D2E21" />
+        <rect x="331" y="41" width="7" height="14" rx="1.5" fill="#6B7E2B" />
+      </svg>
+    </div>
   </div>
 
   <!-- Bottom Anchored Quiet Strip -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 pb-8 sm:pb-11 lg:pb-12 pt-4">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 pb-7 sm:pb-11 lg:pb-12 pt-2 sm:pt-4">
     <div
       data-reveal
       data-y="10"
       data-delay="0.16"
-      class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-t border-[#D6D2C4] pt-5"
+      class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-t border-[#D6D2C4] pt-4 sm:pt-5"
     >
-      <p class="font-body text-sm sm:text-[15px] text-[#3E4C43] leading-[1.6] max-w-md">
+      <p class="font-body text-[13.5px] sm:text-[15px] text-[#3E4C43] leading-[1.6] max-w-md">
         Practical software that simplifies everyday operations, connects information and reduces repetitive work.
       </p>
 
-      <div class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.12em] text-[#4B574F]">
+      <div class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-[#4B574F]">
         <span>Import &amp; Export</span>
         <span class="hidden sm:inline text-[#C9C6B8]" aria-hidden="true">·</span>
         <span>Logistics</span>
