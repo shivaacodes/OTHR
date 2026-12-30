@@ -1,24 +1,31 @@
 ---
 import Icon from '../ui/Icon.astro';
 
-const docs = ['PO', 'Check Sheet', 'Invoice', 'Shipping', 'Summary'];
-const stops = [
-  { label: 'Sent out', state: 'done' },
-  { label: 'On the way', state: 'done' },
-  { label: 'Delay alert', state: 'alert' },
-  { label: 'Delivered', state: 'pending' }
-];
-const retailRows = [
-  { area: 'Branch stock', now: 'Daily notes', after: 'Live count' },
-  { area: 'Wholesale orders', now: 'Chat messages', after: 'Clear queue' },
-  { area: 'Owner summary', now: '3 Excel files', after: 'One view' }
+const items = [
+  {
+    num: '01',
+    icon: 'Ship',
+    title: 'Import & Export',
+    note: 'Shipment papers, purchase logs and export updates under one reference.'
+  },
+  {
+    num: '02',
+    icon: 'Truck',
+    title: 'Logistics & Supply Chain',
+    note: 'Load tracking, signed delivery slips and early delay alerts.'
+  },
+  {
+    num: '03',
+    icon: 'Package',
+    title: 'Retail & Distribution',
+    note: 'Stock, orders and branch summaries on one clean screen.'
+  }
 ];
 ---
 
-<section id="industries" class="border-b border-[#D6D2C4]">
-  <!-- Intro -->
-  <div class="bg-[#EFECE4] border-b border-[#D6D2C4] py-12 sm:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-reveal data-y="10">
+<section id="industries" class="bg-[#EFECE4] border-b border-[#D6D2C4] py-14 sm:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-reveal data-y="10">
       <div class="space-y-3">
         <div class="inline-flex items-center gap-2.5 eyebrow-label text-[#0D2E21]">
           <span class="w-4 h-px bg-[#6B7E2B]" aria-hidden="true"></span>
@@ -28,107 +35,36 @@ const retailRows = [
           Where we start.
         </h2>
       </div>
-      <p class="font-body text-sm sm:text-[15px] text-[#4B574F] max-w-xs leading-relaxed">
-        Built first for trade, movement and stock-heavy businesses.
-      </p>
+      <a
+        href="/industries"
+        class="inline-flex items-center gap-2 text-sm font-medium text-[#0D2E21] hover:text-[#6B7E2B] transition-colors group shrink-0"
+      >
+        <span>Explore industries</span>
+        <Icon name="ArrowRight" size={14} class="transition-transform duration-200 group-hover:translate-x-0.5" />
+      </a>
     </div>
-  </div>
 
-  <!-- 01 Import & Export -->
-  <div id="import-export" class="scroll-mt-20 bg-[#F5F3EC] border-b border-[#D6D2C4] py-10 sm:py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center" data-reveal data-y="10">
-      <div class="lg:col-span-5 space-y-2">
-        <div class="inline-flex items-center gap-2 font-mono text-[11px] font-medium text-[#0D2E21] uppercase tracking-[0.12em]">
-          <Icon name="Ship" size={14} />
-          <span>01 / Import &amp; Export</span>
-        </div>
-        <h3 class="font-display font-semibold text-2xl sm:text-[1.7rem] text-[#0E2219] tracking-[-0.02em] leading-tight">
-          All shipment papers under one number.
-        </h3>
-        <p class="font-body text-sm sm:text-[15px] text-[#4B574F] leading-relaxed">
-          Purchase logs, invoices and shipping bills saved and searchable without digging through chats.
-        </p>
-      </div>
-
-      <div class="lg:col-span-7 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-[#0E2219]">
-        {docs.map((d, i) => (
-          <span class="inline-flex items-center gap-2">
-            <span class="text-[#6B7E2B]">0{i + 1}</span>
-            <span class={i === docs.length - 1 ? 'font-semibold text-[#0D2E21]' : ''}>{d}</span>
-            {i < docs.length - 1 && <span class="hidden sm:inline text-[#C9C6B8] ml-3" aria-hidden="true">/</span>}
-          </span>
-        ))}
-      </div>
-    </div>
-  </div>
-
-  <!-- 02 Logistics & Supply Chain -->
-  <div id="logistics-supply-chain" class="scroll-mt-20 bg-[#EFECE4] border-b border-[#D6D2C4] py-10 sm:py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center" data-reveal data-y="10">
-      <div class="lg:col-span-5 space-y-2">
-        <div class="inline-flex items-center gap-2 font-mono text-[11px] font-medium text-[#0D2E21] uppercase tracking-[0.12em]">
-          <Icon name="Truck" size={14} />
-          <span>02 / Logistics &amp; Supply Chain</span>
-        </div>
-        <h3 class="font-display font-semibold text-2xl sm:text-[1.7rem] text-[#0E2219] tracking-[-0.02em] leading-tight">
-          Updates without constant calls.
-        </h3>
-        <p class="font-body text-sm sm:text-[15px] text-[#4B574F] leading-relaxed">
-          Track loads, save signed delivery slips and flag delays early.
-        </p>
-      </div>
-
-      <!-- Open route line directly on canvas -->
-      <div class="lg:col-span-7 relative grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-2">
-        <div class="hidden sm:block absolute top-[7px] left-2 right-4 h-px bg-[#C9C1B0]" aria-hidden="true"></div>
-        {stops.map((s) => (
-          <div class="relative z-10 flex flex-col gap-2">
-            <span
-              class={`w-3.5 h-3.5 rounded-full shrink-0 ${
-                s.state === 'done'
-                  ? 'bg-[#0D2E21]'
-                  : s.state === 'alert'
-                    ? 'bg-[#B56E2C] ring-4 ring-[#EFECE4]'
-                    : 'bg-[#EFECE4] border-2 border-[#6B7E2B]'
-              }`}
-              aria-hidden="true"
-            ></span>
-            <span class="font-display font-semibold text-[13.5px] text-[#0E2219]">{s.label}</span>
+    <div class="grid grid-cols-1 md:grid-cols-3 border-t border-[#C9C1B0]" data-reveal-group>
+      {items.map((item, idx) => (
+        <a
+          href="/industries"
+          data-reveal-item
+          class={`group py-6 sm:py-8 border-b md:border-b-0 border-[#C9C1B0] space-y-2.5 transition-colors ${
+            idx < items.length - 1 ? 'md:border-r md:pr-8' : ''
+          } ${idx > 0 ? 'md:pl-8' : ''}`}
+        >
+          <div class="flex items-center justify-between text-[#6B7E2B]">
+            <span class="font-mono text-xs">{item.num}</span>
+            <Icon name={item.icon} size={16} class="text-[#0D2E21]/70 group-hover:text-[#6B7E2B] transition-colors" />
           </div>
-        ))}
-      </div>
-    </div>
-  </div>
-
-  <!-- 03 Retail & Distribution -->
-  <div
-    id="retail-distribution"
-    class="dark-band scroll-mt-20 text-[#F5F3EC] py-12 sm:py-18 relative overflow-hidden"
-    style="background: radial-gradient(60% 90% at 90% 20%, rgba(107, 126, 43, 0.22) 0%, rgba(8, 32, 22, 0) 70%), #082016;"
-  >
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10" data-reveal data-y="10">
-      <div class="lg:col-span-5 space-y-2">
-        <div class="inline-flex items-center gap-2 font-mono text-[11px] font-medium text-[#B8CCC6] uppercase tracking-[0.12em]">
-          <Icon name="Package" size={14} />
-          <span>03 / Retail &amp; Distribution</span>
-        </div>
-        <h3 class="font-display font-semibold text-2xl sm:text-[1.7rem] text-white tracking-[-0.02em] leading-tight">
-          Stock and orders on one screen.
-        </h3>
-        <p class="font-body text-sm sm:text-[15px] text-[#C8D4CE] leading-relaxed">
-          Less paperwork across counters, godowns and branches.
-        </p>
-      </div>
-
-      <div class="lg:col-span-7 border-t border-white/15 divide-y divide-white/12">
-        {retailRows.map((r) => (
-          <div class="py-3.5 flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-2 sm:items-center">
-            <span class="sm:col-span-5 font-display font-medium text-[15px] text-[#F5F3EC]">{r.area}</span>
-            <span class="sm:col-span-4 font-mono text-xs text-[#8FA8A0]">{r.now}</span>
-            <span class="sm:col-span-3 sm:text-right font-mono text-xs text-[#D5E0A8]">{r.after}</span>
-          </div>
-        ))}
-      </div>
+          <h3 class="font-display font-semibold text-xl text-[#0D261C] group-hover:text-[#6B7E2B] transition-colors tracking-[-0.015em]">
+            {item.title}
+          </h3>
+          <p class="font-body text-sm text-[#4B574F] leading-relaxed">
+            {item.note}
+          </p>
+        </a>
+      ))}
     </div>
   </div>
 </section>

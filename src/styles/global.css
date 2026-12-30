@@ -166,11 +166,10 @@
   .sw-drawer[data-open="true"] [data-mobile-nav-link]:nth-child(3) { transition-delay: 65ms; }
   .sw-drawer[data-open="true"] [data-mobile-nav-link]:nth-child(4) { transition-delay: 95ms; }
   .sw-drawer[data-open="true"] [data-mobile-nav-link]:nth-child(5) { transition-delay: 125ms; }
-  .sw-drawer[data-open="true"] [data-mobile-nav-link]:nth-child(6) { transition-delay: 155ms; }
   .sw-drawer[data-open="true"] .sw-drawer-cta {
     opacity: 1;
     transform: translateY(0);
-    transition-delay: 185ms;
+    transition-delay: 155ms;
   }
 
   .sw-drawer .sw-drawer-cta {

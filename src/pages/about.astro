@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ApproachSection from '../components/home/ApproachSection.astro';
+import WhySection from '../components/home/WhySection.astro';
+import Icon from '../components/ui/Icon.astro';
+---
+
+<BaseLayout
+  title="About | Sanchara Works"
+  description="Sanchara Works builds practical software and automation for traditional and growing businesses in Kerala, India."
+>
+  <!-- Opening Header -->
+  <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] pt-12 sm:pt-20 pb-10 sm:pb-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5" data-reveal data-y="12">
+      <div class="inline-flex items-center gap-2.5 eyebrow-label text-[#0D2E21]">
+        <span class="w-4 h-px bg-[#6B7E2B]" aria-hidden="true"></span>
+        <span>About Sanchara Works</span>
+      </div>
+      <h1 class="font-display font-semibold text-[2.1rem] sm:text-5xl lg:text-[3.5rem] tracking-[-0.03em] leading-[1.05] text-[#0D261C] max-w-3xl">
+        Practical software built for real daily <span class="text-[#6B7E2B]">work.</span>
+      </h1>
+      <p class="font-body text-[15px] sm:text-lg text-[#4B574F] leading-relaxed max-w-2xl">
+        We are based in Kerala, India. We help traditional and growing businesses organise everyday operations, without forcing sudden changes or selling buzzwords.
+      </p>
+    </div>
+  </section>
+
+  <!-- How We Work (01 - 05) -->
+  <ApproachSection />
+
+  <!-- Principles & Approach Ledger -->
+  <WhySection />
+
+  <!-- Next Step Strip -->
+  <section class="bg-[#EFECE4] border-b border-[#D6D2C4] py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <h2 class="font-display font-semibold text-xl sm:text-2xl text-[#0D261C]">
+          Want to start with one workflow?
+        </h2>
+        <p class="font-body text-sm text-[#4B574F]">
+          Implementation starts at ₹12,999 one-time, with optional monthly support.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a
+          href="/#contact"
+          class="sw-press inline-flex items-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-sm font-medium px-5 py-3 rounded-[5px]"
+        >
+          <span>Discuss a Workflow</span>
+          <Icon name="ArrowRight" size={14} />
+        </a>
+        <a
+          href="/pricing"
+          class="sw-press inline-flex items-center gap-2 border border-[#D6D2C4] hover:border-[#0D2E21] bg-[#FBFAF6] text-[#0E2219] text-sm font-medium px-5 py-3 rounded-[5px]"
+        >
+          <span>See Pricing</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

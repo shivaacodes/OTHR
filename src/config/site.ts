@@ -63,13 +63,12 @@ export const siteConfig = {
   // Only list verified, live Sanchara Works social URLs here.
   socials: [] as SocialLink[],
 
-  // Primary navigation
+  // Primary navigation (each item points to its own focused page)
   nav: [
-    { label: 'What We Do', href: '/#what-we-do' },
-    { label: 'Industries', href: '/#industries' },
     { label: 'Product', href: '/product' },
+    { label: 'Industries', href: '/industries' },
     { label: 'Pricing', href: '/pricing' },
-    { label: 'About', href: '/#about' },
+    { label: 'About', href: '/about' },
     { label: 'Contact', href: '/#contact' }
   ],
 
