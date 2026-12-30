@@ -15,10 +15,10 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
   id="site-header"
   data-over-hero={transparentOverHero ? 'true' : 'false'}
   data-scrolled="false"
-  class={`w-full z-50 transition-colors duration-300 ${
+  class={`w-full z-50 transition-all duration-300 ${
     transparentOverHero
-      ? 'fixed top-0 left-0 right-0 bg-transparent border-b border-transparent data-[scrolled=true]:bg-[#F5F3EC]/95 data-[scrolled=true]:backdrop-blur-md data-[scrolled=true]:border-[#D6D2C4]'
-      : 'sticky top-0 bg-[#F5F3EC]/95 backdrop-blur-sm border-b border-[#D6D2C4]'
+      ? 'fixed top-0 left-0 right-0 bg-transparent border-b border-transparent data-[scrolled=true]:bg-[#F5F3EC] data-[scrolled=true]:border-[#D6D2C4] data-[scrolled=true]:shadow-[0_4px_24px_rgba(13,46,33,0.06)]'
+      : 'sticky top-0 bg-[#F5F3EC] border-b border-[#D6D2C4]'
   }`}
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[78px] flex items-center justify-between gap-4">
@@ -26,7 +26,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
     <div class="flex items-center gap-8 xl:gap-11 min-w-0">
       <a
         href="/"
-        class="inline-flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4"
+        class="inline-flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 sw-press"
         aria-label="Sanchara Works Home"
       >
         <BrandMark variant="dark" />
@@ -46,11 +46,11 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
       )}
     </div>
 
-    <!-- Right: CTA or Back Link + Mobile Toggle -->
+    <!-- Right: CTA or Back Link + Reliable Mobile Menu Button -->
     {minimal ? (
       <a
         href="/"
-        class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#0E2219] hover:text-[#0D2E21] border border-[#D6D2C4] hover:border-[#0D2E21] bg-[#FBFAF6] px-3.5 py-2 rounded-[4px] transition-colors shrink-0"
+        class="sw-press inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#0E2219] hover:text-[#0D2E21] border border-[#D6D2C4] hover:border-[#0D2E21] bg-[#FBFAF6] px-3.5 py-2 rounded-[4px] shrink-0"
       >
         <Icon name="ArrowLeft" size={14} />
         <span>Back to home</span>
@@ -59,7 +59,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
       <div class="flex items-center gap-3 shrink-0">
         <a
           href="/#contact"
-          class="hidden sm:inline-flex items-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-xs sm:text-[13px] font-medium px-4 sm:px-5 py-2.5 rounded-[5px] transition-colors group whitespace-nowrap"
+          class="sw-press hidden sm:inline-flex items-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-xs sm:text-[13px] font-medium px-4 sm:px-5 py-2.5 rounded-[5px] whitespace-nowrap"
         >
           <span>Discuss a Workflow</span>
         </a>
@@ -67,15 +67,21 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
         <button
           type="button"
           id="mobile-menu-toggle"
-          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-[5px] transition-colors cursor-pointer border border-[#D6D2C4] bg-[#FBFAF6] text-[#0E2219] hover:border-[#0D2E21]"
+          class="sw-press lg:hidden relative inline-flex items-center justify-center w-11 h-11 rounded-[5px] cursor-pointer border border-[#D6D2C4] bg-[#FBFAF6] text-[#0E2219] hover:border-[#0D2E21] touch-manipulation"
           aria-label="Open navigation menu"
           aria-expanded="false"
           aria-controls="mobile-nav-drawer"
         >
-          <span id="mobile-menu-icon-open" class="inline-flex">
+          <span
+            id="mobile-menu-icon-open"
+            class="pointer-events-none absolute inset-0 flex items-center justify-center transition-all duration-200"
+          >
             <Icon name="Menu" size={20} />
           </span>
-          <span id="mobile-menu-icon-close" class="hidden">
+          <span
+            id="mobile-menu-icon-close"
+            class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 scale-75 rotate-45 transition-all duration-200"
+          >
             <Icon name="X" size={20} />
           </span>
         </button>
@@ -83,34 +89,38 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
     )}
   </div>
 
-  <!-- Mobile Navigation Drawer -->
+  <!-- Solid smooth animated mobile drawer (no nested backdrop-blur compositor bug) -->
   {!minimal && (
     <div
       id="mobile-nav-drawer"
-      class="hidden lg:hidden border-t bg-[#F5F3EC] border-[#D6D2C4] text-[#0E2219]"
+      data-open="false"
+      aria-hidden="true"
+      class="sw-drawer lg:hidden data-[open=true]:border-t bg-[#F5F3EC] border-[#D6D2C4] text-[#0E2219] shadow-[0_12px_32px_rgba(13,46,33,0.08)]"
       aria-label="Mobile navigation"
     >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-1">
-        {siteConfig.nav.map((item, idx) => (
-          <a
-            href={item.href}
-            data-mobile-nav-link
-            class="flex items-center justify-between py-3 border-b border-[#E4E0D4] text-[15px] font-medium text-[#0E2219] hover:text-[#0D2E21] transition-colors"
-          >
-            <span>{item.label}</span>
-            <span class="font-mono text-[11px] text-[#6B766E]">0{idx + 1}</span>
-          </a>
-        ))}
+      <div class="sw-drawer-inner">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-0.5">
+          {siteConfig.nav.map((item, idx) => (
+            <a
+              href={item.href}
+              data-mobile-nav-link
+              class="flex items-center justify-between py-3.5 border-b border-[#E4E0D4] text-[15px] font-medium text-[#0E2219] hover:text-[#6B7E2B] active:text-[#6B7E2B]"
+            >
+              <span>{item.label}</span>
+              <span class="font-mono text-[11px] text-[#6B766E]">0{idx + 1}</span>
+            </a>
+          ))}
 
-        <div class="pt-4">
-          <a
-            href="/#contact"
-            data-mobile-nav-link
-            class="w-full inline-flex items-center justify-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-sm font-medium px-5 py-3.5 rounded-[5px] transition-colors"
-          >
-            <span>Discuss a Workflow</span>
-            <Icon name="ArrowRight" size={16} />
-          </a>
+          <div class="sw-drawer-cta pt-4 pb-1">
+            <a
+              href="/#contact"
+              data-mobile-nav-link
+              class="sw-press w-full inline-flex items-center justify-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-sm font-medium px-5 py-3.5 rounded-[5px]"
+            >
+              <span>Discuss a Workflow</span>
+              <Icon name="ArrowRight" size={16} />
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -122,67 +132,81 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
 
   function syncHeaderScroll() {
     const header = document.getElementById('site-header');
+    const drawer = document.getElementById('mobile-nav-drawer');
     if (!header || header.getAttribute('data-over-hero') !== 'true') return;
-    header.setAttribute('data-scrolled', window.scrollY > 36 ? 'true' : 'false');
+    const isOpen = drawer?.getAttribute('data-open') === 'true';
+    header.setAttribute('data-scrolled', isOpen || window.scrollY > 36 ? 'true' : 'false');
+  }
+
+  function applyDrawerState(isOpen: boolean) {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    const openIcon = document.getElementById('mobile-menu-icon-open');
+    const closeIcon = document.getElementById('mobile-menu-icon-close');
+    if (!toggle || !drawer || !openIcon || !closeIcon) return;
+
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    drawer.setAttribute('data-open', String(isOpen));
+    drawer.setAttribute('aria-hidden', String(!isOpen));
+
+    if (isOpen) {
+      drawer.removeAttribute('inert');
+      openIcon.classList.add('opacity-0', 'scale-75', '-rotate-45');
+      closeIcon.classList.remove('opacity-0', 'scale-75', 'rotate-45');
+    } else {
+      drawer.setAttribute('inert', '');
+      openIcon.classList.remove('opacity-0', 'scale-75', '-rotate-45');
+      closeIcon.classList.add('opacity-0', 'scale-75', 'rotate-45');
+    }
+
+    syncHeaderScroll();
   }
 
   function initHeader() {
     const toggle = document.getElementById('mobile-menu-toggle');
     const drawer = document.getElementById('mobile-nav-drawer');
-    const openIcon = document.getElementById('mobile-menu-icon-open');
-    const closeIcon = document.getElementById('mobile-menu-icon-close');
 
-    syncHeaderScroll();
+    applyDrawerState(false);
 
-    if (toggle && drawer && openIcon && closeIcon) {
-      const setOpen = (isOpen: boolean) => {
-        toggle.setAttribute('aria-expanded', String(isOpen));
-        toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
-        drawer.classList.toggle('hidden', !isOpen);
-        openIcon.classList.toggle('hidden', isOpen);
-        closeIcon.classList.toggle('hidden', !isOpen);
-
-        const header = document.getElementById('site-header');
-        if (header && header.getAttribute('data-over-hero') === 'true') {
-          header.setAttribute('data-scrolled', isOpen || window.scrollY > 36 ? 'true' : 'false');
-        }
-      };
-
-      setOpen(false);
-
-      toggle.onclick = () => {
-        const expanded = toggle.getAttribute('aria-expanded') === 'true';
-        setOpen(!expanded);
+    if (toggle && drawer) {
+      toggle.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const isOpen = drawer.getAttribute('data-open') === 'true';
+        applyDrawerState(!isOpen);
       };
 
       drawer.querySelectorAll<HTMLElement>('[data-mobile-nav-link]').forEach((link) => {
-        link.onclick = () => setOpen(false);
+        link.onclick = () => {
+          applyDrawerState(false);
+        };
       });
     }
 
     if (!headerListenersBound) {
       headerListenersBound = true;
       window.addEventListener('scroll', syncHeaderScroll, { passive: true });
-      document.addEventListener('keydown', (e) => {
-        const activeToggle = document.getElementById('mobile-menu-toggle');
+
+      // Close drawer cleanly when tapping anywhere outside the header
+      document.addEventListener('click', (e) => {
         const activeDrawer = document.getElementById('mobile-nav-drawer');
-        const activeOpen = document.getElementById('mobile-menu-icon-open');
-        const activeClose = document.getElementById('mobile-menu-icon-close');
+        const activeHeader = document.getElementById('site-header');
         if (
-          e.key === 'Escape' &&
-          activeToggle &&
-          activeDrawer &&
-          activeOpen &&
-          activeClose &&
-          activeToggle.getAttribute('aria-expanded') === 'true'
+          activeDrawer?.getAttribute('data-open') === 'true' &&
+          activeHeader &&
+          !activeHeader.contains(e.target as Node)
         ) {
-          activeToggle.setAttribute('aria-expanded', 'false');
-          activeToggle.setAttribute('aria-label', 'Open navigation menu');
-          activeDrawer.classList.add('hidden');
-          activeOpen.classList.remove('hidden');
-          activeClose.classList.add('hidden');
-          syncHeaderScroll();
-          activeToggle.focus();
+          applyDrawerState(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const activeDrawer = document.getElementById('mobile-nav-drawer');
+        const activeToggle = document.getElementById('mobile-menu-toggle');
+        if (e.key === 'Escape' && activeDrawer?.getAttribute('data-open') === 'true') {
+          applyDrawerState(false);
+          activeToggle?.focus();
         }
       });
     }

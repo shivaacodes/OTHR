@@ -29,6 +29,8 @@
 
 @layer base {
   :root {
+    --ease-framer: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
     --bg-canvas: #F5F3EC;
     --bg-band: #ECE9DF;
     --bg-paper: #FBFAF6;
@@ -120,9 +122,108 @@
   text-transform: uppercase;
 }
 
+@layer components {
+  /* Tactile Framer-like button press */
+  .sw-press {
+    transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease;
+  }
+
+  .sw-press:active {
+    transform: scale(0.97);
+  }
+
+  /* Smooth animated drawer open/close (grid-template-rows technique, 0 JS height math) */
+  .sw-drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    pointer-events: none;
+    transition: grid-template-rows 0.38s var(--ease-framer), opacity 0.26s ease;
+  }
+
+  .sw-drawer > .sw-drawer-inner {
+    overflow: hidden;
+  }
+
+  .sw-drawer[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sw-drawer [data-mobile-nav-link] {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.28s var(--ease-framer), transform 0.34s var(--ease-framer), color 0.2s ease;
+  }
+
+  .sw-drawer[data-open="true"] [data-mobile-nav-link] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .sw-drawer[data-open="true"] [data-mobile-nav-link]:nth-child(2) { transition-delay: 35ms; }
+  .sw-drawer[data-open="true"] [data-mobile-nav-link]:nth-child(3) { transition-delay: 65ms; }
+  .sw-drawer[data-open="true"] [data-mobile-nav-link]:nth-child(4) { transition-delay: 95ms; }
+  .sw-drawer[data-open="true"] [data-mobile-nav-link]:nth-child(5) { transition-delay: 125ms; }
+  .sw-drawer[data-open="true"] [data-mobile-nav-link]:nth-child(6) { transition-delay: 155ms; }
+  .sw-drawer[data-open="true"] .sw-drawer-cta {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 185ms;
+  }
+
+  .sw-drawer .sw-drawer-cta {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.3s var(--ease-framer), transform 0.36s var(--ease-framer);
+  }
+
+  .sw-panel-enter {
+    animation: swPanelIn 0.36s var(--ease-framer) forwards;
+  }
+
+  .sw-vessel-ambient {
+    animation: swGentleGlide 10s ease-in-out infinite;
+    will-change: transform;
+  }
+}
+
+/* Smooth panel open animation (form success / fallback / error states) */
+@keyframes swPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Calm ambient motion for desktop cargo vessel */
+@keyframes swGentleGlide {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .sw-vessel-ambient {
+    animation: none !important;
+  }
+
+  .sw-drawer,
+  .sw-drawer [data-mobile-nav-link],
+  .sw-drawer .sw-drawer-cta {
+    transition: none !important;
   }
 
   *,

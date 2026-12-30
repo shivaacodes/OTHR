@@ -1,0 +1,260 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+import { getWhatsappUrl } from '../config/site';
+
+const implementationIncludes = [
+  'Initial business workflow discussion and requirement mapping',
+  'Solution design and development of the agreed application',
+  'Backend and database setup where required',
+  'Basic user login and access control where applicable',
+  'Deployment, initial configuration and user onboarding',
+  'Handover documentation',
+  '30-day post-deployment bug-fix warranty'
+];
+
+const exampleApps = [
+  'Operational record management',
+  'Document tracking',
+  'Internal approval workflows',
+  'Basic inventory tools',
+  'Data collection & reporting',
+  'Small workflow automations'
+];
+
+const maintenanceIncludes = [
+  'Routine system health checks',
+  'Bug fixing for existing functionality',
+  'Basic technical troubleshooting',
+  'Backup monitoring where applicable',
+  'Routine security and dependency updates',
+  'Minor configuration assistance and remote support'
+];
+
+const maintenanceExcludes = [
+  'New application development or extra modules',
+  'Major feature additions or redesigns',
+  'New third-party integrations or large workflow changes',
+  'Unlimited custom development'
+];
+---
+
+<BaseLayout
+  title="Pricing | Sanchara Works"
+  description="One-time ₹12,999 software implementation and optional ₹1,999/month maintenance. Pay once for implementation. Choose ongoing support only when you need it."
+>
+  <!-- Opening Header -->
+  <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] pt-12 sm:pt-20 pb-10 sm:pb-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-5" data-reveal data-y="12">
+      <div class="inline-flex items-center gap-2.5 eyebrow-label text-[#0D2E21]">
+        <span class="w-4 h-px bg-[#6B7E2B]" aria-hidden="true"></span>
+        <span>Pricing</span>
+      </div>
+      <h1 class="font-display font-semibold text-[2.1rem] sm:text-5xl lg:text-[3.5rem] tracking-[-0.03em] leading-[1.05] text-[#0D261C] max-w-3xl">
+        Pay once for implementation.<br class="hidden sm:inline" />
+        Support is <span class="text-[#6B7E2B]">optional.</span>
+      </h1>
+      <p class="font-body text-[15px] sm:text-lg text-[#4B574F] leading-relaxed max-w-2xl">
+        Pay once for implementation. Choose ongoing support only when you need it.
+      </p>
+    </div>
+  </section>
+
+  <!-- Two Clearly Separated Offerings -->
+  <section class="bg-[#EFECE4] border-b border-[#D6D2C4] py-12 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch" data-reveal-group>
+
+      <!-- 01. One-time Implementation (Primary Offering) -->
+      <article
+        data-reveal-item
+        class="lg:col-span-7 bg-[#082016] text-[#F5F3EC] rounded-[6px] p-6 sm:p-10 flex flex-col justify-between gap-8 border border-[#082016]"
+      >
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A8B86A]">
+              Implementation
+            </span>
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-[3px] bg-white/10 text-[#DCE6E2]">
+              One-time payment
+            </span>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="font-display font-semibold text-4xl sm:text-[3.25rem] tracking-[-0.035em] leading-none text-white">
+              ₹12,999
+            </div>
+            <p class="font-body text-[15px] text-[#C8D4CE] leading-relaxed max-w-xl">
+              Get a practical software solution designed, developed and deployed around your business workflow.
+            </p>
+          </div>
+
+          <div class="pt-5 border-t border-white/15 space-y-3">
+            <div class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#9FB8B0]">
+              Included in standard scope
+            </div>
+            <ul class="space-y-2.5 text-sm text-[#EEF2EF]">
+              {implementationIncludes.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <Icon name="Check" size={15} strokeWidth={2.25} class="text-[#A8B86A] shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t border-white/12 space-y-3">
+            <div class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#9FB8B0]">
+              Typical examples
+            </div>
+            <div class="flex flex-wrap gap-2">
+              {exampleApps.map((app) => (
+                <span class="px-2.5 py-1 rounded-[3px] bg-white/8 border border-white/12 font-mono text-[11px] text-[#DCE6E2]">
+                  {app}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <p class="font-body text-xs text-[#9FB8B0] leading-relaxed">
+            Applies to a defined small-to-medium scope agreed before development. Complex multi-module builds or heavy integrations receive a separate quotation. Unlimited revisions are not included.
+          </p>
+        </div>
+
+        <a
+          href={getWhatsappUrl("Hi Sanchara Works, I'd like to discuss my requirements for a ₹12,999 software implementation.")}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sw-press inline-flex items-center justify-center gap-2 bg-[#F5F3EC] hover:bg-white text-[#082016] text-sm font-semibold px-6 py-3.5 rounded-[5px] w-full sm:w-auto sm:self-start"
+        >
+          <span>Discuss Your Requirements</span>
+          <Icon name="ArrowUpRight" size={15} />
+        </a>
+      </article>
+
+      <!-- 02. Optional Maintenance (Clearly Separated) -->
+      <article
+        data-reveal-item
+        class="lg:col-span-5 bg-[#FBFAF6] text-[#0E2219] rounded-[6px] p-6 sm:p-10 flex flex-col justify-between gap-8 border border-[#C9C1B0]"
+      >
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0D2E21]">
+              Maintenance
+            </span>
+            <span class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 rounded-[3px] bg-[#E9EDDC] text-[#4C5E18] border border-[#C8D3A8]">
+              OPTIONAL
+            </span>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex items-baseline gap-1.5">
+              <span class="font-display font-semibold text-4xl sm:text-[2.85rem] tracking-[-0.035em] leading-none text-[#0D261C]">
+                ₹1,999
+              </span>
+              <span class="font-mono text-sm text-[#4B574F]">/month</span>
+            </div>
+            <p class="font-body text-[15px] text-[#4B574F] leading-relaxed">
+              Keep your software maintained with ongoing technical assistance, routine checks and bug fixes.
+            </p>
+          </div>
+
+          <div class="pt-5 border-t border-[#E4E0D4] space-y-3">
+            <div class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#0D2E21]">
+              What is covered
+            </div>
+            <ul class="space-y-2.5 text-sm text-[#0E2219]">
+              {maintenanceIncludes.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <Icon name="Check" size={15} strokeWidth={2.25} class="text-[#6B7E2B] shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t border-[#E4E0D4] space-y-2.5">
+            <div class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#6B766E]">
+              Quoted separately
+            </div>
+            <ul class="space-y-1.5 text-xs sm:text-[13px] text-[#4B574F] leading-relaxed">
+              {maintenanceExcludes.map((item) => (
+                <li class="flex items-start gap-2">
+                  <span class="text-[#B56E2C] font-mono shrink-0" aria-hidden="true">-</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <a
+          href={getWhatsappUrl("Hi Sanchara Works, I'd like to discuss the optional ₹1,999/month maintenance plan.")}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sw-press inline-flex items-center justify-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-sm font-medium px-6 py-3.5 rounded-[5px] w-full sm:w-auto sm:self-start"
+        >
+          <span>Discuss Maintenance</span>
+          <Icon name="ArrowUpRight" size={15} />
+        </a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Clear Commercial Terms (Compact Hairline Ledger) -->
+  <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] py-12 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 border-t-2 border-[#0D2E21]" data-reveal-group>
+
+      <!-- Without Maintenance -->
+      <div data-reveal-item class="py-7 md:py-9 md:pr-8 border-b md:border-b-0 md:border-r border-[#D6D2C4] space-y-3">
+        <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6B7E2B]">01 · Independence</span>
+        <h2 class="font-display font-semibold text-lg text-[#0D261C]">
+          Without maintenance
+        </h2>
+        <p class="font-body text-sm text-[#4B574F] leading-relaxed">
+          Monthly support is not compulsory. After handover, you keep using your software, your data stays yours, and you can request new work or add maintenance later. Outside the 30-day warranty, Sanchara Works does not provide proactive monitoring or ongoing support unless subscribed.
+        </p>
+      </div>
+
+      <!-- Infrastructure & API Costs -->
+      <div data-reveal-item class="py-7 md:py-9 md:px-8 border-b md:border-b-0 md:border-r border-[#D6D2C4] space-y-3">
+        <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6B7E2B]">02 · Separate costs</span>
+        <h2 class="font-display font-semibold text-lg text-[#0D261C]">
+          Infrastructure &amp; third-party fees
+        </h2>
+        <p class="font-body text-sm text-[#4B574F] leading-relaxed">
+          Hosting, cloud services, databases, storage, WhatsApp API, AI API and SMS charges are separate from both fees. We use customer-owned accounts wherever possible and communicate any managed hosting cost upfront. Free hosting is never promised.
+        </p>
+      </div>
+
+      <!-- Payment Terms -->
+      <div data-reveal-item class="py-7 md:py-9 md:pl-8 space-y-3">
+        <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6B7E2B]">03 · Payment split</span>
+        <h2 class="font-display font-semibold text-lg text-[#0D261C]">
+          50% advance, 50% on handover
+        </h2>
+        <p class="font-body text-sm text-[#4B574F] leading-relaxed">
+          Standard projects are billed 50% before development and 50% before final handover (approximately ₹6,499.50 + ₹6,499.50 for a ₹12,999 implementation). Exact scope and payment splits are confirmed in your written quotation.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 flex flex-col sm:flex-row sm:items-center gap-4">
+      <a
+        href="/#contact"
+        class="sw-press inline-flex items-center justify-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-sm font-medium px-6 py-3.5 rounded-[5px]"
+      >
+        <span>Send your requirements</span>
+        <Icon name="ArrowRight" size={15} />
+      </a>
+      <a
+        href="/"
+        class="inline-flex items-center justify-center sm:justify-start gap-2 text-sm font-medium text-[#0E2219] hover:text-[#6B7E2B] transition-colors"
+      >
+        <Icon name="ArrowLeft" size={14} />
+        <span>Back to overview</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
