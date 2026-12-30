@@ -113,25 +113,106 @@ const retailRows = [
         </p>
       </div>
 
-      <div class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-3">
-        <div class="hidden lg:block absolute top-[19px] left-2 right-6 h-px bg-[#C9C1B0]" aria-hidden="true"></div>
-        {logisticsStops.map((s) => (
-          <div class="relative z-10 flex flex-col gap-2.5">
-            <span
-              class={`w-3.5 h-3.5 rounded-full shrink-0 ${
-                s.state === 'done'
-                  ? 'bg-[#0D2E21]'
-                  : s.state === 'alert'
-                    ? 'bg-[#B56E2C] ring-4 ring-[#F5F3EC]'
-                    : 'bg-[#F5F3EC] border-2 border-[#6B7E2B]'
-              }`}
-              aria-hidden="true"
-            ></span>
-            <span class="font-mono text-[10px] text-[#6B766E]">{s.step}</span>
-            <h3 class="font-display font-semibold text-base text-[#0D261C]">{s.label}</h3>
-            <p class="font-body text-sm text-[#4B574F] leading-relaxed">{s.detail}</p>
+      <!-- Sleek Centered Animated Route Tracker (vertical on mobile, horizontal rail on desktop) -->
+      <div class="pt-4 max-w-sm mx-auto lg:max-w-none">
+        <!-- Mobile / Tablet centered animated vertical timeline -->
+        <div class="lg:hidden flex flex-col items-center text-center" data-reveal-group>
+          {logisticsStops.map((s, idx) => (
+            <div class="flex flex-col items-center w-full" data-reveal-item>
+              <div
+                class={`relative z-10 w-9 h-9 rounded-full flex items-center justify-center font-mono text-[11px] font-medium shrink-0 ${
+                  s.state === 'done'
+                    ? 'bg-[#0D2E21] text-[#F5F3EC]'
+                    : s.state === 'alert'
+                      ? 'bg-[#B56E2C] text-white sw-alert-pulse'
+                      : 'bg-[#FBFAF6] text-[#0D2E21] border-2 border-[#6B7E2B]'
+                }`}
+              >
+                {s.state === 'done' ? (
+                  <Icon name="Check" size={14} strokeWidth={2.5} />
+                ) : s.state === 'alert' ? (
+                  <Icon name="CircleAlert" size={14} strokeWidth={2.2} />
+                ) : (
+                  <span>{s.step}</span>
+                )}
+              </div>
+
+              <div class="mt-2.5 space-y-1 max-w-[260px]">
+                <h3
+                  class={`font-display font-semibold text-base ${
+                    s.state === 'alert' ? 'text-[#8B4F18]' : 'text-[#0D261C]'
+                  }`}
+                >
+                  {s.label}
+                </h3>
+                <p class="font-body text-[13.5px] text-[#4B574F] leading-snug">
+                  {s.detail}
+                </p>
+              </div>
+
+              {idx < logisticsStops.length - 1 && (
+                <svg viewBox="0 0 8 40" class="w-2 h-10 my-2 text-[#6B7E2B]" fill="none" aria-hidden="true">
+                  <line
+                    x1="4"
+                    y1="0"
+                    x2="4"
+                    y2="40"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    class="sw-packet-down"
+                  />
+                </svg>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <!-- Desktop horizontal animated route rail (mathematically centered through nodes) -->
+        <div class="hidden lg:block relative">
+          <div class="grid grid-cols-4 gap-8 text-center relative" data-reveal-group>
+            <div class="pointer-events-none absolute top-[17px] left-[12.5%] right-[12.5%] h-[2px] bg-[#D6D2C4]" aria-hidden="true">
+              <div
+                data-reveal-line
+                class="absolute inset-0 bg-gradient-to-r from-[#0D2E21] via-[#B56E2C] to-[#6B7E2B]"
+              ></div>
+              <span class="sw-route-glide absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#0D2E21] ring-4 ring-[#F5F3EC]"></span>
+            </div>
+
+            {logisticsStops.map((s) => (
+              <div class="relative z-10 flex flex-col items-center gap-2.5" data-reveal-item>
+                <div
+                  class={`w-9 h-9 rounded-full flex items-center justify-center font-mono text-[11px] font-medium shrink-0 ${
+                    s.state === 'done'
+                      ? 'bg-[#0D2E21] text-[#F5F3EC] ring-4 ring-[#F5F3EC]'
+                      : s.state === 'alert'
+                        ? 'bg-[#B56E2C] text-white ring-4 ring-[#F5F3EC] sw-alert-pulse'
+                        : 'bg-[#FBFAF6] text-[#0D2E21] border-2 border-[#6B7E2B] ring-4 ring-[#F5F3EC]'
+                  }`}
+                >
+                  {s.state === 'done' ? (
+                    <Icon name="Check" size={14} strokeWidth={2.5} />
+                  ) : s.state === 'alert' ? (
+                    <Icon name="CircleAlert" size={14} strokeWidth={2.2} />
+                  ) : (
+                    <span>{s.step}</span>
+                  )}
+                </div>
+
+                <h3
+                  class={`font-display font-semibold text-base mt-1 ${
+                    s.state === 'alert' ? 'text-[#8B4F18]' : 'text-[#0D261C]'
+                  }`}
+                >
+                  {s.label}
+                </h3>
+                <p class="font-body text-sm text-[#4B574F] leading-relaxed max-w-[200px]">
+                  {s.detail}
+                </p>
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
       </div>
     </div>
   </section>

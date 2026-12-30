@@ -225,7 +225,7 @@ const structuredDataSchema = {
       />
     )}
   </head>
-  <body class="bg-[#F5F3EC] text-[#0E2219] font-body antialiased selection:bg-[#0D2E21] selection:text-[#F5F3EC]">
+  <body class="bg-[#F5F3EC] text-[#0E2219] font-body antialiased selection:bg-[#0D2E21] selection:text-[#F5F3EC] flex flex-col min-h-screen">
     {showIntro && <IntroSplash />}
 
     <a
@@ -235,7 +235,7 @@ const structuredDataSchema = {
       Skip to content
     </a>
 
-    <div class="bg-[#F5F3EC] relative z-10 w-full min-h-screen">
+    <div class="bg-[#F5F3EC] relative z-10 w-full flex-1">
       <Header minimal={minimalNav} transparentOverHero={transparentHeader} />
 
       <main id="main-content">
