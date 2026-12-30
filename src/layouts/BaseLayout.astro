@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import Header from '../components/navigation/Header.astro';
 import Footer from '../components/footer/Footer.astro';
+import IntroSplash from '../components/ui/IntroSplash.astro';
 import { siteConfig } from '../config/site';
 import '../styles/global.css';
 
@@ -13,6 +14,7 @@ export interface Props {
   minimalNav?: boolean;
   hideFooter?: boolean;
   transparentHeader?: boolean;
+  showIntro?: boolean;
 }
 
 const {
@@ -22,7 +24,8 @@ const {
   canonicalPath,
   minimalNav = false,
   hideFooter = false,
-  transparentHeader = false
+  transparentHeader = false,
+  showIntro = false
 } = Astro.props;
 
 const hasCanonicalBase = Boolean(siteConfig.url);
@@ -104,6 +107,8 @@ const structuredDataSchema = {
     )}
   </head>
   <body class="bg-[#071B18] text-[#171B18] font-body antialiased selection:bg-[#10312A] selection:text-[#F4F1EA]">
+    {showIntro && <IntroSplash />}
+
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#F4F1EA] focus:text-[#071B18] focus:px-4 focus:py-2 focus:rounded-[4px] focus:text-sm"

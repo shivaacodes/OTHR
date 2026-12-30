@@ -1,0 +1,81 @@
+---
+/**
+ * Initial mount brand reveal for Sanchara Works.
+ * Plays once per session, respects prefers-reduced-motion,
+ * and dismisses automatically in ~1.2s (or immediately on click/tap).
+ */
+---
+
+<div
+  id="sw-intro-splash"
+  aria-hidden="true"
+  class="fixed inset-0 z-[100] bg-[#FBFAF6] flex flex-col items-center justify-center px-6 cursor-pointer transition-opacity duration-500 ease-out"
+>
+  <div id="sw-intro-inner" class="flex flex-col items-center gap-6 transition-all duration-500 ease-out">
+    <img
+      src="/sanchara-logo.png"
+      alt="Sanchara Works"
+      width="300"
+      height="100"
+      class="w-[210px] sm:w-[270px] h-auto object-contain select-none"
+      decoding="sync"
+    />
+
+    <!-- Thin restrained progress rule matching the logo's deep forest + olive tones -->
+    <div class="w-40 sm:w-48 h-[2px] bg-[#E6E2D8] overflow-hidden rounded-full">
+      <div
+        id="sw-intro-bar"
+        class="h-full w-full origin-left scale-x-0 transition-transform duration-700 ease-out"
+        style="background: linear-gradient(90deg, #0A3622 0%, #6F8628 100%);"
+      ></div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var splash = document.getElementById('sw-intro-splash');
+    if (!splash) return;
+
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seen = false;
+    try {
+      seen = sessionStorage.getItem('sw_intro_seen') === '1';
+    } catch (e) {}
+
+    if (reduced || seen) {
+      splash.style.display = 'none';
+      return;
+    }
+
+    var bar = document.getElementById('sw-intro-bar');
+    var inner = document.getElementById('sw-intro-inner');
+    var dismissed = false;
+
+    function dismiss() {
+      if (dismissed) return;
+      dismissed = true;
+      try {
+        sessionStorage.setItem('sw_intro_seen', '1');
+      } catch (e) {}
+      if (inner) {
+        inner.style.transform = 'translateY(-8px) scale(0.985)';
+        inner.style.opacity = '0';
+      }
+      splash.style.opacity = '0';
+      splash.style.pointerEvents = 'none';
+      setTimeout(function () {
+        splash.style.display = 'none';
+      }, 520);
+    }
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        if (bar) bar.style.transform = 'scaleX(1)';
+      });
+    });
+
+    splash.addEventListener('click', dismiss);
+    setTimeout(dismiss, 980);
+  })();
+</script>

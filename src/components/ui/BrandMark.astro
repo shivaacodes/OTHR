@@ -2,53 +2,52 @@
 export interface Props {
   variant?: 'dark' | 'light';
   showWordmark?: boolean;
-  size?: 'sm' | 'md';
+  size?: 'sm' | 'md' | 'lg';
   class?: string;
 }
 
 const {
   variant = 'dark',
-  showWordmark = true,
   size = 'md',
   class: className = ''
 } = Astro.props;
 
-const boxFill = variant === 'light' ? '#F4F1EA' : '#17362A';
-const primaryPath = variant === 'light' ? '#17362A' : '#F4F1EA';
-const textColor = variant === 'light' ? 'text-[#F4F1EA]' : 'text-[#171B18]';
-const markSize = size === 'sm' ? 'w-6 h-6' : 'w-7 h-7 sm:w-8 sm:h-8';
-const textSize = size === 'sm' ? 'text-sm sm:text-base' : 'text-[15px] sm:text-base lg:text-[17px]';
+const imgHeight =
+  size === 'sm'
+    ? 'h-6 sm:h-7'
+    : size === 'lg'
+      ? 'h-10 sm:h-12'
+      : 'h-7 sm:h-8';
 ---
 
-<span class={`inline-flex items-center gap-2.5 select-none ${className}`}>
-  <svg
-    viewBox="0 0 32 32"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    class={`${markSize} shrink-0`}
-    aria-hidden="true"
+{variant === 'light' ? (
+  <!-- Preserves the official deep forest & olive green logo colors on dark backgrounds -->
+  <span
+    class={`inline-flex items-center bg-[#FBFAF6] rounded-[4px] border border-white/15 select-none shadow-xs ${
+      size === 'lg' ? 'px-4 py-2.5' : 'px-2.5 py-1.5'
+    } ${className}`}
   >
-    <rect width="32" height="32" rx="6" fill={boxFill} />
-    <path
-      d="M7.5 10H16L20 16H24.5"
-      stroke={primaryPath}
-      stroke-width="2.5"
-      stroke-linecap="square"
-      stroke-linejoin="miter"
+    <img
+      src="/sanchara-logo.png"
+      alt="Sanchara Works"
+      width="300"
+      height="100"
+      class={`${imgHeight} w-auto object-contain block`}
+      loading="eager"
+      decoding="async"
     />
-    <path
-      d="M7.5 22H12L16 16H24.5"
-      stroke={primaryPath}
-      stroke-width="2.5"
-      stroke-linecap="square"
-      stroke-linejoin="miter"
-      opacity="0.55"
+  </span>
+) : (
+  <!-- Dissolves white logo ground cleanly onto warm ivory canvases -->
+  <span class={`inline-flex items-center select-none ${className}`}>
+    <img
+      src="/sanchara-logo.png"
+      alt="Sanchara Works"
+      width="300"
+      height="100"
+      class={`${imgHeight} w-auto object-contain block mix-blend-multiply`}
+      loading="eager"
+      decoding="async"
     />
-    <rect x="22" y="13.75" width="4.5" height="4.5" fill="#B56E2C" />
-  </svg>
-  {showWordmark && (
-    <span class={`font-display font-bold tracking-[-0.025em] leading-none ${textSize} ${textColor}`}>
-      Sanchara Works
-    </span>
-  )}
-</span>
+  </span>
+)}

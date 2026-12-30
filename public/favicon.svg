@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#17362A"/>
-  <!-- Sanchara Works mark: structured routing channels -->
-  <path d="M16 20H32L40 32H48" stroke="#F4F1EA" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="M16 44H24L32 32H48" stroke="#F4F1EA" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter" opacity="0.55"/>
-  <rect x="44" y="28" width="8" height="8" fill="#B56E2C"/>
+  <rect width="64" height="64" rx="14" fill="#FBFAF6"/>
+  <!-- Simplified S-curve monogram echoing official Sanchara Works colors -->
+  <path d="M44 16C34 16 20 18 20 27C20 35 44 31 44 41C44 48 33 50 20 50" stroke="#0A3622" stroke-width="8" stroke-linecap="butt"/>
+  <path d="M31 29C40 29 47 34 47 42" stroke="#6F8628" stroke-width="5" stroke-linecap="round"/>
 </svg>
