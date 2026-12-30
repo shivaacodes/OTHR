@@ -54,7 +54,7 @@
   }
 
   html {
-    background-color: var(--brand-deep);
+    background-color: var(--bg-canvas);
     color: var(--text-primary);
     font-family: var(--font-body);
     scroll-behavior: smooth;
@@ -65,7 +65,7 @@
   }
 
   body {
-    background-color: var(--brand-deep);
+    background-color: var(--bg-canvas);
     color: var(--text-primary);
     min-height: 100vh;
     overflow-x: clip;

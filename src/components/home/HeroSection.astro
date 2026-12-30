@@ -4,12 +4,12 @@ import Icon from '../ui/Icon.astro';
 
 <section
   id="hero"
-  class="relative min-h-[78svh] sm:min-h-[660px] lg:min-h-[88vh] max-h-[920px] w-full flex flex-col justify-between overflow-hidden bg-[#F5F3EC] text-[#0E2219] border-b border-[#D6D2C4]"
+  class="relative lg:min-h-[88vh] lg:max-h-[920px] w-full flex flex-col justify-between overflow-hidden bg-[#F5F3EC] text-[#0E2219] border-b border-[#D6D2C4]"
 >
-  <!-- Subtle warm sage wash on mobile/tablet (clean, zero cheesy graphic card) -->
+  <!-- Subtle warm sage light on mobile/tablet -->
   <div
     class="pointer-events-none lg:hidden absolute inset-0"
-    style="background: radial-gradient(85% 60% at 100% 0%, rgba(217, 225, 208, 0.72) 0%, rgba(245, 243, 236, 0) 68%);"
+    style="background: radial-gradient(95% 58% at 100% 0%, rgba(217, 225, 208, 0.78) 0%, rgba(245, 243, 236, 0) 68%);"
     aria-hidden="true"
   ></div>
 
@@ -60,103 +60,103 @@ import Icon from '../ui/Icon.astro';
 
     <!-- Top-down container vessel heading upper-left (subtle ambient glide + scroll parallax) -->
     <g data-parallax data-parallax-x="-28" data-parallax-y="-16">
-    <g class="sw-vessel-ambient">
-    <g transform="translate(830, 195) rotate(29)">
-      <g stroke="#526356" stroke-opacity="0.15" stroke-width="1">
-        <line x1="-220" y1="-48" x2="720" y2="-48" />
-        <line x1="-180" y1="196" x2="700" y2="196" />
+      <g class="sw-vessel-ambient">
+        <g transform="translate(830, 195) rotate(29)">
+          <g stroke="#526356" stroke-opacity="0.15" stroke-width="1">
+            <line x1="-220" y1="-48" x2="720" y2="-48" />
+            <line x1="-180" y1="196" x2="700" y2="196" />
+          </g>
+
+          <!-- Bow wave -->
+          <path d="M-24 72 C-2 52, 42 22, 130 -6" stroke="#0D2E21" stroke-opacity="0.16" stroke-width="1.25" fill="none" />
+          <path d="M-24 72 C-2 92, 42 122, 130 150" stroke="#0D2E21" stroke-opacity="0.16" stroke-width="1.25" fill="none" />
+          <path d="M-6 72 C14 58, 52 34, 108 14" stroke="#6B7E2B" stroke-opacity="0.26" stroke-width="1" fill="none" />
+          <path d="M-6 72 C14 86, 52 110, 108 130" stroke="#6B7E2B" stroke-opacity="0.26" stroke-width="1" fill="none" />
+
+          <!-- Stern wake -->
+          <path d="M518 46 L790 4 L790 140 L518 98 Z" fill="url(#sw-stern-wake)" />
+          <path d="M522 58 L760 32" stroke="#0D2E21" stroke-opacity="0.12" stroke-width="1.2" stroke-dasharray="10 8" />
+          <path d="M522 86 L760 112" stroke="#0D2E21" stroke-opacity="0.12" stroke-width="1.2" stroke-dasharray="10 8" />
+
+          <!-- Directional hull shadow -->
+          <path
+            d="M-8 82 C20 34, 70 18, 128 18 L508 18 C524 18, 534 29, 534 45 L534 117 C534 133, 524 144, 508 144 L128 144 C70 144, 20 128, -8 82 Z"
+            fill="url(#sw-hull-shadow)"
+            opacity="0.7"
+          />
+
+          <!-- Outer tapered ship hull -->
+          <path
+            d="M-16 72 C12 24, 64 8, 126 8 L504 8 C522 8, 532 20, 532 38 L532 106 C532 124, 522 136, 504 136 L126 136 C64 136, 12 120, -16 72 Z"
+            fill="#0D2E21"
+          />
+
+          <!-- Inner deck -->
+          <path
+            d="M-4 72 C20 31, 68 15, 126 15 L501 15 C516 15, 525 25, 525 40 L525 104 C525 119, 516 129, 501 129 L126 129 C68 129, 20 113, -4 72 Z"
+            fill="url(#sw-hull-deck)"
+            stroke="#2C4A3D"
+            stroke-opacity="0.32"
+            stroke-width="1"
+          />
+
+          <!-- Bow details -->
+          <path d="M92 22 L92 122" stroke="#0D2E21" stroke-opacity="0.14" stroke-width="1" />
+          <circle cx="34" cy="72" r="5" fill="#D6D2C4" stroke="#0D2E21" stroke-width="1.25" />
+          <rect x="48" y="49" width="22" height="10" rx="1.5" fill="#8C9E8C" fill-opacity="0.55" />
+          <rect x="48" y="85" width="22" height="10" rx="1.5" fill="#8C9E8C" fill-opacity="0.55" />
+
+          <!-- Bay 1 -->
+          <rect x="102" y="25" width="58" height="18" rx="1.5" fill="#0D2E21" />
+          <rect x="102" y="25" width="58" height="18" rx="1.5" fill="url(#sw-rib-dark)" />
+          <rect x="102" y="46" width="58" height="17" rx="1.5" fill="#6B7E2B" />
+          <rect x="102" y="46" width="58" height="17" rx="1.5" fill="url(#sw-rib-dark)" />
+          <rect x="102" y="66" width="58" height="18" rx="1.5" fill="#1F4A39" />
+          <rect x="102" y="66" width="58" height="18" rx="1.5" fill="url(#sw-rib-dark)" />
+          <rect x="102" y="87" width="58" height="15" rx="1.5" fill="#D2CCB9" />
+          <rect x="102" y="87" width="58" height="15" rx="1.5" fill="url(#sw-rib-light)" />
+          <rect x="102" y="105" width="58" height="14" rx="1.5" fill="#7D917F" />
+
+          <!-- Bay 2 -->
+          <rect x="174" y="25" width="58" height="20" rx="1.5" fill="#8A9B89" />
+          <rect x="174" y="25" width="58" height="20" rx="1.5" fill="url(#sw-rib-light)" />
+          <rect x="174" y="48" width="58" height="18" rx="1.5" fill="#0D2E21" />
+          <rect x="174" y="48" width="58" height="18" rx="1.5" fill="url(#sw-rib-dark)" />
+          <rect x="174" y="69" width="58" height="15" rx="1.5" fill="#C49A6A" />
+          <rect x="174" y="69" width="58" height="15" rx="1.5" fill="url(#sw-rib-light)" />
+          <rect x="174" y="87" width="58" height="17" rx="1.5" fill="#6B7E2B" />
+          <rect x="174" y="87" width="58" height="17" rx="1.5" fill="url(#sw-rib-dark)" />
+          <rect x="174" y="107" width="58" height="12" rx="1.5" fill="#2A5844" />
+
+          <!-- Bay 3 -->
+          <rect x="244" y="25" width="58" height="15" rx="1.5" fill="#6B7E2B" />
+          <rect x="244" y="43" width="58" height="20" rx="1.5" fill="#1F4A39" />
+          <rect x="244" y="43" width="58" height="20" rx="1.5" fill="url(#sw-rib-dark)" />
+          <rect x="244" y="66" width="58" height="18" rx="1.5" fill="#D5D1C1" />
+          <rect x="244" y="66" width="58" height="18" rx="1.5" fill="url(#sw-rib-light)" />
+          <rect x="244" y="87" width="58" height="16" rx="1.5" fill="#0D2E21" />
+          <rect x="244" y="87" width="58" height="16" rx="1.5" fill="url(#sw-rib-dark)" />
+          <rect x="244" y="106" width="58" height="13" rx="1.5" fill="#5D7465" />
+
+          <!-- Bay 4 -->
+          <rect x="314" y="25" width="58" height="18" rx="1.5" fill="#0D2E21" />
+          <rect x="314" y="25" width="58" height="18" rx="1.5" fill="url(#sw-rib-dark)" />
+          <rect x="314" y="46" width="58" height="16" rx="1.5" fill="#C49A6A" />
+          <rect x="314" y="46" width="58" height="16" rx="1.5" fill="url(#sw-rib-light)" />
+          <rect x="314" y="65" width="58" height="20" rx="1.5" fill="#7D917F" />
+          <rect x="314" y="65" width="58" height="20" rx="1.5" fill="url(#sw-rib-light)" />
+          <rect x="314" y="88" width="58" height="15" rx="1.5" fill="#1F4A39" />
+          <rect x="314" y="106" width="58" height="13" rx="1.5" fill="#6B7E2B" />
+
+          <!-- Bridge superstructure -->
+          <rect x="394" y="18" width="16" height="108" rx="2.5" fill="#F5F3EC" stroke="#0D2E21" stroke-width="1.35" />
+          <rect x="404" y="28" width="54" height="88" rx="3" fill="#EAE6D9" stroke="#0D2E21" stroke-width="1.35" />
+          <rect x="412" y="38" width="38" height="68" rx="2" fill="#FBFAF6" stroke="#0D2E21" stroke-opacity="0.45" stroke-width="1" />
+          <line x1="400" y1="30" x2="400" y2="114" stroke="#0D2E21" stroke-opacity="0.55" stroke-width="2" />
+          <rect x="466" y="54" width="24" height="36" rx="4" fill="#0D2E21" />
+          <rect x="470" y="62" width="16" height="20" rx="2.5" fill="#6B7E2B" />
+        </g>
       </g>
-
-      <!-- Bow wave -->
-      <path d="M-24 72 C-2 52, 42 22, 130 -6" stroke="#0D2E21" stroke-opacity="0.16" stroke-width="1.25" fill="none" />
-      <path d="M-24 72 C-2 92, 42 122, 130 150" stroke="#0D2E21" stroke-opacity="0.16" stroke-width="1.25" fill="none" />
-      <path d="M-6 72 C14 58, 52 34, 108 14" stroke="#6B7E2B" stroke-opacity="0.26" stroke-width="1" fill="none" />
-      <path d="M-6 72 C14 86, 52 110, 108 130" stroke="#6B7E2B" stroke-opacity="0.26" stroke-width="1" fill="none" />
-
-      <!-- Stern wake -->
-      <path d="M518 46 L790 4 L790 140 L518 98 Z" fill="url(#sw-stern-wake)" />
-      <path d="M522 58 L760 32" stroke="#0D2E21" stroke-opacity="0.12" stroke-width="1.2" stroke-dasharray="10 8" />
-      <path d="M522 86 L760 112" stroke="#0D2E21" stroke-opacity="0.12" stroke-width="1.2" stroke-dasharray="10 8" />
-
-      <!-- Directional hull shadow -->
-      <path
-        d="M-8 82 C20 34, 70 18, 128 18 L508 18 C524 18, 534 29, 534 45 L534 117 C534 133, 524 144, 508 144 L128 144 C70 144, 20 128, -8 82 Z"
-        fill="url(#sw-hull-shadow)"
-        opacity="0.7"
-      />
-
-      <!-- Outer tapered ship hull -->
-      <path
-        d="M-16 72 C12 24, 64 8, 126 8 L504 8 C522 8, 532 20, 532 38 L532 106 C532 124, 522 136, 504 136 L126 136 C64 136, 12 120, -16 72 Z"
-        fill="#0D2E21"
-      />
-
-      <!-- Inner deck -->
-      <path
-        d="M-4 72 C20 31, 68 15, 126 15 L501 15 C516 15, 525 25, 525 40 L525 104 C525 119, 516 129, 501 129 L126 129 C68 129, 20 113, -4 72 Z"
-        fill="url(#sw-hull-deck)"
-        stroke="#2C4A3D"
-        stroke-opacity="0.32"
-        stroke-width="1"
-      />
-
-      <!-- Bow details -->
-      <path d="M92 22 L92 122" stroke="#0D2E21" stroke-opacity="0.14" stroke-width="1" />
-      <circle cx="34" cy="72" r="5" fill="#D6D2C4" stroke="#0D2E21" stroke-width="1.25" />
-      <rect x="48" y="49" width="22" height="10" rx="1.5" fill="#8C9E8C" fill-opacity="0.55" />
-      <rect x="48" y="85" width="22" height="10" rx="1.5" fill="#8C9E8C" fill-opacity="0.55" />
-
-      <!-- Bay 1 -->
-      <rect x="102" y="25" width="58" height="18" rx="1.5" fill="#0D2E21" />
-      <rect x="102" y="25" width="58" height="18" rx="1.5" fill="url(#sw-rib-dark)" />
-      <rect x="102" y="46" width="58" height="17" rx="1.5" fill="#6B7E2B" />
-      <rect x="102" y="46" width="58" height="17" rx="1.5" fill="url(#sw-rib-dark)" />
-      <rect x="102" y="66" width="58" height="18" rx="1.5" fill="#1F4A39" />
-      <rect x="102" y="66" width="58" height="18" rx="1.5" fill="url(#sw-rib-dark)" />
-      <rect x="102" y="87" width="58" height="15" rx="1.5" fill="#D2CCB9" />
-      <rect x="102" y="87" width="58" height="15" rx="1.5" fill="url(#sw-rib-light)" />
-      <rect x="102" y="105" width="58" height="14" rx="1.5" fill="#7D917F" />
-
-      <!-- Bay 2 -->
-      <rect x="174" y="25" width="58" height="20" rx="1.5" fill="#8A9B89" />
-      <rect x="174" y="25" width="58" height="20" rx="1.5" fill="url(#sw-rib-light)" />
-      <rect x="174" y="48" width="58" height="18" rx="1.5" fill="#0D2E21" />
-      <rect x="174" y="48" width="58" height="18" rx="1.5" fill="url(#sw-rib-dark)" />
-      <rect x="174" y="69" width="58" height="15" rx="1.5" fill="#C49A6A" />
-      <rect x="174" y="69" width="58" height="15" rx="1.5" fill="url(#sw-rib-light)" />
-      <rect x="174" y="87" width="58" height="17" rx="1.5" fill="#6B7E2B" />
-      <rect x="174" y="87" width="58" height="17" rx="1.5" fill="url(#sw-rib-dark)" />
-      <rect x="174" y="107" width="58" height="12" rx="1.5" fill="#2A5844" />
-
-      <!-- Bay 3 -->
-      <rect x="244" y="25" width="58" height="15" rx="1.5" fill="#6B7E2B" />
-      <rect x="244" y="43" width="58" height="20" rx="1.5" fill="#1F4A39" />
-      <rect x="244" y="43" width="58" height="20" rx="1.5" fill="url(#sw-rib-dark)" />
-      <rect x="244" y="66" width="58" height="18" rx="1.5" fill="#D5D1C1" />
-      <rect x="244" y="66" width="58" height="18" rx="1.5" fill="url(#sw-rib-light)" />
-      <rect x="244" y="87" width="58" height="16" rx="1.5" fill="#0D2E21" />
-      <rect x="244" y="87" width="58" height="16" rx="1.5" fill="url(#sw-rib-dark)" />
-      <rect x="244" y="106" width="58" height="13" rx="1.5" fill="#5D7465" />
-
-      <!-- Bay 4 -->
-      <rect x="314" y="25" width="58" height="18" rx="1.5" fill="#0D2E21" />
-      <rect x="314" y="25" width="58" height="18" rx="1.5" fill="url(#sw-rib-dark)" />
-      <rect x="314" y="46" width="58" height="16" rx="1.5" fill="#C49A6A" />
-      <rect x="314" y="46" width="58" height="16" rx="1.5" fill="url(#sw-rib-light)" />
-      <rect x="314" y="65" width="58" height="20" rx="1.5" fill="#7D917F" />
-      <rect x="314" y="65" width="58" height="20" rx="1.5" fill="url(#sw-rib-light)" />
-      <rect x="314" y="88" width="58" height="15" rx="1.5" fill="#1F4A39" />
-      <rect x="314" y="106" width="58" height="13" rx="1.5" fill="#6B7E2B" />
-
-      <!-- Bridge superstructure -->
-      <rect x="394" y="18" width="16" height="108" rx="2.5" fill="#F5F3EC" stroke="#0D2E21" stroke-width="1.35" />
-      <rect x="404" y="28" width="54" height="88" rx="3" fill="#EAE6D9" stroke="#0D2E21" stroke-width="1.35" />
-      <rect x="412" y="38" width="38" height="68" rx="2" fill="#FBFAF6" stroke="#0D2E21" stroke-opacity="0.45" stroke-width="1" />
-      <line x1="400" y1="30" x2="400" y2="114" stroke="#0D2E21" stroke-opacity="0.55" stroke-width="2" />
-      <rect x="466" y="54" width="24" height="36" rx="4" fill="#0D2E21" />
-      <rect x="470" y="62" width="16" height="20" rx="2.5" fill="#6B7E2B" />
-    </g>
-    </g>
     </g>
 
     <!-- Soft left fade behind copy -->
@@ -166,12 +166,12 @@ import Icon from '../ui/Icon.astro';
   <!-- Top spacer clearing the floating header -->
   <div class="h-16 sm:h-20 shrink-0" aria-hidden="true"></div>
 
-  <!-- Main Focal Block -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 py-10 sm:py-12 lg:py-14">
-    <div class="max-w-xl lg:max-w-[38rem] space-y-5 sm:space-y-7">
+  <!-- Main Focal Block (tight natural rhythm on phones, airy editorial frame on desktop) -->
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full relative z-10 pt-10 pb-8 sm:pt-14 sm:pb-12 lg:py-14">
+    <div class="max-w-xl lg:max-w-[38rem] space-y-5 sm:space-y-6">
       <div
         data-reveal
-        data-y="10"
+        data-y="8"
         class="inline-flex items-center gap-2 eyebrow-label text-[#4B574F]"
       >
         <span class="w-1.5 h-1.5 rounded-full bg-[#6B7E2B] shrink-0" aria-hidden="true"></span>
@@ -180,22 +180,33 @@ import Icon from '../ui/Icon.astro';
 
       <h1
         data-reveal
-        data-y="14"
+        data-y="12"
         data-delay="0.04"
-        class="font-display font-semibold text-[2.2rem] sm:text-5xl lg:text-[3.85rem] xl:text-[4.25rem] tracking-[-0.032em] leading-[1.04] text-[#0D261C]"
+        class="font-display font-semibold text-[2.35rem] sm:text-5xl lg:text-[3.85rem] xl:text-[4.25rem] tracking-[-0.032em] leading-[1.03] text-[#0D261C]"
       >
         Better systems{' '}<br class="hidden lg:inline" />for the way businesses{' '}<br class="hidden lg:inline" />actually <span class="text-[#6B7E2B]">work.</span>
       </h1>
 
+      <!-- On mobile/tablet, supporting copy sits right under headline for one clean reading sweep -->
+      <p
+        data-reveal
+        data-y="10"
+        data-delay="0.08"
+        class="lg:hidden font-body text-[15px] text-[#3E4C43] leading-[1.6] max-w-md"
+      >
+        Practical software that simplifies everyday operations, connects information and reduces repetitive work.
+      </p>
+
+      <!-- Tight side-by-side actions on phones too (no lonely stacked link) -->
       <div
         data-reveal
         data-y="10"
-        data-delay="0.1"
-        class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 pt-1"
+        data-delay="0.12"
+        class="flex flex-wrap items-center gap-4 sm:gap-6 pt-1"
       >
         <a
           href="/#contact"
-          class="sw-press inline-flex items-center justify-center gap-2.5 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-sm sm:text-[14.5px] font-medium px-6 py-3.5 rounded-[5px] group w-full sm:w-auto"
+          class="sw-press inline-flex items-center justify-center gap-2.5 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-[14px] sm:text-[14.5px] font-medium px-5 sm:px-6 py-3.5 rounded-[5px] group"
         >
           <span>Discuss a Workflow</span>
           <Icon
@@ -207,12 +218,12 @@ import Icon from '../ui/Icon.astro';
 
         <a
           href="/#what-we-do"
-          class="inline-flex items-center justify-center sm:justify-start gap-2 text-sm font-medium text-[#0E2219] hover:text-[#6B7E2B] transition-colors group py-1.5 sm:py-0"
+          class="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0E2219] hover:text-[#6B7E2B] transition-colors group py-2"
         >
           <span>See what we do</span>
           <Icon
             name="ArrowRight"
-            size={15}
+            size={14}
             class="transition-transform duration-200 group-hover:translate-x-0.5"
           />
         </a>
@@ -221,22 +232,23 @@ import Icon from '../ui/Icon.astro';
   </div>
 
   <!-- Bottom Anchored Quiet Strip -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 pb-8 sm:pb-11 lg:pb-12 pt-4">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full relative z-10 pb-8 sm:pb-11 lg:pb-12 pt-2">
     <div
       data-reveal
-      data-y="10"
+      data-y="8"
       data-delay="0.16"
-      class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-t border-[#D6D2C4] pt-5"
+      class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-t border-[#D6D2C4] pt-4 sm:pt-5"
     >
-      <p class="font-body text-sm sm:text-[15px] text-[#3E4C43] leading-[1.6] max-w-md">
+      <!-- Desktop supporting copy stays anchored bottom-left -->
+      <p class="hidden lg:block font-body text-[15px] text-[#3E4C43] leading-[1.6] max-w-md">
         Practical software that simplifies everyday operations, connects information and reduces repetitive work.
       </p>
 
-      <div class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-[#4B574F]">
+      <div class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.11em] text-[#4B574F]">
         <span>Import &amp; Export</span>
-        <span class="hidden sm:inline text-[#C9C6B8]" aria-hidden="true">·</span>
+        <span class="text-[#C9C6B8]" aria-hidden="true">·</span>
         <span>Logistics</span>
-        <span class="hidden sm:inline text-[#C9C6B8]" aria-hidden="true">·</span>
+        <span class="text-[#C9C6B8]" aria-hidden="true">·</span>
         <span>Retail &amp; Distribution</span>
       </div>
     </div>
