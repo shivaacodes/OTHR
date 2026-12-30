@@ -238,7 +238,7 @@ const structuredDataSchema = {
       Skip to content
     </a>
 
-    <div class="bg-[#F5F3EC] relative z-10 w-full flex-1">
+    <div class="bg-[#F5F3EC] relative z-10 w-full flex-1 overflow-x-clip">
       <Header minimal={minimalNav} transparentOverHero={transparentHeader} />
 
       <main id="main-content">
@@ -246,7 +246,16 @@ const structuredDataSchema = {
       </main>
     </div>
 
-    {!hideFooter && <Footer />}
+    {!hideFooter && (
+      <>
+        <!-- Fixed bottom viewport backdrop: keeps bottom overscroll solid #082016 without adding scroll height -->
+        <div
+          class="pointer-events-none fixed bottom-0 left-0 right-0 h-[50vh] bg-[#082016] z-0"
+          aria-hidden="true"
+        ></div>
+        <Footer />
+      </>
+    )}
 
     <script>
       import { initScrollAnimations } from '../utils/motion';
@@ -260,7 +269,6 @@ const structuredDataSchema = {
         cleanupAnimations = initScrollAnimations();
       }
 
-      initPage();
       document.addEventListener('astro:page-load', initPage);
     </script>
   </body>

@@ -55,7 +55,6 @@
 
   html {
     background-color: #F5F3EC;
-    background-image: linear-gradient(to bottom, #F5F3EC 0%, #F5F3EC 50%, #082016 50%, #082016 100%);
     color: var(--text-primary);
     font-family: var(--font-body);
     scroll-behavior: smooth;
@@ -67,10 +66,8 @@
 
   body {
     background-color: #F5F3EC;
-    background-image: linear-gradient(to bottom, #F5F3EC 0%, #F5F3EC 50%, #082016 50%, #082016 100%);
     color: var(--text-primary);
     min-height: 100vh;
-    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {
@@ -296,11 +293,6 @@
   .sw-row-pulse { animation: swRowFade 3.4s ease-in-out infinite; }
   .sw-alert-pulse { animation: swAlertPulse 2.2s ease-out infinite; }
   .sw-route-glide { animation: swRouteGlide 5.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
-
-  /* Seamless continuous dark fill during mobile rubber-band overscroll (zero scroll height, zero gap) */
-  .sw-footer-seamless {
-    box-shadow: 0 240px 0 240px #082016;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

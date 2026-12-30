@@ -1,4 +1,10 @@
 ---
+export interface Props {
+  surface?: 'ivory' | 'stone';
+}
+
+const { surface = 'ivory' } = Astro.props;
+
 const phases = [
   {
     number: '01',
@@ -23,7 +29,10 @@ const phases = [
 ];
 ---
 
-<section id="approach" class="bg-[#F5F3EC] border-b border-[#D6D2C4] py-14 sm:py-22">
+<section
+  id="approach"
+  class={`${surface === 'stone' ? 'bg-[#EFECE4]' : 'bg-[#F5F3EC]'} border-b border-[#D6D2C4] py-14 sm:py-22`}
+>
   <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
 
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-reveal data-y="10">

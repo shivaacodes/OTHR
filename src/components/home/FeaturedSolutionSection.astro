@@ -99,6 +99,7 @@ const examples = [
                 role="tab"
                 data-example-tab={ex.id}
                 aria-selected={idx === 0 ? 'true' : 'false'}
+                tabindex={idx === 0 ? 0 : -1}
                 class={`px-3.5 py-1.5 rounded-[3px] font-mono text-[11px] uppercase tracking-[0.1em] transition-colors cursor-pointer ${
                   idx === 0
                     ? 'bg-[#F5F3EC] text-[#082016] font-medium'
@@ -158,7 +159,7 @@ const examples = [
     const panels = document.querySelectorAll<HTMLElement>('[data-example-panel]');
     if (!tabs.length || !panels.length) return;
 
-    tabs.forEach((tab) => {
+    tabs.forEach((tab, index) => {
       tab.onclick = () => {
         const target = tab.getAttribute('data-example-tab');
         if (!target) return;
@@ -166,6 +167,7 @@ const examples = [
         tabs.forEach((t) => {
           const active = t === tab;
           t.setAttribute('aria-selected', String(active));
+          t.setAttribute('tabindex', active ? '0' : '-1');
           t.classList.toggle('bg-[#F5F3EC]', active);
           t.classList.toggle('text-[#082016]', active);
           t.classList.toggle('font-medium', active);
@@ -176,6 +178,15 @@ const examples = [
           const show = p.getAttribute('data-example-panel') === target;
           p.classList.toggle('hidden', !show);
         });
+      };
+
+      tab.onkeydown = (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const dir = e.key === 'ArrowRight' ? 1 : -1;
+        const next = tabs[(index + dir + tabs.length) % tabs.length];
+        next.focus();
+        next.click();
       };
     });
   }
