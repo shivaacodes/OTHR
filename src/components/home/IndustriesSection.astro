@@ -1,7 +1,7 @@
 ---
 import Icon from '../ui/Icon.astro';
 
-const docs = ['PO', 'Check Sheet', 'Invoice', 'Shipping Papers', 'Summary'];
+const docs = ['PO', 'Check Sheet', 'Invoice', 'Shipping', 'Summary'];
 const stops = [
   { label: 'Sent out', state: 'done' },
   { label: 'On the way', state: 'done' },
@@ -17,102 +17,141 @@ const retailRows = [
 
 <section id="industries" class="border-b border-[#CFC8B8]">
   <!-- Intro -->
-  <div class="bg-[#EAE5D9] border-b border-[#CFC8B8] py-12 sm:py-16">
+  <div class="bg-[#EFECE4] border-b border-[#CFC8B8] py-14 sm:py-18">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-reveal data-y="10">
-      <div class="space-y-2.5">
-        <div class="eyebrow-label text-[#587265]">Industries</div>
-        <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] leading-[1.12] text-[#171B18]">
+      <div class="space-y-3">
+        <div class="inline-flex items-center gap-2.5 eyebrow-label text-[#10312A]">
+          <span class="w-4 h-px bg-[#587265]" aria-hidden="true"></span>
+          <span>Industries</span>
+        </div>
+        <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl lg:text-[2.75rem] tracking-[-0.025em] leading-[1.08] text-[#111714]">
           Where we start.
         </h2>
       </div>
-      <p class="font-body text-sm sm:text-[15px] text-[#525B54] max-w-sm">
+      <p class="font-body text-sm sm:text-[15px] text-[#4C554F] max-w-xs leading-relaxed">
         Built first for trade, movement and stock-heavy businesses.
       </p>
     </div>
   </div>
 
   <!-- 01 Import & Export -->
-  <div id="import-export" class="scroll-mt-20 bg-[#F4F1EA] border-b border-[#CFC8B8] py-11 sm:py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center" data-reveal data-y="10">
-      <div class="lg:col-span-5 space-y-2">
-        <div class="inline-flex items-center gap-2 font-mono text-[11px] text-[#10312A] uppercase tracking-[0.1em]">
+  <div id="import-export" class="scroll-mt-20 bg-[#F6F3EC] border-b border-[#CFC8B8] py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center" data-reveal data-y="10">
+      <div class="lg:col-span-5 space-y-2.5">
+        <div class="inline-flex items-center gap-2 font-mono text-[11px] font-medium text-[#10312A] uppercase tracking-[0.12em]">
           <Icon name="Ship" size={14} />
           <span>01 / Import &amp; Export</span>
         </div>
-        <h3 class="font-display font-semibold text-xl sm:text-2xl text-[#171B18] tracking-[-0.02em]">
+        <h3 class="font-display font-semibold text-2xl sm:text-[1.7rem] text-[#111714] tracking-[-0.02em] leading-tight">
           All shipment papers under one number.
         </h3>
-        <p class="font-body text-sm text-[#525B54] leading-relaxed">
+        <p class="font-body text-sm sm:text-[15px] text-[#4C554F] leading-relaxed">
           Purchase logs, invoices and shipping bills saved and searchable without digging through chats.
         </p>
       </div>
-      <div class="lg:col-span-7 flex flex-wrap gap-2">
-        {docs.map((d, i) => (
-          <span class="inline-flex items-center gap-2 px-3 py-2 bg-[#FBFAF6] border border-[#CFC8B8] rounded-[3px] text-xs font-medium text-[#171B18]">
-            <span class="font-mono text-[10px] text-[#587265]">0{i + 1}</span>
-            <span>{d}</span>
-          </span>
-        ))}
+
+      <!-- Connected Folder Strip -->
+      <div class="lg:col-span-7">
+        <div class="flex flex-wrap items-center gap-y-2.5">
+          {docs.map((d, i) => (
+            <div class="inline-flex items-center">
+              <span
+                class={`inline-flex items-center gap-2 px-3.5 py-2.5 border rounded-[3px] text-xs font-medium ${
+                  i === docs.length - 1
+                    ? 'bg-[#10312A] border-[#10312A] text-[#F4F1EA]'
+                    : 'bg-[#FBFAF6] border-[#C9C1B0] text-[#171B18]'
+                }`}
+              >
+                <span class={`font-mono text-[10px] ${i === docs.length - 1 ? 'text-[#B8CCC6]' : 'text-[#B56E2C]'}`}>
+                  0{i + 1}
+                </span>
+                <span>{d}</span>
+              </span>
+              {i < docs.length - 1 && (
+                <span class="w-3 sm:w-4 h-px bg-[#CFC8B8] mx-0.5 shrink-0" aria-hidden="true"></span>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </div>
 
   <!-- 02 Logistics & Supply Chain -->
-  <div id="logistics-supply-chain" class="scroll-mt-20 bg-[#EAE5D9] border-b border-[#CFC8B8] py-11 sm:py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center" data-reveal data-y="10">
-      <div class="lg:col-span-5 space-y-2">
-        <div class="inline-flex items-center gap-2 font-mono text-[11px] text-[#10312A] uppercase tracking-[0.1em]">
+  <div id="logistics-supply-chain" class="scroll-mt-20 bg-[#EFECE4] border-b border-[#CFC8B8] py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center" data-reveal data-y="10">
+      <div class="lg:col-span-5 space-y-2.5">
+        <div class="inline-flex items-center gap-2 font-mono text-[11px] font-medium text-[#10312A] uppercase tracking-[0.12em]">
           <Icon name="Truck" size={14} />
           <span>02 / Logistics &amp; Supply Chain</span>
         </div>
-        <h3 class="font-display font-semibold text-xl sm:text-2xl text-[#171B18] tracking-[-0.02em]">
+        <h3 class="font-display font-semibold text-2xl sm:text-[1.7rem] text-[#111714] tracking-[-0.02em] leading-tight">
           Updates without constant calls.
         </h3>
-        <p class="font-body text-sm text-[#525B54] leading-relaxed">
+        <p class="font-body text-sm sm:text-[15px] text-[#4C554F] leading-relaxed">
           Track loads, save signed delivery slips and flag delays early.
         </p>
       </div>
-      <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        {stops.map((s) => (
-          <div class="flex items-center gap-2.5 px-3 py-2.5 bg-[#FBFAF6] border border-[#CFC8B8] rounded-[3px] text-xs font-medium text-[#171B18]">
-            <span
-              class={`w-2 h-2 rounded-full shrink-0 ${
-                s.state === 'done'
-                  ? 'bg-[#10312A]'
-                  : s.state === 'alert'
-                    ? 'bg-[#B56E2C]'
-                    : 'border border-[#587265]'
-              }`}
-              aria-hidden="true"
-            ></span>
-            <span>{s.label}</span>
-          </div>
-        ))}
+
+      <!-- Connected Route Line -->
+      <div class="lg:col-span-7 bg-[#FBFAF6] border border-[#C9C1B0] rounded-[4px] px-5 sm:px-7 py-6">
+        <div class="relative grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-2">
+          <div class="hidden sm:block absolute top-[7px] left-4 right-4 h-px bg-[#CFC8B8]" aria-hidden="true"></div>
+          {stops.map((s) => (
+            <div class="relative z-10 flex flex-col gap-2.5">
+              <span
+                class={`w-3.5 h-3.5 rounded-full shrink-0 ${
+                  s.state === 'done'
+                    ? 'bg-[#10312A]'
+                    : s.state === 'alert'
+                      ? 'bg-[#B56E2C] ring-4 ring-[#F3E6D8]'
+                      : 'bg-[#FBFAF6] border-2 border-[#587265]'
+                }`}
+                aria-hidden="true"
+              ></span>
+              <span class="font-display font-semibold text-[13.5px] text-[#111714]">{s.label}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </div>
 
   <!-- 03 Retail & Distribution -->
-  <div id="retail-distribution" class="dark-band scroll-mt-20 bg-[#10312A] text-[#F4F1EA] py-12 sm:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center" data-reveal data-y="10">
-      <div class="lg:col-span-5 space-y-2">
-        <div class="inline-flex items-center gap-2 font-mono text-[11px] text-[#DCE3DD] uppercase tracking-[0.1em]">
+  <div
+    id="retail-distribution"
+    class="dark-band scroll-mt-20 text-[#F4F1EA] py-14 sm:py-20 relative overflow-hidden"
+    style="background: radial-gradient(60% 90% at 90% 20%, rgba(28, 79, 68, 0.48) 0%, rgba(7, 27, 24, 0) 70%), #071B18;"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10" data-reveal data-y="10">
+      <div class="lg:col-span-5 space-y-2.5">
+        <div class="inline-flex items-center gap-2 font-mono text-[11px] font-medium text-[#B8CCC6] uppercase tracking-[0.12em]">
           <Icon name="Package" size={14} />
           <span>03 / Retail &amp; Distribution</span>
         </div>
-        <h3 class="font-display font-semibold text-xl sm:text-2xl text-[#F4F1EA] tracking-[-0.02em]">
+        <h3 class="font-display font-semibold text-2xl sm:text-[1.7rem] text-white tracking-[-0.02em] leading-tight">
           Stock and orders on one screen.
         </h3>
-        <p class="font-body text-sm text-[#D1D8D2] leading-relaxed">
+        <p class="font-body text-sm sm:text-[15px] text-[#C8D4CE] leading-relaxed">
           Less paperwork across counters, godowns and branches.
         </p>
       </div>
-      <div class="lg:col-span-7 border border-white/15 bg-[#071B18]/70 rounded-[4px] divide-y divide-white/10">
+
+      <div class="lg:col-span-7 border-t border-white/15 divide-y divide-white/12">
+        <div class="hidden sm:grid grid-cols-12 pb-2.5 pt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8FA8A0]">
+          <span class="col-span-5">Area</span>
+          <span class="col-span-4">Before</span>
+          <span class="col-span-3 text-right">After</span>
+        </div>
         {retailRows.map((r) => (
-          <div class="px-4 sm:px-5 py-3 flex flex-col sm:grid sm:grid-cols-12 gap-1 sm:gap-2 sm:items-center text-sm">
-            <span class="sm:col-span-5 font-medium text-[#F4F1EA]">{r.area}</span>
-            <span class="sm:col-span-4 font-mono text-xs text-[#9FB0A4]">{r.now}</span>
-            <span class="sm:col-span-3 sm:text-right font-mono text-xs text-[#DCE3DD]">{r.after}</span>
+          <div class="py-4 flex flex-col sm:grid sm:grid-cols-12 gap-1.5 sm:gap-2 sm:items-center">
+            <span class="sm:col-span-5 font-display font-medium text-[15px] text-[#F4F1EA]">{r.area}</span>
+            <span class="sm:col-span-4 font-mono text-xs text-[#8FA8A0]">{r.now}</span>
+            <span class="sm:col-span-3 sm:text-right">
+              <span class="inline-block font-mono text-[11px] bg-[#F4F1EA] text-[#071B18] font-medium px-2.5 py-1 rounded-[2px]">
+                {r.after}
+              </span>
+            </span>
           </div>
         ))}
       </div>

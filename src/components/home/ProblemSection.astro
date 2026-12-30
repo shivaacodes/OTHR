@@ -1,6 +1,4 @@
 ---
-import Icon from '../ui/Icon.astro';
-
 const steps = [
   'WhatsApp',
   'Paper',
@@ -11,41 +9,63 @@ const steps = [
 ];
 ---
 
-<section id="problem" class="bg-[#EAE5D9] border-b border-[#CFC8B8] py-14 sm:py-20">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+<section id="problem" class="bg-[#EFECE4] border-b border-[#CFC8B8] py-16 sm:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
 
-    <div class="max-w-2xl space-y-3" data-reveal data-y="10">
-      <div class="eyebrow-label text-[#587265]">The Problem</div>
-      <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] leading-[1.12] text-[#171B18]">
-        Your business already has a workflow. It just might not have a system.
-      </h2>
-      <p class="font-body text-[15px] text-[#525B54] leading-relaxed">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end" data-reveal data-y="10">
+      <div class="lg:col-span-8 space-y-3.5">
+        <div class="inline-flex items-center gap-2.5 eyebrow-label text-[#10312A]">
+          <span class="w-4 h-px bg-[#B56E2C]" aria-hidden="true"></span>
+          <span>The Problem</span>
+        </div>
+        <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl lg:text-[2.75rem] tracking-[-0.025em] leading-[1.08] text-[#111714]">
+          Your business already has a workflow.<br class="hidden sm:inline" />
+          <span class="text-[#587265]">It just might not have a system.</span>
+        </h2>
+      </div>
+      <p class="lg:col-span-4 font-body text-[15px] text-[#4C554F] leading-relaxed lg:pb-1">
         Details get buried in chats, books and Excel. We keep what already works and organise what happens underneath.
       </p>
     </div>
 
-    <div class="bg-[#FBFAF6] border border-[#CFC8B8] rounded-[4px] overflow-hidden" data-reveal data-y="10">
-      <div class="p-5 sm:p-6">
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 lg:gap-0 relative">
+    <!-- Connected Dispatch-Style Flow Strip -->
+    <div class="border border-[#C9C1B0] bg-[#FBFAF6] rounded-[4px] overflow-hidden" data-reveal data-y="10">
+      <div class="px-5 sm:px-7 py-3 bg-[#E7E2D6] border-b border-[#C9C1B0] flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#525B54]">
+        <span>Current reality</span>
+        <span class="text-[#8B4F18]">Six manual handoffs</span>
+      </div>
+
+      <div class="px-5 sm:px-8 py-7 sm:py-9">
+        <div class="relative grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-6 gap-x-4 lg:gap-x-0">
+          <!-- Continuous connecting rail on desktop -->
+          <div class="hidden lg:block absolute top-[11px] left-3 right-3 h-px bg-[#CFC8B8]" aria-hidden="true"></div>
+
           {steps.map((label, idx) => (
-            <div class="relative flex items-center lg:pr-5">
-              <div class="w-full bg-[#F4F1EA] border border-[#DFD9CC] border-l-2 border-l-[#B56E2C]/70 px-3.5 py-3 rounded-[3px]">
-                <span class="block font-mono text-[10px] text-[#8B4F18]">0{idx + 1}</span>
-                <span class="block font-display font-semibold text-[13.5px] text-[#171B18] mt-0.5">{label}</span>
-              </div>
-              {idx < steps.length - 1 && (
-                <span class="hidden lg:flex items-center justify-center absolute right-1 text-[#B56E2C]" aria-hidden="true">
-                  <Icon name="ArrowRight" size={13} strokeWidth={2} />
+            <div class="relative flex flex-col gap-3 lg:pr-4">
+              <div class="relative z-10 flex items-center gap-2">
+                <span class="w-[22px] h-[22px] rounded-full bg-[#FBFAF6] border border-[#B56E2C] text-[#8B4F18] font-mono text-[10px] font-medium flex items-center justify-center shrink-0">
+                  {idx + 1}
                 </span>
-              )}
+                {idx < steps.length - 1 && (
+                  <span class="hidden lg:inline-block w-full h-px bg-transparent" aria-hidden="true"></span>
+                )}
+              </div>
+              <div class="font-display font-semibold text-[15px] sm:text-base text-[#171B18] tracking-[-0.015em]">
+                {label}
+              </div>
             </div>
           ))}
         </div>
       </div>
 
-      <div class="bg-[#10312A] text-[#F4F1EA] px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
-        <span class="font-medium">With Sanchara Works</span>
-        <span class="text-[#DCE3DD] font-mono text-xs">Entered once · Checked by staff · Proof attached</span>
+      <div class="bg-[#071B18] text-[#F4F1EA] px-5 sm:px-8 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 text-sm font-medium">
+          <span class="w-2 h-2 rounded-full bg-[#B56E2C] shrink-0" aria-hidden="true"></span>
+          <span>With Sanchara Works underneath</span>
+        </div>
+        <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-[#B8CCC6]">
+          Entered once · Checked by staff · Proof attached
+        </span>
       </div>
     </div>
 

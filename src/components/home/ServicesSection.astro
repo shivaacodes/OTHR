@@ -1,4 +1,6 @@
 ---
+import Icon from '../ui/Icon.astro';
+
 const services = [
   {
     id: 'workflow-automation',
@@ -27,35 +29,54 @@ const services = [
 ];
 ---
 
-<section id="what-we-do" class="bg-[#F4F1EA] border-b border-[#CFC8B8] py-14 sm:py-20">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+<section id="what-we-do" class="bg-[#F6F3EC] border-b border-[#CFC8B8] py-16 sm:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-reveal data-y="10">
-      <div class="space-y-2.5">
-        <div class="eyebrow-label text-[#10312A]">What We Do</div>
-        <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] leading-[1.12] text-[#171B18]">
+      <div class="space-y-3">
+        <div class="inline-flex items-center gap-2.5 eyebrow-label text-[#10312A]">
+          <span class="w-4 h-px bg-[#10312A]" aria-hidden="true"></span>
+          <span>What We Do</span>
+        </div>
+        <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl lg:text-[2.75rem] tracking-[-0.025em] leading-[1.08] text-[#111714]">
           Four ways we help.
         </h2>
       </div>
-      <p class="font-body text-sm sm:text-[15px] text-[#525B54] max-w-sm">
+      <p class="font-body text-sm sm:text-[15px] text-[#4C554F] max-w-xs leading-relaxed">
         Built around where daily work slows down—not buzzwords.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[#CFC8B8]" data-reveal-group>
+    <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[#C9C1B0]" data-reveal-group>
       {services.map((s) => (
         <article
           id={s.id}
-          class="scroll-mt-24 p-6 sm:p-9 border-r border-b border-[#CFC8B8] bg-[#F4F1EA] hover:bg-[#FBFAF6] transition-colors space-y-3"
+          class="group relative scroll-mt-24 p-7 sm:p-10 lg:p-11 border-r border-b border-[#C9C1B0] bg-[#F6F3EC] hover:bg-[#FBFAF6] transition-colors flex flex-col justify-between gap-8 overflow-hidden"
           data-reveal-item
         >
-          <span class="font-mono text-xs text-[#B56E2C] block">{s.number}</span>
-          <h3 class="font-display font-semibold text-xl sm:text-2xl text-[#171B18] tracking-[-0.02em]">
-            {s.title}
-          </h3>
-          <p class="font-body text-sm sm:text-[15px] text-[#525B54] leading-relaxed max-w-md">
-            {s.summary}
-          </p>
+          <!-- Subtle bottom accent bar on hover -->
+          <span
+            class="absolute bottom-0 left-0 right-0 h-[2px] bg-[#10312A] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300"
+            aria-hidden="true"
+          ></span>
+
+          <div class="flex items-start justify-between gap-4">
+            <span class="font-display font-semibold text-4xl sm:text-5xl tracking-[-0.04em] text-[#CFC8B8] group-hover:text-[#10312A] transition-colors leading-none select-none">
+              {s.number}
+            </span>
+            <span class="w-8 h-8 rounded-full border border-[#CFC8B8] group-hover:border-[#10312A] group-hover:bg-[#10312A] group-hover:text-[#F4F1EA] flex items-center justify-center text-[#525B54] transition-colors shrink-0">
+              <Icon name="ArrowUpRight" size={14} />
+            </span>
+          </div>
+
+          <div class="space-y-2.5">
+            <h3 class="font-display font-semibold text-xl sm:text-[1.6rem] text-[#111714] tracking-[-0.02em] leading-tight">
+              {s.title}
+            </h3>
+            <p class="font-body text-sm sm:text-[15px] text-[#4C554F] leading-relaxed max-w-md">
+              {s.summary}
+            </p>
+          </div>
         </article>
       ))}
     </div>
