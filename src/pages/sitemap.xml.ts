@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { siteConfig } from '../config/site';
 
 export const GET: APIRoute = async () => {
-  const routes = ['/', '/pricing', '/start', '/contact', '/privacy', '/terms'];
+  const routes = ['/', '/product', '/pricing', '/start', '/contact', '/privacy', '/terms'];
   const baseUrl = siteConfig.url;
 
   if (!baseUrl) {
