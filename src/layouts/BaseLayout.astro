@@ -6,6 +6,11 @@ import IntroSplash from '../components/ui/IntroSplash.astro';
 import { siteConfig } from '../config/site';
 import '../styles/global.css';
 
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
 export interface Props {
   title?: string;
   description?: string;
@@ -15,6 +20,10 @@ export interface Props {
   hideFooter?: boolean;
   transparentHeader?: boolean;
   showIntro?: boolean;
+  noindex?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
+  extraSchema?: Record<string, unknown>[];
 }
 
 const {
@@ -25,65 +34,173 @@ const {
   minimalNav = false,
   hideFooter = false,
   transparentHeader = false,
-  showIntro = false
+  showIntro = false,
+  noindex = false,
+  breadcrumbs = [],
+  pageType = 'WebPage',
+  extraSchema = []
 } = Astro.props;
 
-const hasCanonicalBase = Boolean(siteConfig.url);
-const canonicalURL = hasCanonicalBase
-  ? new URL(canonicalPath || Astro.url.pathname, siteConfig.url).toString()
-  : null;
-const ogImageURL = ogImage.startsWith('http')
-  ? ogImage
-  : hasCanonicalBase
-    ? new URL(ogImage, siteConfig.url).toString()
-    : ogImage;
+const baseUrl = siteConfig.url;
+const resolvedPath = canonicalPath || Astro.url.pathname;
+const normalizedPath = resolvedPath === '/' ? '/' : resolvedPath.replace(/\/$/, '');
+const canonicalURL = new URL(normalizedPath, baseUrl).toString();
+const ogImageURL = ogImage.startsWith('http') ? ogImage : new URL(ogImage, baseUrl).toString();
+const robotsContent = noindex
+  ? 'noindex, nofollow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+const graphNodes: Record<string, unknown>[] = [
+  {
+    '@type': ['Organization', 'ProfessionalService'],
+    '@id': `${baseUrl}/#organization`,
+    name: siteConfig.name,
+    legalName: siteConfig.legalName,
+    url: baseUrl,
+    logo: `${baseUrl}/favicon.svg`,
+    image: ogImageURL,
+    description: siteConfig.description,
+    address: {
+      '@type': 'PostalAddress',
+      addressRegion: 'Kerala',
+      addressCountry: 'IN'
+    },
+    areaServed: [
+      { '@type': 'AdministrativeArea', name: 'Kerala' },
+      { '@type': 'Country', name: 'India' }
+    ],
+    knowsAbout: [
+      'Workflow automation',
+      'Business operations software',
+      'Document and record management',
+      'Import and export workflow systems',
+      'Logistics tracking systems',
+      'Retail and distribution operations'
+    ],
+    ...(siteConfig.contactEmail ? { email: siteConfig.contactEmail } : {}),
+    ...(siteConfig.contactPhone ? { telephone: siteConfig.contactPhone } : {}),
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      ...(siteConfig.contactPhone ? { telephone: siteConfig.contactPhone } : {}),
+      ...(siteConfig.contactEmail ? { email: siteConfig.contactEmail } : {}),
+      areaServed: 'IN',
+      availableLanguage: ['English', 'Malayalam']
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Sanchara Works Offerings',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          name: 'One-Time Software Implementation',
+          description:
+            'Design, development, deployment and onboarding for a defined small-to-medium operational software solution, with a 30-day bug-fix warranty.',
+          price: '12999',
+          priceCurrency: 'INR',
+          url: `${baseUrl}/pricing`
+        },
+        {
+          '@type': 'Offer',
+          name: 'Optional Monthly Maintenance',
+          description:
+            'Optional ongoing system health checks, bug fixing for existing functionality, routine updates and remote technical support.',
+          price: '1999',
+          priceCurrency: 'INR',
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: '1999',
+            priceCurrency: 'INR',
+            unitText: 'MONTH'
+          },
+          url: `${baseUrl}/pricing`
+        }
+      ]
+    },
+    ...(siteConfig.socials.length > 0 ? { sameAs: siteConfig.socials.map((s) => s.url) } : {})
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${baseUrl}/#website`,
+    url: baseUrl,
+    name: siteConfig.name,
+    description: siteConfig.description,
+    inLanguage: 'en-IN',
+    publisher: { '@id': `${baseUrl}/#organization` }
+  },
+  {
+    '@type': pageType,
+    '@id': `${canonicalURL}#webpage`,
+    url: canonicalURL,
+    name: title,
+    description,
+    inLanguage: 'en-IN',
+    isPartOf: { '@id': `${baseUrl}/#website` },
+    about: { '@id': `${baseUrl}/#organization` }
+  }
+];
+
+if (breadcrumbs.length > 0) {
+  graphNodes.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((crumb, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: crumb.name,
+      item: new URL(crumb.path, baseUrl).toString()
+    }))
+  });
+}
+
+if (extraSchema.length > 0) {
+  graphNodes.push(...extraSchema);
+}
 
 const structuredDataSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: siteConfig.name,
-  legalName: siteConfig.legalName,
-  description: siteConfig.description,
-  ...(hasCanonicalBase ? { url: siteConfig.url, logo: `${siteConfig.url}/favicon.svg` } : {}),
-  address: {
-    '@type': 'PostalAddress',
-    addressRegion: 'Kerala',
-    addressCountry: 'IN'
-  },
-  ...(siteConfig.contactEmail ? { email: siteConfig.contactEmail } : {}),
-  ...(siteConfig.contactPhone ? { telephone: siteConfig.contactPhone } : {}),
-  ...(siteConfig.socials.length > 0 ? { sameAs: siteConfig.socials.map((s) => s.url) } : {})
+  '@graph': graphNodes
 };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={robotsContent} />
     <meta name="theme-color" content="#F5F3EC" />
-    {canonicalURL && <link rel="canonical" href={canonicalURL} />}
+    <meta name="geo.region" content="IN-KL" />
+    <meta name="geo.placename" content="Kerala, India" />
+    <link rel="canonical" href={canonicalURL} />
+    {siteConfig.gscVerification && (
+      <meta name="google-site-verification" content={siteConfig.gscVerification} />
+    )}
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    {canonicalURL && <meta property="og:url" content={canonicalURL} />}
+    <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Sanchara Works | Business Systems & Operational Automation" />
     <meta property="og:site_name" content={siteConfig.name} />
     <meta property="og:locale" content="en_IN" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
+    <meta name="twitter:image:alt" content="Sanchara Works | Business Systems & Operational Automation" />
 
     <!-- Typography: Archivo (industrial display), Inter (clean body), IBM Plex Mono (indices) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -93,8 +210,10 @@ const structuredDataSchema = {
       rel="stylesheet"
     />
 
-    <!-- Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify(structuredDataSchema)} />
+    <!-- Structured Data (Organization, ProfessionalService, OfferCatalog, WebSite, WebPage, Breadcrumbs) -->
+    {!noindex && (
+      <script type="application/ld+json" set:html={JSON.stringify(structuredDataSchema)} />
+    )}
 
     <ClientRouter />
 
@@ -111,12 +230,12 @@ const structuredDataSchema = {
 
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#F4F1EA] focus:text-[#071B18] focus:px-4 focus:py-2 focus:rounded-[4px] focus:text-sm"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#0D2E21] focus:text-[#F5F3EC] focus:px-4 focus:py-2 focus:rounded-[4px] focus:text-sm"
     >
       Skip to content
     </a>
 
-    <div class="bg-[#F4F1EA] relative z-10 w-full min-h-screen">
+    <div class="bg-[#F5F3EC] relative z-10 w-full min-h-screen">
       <Header minimal={minimalNav} transparentOverHero={transparentHeader} />
 
       <main id="main-content">

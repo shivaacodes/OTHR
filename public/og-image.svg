@@ -1,32 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#F4F1EA"/>
-  <!-- Subtle architectural grid lines -->
-  <line x1="80" y1="80" x2="1120" y2="80" stroke="#CFC8B8" stroke-width="1"/>
-  <line x1="80" y1="550" x2="1120" y2="550" stroke="#CFC8B8" stroke-width="1"/>
-  <line x1="80" y1="80" x2="80" y2="550" stroke="#CFC8B8" stroke-width="1"/>
-  <line x1="1120" y1="80" x2="1120" y2="550" stroke="#CFC8B8" stroke-width="1"/>
+  <rect width="1200" height="630" fill="#F5F3EC"/>
+  <ellipse cx="1020" cy="315" rx="340" ry="310" fill="#E2E7DA" opacity="0.8"/>
 
-  <!-- Brand mark -->
-  <g transform="translate(120, 128)">
-    <rect width="56" height="56" rx="10" fill="#17362A"/>
-    <path d="M14 18H28L35 28H42" stroke="#F4F1EA" stroke-width="4.2" stroke-linecap="square" stroke-linejoin="miter"/>
-    <path d="M14 38H21L28 28H42" stroke="#F4F1EA" stroke-width="4.2" stroke-linecap="square" stroke-linejoin="miter" opacity="0.55"/>
-    <rect x="38" y="24.5" width="7" height="7" fill="#B56E2C"/>
-    <text x="76" y="38" fill="#171B18" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.02em">Sanchara Works</text>
+  <!-- Subtle outer frame -->
+  <rect x="64" y="64" width="1072" height="502" rx="8" stroke="#D6D2C4" stroke-width="1.5"/>
+
+  <!-- Sanchara Works S-curve monogram -->
+  <g transform="translate(116, 122)">
+    <rect width="58" height="58" rx="12" fill="#FBFAF6" stroke="#D6D2C4" stroke-width="1.5"/>
+    <path d="M40 16C31 16 18 18 18 26C18 33 40 29 40 38C40 44 30 46 18 46" stroke="#0A3622" stroke-width="7" stroke-linecap="butt"/>
+    <path d="M28 28C36 28 43 32 43 39" stroke="#6F8628" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="78" y="39" fill="#0D261C" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.025em">Sanchara Works</text>
   </g>
 
   <!-- Main headline -->
-  <text x="120" y="295" fill="#171B18" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="700" letter-spacing="-0.03em">Better systems for the way</text>
-  <text x="120" y="365" fill="#17362A" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="700" letter-spacing="-0.03em">businesses actually work.</text>
+  <text x="116" y="298" fill="#0D261C" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="700" letter-spacing="-0.03em">Better systems for the way</text>
+  <text x="116" y="370" fill="#0D261C" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="700" letter-spacing="-0.03em">businesses actually <tspan fill="#6B7E2B">work.</tspan></text>
 
-  <!-- Supporting metadata -->
-  <text x="120" y="455" fill="#525B54" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="400">Business systems &amp; operational automation · Kerala, India</text>
+  <!-- Supporting copy -->
+  <text x="116" y="452" fill="#4B574F" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="400">Import &amp; Export · Logistics · Retail &amp; Distribution · Kerala, India</text>
 
-  <!-- Small flow diagram on bottom right -->
-  <g transform="translate(860, 420)">
-    <line x1="0" y1="26" x2="180" y2="26" stroke="#CFC8B8" stroke-width="2"/>
-    <rect x="0" y="16" width="20" height="20" fill="#EAE5D9" stroke="#17362A" stroke-width="2"/>
-    <rect x="80" y="16" width="20" height="20" fill="#17362A"/>
-    <rect x="160" y="16" width="20" height="20" fill="#B56E2C"/>
+  <!-- Bottom right pricing signal -->
+  <g transform="translate(888, 418)">
+    <rect width="196" height="52" rx="6" fill="#0D2E21"/>
+    <text x="98" y="32" fill="#F5F3EC" font-family="ui-monospace, monospace" font-size="16" font-weight="500" text-anchor="middle">From ₹12,999</text>
   </g>
 </svg>

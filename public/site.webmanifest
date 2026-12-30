@@ -1,0 +1,16 @@
+{
+  "name": "Sanchara Works",
+  "short_name": "Sanchara",
+  "description": "Practical software, workflow automation and business systems for import-export, logistics and retail operations in Kerala, India.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F5F3EC",
+  "theme_color": "#0D2E21",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

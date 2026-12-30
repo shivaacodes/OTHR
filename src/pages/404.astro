@@ -8,21 +8,22 @@ import Button from '../components/ui/Button.astro';
   title="Page Not Found | Sanchara Works"
   description="The requested page could not be found."
   minimalNav={true}
+  noindex={true}
 >
-  <section class="min-h-[70vh] flex items-center bg-[#F4F1EA] py-20">
+  <section class="min-h-[70vh] flex items-center bg-[#F5F3EC] py-20">
     <div class="max-w-2xl mx-auto px-4 sm:px-6 text-center space-y-6">
       <Badge variant="ochre" dot={true}>Error 404</Badge>
-      <h1 class="font-display font-bold text-5xl sm:text-7xl tracking-[-0.03em] text-[#171B18] leading-none">
+      <h1 class="font-display font-semibold text-4xl sm:text-6xl tracking-[-0.03em] text-[#0D261C] leading-none">
         Page not found.
       </h1>
-      <p class="font-body text-base text-[#525B54] max-w-md mx-auto leading-relaxed">
-        The address you opened may have been moved or removed during our website update.
+      <p class="font-body text-base text-[#4B574F] max-w-md mx-auto leading-relaxed">
+        The address you opened may have been moved or removed.
       </p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
         <Button href="/" variant="primary" size="md" showArrow={true}>
           Return to Homepage
         </Button>
-        <Button href="/#contact" variant="secondary" size="md">
+        <Button href="/contact" variant="secondary" size="md">
           Discuss a Workflow
         </Button>
       </div>

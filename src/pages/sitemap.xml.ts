@@ -2,21 +2,18 @@ import type { APIRoute } from 'astro';
 import { siteConfig } from '../config/site';
 
 export const GET: APIRoute = async () => {
-  const routes = ['/', '/product', '/industries', '/pricing', '/about', '/start', '/contact', '/privacy', '/terms'];
+  const routes = [
+    { path: '/', changefreq: 'weekly', priority: '1.0' },
+    { path: '/product', changefreq: 'weekly', priority: '0.9' },
+    { path: '/industries', changefreq: 'monthly', priority: '0.9' },
+    { path: '/pricing', changefreq: 'monthly', priority: '0.9' },
+    { path: '/about', changefreq: 'monthly', priority: '0.8' },
+    { path: '/contact', changefreq: 'monthly', priority: '0.8' },
+    { path: '/privacy', changefreq: 'yearly', priority: '0.3' },
+    { path: '/terms', changefreq: 'yearly', priority: '0.3' }
+  ];
+
   const baseUrl = siteConfig.url;
-
-  if (!baseUrl) {
-    return new Response(
-      `<?xml version="1.0" encoding="UTF-8"?>\n<!-- Configure PUBLIC_SITE_URL in your environment to emit absolute sitemap URLs. -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>`,
-      {
-        headers: {
-          'Content-Type': 'application/xml',
-          'Cache-Control': 'public, max-age=3600'
-        }
-      }
-    );
-  }
-
   const lastmod = new Date().toISOString().split('T')[0];
 
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -24,10 +21,10 @@ export const GET: APIRoute = async () => {
 ${routes
   .map(
     (route) => `  <url>
-    <loc>${baseUrl}${route === '/' ? '' : route}</loc>
+    <loc>${baseUrl}${route.path === '/' ? '' : route.path}</loc>
     <lastmod>${lastmod}</lastmod>
-    <changefreq>${route === '/' ? 'weekly' : 'monthly'}</changefreq>
-    <priority>${route === '/' ? '1.0' : route === '/start' || route === '/contact' ? '0.8' : '0.4'}</priority>
+    <changefreq>${route.changefreq}</changefreq>
+    <priority>${route.priority}</priority>
   </url>`
   )
   .join('\n')}

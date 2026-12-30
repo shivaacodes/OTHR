@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
-# Configure Sitemap URL once PUBLIC_SITE_URL is attached in production.
+# Update this URL when you attach a custom domain or switch to Cloudflare Pages.
+Sitemap: https://sanchara.shivasajay007.workers.dev/sitemap.xml

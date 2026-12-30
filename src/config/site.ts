@@ -41,9 +41,11 @@ export const siteConfig = {
     'Sanchara Works builds simple software and automation that helps import-export, logistics and retail businesses cut manual work and keep daily records organised.',
   category: 'Business Systems & Operational Automation',
 
-  // Set PUBLIC_SITE_URL when your production domain is connected (e.g. https://sancharaworks.com).
-  // Kept empty by default so no unverified domain is emitted into canonical tags or schemas.
-  url: (import.meta.env.PUBLIC_SITE_URL || '').replace(/\/$/, ''),
+  // Set PUBLIC_SITE_URL in Cloudflare when your Pages or custom domain is attached.
+  url: (import.meta.env.PUBLIC_SITE_URL || 'https://sanchara.shivasajay007.workers.dev').replace(/\/$/, ''),
+
+  // Optional Google Search Console verification token (PUBLIC_GSC_VERIFICATION)
+  gscVerification: import.meta.env.PUBLIC_GSC_VERIFICATION || null,
 
   // Existing contact details carried over from repository configuration.
   // Replace with dedicated Sanchara Works business contact info via env vars when ready.

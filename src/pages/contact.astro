@@ -6,7 +6,12 @@ import ContactSection from '../components/home/ContactSection.astro';
 <BaseLayout
   title="Contact | Sanchara Works"
   description="Get in touch with Sanchara Works to discuss workflow automation, document systems and operational software for your business."
+  pageType="ContactPage"
   minimalNav={true}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Contact', path: '/contact' }
+  ]}
 >
   <ContactSection compactHeading={true} />
 </BaseLayout>

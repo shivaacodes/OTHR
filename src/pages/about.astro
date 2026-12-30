@@ -6,8 +6,13 @@ import Icon from '../components/ui/Icon.astro';
 ---
 
 <BaseLayout
-  title="About | Sanchara Works"
+  title="About & Approach | Sanchara Works"
   description="Sanchara Works builds practical software and automation for traditional and growing businesses in Kerala, India."
+  pageType="AboutPage"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about' }
+  ]}
 >
   <!-- Opening Header -->
   <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] pt-12 sm:pt-20 pb-10 sm:pb-14">
