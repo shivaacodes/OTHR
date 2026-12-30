@@ -6,41 +6,45 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Sanchara Works Palette: Refined Industrial / Editorial */
-  --color-ivory: #F4F1EA;
-  --color-ivory-deep: #EAE5D9;
+  /* Sanchara Works Official Palette: Warm Alabaster, Deep Forest, Olive */
+  --color-ivory: #F5F3EC;
+  --color-ivory-deep: #ECE9DF;
   --color-paper: #FBFAF6;
-  --color-forest: #10312A;
-  --color-forest-deep: #071B18;
-  --color-forest-mid: #1B473D;
-  --color-sage: #587265;
-  --color-sage-soft: #DCE3DD;
-  --color-ink: #171B18;
-  --color-ink-muted: #525B54;
-  --color-ink-subtle: #6F7871;
-  --color-rule: #CFC8B8;
-  --color-rule-light: #DFD9CC;
+  --color-sage-wash: #E3E7DC;
+  --color-forest: #0D2E21;
+  --color-forest-deep: #082016;
+  --color-forest-mid: #164432;
+  --color-olive: #6B7E2B;
+  --color-olive-soft: #E9EDDC;
+  --color-sage: #526356;
+  --color-sage-soft: #DCE3DA;
+  --color-ink: #0E2219;
+  --color-ink-muted: #4B574F;
+  --color-ink-subtle: #6B766E;
+  --color-rule: #D6D2C4;
+  --color-rule-light: #E4E0D4;
   --color-ochre: #B56E2C;
   --color-ochre-soft: #F3E6D8;
 }
 
 @layer base {
   :root {
-    --bg-canvas: #F4F1EA;
-    --bg-band: #EAE5D9;
+    --bg-canvas: #F5F3EC;
+    --bg-band: #ECE9DF;
     --bg-paper: #FBFAF6;
-    --brand: #10312A;
-    --brand-deep: #071B18;
-    --brand-mid: #1B473D;
-    --secondary: #587265;
-    --secondary-soft: #DCE3DD;
+    --brand: #0D2E21;
+    --brand-deep: #082016;
+    --brand-mid: #164432;
+    --olive: #6B7E2B;
+    --secondary: #526356;
+    --secondary-soft: #DCE3DA;
     --accent: #B56E2C;
     --accent-soft: #F3E6D8;
-    --text-primary: #171B18;
-    --text-secondary: #525B54;
-    --text-subtle: #6F7871;
-    --border-rule: #CFC8B8;
-    --border-rule-light: #DFD9CC;
+    --text-primary: #0E2219;
+    --text-secondary: #4B574F;
+    --text-subtle: #6B766E;
+    --border-rule: #D6D2C4;
+    --border-rule-light: #E4E0D4;
   }
 
   * {
@@ -78,7 +82,6 @@
     color: var(--bg-canvas);
   }
 
-  /* Subtle accessible focus outlines */
   :focus-visible {
     outline: 2px solid var(--brand);
     outline-offset: 2px;
@@ -108,22 +111,6 @@
   }
 }
 
-/* Editorial technical grid background — ultra subtle */
-.bg-tech-grid {
-  background-image:
-    linear-gradient(to right, rgba(23, 54, 42, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(23, 54, 42, 0.055) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-.bg-tech-grid-dark {
-  background-image:
-    linear-gradient(to right, rgba(244, 241, 234, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 241, 234, 0.06) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-/* Section index / monospace label styling */
 .eyebrow-label {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
@@ -133,7 +120,6 @@
   text-transform: uppercase;
 }
 
-/* Respect reduced motion globally */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

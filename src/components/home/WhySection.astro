@@ -9,7 +9,7 @@ const points = [
 ];
 ---
 
-<section id="about" class="bg-[#F6F3EC] border-b border-[#CFC8B8] py-16 sm:py-24">
+<section id="about" class="bg-[#F5F3EC] border-b border-[#D6D2C4] py-16 sm:py-24">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
 
     <div class="lg:col-span-5 space-y-5" data-reveal data-y="10">
@@ -28,16 +28,16 @@ const points = [
       </div>
     </div>
 
-    <div class="lg:col-span-7 border-t border-[#071B18] divide-y divide-[#C9C1B0]" data-reveal-group>
+    <div class="lg:col-span-7 border-t border-[#0D2E21] divide-y divide-[#C9C1B0]" data-reveal-group>
       {points.map((text, idx) => (
         <div class="py-4 sm:py-5 flex items-center justify-between gap-4 group" data-reveal-item>
           <div class="flex items-center gap-5">
-            <span class="font-mono text-xs text-[#B56E2C] shrink-0">0{idx + 1}</span>
-            <span class="font-display font-semibold text-base sm:text-lg text-[#111714] tracking-[-0.015em]">
+            <span class="font-mono text-xs text-[#6B7E2B] shrink-0">0{idx + 1}</span>
+            <span class="font-display font-semibold text-base sm:text-lg text-[#0E2219] tracking-[-0.015em]">
               {text}
             </span>
           </div>
-          <span class="w-4 h-px bg-[#CFC8B8] group-hover:bg-[#10312A] group-hover:w-7 transition-all shrink-0" aria-hidden="true"></span>
+          <span class="w-4 h-px bg-[#CFC8B8] group-hover:bg-[#6B7E2B] group-hover:w-7 transition-all shrink-0" aria-hidden="true"></span>
         </div>
       ))}
     </div>

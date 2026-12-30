@@ -23,13 +23,13 @@ const outcomes = [
     <!-- Header split -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end" data-reveal data-y="10">
       <div class="lg:col-span-8 space-y-3.5">
-        <div class="inline-flex items-center gap-2.5 eyebrow-label text-[#10312A]">
-          <span class="w-4 h-px bg-[#B56E2C]" aria-hidden="true"></span>
+        <div class="inline-flex items-center gap-2.5 eyebrow-label text-[#0D2E21]">
+          <span class="w-4 h-px bg-[#6B7E2B]" aria-hidden="true"></span>
           <span>The Problem</span>
         </div>
-        <h2 class="font-display font-semibold text-[1.95rem] sm:text-4xl lg:text-[2.85rem] tracking-[-0.028em] leading-[1.07] text-[#111714]">
+        <h2 class="font-display font-semibold text-[1.95rem] sm:text-4xl lg:text-[2.85rem] tracking-[-0.028em] leading-[1.07] text-[#0E2219]">
           Your business already has a workflow.<br class="hidden sm:inline" />
-          <span class="text-[#587265]">It just might not have a system.</span>
+          <span class="text-[#6B7E2B]">It just might not have a system.</span>
         </h2>
       </div>
       <p class="lg:col-span-4 font-body text-[15px] text-[#4C554F] leading-relaxed lg:pb-1">
@@ -48,7 +48,7 @@ const outcomes = [
         <!-- Continuous horizontal rail on desktop -->
         <div
           class="hidden lg:block absolute top-0 left-0 right-0 h-[2px]"
-          style="background: linear-gradient(90deg, #B56E2C 0%, #B56E2C 55%, #10312A 100%);"
+          style="background: linear-gradient(90deg, #6B7E2B 0%, #6B7E2B 45%, #0D2E21 100%);"
           aria-hidden="true"
         ></div>
 
@@ -60,20 +60,20 @@ const outcomes = [
             >
               <!-- Node dot anchored on desktop rail -->
               <span
-                class={`hidden lg:block absolute -top-[24px] w-2.5 h-2.5 rounded-full bg-[#B56E2C] ring-4 ring-[#EFECE4] transition-transform duration-200 group-hover:scale-125 ${idx === 0 ? 'left-0' : 'left-5'}`}
+                class={`hidden lg:block absolute -top-[24px] w-2.5 h-2.5 rounded-full bg-[#6B7E2B] ring-4 ring-[#EFECE4] transition-transform duration-200 group-hover:scale-125 ${idx === 0 ? 'left-0' : 'left-5'}`}
                 aria-hidden="true"
               ></span>
 
               <!-- Oversized numeral + subtle arrow -->
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-display font-semibold text-4xl sm:text-[2.75rem] tracking-[-0.04em] leading-none text-[#111714]/18 group-hover:text-[#B56E2C] transition-colors select-none">
+                <span class="font-display font-semibold text-4xl sm:text-[2.75rem] tracking-[-0.04em] leading-none text-[#0E2219]/16 group-hover:text-[#6B7E2B] transition-colors select-none">
                   {step.num}
                 </span>
                 {idx < steps.length - 1 && (
                   <Icon
                     name="ArrowRight"
                     size={14}
-                    class="hidden lg:inline-flex text-[#B56E2C]/60 group-hover:text-[#B56E2C] group-hover:translate-x-0.5 transition-all shrink-0"
+                    class="hidden lg:inline-flex text-[#6B7E2B]/60 group-hover:text-[#0D2E21] group-hover:translate-x-0.5 transition-all shrink-0"
                   />
                 )}
               </div>
@@ -96,12 +96,12 @@ const outcomes = [
 
   <!-- Full-bleed edge-to-edge answer band -->
   <div
-    class="dark-band w-full text-[#F4F1EA] border-t border-white/10"
-    style="background: radial-gradient(50% 140% at 88% 50%, rgba(30, 88, 76, 0.45) 0%, rgba(7, 27, 24, 0) 70%), #071B18;"
+    class="dark-band w-full text-[#F5F3EC] border-t border-white/10"
+    style="background: radial-gradient(50% 140% at 88% 50%, rgba(107, 126, 43, 0.22) 0%, rgba(8, 32, 22, 0) 70%), #082016;"
   >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
       <div class="lg:col-span-5 flex items-center gap-3">
-        <span class="w-2.5 h-2.5 rounded-full bg-[#B56E2C] shrink-0" aria-hidden="true"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#6B7E2B] shrink-0" aria-hidden="true"></span>
         <span class="font-display font-semibold text-lg sm:text-xl text-white tracking-[-0.015em]">
           With Sanchara Works underneath.
         </span>
@@ -110,8 +110,8 @@ const outcomes = [
       <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
         {outcomes.map((item, idx) => (
           <div class={`py-3 sm:py-1 flex items-center gap-3 ${idx === 0 ? 'sm:pr-6' : idx === outcomes.length - 1 ? 'sm:pl-6' : 'sm:px-6'}`}>
-            <span class="font-mono text-[11px] text-[#B56E2C]">{item.num}</span>
-            <span class="font-display font-medium text-sm sm:text-[15px] text-[#F4F1EA]">{item.label}</span>
+            <span class="font-mono text-[11px] text-[#A8B86A]">{item.num}</span>
+            <span class="font-display font-medium text-sm sm:text-[15px] text-[#F5F3EC]">{item.label}</span>
           </div>
         ))}
       </div>

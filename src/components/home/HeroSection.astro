@@ -4,147 +4,147 @@ import Icon from '../ui/Icon.astro';
 
 <section
   id="hero"
-  class="dark-band relative min-h-[92svh] sm:min-h-[680px] lg:min-h-[90vh] max-h-[960px] w-full flex flex-col justify-between overflow-hidden bg-[#061816] text-[#F4F1EA]"
+  class="relative min-h-[92svh] sm:min-h-[680px] lg:min-h-[90vh] max-h-[940px] w-full flex flex-col justify-between overflow-hidden bg-[#F5F3EC] text-[#0E2219] border-b border-[#D6D2C4]"
 >
-  <!-- Atmospheric deep sea-teal directional lighting -->
-  <div
-    class="pointer-events-none absolute inset-0"
-    style="background: radial-gradient(75% 90% at 88% 30%, rgba(35, 98, 86, 0.56) 0%, rgba(14, 52, 46, 0.34) 42%, rgba(6, 24, 22, 0) 76%), linear-gradient(125deg, #041210 0%, #071D1A 45%, #0D332D 78%, #16483E 100%);"
-    aria-hidden="true"
-  ></div>
-
-  <!-- Right-side diagonal maritime freight & operational data-flow composition -->
+  <!-- Subtle light editorial grid & organic sage wash matching the brand logo -->
   <svg
     viewBox="0 0 1440 900"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     preserveAspectRatio="xMaxYMid slice"
-    class="pointer-events-none absolute inset-0 w-full h-full opacity-40 sm:opacity-55 lg:opacity-92 transition-opacity"
+    class="pointer-events-none absolute inset-0 w-full h-full opacity-55 sm:opacity-65 lg:opacity-100"
     aria-hidden="true"
   >
     <defs>
-      <linearGradient id="sw-wake" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#DCEAE4" stop-opacity="0" />
-        <stop offset="55%" stop-color="#DCEAE4" stop-opacity="0.15" />
-        <stop offset="100%" stop-color="#DCEAE4" stop-opacity="0.02" />
+      <linearGradient id="sw-light-wake" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#0D2E21" stop-opacity="0" />
+        <stop offset="55%" stop-color="#0D2E21" stop-opacity="0.08" />
+        <stop offset="100%" stop-color="#6B7E2B" stop-opacity="0.02" />
       </linearGradient>
-      <linearGradient id="sw-line" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#9FBDB4" stop-opacity="0.08" />
-        <stop offset="50%" stop-color="#B9D1C9" stop-opacity="0.34" />
-        <stop offset="100%" stop-color="#B9D1C9" stop-opacity="0.1" />
+      <linearGradient id="sw-route-light" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#6B7E2B" stop-opacity="0.25" />
+        <stop offset="60%" stop-color="#0D2E21" stop-opacity="0.48" />
+        <stop offset="100%" stop-color="#0D2E21" stop-opacity="0.18" />
       </linearGradient>
-      <linearGradient id="sw-hull-shadow" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#020B09" stop-opacity="0.58" />
-        <stop offset="100%" stop-color="#020B09" stop-opacity="0" />
+      <linearGradient id="sw-hull-shadow-light" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#0D2E21" stop-opacity="0.14" />
+        <stop offset="100%" stop-color="#0D2E21" stop-opacity="0" />
       </linearGradient>
-      <linearGradient id="sw-left-fade" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#051614" stop-opacity="0.92" />
-        <stop offset="62%" stop-color="#051614" stop-opacity="0.58" />
-        <stop offset="100%" stop-color="#051614" stop-opacity="0" />
+      <linearGradient id="sw-canvas-wash" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#F5F3EC" stop-opacity="0.96" />
+        <stop offset="65%" stop-color="#F5F3EC" stop-opacity="0.6" />
+        <stop offset="100%" stop-color="#F5F3EC" stop-opacity="0" />
       </linearGradient>
     </defs>
 
-    <!-- Gentle water current contours -->
-    <g stroke="#B8D4CB" stroke-opacity="0.075" stroke-width="1">
-      <path d="M560 -20 C680 180, 740 310, 960 440 C1140 545, 1290 660, 1480 860" />
-      <path d="M640 -30 C760 175, 830 300, 1040 420 C1210 520, 1340 620, 1500 790" />
-      <path d="M720 -30 C850 165, 920 290, 1120 400 C1270 485, 1390 570, 1520 710" />
-      <path d="M480 140 C650 300, 780 420, 980 570 C1130 680, 1260 800, 1380 940" />
-      <path d="M420 260 C600 410, 740 530, 930 680 C1060 785, 1170 880, 1240 960" />
-    </g>
+    <!-- Soft organic sage backdrop shape on the right -->
+    <ellipse cx="1160" cy="430" rx="460" ry="370" transform="rotate(-18 1160 430)" fill="#E2E7DA" opacity="0.88" />
+    <circle cx="980" cy="360" r="240" fill="#EAEEDF" opacity="0.7" />
 
-    <!-- Subtle drafting rules -->
-    <g stroke="#DCEAE4" stroke-opacity="0.045" stroke-width="1">
+    <!-- Delicate drafting rules -->
+    <g stroke="#0D2E21" stroke-opacity="0.055" stroke-width="1">
+      <line x1="0" y1="150" x2="1440" y2="150" />
+      <line x1="0" y1="740" x2="1440" y2="740" />
       <line x1="880" y1="0" x2="880" y2="900" />
-      <line x1="1120" y1="0" x2="1120" y2="900" />
+      <line x1="1140" y1="0" x2="1140" y2="900" />
       <line x1="1360" y1="0" x2="1360" y2="900" />
-      <line x1="680" y1="240" x2="1440" y2="240" />
-      <line x1="680" y1="480" x2="1440" y2="480" />
-      <line x1="680" y1="720" x2="1440" y2="720" />
     </g>
 
-    <!-- Diagonal cargo vessel + subtle operational route annotations -->
-    <g transform="translate(885, 185) rotate(33)">
-      <path d="M0 30 C160 15, 340 -8, 680 -42 L680 198 C340 162, 160 135, 0 120 Z" fill="url(#sw-wake)" opacity="0.55" />
-      <ellipse cx="145" cy="112" rx="180" ry="38" fill="url(#sw-hull-shadow)" opacity="0.6" />
+    <!-- Gentle water current lines in muted sage -->
+    <g stroke="#526356" stroke-opacity="0.14" stroke-width="1">
+      <path d="M580 -20 C690 175, 760 310, 975 438 C1150 542, 1300 660, 1490 860" />
+      <path d="M670 -30 C780 170, 850 300, 1055 420 C1225 518, 1355 620, 1510 785" />
+      <path d="M490 160 C660 315, 790 435, 990 582 C1135 690, 1265 805, 1385 940" />
+    </g>
 
-      <!-- Quiet dashed operational route flowing into the vessel -->
-      <line x1="-180" y1="75" x2="32" y2="75" stroke="url(#sw-line)" stroke-width="1.25" stroke-dasharray="4 6" />
-      <circle cx="-12" cy="75" r="3.5" fill="#DCEAE4" fill-opacity="0.55" />
-      <circle cx="-90" cy="75" r="3.5" fill="#B56E2C" fill-opacity="0.88" />
-      <circle cx="-168" cy="75" r="2.5" fill="#6F8628" fill-opacity="0.85" />
+    <!-- Diagonal cargo vessel re-colored in deep forest, olive, sage & warm stone -->
+    <g transform="translate(880, 185) rotate(33)">
+      <!-- Subtle wake -->
+      <path d="M0 30 C160 15, 340 -8, 680 -42 L680 198 C340 162, 160 135, 0 120 Z" fill="url(#sw-light-wake)" />
+      <ellipse cx="145" cy="116" rx="185" ry="38" fill="url(#sw-hull-shadow-light)" />
 
-      <!-- Freight container blocks -->
-      <g opacity="0.9">
-        <rect x="30" y="18" width="404" height="114" rx="6" fill="#0B221E" stroke="#537B70" stroke-opacity="0.45" stroke-width="1.25" />
+      <!-- Route line entering the vessel -->
+      <line x1="-180" y1="75" x2="32" y2="75" stroke="url(#sw-route-light)" stroke-width="1.5" stroke-dasharray="4 6" />
+      <circle cx="-12" cy="75" r="4" fill="#0D2E21" />
+      <circle cx="-90" cy="75" r="4" fill="#6B7E2B" />
+      <circle cx="-168" cy="75" r="3" fill="#B56E2C" />
 
-        <rect x="48" y="31" width="54" height="22" rx="2" fill="#9E4A33" fill-opacity="0.82" />
-        <rect x="48" y="57" width="54" height="18" rx="2" fill="#C4833F" fill-opacity="0.78" />
-        <rect x="48" y="79" width="54" height="22" rx="2" fill="#2E5E53" fill-opacity="0.9" />
-        <rect x="48" y="105" width="54" height="14" rx="2" fill="#3B6274" fill-opacity="0.8" />
+      <!-- Crisp alabaster hull with deep forest frame -->
+      <g>
+        <rect x="30" y="18" width="404" height="114" rx="8" fill="#FBFAF6" stroke="#0D2E21" stroke-width="2" />
 
-        <rect x="112" y="31" width="60" height="26" rx="2" fill="#3B6274" fill-opacity="0.82" />
-        <rect x="112" y="61" width="60" height="22" rx="2" fill="#8C402C" fill-opacity="0.82" />
-        <rect x="112" y="87" width="60" height="32" rx="2" fill="#264C42" fill-opacity="0.92" />
+        <!-- Group 1 -->
+        <rect x="48" y="31" width="54" height="22" rx="2.5" fill="#0D2E21" />
+        <rect x="48" y="57" width="54" height="18" rx="2.5" fill="#6B7E2B" />
+        <rect x="48" y="79" width="54" height="22" rx="2.5" fill="#2A5844" />
+        <rect x="48" y="105" width="54" height="14" rx="2.5" fill="#C9C5B5" />
 
-        <rect x="182" y="31" width="48" height="20" rx="2" fill="#C4833F" fill-opacity="0.76" />
-        <rect x="182" y="55" width="48" height="34" rx="2" fill="#9E4A33" fill-opacity="0.85" />
-        <rect x="182" y="93" width="48" height="26" rx="2" fill="#466F63" fill-opacity="0.82" />
+        <!-- Group 2 -->
+        <rect x="112" y="31" width="60" height="26" rx="2.5" fill="#8A9C8C" />
+        <rect x="112" y="61" width="60" height="22" rx="2.5" fill="#0D2E21" />
+        <rect x="112" y="87" width="60" height="32" rx="2.5" fill="#6B7E2B" fill-opacity="0.82" />
 
-        <rect x="240" y="31" width="56" height="28" rx="2" fill="#2B5248" fill-opacity="0.9" />
-        <rect x="240" y="63" width="56" height="22" rx="2" fill="#3B6274" fill-opacity="0.78" />
-        <rect x="240" y="89" width="56" height="30" rx="2" fill="#C4833F" fill-opacity="0.72" />
+        <!-- Group 3 -->
+        <rect x="182" y="31" width="48" height="20" rx="2.5" fill="#B56E2C" fill-opacity="0.72" />
+        <rect x="182" y="55" width="48" height="34" rx="2.5" fill="#1F4A39" />
+        <rect x="182" y="93" width="48" height="26" rx="2.5" fill="#B8C3B6" />
 
-        <rect x="306" y="31" width="52" height="22" rx="2" fill="#8C402C" fill-opacity="0.76" />
-        <rect x="306" y="57" width="52" height="28" rx="2" fill="#254A41" fill-opacity="0.92" />
-        <rect x="306" y="89" width="52" height="30" rx="2" fill="#3B6274" fill-opacity="0.74" />
+        <!-- Group 4 -->
+        <rect x="240" y="31" width="56" height="28" rx="2.5" fill="#0D2E21" />
+        <rect x="240" y="63" width="56" height="22" rx="2.5" fill="#C9C5B5" />
+        <rect x="240" y="89" width="56" height="30" rx="2.5" fill="#6B7E2B" />
+
+        <!-- Group 5 -->
+        <rect x="306" y="31" width="52" height="22" rx="2.5" fill="#52685B" />
+        <rect x="306" y="57" width="52" height="28" rx="2.5" fill="#0D2E21" />
+        <rect x="306" y="89" width="52" height="30" rx="2.5" fill="#8A9C8C" />
 
         <!-- Bridge / control block -->
-        <rect x="368" y="31" width="50" height="88" rx="3" fill="#173D35" stroke="#B9D1C9" stroke-opacity="0.32" stroke-width="1" />
-        <line x1="378" y1="48" x2="408" y2="48" stroke="#DCEAE4" stroke-opacity="0.35" stroke-width="2" />
-        <line x1="378" y1="60" x2="402" y2="60" stroke="#DCEAE4" stroke-opacity="0.22" stroke-width="1.5" />
-        <rect x="382" y="86" width="22" height="22" rx="2" fill="#6F8628" fill-opacity="0.85" />
+        <rect x="368" y="31" width="50" height="88" rx="4" fill="#ECE9DF" stroke="#0D2E21" stroke-width="1.5" />
+        <line x1="378" y1="48" x2="408" y2="48" stroke="#0D2E21" stroke-opacity="0.55" stroke-width="2" />
+        <line x1="378" y1="60" x2="402" y2="60" stroke="#0D2E21" stroke-opacity="0.3" stroke-width="1.5" />
+        <rect x="382" y="86" width="22" height="22" rx="3" fill="#6B7E2B" />
       </g>
     </g>
 
-    <!-- Desktop-only upright micro-labels linking the vessel to real operations -->
-    <g class="hidden lg:block" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="0.12em">
-      <line x1="742" y1="220" x2="742" y2="178" stroke="#B9D1C9" stroke-opacity="0.28" stroke-width="1" />
-      <circle cx="742" cy="220" r="2.5" fill="#B56E2C" />
-      <text x="742" y="166" fill="#DCEAE4" fill-opacity="0.75" text-anchor="middle">INPUT</text>
+    <!-- Desktop-only crisp upright markers -->
+    <g class="hidden lg:block" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="500" letter-spacing="0.12em">
+      <line x1="742" y1="220" x2="742" y2="178" stroke="#0D2E21" stroke-opacity="0.32" stroke-width="1" />
+      <circle cx="742" cy="220" r="3" fill="#B56E2C" />
+      <text x="742" y="166" fill="#0D2E21" text-anchor="middle">INPUT</text>
 
-      <line x1="948" y1="196" x2="948" y2="152" stroke="#B9D1C9" stroke-opacity="0.28" stroke-width="1" />
-      <circle cx="948" cy="196" r="2.5" fill="#DCEAE4" fill-opacity="0.8" />
-      <text x="948" y="140" fill="#DCEAE4" fill-opacity="0.75" text-anchor="middle">CHECKED</text>
+      <line x1="948" y1="196" x2="948" y2="152" stroke="#0D2E21" stroke-opacity="0.32" stroke-width="1" />
+      <circle cx="948" cy="196" r="3" fill="#0D2E21" />
+      <text x="948" y="140" fill="#0D2E21" text-anchor="middle">CHECKED</text>
 
-      <line x1="1205" y1="312" x2="1205" y2="262" stroke="#B9D1C9" stroke-opacity="0.28" stroke-width="1" />
-      <circle cx="1205" cy="312" r="2.5" fill="#6F8628" />
-      <text x="1205" y="250" fill="#DCEAE4" fill-opacity="0.85" text-anchor="middle">RECORDED</text>
+      <line x1="1205" y1="312" x2="1205" y2="262" stroke="#0D2E21" stroke-opacity="0.32" stroke-width="1" />
+      <circle cx="1205" cy="312" r="3" fill="#6B7E2B" />
+      <text x="1205" y="250" fill="#0D2E21" text-anchor="middle">RECORDED</text>
     </g>
 
-    <!-- Soft left-side protective scrim -->
-    <rect x="0" y="0" width="880" height="900" fill="url(#sw-left-fade)" />
+    <!-- Protective left wash so copy stays razor-sharp -->
+    <rect x="0" y="0" width="820" height="900" fill="url(#sw-canvas-wash)" />
   </svg>
 
-  <!-- Mobile/tablet atmospheric vignette -->
+  <!-- Soft protective canvas fade on phones/tablets -->
   <div
     class="pointer-events-none absolute inset-0 lg:hidden"
-    style="background: linear-gradient(180deg, rgba(4, 18, 16, 0.72) 0%, rgba(4, 18, 16, 0.56) 52%, rgba(4, 18, 16, 0.9) 100%);"
+    style="background: linear-gradient(180deg, rgba(245, 243, 236, 0.88) 0%, rgba(245, 243, 236, 0.72) 55%, rgba(245, 243, 236, 0.94) 100%);"
     aria-hidden="true"
   ></div>
 
   <!-- Top spacer clearing the floating header -->
   <div class="h-16 sm:h-20 shrink-0" aria-hidden="true"></div>
 
-  <!-- Main Focal Block: Balanced 3 lines on desktop, clean wrap on mobile -->
+  <!-- Main Focal Block -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 py-8 sm:py-12 lg:py-14">
     <div class="max-w-xl lg:max-w-[38rem] space-y-5 sm:space-y-7">
       <div
         data-reveal
         data-y="10"
-        class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/8 border border-white/14 backdrop-blur-xs text-[11px] sm:text-xs font-medium text-[#E5ECE8]"
+        class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#FBFAF6]/90 border border-[#C9C6B8] text-[11px] sm:text-xs font-medium text-[#0E2219]"
       >
-        <span class="w-1.5 h-1.5 rounded-full bg-[#6F8628] shrink-0" aria-hidden="true"></span>
+        <span class="w-2 h-2 rounded-full bg-[#6B7E2B] shrink-0" aria-hidden="true"></span>
         <span>Business Systems · Kerala, India</span>
       </div>
 
@@ -152,27 +152,32 @@ import Icon from '../ui/Icon.astro';
         data-reveal
         data-y="14"
         data-delay="0.04"
-        class="font-display font-medium text-[2.15rem] sm:text-5xl lg:text-[3.75rem] xl:text-[4.15rem] tracking-[-0.03em] leading-[1.04] text-[#F4F1EA]"
+        class="font-display font-semibold text-[2.25rem] sm:text-5xl lg:text-[3.85rem] xl:text-[4.25rem] tracking-[-0.032em] leading-[1.03] text-[#0D261C]"
       >
-        Better systems{' '}<br class="hidden lg:inline" />for the way businesses{' '}<br class="hidden lg:inline" /><strong class="font-semibold text-white">actually work.</strong>
+        Better systems{' '}<br class="hidden lg:inline" />for the way businesses{' '}<br class="hidden lg:inline" />actually <span class="text-[#6B7E2B]">work.</span>
       </h1>
 
       <div
         data-reveal
         data-y="10"
         data-delay="0.1"
-        class="flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-5 pt-1"
+        class="flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-6 pt-1"
       >
         <a
           href="/#contact"
-          class="inline-flex items-center justify-center gap-2 bg-[#F4F1EA] hover:bg-white text-[#071B18] text-sm sm:text-[14.5px] font-semibold px-6 py-3.5 rounded-[4px] transition-colors w-full sm:w-auto"
+          class="inline-flex items-center justify-center gap-2.5 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-sm sm:text-[14.5px] font-medium px-6 py-3.5 rounded-[5px] transition-colors group w-full sm:w-auto"
         >
           <span>Discuss a Workflow</span>
+          <Icon
+            name="ArrowRight"
+            size={15}
+            class="transition-transform duration-200 group-hover:translate-x-0.5"
+          />
         </a>
 
         <a
           href="/#what-we-do"
-          class="inline-flex items-center justify-center sm:justify-start gap-2 text-sm text-[#DCE5E0] hover:text-white transition-colors group py-1.5 sm:py-0"
+          class="inline-flex items-center justify-center sm:justify-start gap-2 text-sm font-medium text-[#0E2219] hover:text-[#6B7E2B] transition-colors group py-1.5 sm:py-0"
         >
           <span>See what we do</span>
           <Icon
@@ -191,17 +196,17 @@ import Icon from '../ui/Icon.astro';
       data-reveal
       data-y="10"
       data-delay="0.16"
-      class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-t border-white/12 pt-5"
+      class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-t border-[#D6D2C4] pt-5"
     >
-      <p class="font-body text-sm sm:text-[15px] text-[#C8D4CE] leading-[1.6] max-w-md">
+      <p class="font-body text-sm sm:text-[15px] text-[#3E4C43] leading-[1.6] max-w-md">
         Practical software that simplifies everyday operations, connects information and reduces repetitive work.
       </p>
 
-      <div class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.12em] text-[#9FB8B0]">
+      <div class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.12em] text-[#4B574F]">
         <span>Import &amp; Export</span>
-        <span class="hidden sm:inline text-white/25" aria-hidden="true">·</span>
+        <span class="hidden sm:inline text-[#C9C6B8]" aria-hidden="true">·</span>
         <span>Logistics</span>
-        <span class="hidden sm:inline text-white/25" aria-hidden="true">·</span>
+        <span class="hidden sm:inline text-[#C9C6B8]" aria-hidden="true">·</span>
         <span>Retail &amp; Distribution</span>
       </div>
     </div>

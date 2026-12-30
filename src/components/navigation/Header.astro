@@ -17,19 +17,19 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
   data-scrolled="false"
   class={`w-full z-50 transition-colors duration-300 ${
     transparentOverHero
-      ? 'fixed top-0 left-0 right-0 bg-transparent border-b border-transparent data-[scrolled=true]:bg-[#071B18]/92 data-[scrolled=true]:backdrop-blur-md data-[scrolled=true]:border-white/10'
-      : 'sticky top-0 bg-[#F4F1EA]/95 backdrop-blur-sm border-b border-[#CFC8B8]'
+      ? 'fixed top-0 left-0 right-0 bg-transparent border-b border-transparent data-[scrolled=true]:bg-[#F5F3EC]/95 data-[scrolled=true]:backdrop-blur-md data-[scrolled=true]:border-[#D6D2C4]'
+      : 'sticky top-0 bg-[#F5F3EC]/95 backdrop-blur-sm border-b border-[#D6D2C4]'
   }`}
 >
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-4">
-    <!-- Left: Brand + Nav (matching calm editorial top bar) -->
-    <div class="flex items-center gap-8 xl:gap-10 min-w-0">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[78px] flex items-center justify-between gap-4">
+    <!-- Left: Official Logo + Nav -->
+    <div class="flex items-center gap-8 xl:gap-11 min-w-0">
       <a
         href="/"
         class="inline-flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4"
         aria-label="Sanchara Works Home"
       >
-        <BrandMark variant={transparentOverHero ? 'light' : 'dark'} />
+        <BrandMark variant="dark" />
       </a>
 
       {!minimal && (
@@ -37,11 +37,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
           {siteConfig.nav.map((item) => (
             <a
               href={item.href}
-              class={`text-[13.5px] font-medium transition-colors whitespace-nowrap ${
-                transparentOverHero
-                  ? 'text-[#E7ECE8]/80 hover:text-white'
-                  : 'text-[#525B54] hover:text-[#17362A]'
-              }`}
+              class="text-[13.5px] font-medium text-[#3D4B42] hover:text-[#0D2E21] transition-colors whitespace-nowrap"
             >
               {item.label}
             </a>
@@ -54,7 +50,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
     {minimal ? (
       <a
         href="/"
-        class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#171B18] hover:text-[#17362A] border border-[#CFC8B8] hover:border-[#17362A] bg-[#FBFAF6] px-3.5 py-2 rounded-[4px] transition-colors shrink-0"
+        class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#0E2219] hover:text-[#0D2E21] border border-[#D6D2C4] hover:border-[#0D2E21] bg-[#FBFAF6] px-3.5 py-2 rounded-[4px] transition-colors shrink-0"
       >
         <Icon name="ArrowLeft" size={14} />
         <span>Back to home</span>
@@ -63,11 +59,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
       <div class="flex items-center gap-3 shrink-0">
         <a
           href="/#contact"
-          class={`hidden sm:inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold px-4 sm:px-5 py-2.5 rounded-[4px] transition-colors group whitespace-nowrap ${
-            transparentOverHero
-              ? 'bg-[#F4F1EA] hover:bg-white text-[#071B18]'
-              : 'bg-[#17362A] hover:bg-[#071B18] text-[#F4F1EA]'
-          }`}
+          class="hidden sm:inline-flex items-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-xs sm:text-[13px] font-medium px-4 sm:px-5 py-2.5 rounded-[5px] transition-colors group whitespace-nowrap"
         >
           <span>Discuss a Workflow</span>
         </a>
@@ -75,11 +67,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
         <button
           type="button"
           id="mobile-menu-toggle"
-          class={`lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-[4px] transition-colors cursor-pointer border ${
-            transparentOverHero
-              ? 'border-white/25 bg-white/10 text-white hover:bg-white/20'
-              : 'border-[#CFC8B8] bg-[#FBFAF6] text-[#171B18] hover:border-[#17362A]'
-          }`}
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-[5px] transition-colors cursor-pointer border border-[#D6D2C4] bg-[#FBFAF6] text-[#0E2219] hover:border-[#0D2E21]"
           aria-label="Open navigation menu"
           aria-expanded="false"
           aria-controls="mobile-nav-drawer"
@@ -99,11 +87,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
   {!minimal && (
     <div
       id="mobile-nav-drawer"
-      class={`hidden lg:hidden border-t ${
-        transparentOverHero
-          ? 'bg-[#071B18]/97 backdrop-blur-md border-white/10 text-[#F4F1EA]'
-          : 'bg-[#F4F1EA] border-[#CFC8B8] text-[#171B18]'
-      }`}
+      class="hidden lg:hidden border-t bg-[#F5F3EC] border-[#D6D2C4] text-[#0E2219]"
       aria-label="Mobile navigation"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-1">
@@ -111,16 +95,10 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
           <a
             href={item.href}
             data-mobile-nav-link
-            class={`flex items-center justify-between py-3 border-b text-[15px] font-medium transition-colors ${
-              transparentOverHero
-                ? 'border-white/10 text-[#F4F1EA] hover:text-white'
-                : 'border-[#DFD9CC] text-[#171B18] hover:text-[#17362A]'
-            }`}
+            class="flex items-center justify-between py-3 border-b border-[#E4E0D4] text-[15px] font-medium text-[#0E2219] hover:text-[#0D2E21] transition-colors"
           >
             <span>{item.label}</span>
-            <span class={`font-mono text-[11px] ${transparentOverHero ? 'text-white/45' : 'text-[#6F7871]'}`}>
-              0{idx + 1}
-            </span>
+            <span class="font-mono text-[11px] text-[#6B766E]">0{idx + 1}</span>
           </a>
         ))}
 
@@ -128,11 +106,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
           <a
             href="/#contact"
             data-mobile-nav-link
-            class={`w-full inline-flex items-center justify-center gap-2 text-sm font-semibold px-5 py-3.5 rounded-[4px] transition-colors ${
-              transparentOverHero
-                ? 'bg-[#F4F1EA] hover:bg-white text-[#071B18]'
-                : 'bg-[#17362A] hover:bg-[#071B18] text-[#F4F1EA]'
-            }`}
+            class="w-full inline-flex items-center justify-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-sm font-medium px-5 py-3.5 rounded-[5px] transition-colors"
           >
             <span>Discuss a Workflow</span>
             <Icon name="ArrowRight" size={16} />
