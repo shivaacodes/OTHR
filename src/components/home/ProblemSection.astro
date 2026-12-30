@@ -1,15 +1,6 @@
 ---
 import Icon from '../ui/Icon.astro';
 
-const steps = [
-  { num: '01', label: 'WhatsApp', note: 'Chats & voice notes' },
-  { num: '02', label: 'Paper', note: 'Handwritten logs' },
-  { num: '03', label: 'Excel', note: 'Separate files' },
-  { num: '04', label: 'Manual Entry', note: 'Typed twice' },
-  { num: '05', label: 'Follow-up', note: 'Repeat calls' },
-  { num: '06', label: 'Reporting', note: 'Weekly catch-up' }
-];
-
 const outcomes = [
   { num: '01', label: 'Entered once' },
   { num: '02', label: 'Checked by staff' },
@@ -18,81 +9,108 @@ const outcomes = [
 ---
 
 <section id="problem" class="bg-[#EFECE4] border-b border-[#CFC8B8] overflow-hidden">
-  <!-- Upper open canvas: Zero card wrapper -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-24 pb-10 sm:pb-16 space-y-9 sm:space-y-16">
-    <!-- Header split -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end" data-reveal data-y="10">
-      <div class="lg:col-span-8 space-y-3.5">
-        <div class="inline-flex items-center gap-2.5 eyebrow-label text-[#0D2E21]">
-          <span class="w-4 h-px bg-[#6B7E2B]" aria-hidden="true"></span>
-          <span>The Problem</span>
-        </div>
-        <h2 class="font-display font-semibold text-[1.95rem] sm:text-4xl lg:text-[2.85rem] tracking-[-0.028em] leading-[1.07] text-[#0E2219]">
-          Your business already has a workflow.<br class="hidden sm:inline" />
-          <span class="text-[#6B7E2B]">It just might not have a system.</span>
-        </h2>
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-14 sm:py-22 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+    <!-- Short, scannable headline (no text walls) -->
+    <div class="lg:col-span-5 space-y-3" data-reveal data-y="10">
+      <div class="inline-flex items-center gap-2.5 eyebrow-label text-[#0D2E21]">
+        <span class="w-4 h-px bg-[#6B7E2B]" aria-hidden="true"></span>
+        <span>The Problem</span>
       </div>
-      <p class="lg:col-span-4 font-body text-[15px] text-[#4C554F] leading-relaxed lg:pb-1">
-        Details get buried in chats, books and Excel. We keep what already works and organise what happens underneath.
+      <h2 class="font-display font-semibold text-[1.95rem] sm:text-4xl lg:text-[2.65rem] tracking-[-0.028em] leading-[1.07] text-[#0E2219]">
+        Already running.<br />
+        <span class="text-[#6B7E2B]">Just scattered.</span>
+      </h2>
+      <p class="font-body text-[15px] text-[#4C554F] max-w-sm">
+        Chats, paper slips and Excel get messy fast. We turn them into one calm view.
       </p>
     </div>
 
-    <!-- Exposed full-width timeline track -->
-    <div class="space-y-6" data-reveal data-y="12">
-      <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#525B54]">
-        <span>Current reality</span>
-        <span class="text-[#8B4F18]">Six manual handoffs</span>
-      </div>
+    <!-- Clean Animated Editorial Scene: Messy Inputs -> Organised Ledger -->
+    <div class="lg:col-span-7" data-reveal-card>
+      <div class="relative flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-2">
 
-      <div class="relative pt-5">
-        <!-- Continuous horizontal rail on desktop (draws in smoothly on scroll) -->
-        <div
-          data-reveal-line
-          class="hidden lg:block absolute top-0 left-0 right-0 h-[2px]"
-          style="background: linear-gradient(90deg, #6B7E2B 0%, #6B7E2B 45%, #0D2E21 100%);"
-          aria-hidden="true"
-        ></div>
+        <!-- Left: Floating messy inputs (WhatsApp, paper slip, sheet) -->
+        <div class="w-full sm:w-[44%] h-[156px] relative">
+          <!-- Floating WhatsApp bubble -->
+          <div class="sw-float-1 absolute top-2 left-1 sm:left-0 bg-[#FBFAF6] border border-[#C9C1B0] rounded-[10px] px-3 py-2 shadow-[0_6px_18px_rgba(13,46,33,0.06)] flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[#6B7E2B] text-white flex items-center justify-center shrink-0">
+              <Icon name="MessageSquare" size={12} />
+            </span>
+            <span class="font-mono text-[11px] text-[#0E2219]">Voice note</span>
+          </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-6 gap-x-5 lg:gap-x-0" data-reveal-group>
-          {steps.map((step, idx) => (
-            <div
-              class={`group relative flex flex-col gap-3 lg:pr-5 ${idx < steps.length - 1 ? 'lg:border-r lg:border-[#CFC8B8]/70' : ''} ${idx > 0 ? 'lg:pl-5' : ''}`}
-              data-reveal-item
-            >
-              <!-- Node dot anchored on desktop rail -->
-              <span
-                class={`hidden lg:block absolute -top-[24px] w-2.5 h-2.5 rounded-full bg-[#6B7E2B] ring-4 ring-[#EFECE4] transition-transform duration-200 group-hover:scale-125 ${idx === 0 ? 'left-0' : 'left-5'}`}
-                aria-hidden="true"
-              ></span>
-
-              <!-- Oversized numeral + subtle arrow -->
-              <div class="flex items-baseline justify-between gap-2">
-                <span class="font-display font-semibold text-3xl sm:text-[2.75rem] tracking-[-0.04em] leading-none text-[#0E2219]/16 group-hover:text-[#6B7E2B] transition-colors select-none">
-                  {step.num}
-                </span>
-                {idx < steps.length - 1 && (
-                  <Icon
-                    name="ArrowRight"
-                    size={14}
-                    class="hidden lg:inline-flex text-[#6B7E2B]/60 group-hover:text-[#0D2E21] group-hover:translate-x-0.5 transition-all shrink-0"
-                  />
-                )}
-              </div>
-
-              <!-- Label + compact cue -->
-              <div class="space-y-1 pt-1 border-t border-[#CFC8B8] lg:border-t-0 lg:pt-0">
-                <div class="font-display font-semibold text-base sm:text-[17px] text-[#111714] tracking-[-0.015em] leading-tight">
-                  {step.label}
-                </div>
-                <div class="font-mono text-[11px] text-[#616B64]">
-                  {step.note}
-                </div>
-              </div>
+          <!-- Floating paper slip -->
+          <div class="sw-float-2 absolute top-11 right-2 sm:right-1 bg-[#FBFAF6] border border-[#C9C1B0] rounded-[5px] px-3 py-2.5 shadow-[0_6px_18px_rgba(13,46,33,0.06)] w-32 space-y-1.5">
+            <div class="flex items-center gap-1.5 text-[#B56E2C]">
+              <Icon name="FileText" size={12} />
+              <span class="font-mono text-[10px]">Paper slip</span>
             </div>
-          ))}
+            <div class="h-1.5 bg-[#DFD9CC] rounded-full w-4/5"></div>
+            <div class="h-1.5 bg-[#DFD9CC] rounded-full w-3/5"></div>
+          </div>
+
+          <!-- Floating sheet tile -->
+          <div class="sw-float-3 absolute bottom-2 left-6 bg-[#FBFAF6] border border-[#C9C1B0] rounded-[5px] px-3 py-2 shadow-[0_6px_18px_rgba(13,46,33,0.06)] flex items-center gap-2">
+            <span class="w-5 h-5 rounded-[3px] bg-[#E3E7DA] text-[#0D2E21] flex items-center justify-center shrink-0">
+              <Icon name="Layers" size={11} />
+            </span>
+            <span class="font-mono text-[11px] text-[#0E2219]">3 Excel files</span>
+          </div>
         </div>
+
+        <!-- Animated connector arrow -->
+        <div class="flex items-center justify-center sm:w-[12%] shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 60 20" class="w-14 h-5 hidden sm:block text-[#6B7E2B]" fill="none">
+            <line x1="2" y1="10" x2="48" y2="10" stroke="currentColor" stroke-width="1.8" class="sw-packet-line" />
+            <polyline points="42,4 50,10 42,16" stroke="currentColor" stroke-width="1.8" fill="none" />
+          </svg>
+          <span class="sm:hidden font-mono text-sm text-[#6B7E2B]">↓</span>
+        </div>
+
+        <!-- Right: Clean organised ledger card -->
+        <div class="w-full sm:w-[44%] bg-[#FBFAF6] border border-[#0D2E21]/20 rounded-[8px] overflow-hidden shadow-[0_10px_28px_rgba(13,46,33,0.07)]">
+          <div class="bg-[#0D2E21] px-4 py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#6B7E2B]"></span>
+              <span class="w-2 h-2 rounded-full bg-white/30"></span>
+            </div>
+            <span class="font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#DCE6E2]">Saved ledger</span>
+          </div>
+          <div class="divide-y divide-[#E4E0D4] p-1">
+            <div class="px-3 py-2.5 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-4 h-4 rounded-full bg-[#E9EDDC] text-[#4C5E18] flex items-center justify-center">
+                  <Icon name="Check" size={10} strokeWidth={2.5} />
+                </span>
+                <div class="h-2 w-20 bg-[#0D2E21]/75 rounded-full"></div>
+              </div>
+              <span class="font-mono text-[10px] text-[#6B7E2B]">OK</span>
+            </div>
+            <div class="px-3 py-2.5 flex items-center justify-between sw-row-pulse">
+              <div class="flex items-center gap-2.5">
+                <span class="w-4 h-4 rounded-full bg-[#F3E6D8] text-[#B56E2C] flex items-center justify-center">
+                  <Icon name="CircleAlert" size={10} strokeWidth={2.2} />
+                </span>
+                <div class="h-2 w-16 bg-[#0D2E21]/55 rounded-full"></div>
+              </div>
+              <span class="font-mono text-[10px] text-[#B56E2C]">CHECK</span>
+            </div>
+            <div class="px-3 py-2.5 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-4 h-4 rounded-full bg-[#E9EDDC] text-[#4C5E18] flex items-center justify-center">
+                  <Icon name="Check" size={10} strokeWidth={2.5} />
+                </span>
+                <div class="h-2 w-24 bg-[#0D2E21]/75 rounded-full"></div>
+              </div>
+              <span class="font-mono text-[10px] text-[#6B7E2B]">SAVED</span>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
+
   </div>
 
   <!-- Full-bleed edge-to-edge answer band -->
@@ -100,19 +118,19 @@ const outcomes = [
     class="dark-band w-full text-[#F5F3EC] border-t border-white/10"
     style="background: radial-gradient(50% 140% at 88% 50%, rgba(107, 126, 43, 0.22) 0%, rgba(8, 32, 22, 0) 70%), #082016;"
   >
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-7 sm:py-9 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
       <div class="lg:col-span-5 flex items-center gap-3">
         <span class="w-2.5 h-2.5 rounded-full bg-[#6B7E2B] shrink-0" aria-hidden="true"></span>
-        <span class="font-display font-semibold text-lg sm:text-xl text-white tracking-[-0.015em]">
+        <span class="font-display font-semibold text-base sm:text-xl text-white tracking-[-0.015em]">
           With Sanchara Works underneath.
         </span>
       </div>
 
-      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
+      <div class="lg:col-span-7 grid grid-cols-3 divide-x divide-white/15">
         {outcomes.map((item, idx) => (
-          <div class={`py-3 sm:py-1 flex items-center gap-3 ${idx === 0 ? 'sm:pr-6' : idx === outcomes.length - 1 ? 'sm:pl-6' : 'sm:px-6'}`}>
-            <span class="font-mono text-[11px] text-[#A8B86A]">{item.num}</span>
-            <span class="font-display font-medium text-sm sm:text-[15px] text-[#F5F3EC]">{item.label}</span>
+          <div class={`flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2.5 ${idx === 0 ? 'pr-3 sm:pr-6' : idx === 2 ? 'pl-3 sm:pl-6' : 'px-3 sm:px-6'}`}>
+            <span class="font-mono text-[10px] sm:text-[11px] text-[#A8B86A]">{item.num}</span>
+            <span class="font-display font-medium text-xs sm:text-[15px] text-[#F5F3EC] leading-tight">{item.label}</span>
           </div>
         ))}
       </div>

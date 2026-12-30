@@ -1,37 +1,16 @@
 ---
 import Icon from '../ui/Icon.astro';
-
-const items = [
-  {
-    num: '01',
-    icon: 'Ship',
-    title: 'Import & Export',
-    note: 'Shipment papers, purchase logs and export updates under one reference.'
-  },
-  {
-    num: '02',
-    icon: 'Truck',
-    title: 'Logistics & Supply Chain',
-    note: 'Load tracking, signed delivery slips and early delay alerts.'
-  },
-  {
-    num: '03',
-    icon: 'Package',
-    title: 'Retail & Distribution',
-    note: 'Stock, orders and branch summaries on one clean screen.'
-  }
-];
 ---
 
 <section id="industries" class="bg-[#EFECE4] border-b border-[#D6D2C4] py-14 sm:py-20">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-reveal data-y="10">
-      <div class="space-y-3">
+      <div class="space-y-2.5">
         <div class="inline-flex items-center gap-2.5 eyebrow-label text-[#0D2E21]">
           <span class="w-4 h-px bg-[#6B7E2B]" aria-hidden="true"></span>
           <span>Industries</span>
         </div>
-        <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl lg:text-[2.75rem] tracking-[-0.025em] leading-[1.08] text-[#0E2219]">
+        <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl lg:text-[2.65rem] tracking-[-0.025em] leading-[1.08] text-[#0E2219]">
           Where we start.
         </h2>
       </div>
@@ -44,27 +23,123 @@ const items = [
       </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 border-t border-[#C9C1B0]" data-reveal-group>
-      {items.map((item, idx) => (
-        <a
-          href="/industries"
-          data-reveal-item
-          class={`group py-6 sm:py-8 border-b md:border-b-0 border-[#C9C1B0] space-y-2.5 transition-colors ${
-            idx < items.length - 1 ? 'md:border-r md:pr-8' : ''
-          } ${idx > 0 ? 'md:pl-8' : ''}`}
-        >
-          <div class="flex items-center justify-between text-[#6B7E2B]">
-            <span class="font-mono text-xs">{item.num}</span>
-            <Icon name={item.icon} size={16} class="text-[#0D2E21]/70 group-hover:text-[#6B7E2B] transition-colors" />
+    <!-- 3 Visual Illustrated Industry Scenes (minimal text) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5" data-reveal-group>
+
+      <!-- 01 Import & Export — Animated cargo ship -->
+      <a
+        href="/industries#import-export"
+        data-reveal-item
+        class="group bg-[#FBFAF6] border border-[#D6D2C4] hover:border-[#0D2E21]/40 rounded-[6px] overflow-hidden transition-colors flex flex-col justify-between"
+      >
+        <div class="h-36 bg-[#E8EDE1] flex items-center justify-center relative overflow-hidden" aria-hidden="true">
+          <svg viewBox="0 0 240 120" class="w-full h-full" fill="none">
+            <!-- Soft sun circle -->
+            <circle cx="188" cy="30" r="18" fill="#D5DEC8" />
+            <!-- Rippling water lines -->
+            <line x1="20" y1="88" x2="220" y2="88" stroke="#526356" stroke-opacity="0.22" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="40" y1="98" x2="200" y2="98" stroke="#526356" stroke-opacity="0.14" stroke-width="1.5" stroke-linecap="round" />
+            <!-- Gently bobbing ship -->
+            <g class="sw-ship-bob">
+              <path d="M46 66 L178 66 L168 86 L62 86 Z" fill="#0D2E21" />
+              <rect x="70" y="52" width="22" height="14" rx="1.5" fill="#6B7E2B" />
+              <rect x="95" y="52" width="22" height="14" rx="1.5" fill="#C49A6A" />
+              <rect x="120" y="52" width="22" height="14" rx="1.5" fill="#1F4A39" />
+              <rect x="82" y="39" width="22" height="13" rx="1.5" fill="#0D2E21" />
+              <rect x="107" y="39" width="22" height="13" rx="1.5" fill="#6B7E2B" />
+              <!-- Bridge -->
+              <rect x="148" y="36" width="18" height="30" rx="2" fill="#FBFAF6" stroke="#0D2E21" stroke-width="1.5" />
+              <rect x="153" y="42" width="8" height="6" rx="1" fill="#0D2E21" fill-opacity="0.7" />
+              <rect x="153" y="29" width="8" height="7" rx="1" fill="#6B7E2B" />
+            </g>
+          </svg>
+        </div>
+        <div class="p-5 flex items-center justify-between gap-3">
+          <div>
+            <span class="font-mono text-[10px] text-[#6B7E2B]">01</span>
+            <h3 class="font-display font-semibold text-lg text-[#0D261C] group-hover:text-[#6B7E2B] transition-colors">
+              Import &amp; Export
+            </h3>
           </div>
-          <h3 class="font-display font-semibold text-xl text-[#0D261C] group-hover:text-[#6B7E2B] transition-colors tracking-[-0.015em]">
-            {item.title}
-          </h3>
-          <p class="font-body text-sm text-[#4B574F] leading-relaxed">
-            {item.note}
-          </p>
-        </a>
-      ))}
+          <Icon name="ArrowRight" size={16} class="text-[#526356] group-hover:translate-x-0.5 transition-transform shrink-0" />
+        </div>
+      </a>
+
+      <!-- 02 Logistics — Animated delivery truck on route -->
+      <a
+        href="/industries#logistics-supply-chain"
+        data-reveal-item
+        class="group bg-[#FBFAF6] border border-[#D6D2C4] hover:border-[#0D2E21]/40 rounded-[6px] overflow-hidden transition-colors flex flex-col justify-between"
+      >
+        <div class="h-36 bg-[#EAEFE3] flex items-center justify-center relative overflow-hidden" aria-hidden="true">
+          <svg viewBox="0 0 240 120" class="w-full h-full" fill="none">
+            <!-- Road & destination pin -->
+            <line x1="20" y1="88" x2="220" y2="88" stroke="#0D2E21" stroke-opacity="0.2" stroke-width="2" stroke-dasharray="6 6" />
+            <circle cx="196" cy="54" r="10" fill="#B56E2C" fill-opacity="0.18" />
+            <circle cx="196" cy="54" r="5" fill="#B56E2C" />
+            <line x1="196" y1="59" x2="196" y2="88" stroke="#B56E2C" stroke-width="1.5" stroke-dasharray="2 3" />
+            <!-- Driving truck -->
+            <g class="sw-truck-drive">
+              <rect x="44" y="48" width="54" height="32" rx="3" fill="#0D2E21" />
+              <line x1="54" y1="58" x2="88" y2="58" stroke="#A8B86A" stroke-width="2" stroke-linecap="round" />
+              <line x1="54" y1="66" x2="78" y2="66" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round" />
+              <path d="M98 56 L114 56 L124 68 L124 80 L98 80 Z" fill="#6B7E2B" />
+              <path d="M103 60 L112 60 L119 68 L103 68 Z" fill="#FBFAF6" />
+              <circle cx="60" cy="82" r="7" fill="#FBFAF6" stroke="#0D2E21" stroke-width="2.5" />
+              <circle cx="110" cy="82" r="7" fill="#FBFAF6" stroke="#0D2E21" stroke-width="2.5" />
+            </g>
+          </svg>
+        </div>
+        <div class="p-5 flex items-center justify-between gap-3">
+          <div>
+            <span class="font-mono text-[10px] text-[#6B7E2B]">02</span>
+            <h3 class="font-display font-semibold text-lg text-[#0D261C] group-hover:text-[#6B7E2B] transition-colors">
+              Logistics &amp; Supply
+            </h3>
+          </div>
+          <Icon name="ArrowRight" size={16} class="text-[#526356] group-hover:translate-x-0.5 transition-transform shrink-0" />
+        </div>
+      </a>
+
+      <!-- 03 Retail & Distribution — Animated cashier / counter & receipt -->
+      <a
+        href="/industries#retail-distribution"
+        data-reveal-item
+        class="group bg-[#FBFAF6] border border-[#D6D2C4] hover:border-[#0D2E21]/40 rounded-[6px] overflow-hidden transition-colors flex flex-col justify-between"
+      >
+        <div class="h-36 bg-[#E6EBE0] flex items-center justify-center relative overflow-hidden" aria-hidden="true">
+          <svg viewBox="0 0 240 120" class="w-full h-full" fill="none">
+            <!-- Shop counter base -->
+            <rect x="44" y="76" width="152" height="10" rx="2" fill="#0D2E21" />
+            <rect x="52" y="86" width="136" height="22" fill="#D5DEC8" />
+            <!-- POS / register screen with animated bars -->
+            <rect x="64" y="42" width="54" height="34" rx="3" fill="#FBFAF6" stroke="#0D2E21" stroke-width="1.75" />
+            <rect x="74" y="54" width="7" height="14" rx="1" fill="#8A9B89" class="sw-bar-1" />
+            <rect x="86" y="49" width="7" height="19" rx="1" fill="#6B7E2B" class="sw-bar-2" />
+            <rect x="98" y="52" width="7" height="16" rx="1" fill="#0D2E21" class="sw-bar-3" />
+            <!-- Printing receipt -->
+            <g class="sw-receipt">
+              <rect x="136" y="32" width="28" height="30" rx="2" fill="#FBFAF6" stroke="#0D2E21" stroke-width="1.5" />
+              <line x1="142" y1="40" x2="158" y2="40" stroke="#6B7E2B" stroke-width="2" stroke-linecap="round" />
+              <line x1="142" y1="47" x2="155" y2="47" stroke="#0D2E21" stroke-opacity="0.25" stroke-width="1.8" stroke-linecap="round" />
+              <line x1="142" y1="53" x2="152" y2="53" stroke="#0D2E21" stroke-opacity="0.25" stroke-width="1.8" stroke-linecap="round" />
+            </g>
+            <!-- Printer base -->
+            <rect x="130" y="60" width="40" height="16" rx="2.5" fill="#0D2E21" />
+            <circle cx="160" cy="68" r="2" fill="#A8B86A" />
+          </svg>
+        </div>
+        <div class="p-5 flex items-center justify-between gap-3">
+          <div>
+            <span class="font-mono text-[10px] text-[#6B7E2B]">03</span>
+            <h3 class="font-display font-semibold text-lg text-[#0D261C] group-hover:text-[#6B7E2B] transition-colors">
+              Retail &amp; Distribution
+            </h3>
+          </div>
+          <Icon name="ArrowRight" size={16} class="text-[#526356] group-hover:translate-x-0.5 transition-transform shrink-0" />
+        </div>
+      </a>
+
     </div>
   </div>
 </section>

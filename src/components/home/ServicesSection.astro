@@ -1,66 +1,91 @@
 ---
 const services = [
-  {
-    id: 'workflow-automation',
-    number: '01',
-    title: 'Workflow Automation',
-    summary: 'Automate routine updates, approvals and late-task alerts so staff stop chasing on calls.'
-  },
-  {
-    id: 'document-data-systems',
-    number: '02',
-    title: 'Document & Data Systems',
-    summary: 'Turn WhatsApp photos, voice notes and paper logs into clean, searchable records with proof attached.'
-  },
-  {
-    id: 'operational-software',
-    number: '03',
-    title: 'Operational Software',
-    summary: 'Custom internal tools with simple screens for staff and owners who have outgrown Excel.'
-  },
-  {
-    id: 'system-integration',
-    number: '04',
-    title: 'System Integration',
-    summary: 'Connect WhatsApp, spreadsheets, databases and accounts so details are entered once.'
-  }
+  { id: 'workflow-automation', num: '01', title: 'Workflow Automation', line: 'Auto updates, approvals & alerts.' },
+  { id: 'document-data-systems', num: '02', title: 'Document & Data Systems', line: 'Photos & slips turned into records.' },
+  { id: 'operational-software', num: '03', title: 'Operational Software', line: 'Simple tools replacing Excel.' },
+  { id: 'system-integration', num: '04', title: 'System Integration', line: 'Connect sheets, chats & accounts.' }
 ];
 ---
 
 <section id="what-we-do" class="bg-[#F5F3EC] border-b border-[#D6D2C4] py-14 sm:py-22">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
 
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-reveal data-y="10">
-      <div class="space-y-3">
-        <div class="inline-flex items-center gap-2.5 eyebrow-label text-[#0D2E21]">
-          <span class="w-4 h-px bg-[#0D2E21]" aria-hidden="true"></span>
-          <span>What We Do</span>
-        </div>
-        <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl lg:text-[2.75rem] tracking-[-0.025em] leading-[1.08] text-[#0E2219]">
-          Four ways we help.
-        </h2>
+    <div class="space-y-2.5" data-reveal data-y="10">
+      <div class="inline-flex items-center gap-2.5 eyebrow-label text-[#0D2E21]">
+        <span class="w-4 h-px bg-[#0D2E21]" aria-hidden="true"></span>
+        <span>What We Do</span>
       </div>
-      <p class="font-body text-sm sm:text-[15px] text-[#4B574F] max-w-xs leading-relaxed">
-        Built around where daily work slows down, not buzzwords.
-      </p>
+      <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl lg:text-[2.65rem] tracking-[-0.025em] leading-[1.08] text-[#0E2219]">
+        Four ways we help.
+      </h2>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 border-t border-[#D6D2C4]" data-reveal-group>
+    <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-[#D6D2C4]" data-reveal-group>
       {services.map((s, idx) => (
         <article
           id={s.id}
-          class={`scroll-mt-24 py-7 sm:py-10 border-b border-[#D6D2C4] space-y-3 ${
-            idx % 2 === 0 ? 'md:pr-10 md:border-r md:border-r-[#D6D2C4]' : 'md:pl-10'
+          class={`scroll-mt-24 py-7 sm:py-9 border-b border-[#D6D2C4] flex items-center gap-5 sm:gap-6 ${
+            idx % 2 === 0 ? 'sm:pr-8 sm:border-r sm:border-r-[#D6D2C4]' : 'sm:pl-8'
           }`}
           data-reveal-item
         >
-          <span class="font-mono text-xs text-[#6B7E2B] block">{s.number}</span>
-          <h3 class="font-display font-semibold text-xl sm:text-[1.6rem] text-[#0E2219] tracking-[-0.02em] leading-tight">
-            {s.title}
-          </h3>
-          <p class="font-body text-sm sm:text-[15px] text-[#4B574F] leading-relaxed max-w-md">
-            {s.summary}
-          </p>
+          <!-- Animated spot illustration tile -->
+          <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-[8px] bg-[#E8EDE1] border border-[#D4DCCB] flex items-center justify-center overflow-hidden" aria-hidden="true">
+            {s.id === 'workflow-automation' && (
+              <svg viewBox="0 0 80 80" class="w-16 h-16" fill="none">
+                <line x1="16" y1="40" x2="64" y2="40" stroke="#0D2E21" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round" />
+                <circle cx="18" cy="40" r="6" fill="#0D2E21" />
+                <circle cx="62" cy="40" r="7" fill="#6B7E2B" />
+                <path d="M59 40L61.2 42.2L65.2 37.8" stroke="#FBFAF6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="21" cy="40" r="4.5" fill="#B56E2C" class="sw-dot-hop" />
+              </svg>
+            )}
+
+            {s.id === 'document-data-systems' && (
+              <svg viewBox="0 0 80 80" class="w-16 h-16" fill="none">
+                <rect x="20" y="14" width="40" height="52" rx="4" fill="#FBFAF6" stroke="#0D2E21" stroke-width="1.75" />
+                <line x1="28" y1="28" x2="52" y2="28" stroke="#0D2E21" stroke-opacity="0.25" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="28" y1="38" x2="48" y2="38" stroke="#0D2E21" stroke-opacity="0.25" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="28" y1="48" x2="44" y2="48" stroke="#0D2E21" stroke-opacity="0.25" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="14" y1="24" x2="66" y2="24" stroke="#6B7E2B" stroke-width="2.2" stroke-linecap="round" class="sw-scan-line" />
+              </svg>
+            )}
+
+            {s.id === 'operational-software' && (
+              <svg viewBox="0 0 80 80" class="w-16 h-16" fill="none">
+                <rect x="12" y="18" width="56" height="44" rx="5" fill="#FBFAF6" stroke="#0D2E21" stroke-width="1.75" />
+                <line x1="12" y1="30" x2="68" y2="30" stroke="#0D2E21" stroke-opacity="0.2" stroke-width="1.25" />
+                <circle cx="20" cy="24" r="2" fill="#6B7E2B" />
+                <circle cx="27" cy="24" r="2" fill="#C9C5B5" />
+                <rect x="22" y="42" width="9" height="14" rx="1.5" fill="#8A9B89" class="sw-bar-1" />
+                <rect x="35.5" y="36" width="9" height="20" rx="1.5" fill="#6B7E2B" class="sw-bar-2" />
+                <rect x="49" y="40" width="9" height="16" rx="1.5" fill="#0D2E21" class="sw-bar-3" />
+              </svg>
+            )}
+
+            {s.id === 'system-integration' && (
+              <svg viewBox="0 0 80 80" class="w-16 h-16" fill="none">
+                <rect x="10" y="28" width="22" height="24" rx="4" fill="#FBFAF6" stroke="#0D2E21" stroke-width="1.75" />
+                <rect x="48" y="28" width="22" height="24" rx="4" fill="#0D2E21" />
+                <line x1="16" y1="37" x2="26" y2="37" stroke="#6B7E2B" stroke-width="2" stroke-linecap="round" />
+                <line x1="16" y1="43" x2="24" y2="43" stroke="#0D2E21" stroke-opacity="0.25" stroke-width="2" stroke-linecap="round" />
+                <line x1="54" y1="37" x2="64" y2="37" stroke="#A8B86A" stroke-width="2" stroke-linecap="round" />
+                <line x1="54" y1="43" x2="62" y2="43" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round" />
+                <line x1="32" y1="40" x2="48" y2="40" stroke="#6B7E2B" stroke-width="2" class="sw-packet-line" />
+              </svg>
+            )}
+          </div>
+
+          <!-- Ultra-short label -->
+          <div class="space-y-1 min-w-0">
+            <span class="font-mono text-[10.5px] text-[#6B7E2B]">{s.num}</span>
+            <h3 class="font-display font-semibold text-lg sm:text-xl text-[#0E2219] tracking-[-0.015em] leading-tight">
+              {s.title}
+            </h3>
+            <p class="font-body text-[13.5px] sm:text-sm text-[#4B574F] leading-snug">
+              {s.line}
+            </p>
+          </div>
         </article>
       ))}
     </div>

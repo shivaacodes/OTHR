@@ -210,12 +210,87 @@
   }
 }
 
+/* Tactile editorial illustration animations (subtle, 60fps, GPU-composited) */
+@keyframes swFloatSlow {
+  0%, 100% { transform: translateY(0px) rotate(var(--sw-rot, 0deg)); }
+  50% { transform: translateY(-5px) rotate(var(--sw-rot, 0deg)); }
+}
+
+@keyframes swTruckDrive {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(34px); }
+}
+
+@keyframes swShipBob {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  50% { transform: translateX(10px) translateY(-2.5px); }
+}
+
+@keyframes swBarPulse {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.68); }
+}
+
+@keyframes swScanMove {
+  0%, 100% { transform: translateY(0px); opacity: 0.9; }
+  50% { transform: translateY(28px); opacity: 0.35; }
+}
+
+@keyframes swPacketFlow {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes swReceiptPrint {
+  0%, 100% { transform: translateY(4px); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes swDotHop {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(38px); }
+}
+
+@keyframes swRowFade {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+@layer components {
+  .sw-float-1 { animation: swFloatSlow 4.2s ease-in-out infinite; --sw-rot: -4deg; }
+  .sw-float-2 { animation: swFloatSlow 4.8s ease-in-out infinite 0.5s; --sw-rot: 3deg; }
+  .sw-float-3 { animation: swFloatSlow 5.2s ease-in-out infinite 0.9s; --sw-rot: -2deg; }
+  .sw-truck-drive { animation: swTruckDrive 4.6s ease-in-out infinite; }
+  .sw-ship-bob { animation: swShipBob 5s ease-in-out infinite; }
+  .sw-bar-1 { transform-box: fill-box; transform-origin: center bottom; animation: swBarPulse 2.8s ease-in-out infinite; }
+  .sw-bar-2 { transform-box: fill-box; transform-origin: center bottom; animation: swBarPulse 3.2s ease-in-out infinite 0.4s; }
+  .sw-bar-3 { transform-box: fill-box; transform-origin: center bottom; animation: swBarPulse 2.5s ease-in-out infinite 0.8s; }
+  .sw-scan-line { animation: swScanMove 3s ease-in-out infinite; }
+  .sw-packet-line { stroke-dasharray: 4 4; animation: swPacketFlow 1.6s linear infinite; }
+  .sw-receipt { animation: swReceiptPrint 3.4s ease-in-out infinite; }
+  .sw-dot-hop { animation: swDotHop 2.8s ease-in-out infinite; }
+  .sw-row-pulse { animation: swRowFade 3.4s ease-in-out infinite; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .sw-vessel-ambient {
+  .sw-vessel-ambient,
+  .sw-float-1,
+  .sw-float-2,
+  .sw-float-3,
+  .sw-truck-drive,
+  .sw-ship-bob,
+  .sw-bar-1,
+  .sw-bar-2,
+  .sw-bar-3,
+  .sw-scan-line,
+  .sw-packet-line,
+  .sw-receipt,
+  .sw-dot-hop,
+  .sw-row-pulse {
     animation: none !important;
   }
 
