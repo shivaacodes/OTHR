@@ -129,7 +129,7 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
     const emailHtml = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #F4F1EA; color: #171B18; padding: 32px; border: 1px solid #CFC8B8;">
         <div style="border-bottom: 2px solid #17362A; padding-bottom: 16px; margin-bottom: 24px;">
-          <strong style="color: #17362A; font-size: 16px; letter-spacing: 0.04em;">SANCHARA WORKS — WORKFLOW ENQUIRY</strong>
+          <strong style="color: #17362A; font-size: 16px; letter-spacing: 0.04em;">SANCHARA WORKS: WORKFLOW ENQUIRY</strong>
           <div style="color: #525B54; font-size: 12px; margin-top: 4px;">Reference: ${escapeHtml(referenceId)}</div>
         </div>
         <p style="margin: 6px 0;"><strong>Name:</strong> ${escapeHtml(name)}</p>
@@ -153,7 +153,7 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
         from: env.CONTACT_EMAIL_FROM,
         to: env.CONTACT_EMAIL_TO,
         reply_to: email,
-        subject: `[Sanchara Works] Workflow enquiry — ${businessName} (${referenceId})`,
+        subject: `[Sanchara Works] Workflow enquiry: ${businessName} (${referenceId})`,
         html: emailHtml
       })
     });

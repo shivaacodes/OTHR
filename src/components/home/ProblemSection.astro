@@ -1,24 +1,33 @@
 ---
+import Icon from '../ui/Icon.astro';
+
 const steps = [
-  'WhatsApp',
-  'Paper',
-  'Excel',
-  'Manual Entry',
-  'Follow-up',
-  'Reporting'
+  { num: '01', label: 'WhatsApp', note: 'Chats & voice notes' },
+  { num: '02', label: 'Paper', note: 'Handwritten logs' },
+  { num: '03', label: 'Excel', note: 'Separate files' },
+  { num: '04', label: 'Manual Entry', note: 'Typed twice' },
+  { num: '05', label: 'Follow-up', note: 'Repeat calls' },
+  { num: '06', label: 'Reporting', note: 'Weekly catch-up' }
+];
+
+const outcomes = [
+  { num: '01', label: 'Entered once' },
+  { num: '02', label: 'Checked by staff' },
+  { num: '03', label: 'Proof attached' }
 ];
 ---
 
-<section id="problem" class="bg-[#EFECE4] border-b border-[#CFC8B8] py-16 sm:py-24">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
-
+<section id="problem" class="bg-[#EFECE4] border-b border-[#CFC8B8] overflow-hidden">
+  <!-- Upper open canvas: Zero card wrapper -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-12 sm:pb-16 space-y-12 sm:space-y-16">
+    <!-- Header split -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end" data-reveal data-y="10">
       <div class="lg:col-span-8 space-y-3.5">
         <div class="inline-flex items-center gap-2.5 eyebrow-label text-[#10312A]">
           <span class="w-4 h-px bg-[#B56E2C]" aria-hidden="true"></span>
           <span>The Problem</span>
         </div>
-        <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl lg:text-[2.75rem] tracking-[-0.025em] leading-[1.08] text-[#111714]">
+        <h2 class="font-display font-semibold text-[1.95rem] sm:text-4xl lg:text-[2.85rem] tracking-[-0.028em] leading-[1.07] text-[#111714]">
           Your business already has a workflow.<br class="hidden sm:inline" />
           <span class="text-[#587265]">It just might not have a system.</span>
         </h2>
@@ -28,46 +37,84 @@ const steps = [
       </p>
     </div>
 
-    <!-- Connected Dispatch-Style Flow Strip -->
-    <div class="border border-[#C9C1B0] bg-[#FBFAF6] rounded-[4px] overflow-hidden" data-reveal data-y="10">
-      <div class="px-5 sm:px-7 py-3 bg-[#E7E2D6] border-b border-[#C9C1B0] flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#525B54]">
+    <!-- Exposed full-width timeline track -->
+    <div class="space-y-6" data-reveal data-y="12">
+      <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#525B54]">
         <span>Current reality</span>
         <span class="text-[#8B4F18]">Six manual handoffs</span>
       </div>
 
-      <div class="px-5 sm:px-8 py-7 sm:py-9">
-        <div class="relative grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-6 gap-x-4 lg:gap-x-0">
-          <!-- Continuous connecting rail on desktop -->
-          <div class="hidden lg:block absolute top-[11px] left-3 right-3 h-px bg-[#CFC8B8]" aria-hidden="true"></div>
+      <div class="relative pt-5">
+        <!-- Continuous horizontal rail on desktop -->
+        <div
+          class="hidden lg:block absolute top-0 left-0 right-0 h-[2px]"
+          style="background: linear-gradient(90deg, #B56E2C 0%, #B56E2C 55%, #10312A 100%);"
+          aria-hidden="true"
+        ></div>
 
-          {steps.map((label, idx) => (
-            <div class="relative flex flex-col gap-3 lg:pr-4">
-              <div class="relative z-10 flex items-center gap-2">
-                <span class="w-[22px] h-[22px] rounded-full bg-[#FBFAF6] border border-[#B56E2C] text-[#8B4F18] font-mono text-[10px] font-medium flex items-center justify-center shrink-0">
-                  {idx + 1}
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-8 gap-x-6 lg:gap-x-0" data-reveal-group>
+          {steps.map((step, idx) => (
+            <div
+              class={`group relative flex flex-col gap-3 lg:pr-5 ${idx < steps.length - 1 ? 'lg:border-r lg:border-[#CFC8B8]/70' : ''} ${idx > 0 ? 'lg:pl-5' : ''}`}
+              data-reveal-item
+            >
+              <!-- Node dot anchored on desktop rail -->
+              <span
+                class={`hidden lg:block absolute -top-[24px] w-2.5 h-2.5 rounded-full bg-[#B56E2C] ring-4 ring-[#EFECE4] transition-transform duration-200 group-hover:scale-125 ${idx === 0 ? 'left-0' : 'left-5'}`}
+                aria-hidden="true"
+              ></span>
+
+              <!-- Oversized numeral + subtle arrow -->
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="font-display font-semibold text-4xl sm:text-[2.75rem] tracking-[-0.04em] leading-none text-[#111714]/18 group-hover:text-[#B56E2C] transition-colors select-none">
+                  {step.num}
                 </span>
                 {idx < steps.length - 1 && (
-                  <span class="hidden lg:inline-block w-full h-px bg-transparent" aria-hidden="true"></span>
+                  <Icon
+                    name="ArrowRight"
+                    size={14}
+                    class="hidden lg:inline-flex text-[#B56E2C]/60 group-hover:text-[#B56E2C] group-hover:translate-x-0.5 transition-all shrink-0"
+                  />
                 )}
               </div>
-              <div class="font-display font-semibold text-[15px] sm:text-base text-[#171B18] tracking-[-0.015em]">
-                {label}
+
+              <!-- Label + compact cue -->
+              <div class="space-y-1 pt-1 border-t border-[#CFC8B8] lg:border-t-0 lg:pt-0">
+                <div class="font-display font-semibold text-base sm:text-[17px] text-[#111714] tracking-[-0.015em] leading-tight">
+                  {step.label}
+                </div>
+                <div class="font-mono text-[11px] text-[#616B64]">
+                  {step.note}
+                </div>
               </div>
             </div>
           ))}
         </div>
       </div>
+    </div>
+  </div>
 
-      <div class="bg-[#071B18] text-[#F4F1EA] px-5 sm:px-8 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 text-sm font-medium">
-          <span class="w-2 h-2 rounded-full bg-[#B56E2C] shrink-0" aria-hidden="true"></span>
-          <span>With Sanchara Works underneath</span>
-        </div>
-        <span class="font-mono text-[11px] uppercase tracking-[0.1em] text-[#B8CCC6]">
-          Entered once · Checked by staff · Proof attached
+  <!-- Full-bleed edge-to-edge answer band -->
+  <div
+    class="dark-band w-full text-[#F4F1EA] border-t border-white/10"
+    style="background: radial-gradient(50% 140% at 88% 50%, rgba(30, 88, 76, 0.45) 0%, rgba(7, 27, 24, 0) 70%), #071B18;"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+      <div class="lg:col-span-5 flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#B56E2C] shrink-0" aria-hidden="true"></span>
+        <span class="font-display font-semibold text-lg sm:text-xl text-white tracking-[-0.015em]">
+          With Sanchara Works underneath.
         </span>
       </div>
-    </div>
 
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
+        {outcomes.map((item, idx) => (
+          <div class={`py-3 sm:py-1 flex items-center gap-3 ${idx === 0 ? 'sm:pr-6' : idx === outcomes.length - 1 ? 'sm:pl-6' : 'sm:px-6'}`}>
+            <span class="font-mono text-[11px] text-[#B56E2C]">{item.num}</span>
+            <span class="font-display font-medium text-sm sm:text-[15px] text-[#F4F1EA]">{item.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
   </div>
 </section>

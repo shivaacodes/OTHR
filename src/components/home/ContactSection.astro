@@ -358,7 +358,7 @@ const directWhatsappUrl = getWhatsappUrl();
 
     const showFallback = (reason, payload) => {
       const summary = [
-        'Sanchara Works — Workflow Enquiry',
+        'Sanchara Works: Workflow Enquiry',
         '',
         `Name: ${payload.name}`,
         `Business: ${payload.businessName}`,
@@ -381,7 +381,7 @@ const directWhatsappUrl = getWhatsappUrl();
         fallbackEmail.setAttribute(
           'href',
           `mailto:${contactEmail}?subject=${encodeURIComponent(
-            `Workflow enquiry — ${payload.businessName}`
+            `Workflow enquiry: ${payload.businessName}`
           )}&body=${encodeURIComponent(summary)}`
         );
       }
