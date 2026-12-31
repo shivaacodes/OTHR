@@ -42,22 +42,28 @@ const buyerGuarantees = [
             to <span class="text-[#A8B86A]">clean daily records.</span>
           </h2>
 
-          <p class="font-mono text-[11px] sm:text-xs text-[#C8D4CE] tracking-[0.04em]">
-            WhatsApp → Validation → Excel → Live Dashboard
-          </p>
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] sm:text-xs text-[#C8D4CE] tracking-[0.02em]">
+            <span>WhatsApp</span>
+            <Icon name="ArrowRight" size={11} class="text-[#A8B86A]/85 shrink-0" />
+            <span>Validation</span>
+            <Icon name="ArrowRight" size={11} class="text-[#A8B86A]/85 shrink-0" />
+            <span>Excel</span>
+            <Icon name="ArrowRight" size={11} class="text-[#A8B86A]/85 shrink-0" />
+            <span>Live Dashboard</span>
+          </div>
         </div>
 
-        <!-- 4 sharp buyer guarantees -->
-        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 pt-1">
+        <!-- 4 sharp buyer guarantees (true 2-column grid per item so title & copy share the exact same left axis) -->
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-7 gap-y-5 pt-5 border-t border-white/10">
           {buyerGuarantees.map((item) => (
-            <li class="space-y-1">
-              <div class="flex items-baseline gap-2">
-                <span class="font-mono text-[11px] text-[#A8B86A] shrink-0">{item.num}</span>
-                <span class="font-display font-semibold text-[14.5px] text-white leading-snug">{item.title}</span>
+            <li class="grid grid-cols-[20px_minmax(0,1fr)] gap-x-2.5 items-baseline">
+              <span class="font-mono text-[11px] text-[#A8B86A] tabular-nums">{item.num}</span>
+              <div class="space-y-1 min-w-0">
+                <h3 class="font-display font-semibold text-[14.5px] text-white leading-snug">{item.title}</h3>
+                <p class="font-body text-[13px] text-[#B7C9C0] leading-relaxed">
+                  {item.detail}
+                </p>
               </div>
-              <p class="pl-[22px] font-body text-[13px] text-[#B7C9C0] leading-relaxed">
-                {item.detail}
-              </p>
             </li>
           ))}
         </ul>
