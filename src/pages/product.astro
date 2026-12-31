@@ -69,25 +69,21 @@ const workspaceFeatures = [
   {
     num: '01',
     title: 'Business dashboard',
-    status: 'In build',
     detail: 'Monitor incoming submissions, pending checks and approved records in one view.'
   },
   {
     num: '02',
     title: 'Familiar spreadsheets',
-    status: 'Core flow',
     detail: 'Search, organise and export verified records straight into Excel or Google Sheets.'
   },
   {
     num: '03',
     title: 'Review and verification',
-    status: 'Core flow',
     detail: 'Flag unclear or missing values so staff confirm details before they are saved.'
   },
   {
     num: '04',
     title: 'Team access',
-    status: 'Planned',
     detail: 'Separate permissions for floor staff, supervisors and managers.'
   }
 ];
@@ -213,16 +209,7 @@ const workspaceFeatures = [
             data-reveal-item
             class="p-6 bg-[#FBFAF6] space-y-3"
           >
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-[11px] text-[#6B7E2B]">{feat.num}</span>
-              <span
-                class={`font-mono text-[10px] uppercase tracking-[0.1em] ${
-                  feat.status === 'Core flow' ? 'text-[#4C5E18]' : 'text-[#6B766E]'
-                }`}
-              >
-                {feat.status}
-              </span>
-            </div>
+            <span class="font-mono text-[11px] text-[#6B7E2B] block">{feat.num}</span>
             <h3 class="font-display font-semibold text-lg text-[#0D261C] tracking-[-0.015em]">
               {feat.title}
             </h3>
