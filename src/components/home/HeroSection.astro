@@ -177,33 +177,34 @@ import Icon from '../ui/Icon.astro';
   <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full relative z-10 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:py-14">
     <div class="max-w-xl lg:max-w-[40rem] space-y-5 sm:space-y-6">
       <h1
-        data-reveal
-        data-y="12"
-        data-delay="0.04"
-        class="font-display font-semibold text-[2.25rem] sm:text-5xl lg:text-[3.75rem] xl:text-[4.15rem] tracking-[-0.032em] leading-[1.04] text-[#0D261C]"
+        data-hero-headline
+        class="font-display font-semibold text-[2.25rem] sm:text-5xl lg:text-[3.75rem] xl:text-[4.15rem] tracking-[-0.032em] leading-[1.06] text-[#0D261C]"
       >
-        Your team stays on WhatsApp.{' '}<br class="hidden lg:inline" />Your records stay <span class="text-[#6B7E2B]">clean.</span>
+        <span class="hero-word inline-block" data-hero-word="1">Your</span>{' '}
+        <span class="hero-word inline-block" data-hero-word="1">team</span>{' '}
+        <span class="hero-word inline-block" data-hero-word="1">stays</span>{' '}
+        <span class="hero-word inline-block" data-hero-word="1">on</span>{' '}
+        <span class="hero-word inline-block" data-hero-word="1">WhatsApp.</span>{' '}
+        <br class="hidden lg:inline" />
+        <span class="hero-word inline-block" data-hero-word="2">Your</span>{' '}
+        <span class="hero-word inline-block" data-hero-word="2">records</span>{' '}
+        <span class="hero-word inline-block" data-hero-word="2">stay</span>{' '}
+        <span class="hero-word inline-block text-[#6B7E2B]" data-hero-word="accent">clean.</span>
       </h1>
 
       <!-- On mobile/tablet, supporting copy sits right under headline for one clean reading sweep -->
       <p
-        data-reveal
-        data-y="10"
-        data-delay="0.08"
+        data-hero-sub
         class="lg:hidden font-body text-[15px] text-[#3E4C43] leading-[1.6] max-w-md"
       >
         Voice notes, bills and paper slips from your floor, checked by staff, mapped straight to Excel, and tracked in one live dashboard.
       </p>
 
       <!-- Tight side-by-side actions on phones too (zero-risk primary CTA + instant visual proof jump) -->
-      <div
-        data-reveal
-        data-y="10"
-        data-delay="0.12"
-        class="flex flex-wrap items-center gap-4 sm:gap-6 pt-1"
-      >
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6 pt-1">
         <a
           href="/#contact"
+          data-hero-cta
           class="sw-press inline-flex items-center justify-center gap-2.5 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-[14px] sm:text-[14.5px] font-medium px-5 sm:px-6 py-3.5 rounded-[5px] group"
         >
           <span>Try It on One Shift</span>
@@ -216,6 +217,7 @@ import Icon from '../ui/Icon.astro';
 
         <a
           href="/#featured-solution"
+          data-hero-cta
           class="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0E2219] hover:text-[#6B7E2B] transition-colors group py-2"
         >
           <span>See how it works</span>
@@ -231,24 +233,208 @@ import Icon from '../ui/Icon.astro';
 
   <!-- Bottom Anchored Quiet Trust Strip (desktop only: answers top buyer objections immediately) -->
   <div class="hidden lg:block max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full relative z-10 pb-12 pt-2">
-    <div
-      data-reveal
-      data-y="8"
-      data-delay="0.16"
-      class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 border-t border-[#D6D2C4] pt-4 sm:pt-5"
-    >
-      <!-- Desktop supporting copy stays anchored bottom-left -->
-      <p class="hidden lg:block font-body text-[15px] text-[#3E4C43] leading-[1.6] max-w-md">
-        Voice notes, bills and paper slips from your floor, checked by staff, mapped straight to Excel, and tracked in one live dashboard.
-      </p>
+    <div class="relative pt-4 sm:pt-5">
+      <div data-hero-rule class="absolute top-0 left-0 right-0 h-px bg-[#D6D2C4] origin-left"></div>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
+        <!-- Desktop supporting copy stays anchored bottom-left -->
+        <p data-hero-sub class="hidden lg:block font-body text-[15px] text-[#3E4C43] leading-[1.6] max-w-md">
+          Voice notes, bills and paper slips from your floor, checked by staff, mapped straight to Excel, and tracked in one live dashboard.
+        </p>
 
-      <div class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.11em] text-[#4B574F]">
-        <span>Malayalam, English &amp; Manglish</span>
-        <span class="text-[#C9C6B8]" aria-hidden="true">·</span>
-        <span>Zero Floor Retraining</span>
-        <span class="text-[#C9C6B8]" aria-hidden="true">·</span>
-        <span>Works With Your Excel</span>
+        <div class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.11em] text-[#4B574F]">
+          <span data-hero-trust class="inline-block">Malayalam, English &amp; Manglish</span>
+          <span data-hero-trust class="inline-block text-[#C9C6B8]" aria-hidden="true">·</span>
+          <span data-hero-trust class="inline-block">Zero Floor Retraining</span>
+          <span data-hero-trust class="inline-block text-[#C9C6B8]" aria-hidden="true">·</span>
+          <span data-hero-trust class="inline-block">Works With Your Excel</span>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  .hero-word {
+    will-change: transform, opacity;
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+
+  let heroTimeline: gsap.core.Timeline | null = null;
+  let introListener: (() => void) | null = null;
+  let fallbackTimer: number | null = null;
+
+  function cleanupHeroMount() {
+    if (heroTimeline) {
+      heroTimeline.kill();
+      heroTimeline = null;
+    }
+    if (introListener) {
+      window.removeEventListener('sw:intro-done', introListener);
+      introListener = null;
+    }
+    if (fallbackTimer !== null) {
+      window.clearTimeout(fallbackTimer);
+      fallbackTimer = null;
+    }
+  }
+
+  function initHeroMount() {
+    cleanupHeroMount();
+
+    const hero = document.getElementById('hero');
+    if (!hero) return;
+
+    const line1Words = Array.from(hero.querySelectorAll<HTMLElement>('[data-hero-word="1"]'));
+    const line2Words = Array.from(hero.querySelectorAll<HTMLElement>('[data-hero-word="2"]'));
+    const accentWord = hero.querySelector<HTMLElement>('[data-hero-word="accent"]');
+    const subs = Array.from(hero.querySelectorAll<HTMLElement>('[data-hero-sub]'));
+    const ctas = Array.from(hero.querySelectorAll<HTMLElement>('[data-hero-cta]'));
+    const rule = hero.querySelector<HTMLElement>('[data-hero-rule]');
+    const trustItems = Array.from(hero.querySelectorAll<HTMLElement>('[data-hero-trust]'));
+
+    const allWords = [...line1Words, ...line2Words, ...(accentWord ? [accentWord] : [])];
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduced) {
+      gsap.set([...allWords, ...subs, ...ctas, ...trustItems], { opacity: 1, y: 0, scale: 1 });
+      if (rule) gsap.set(rule, { scaleX: 1 });
+      return;
+    }
+
+    // Prime initial poised state cleanly so words jump in one by one with zero flash
+    gsap.set(allWords, { opacity: 0, y: 26, scale: 0.9 });
+    gsap.set(subs, { opacity: 0, y: 14 });
+    gsap.set(ctas, { opacity: 0, y: 16, scale: 0.92 });
+    if (rule) gsap.set(rule, { scaleX: 0 });
+    gsap.set(trustItems, { opacity: 0, y: 10 });
+
+    const runCascade = (startDelay = 0.04) => {
+      heroTimeline?.kill();
+      const tl = gsap.timeline({ delay: startDelay });
+      heroTimeline = tl;
+
+      // 1. "Your team stays on WhatsApp." jumps in word-by-word
+      tl.to(
+        line1Words,
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.42,
+          stagger: 0.055,
+          ease: 'back.out(2.15)',
+          clearProps: 'transform'
+        },
+        0
+      );
+
+      // 2. "Your records stay" jumps in right on the beat
+      tl.to(
+        line2Words,
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.42,
+          stagger: 0.055,
+          ease: 'back.out(2.2)',
+          clearProps: 'transform'
+        },
+        0.3
+      );
+
+      // 3. "clean." lands with a punchy olive highlight pop
+      if (accentWord) {
+        tl.to(
+          accentWord,
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.48,
+            ease: 'back.out(2.75)',
+            clearProps: 'transform'
+          },
+          0.48
+        );
+      }
+
+      // 4. Supporting line glides in cleanly
+      tl.to(
+        subs,
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.42,
+          ease: 'back.out(1.45)',
+          clearProps: 'transform'
+        },
+        0.56
+      );
+
+      // 5. Primary & secondary CTAs pop in one by one
+      tl.to(
+        ctas,
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.42,
+          stagger: 0.09,
+          ease: 'back.out(2.1)',
+          clearProps: 'transform'
+        },
+        0.64
+      );
+
+      // 6. Desktop bottom rule draws across + trust strip items jump in one by one
+      if (rule) {
+        tl.to(rule, { scaleX: 1, duration: 0.56, ease: 'power3.out' }, 0.7);
+      }
+      tl.to(
+        trustItems,
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.36,
+          stagger: 0.055,
+          ease: 'back.out(1.9)',
+          clearProps: 'transform'
+        },
+        0.74
+      );
+    };
+
+    const splashEl = document.getElementById('sw-intro-splash');
+    const splashSeen = document.documentElement.getAttribute('data-sw-intro-seen') === '1';
+
+    if (splashEl && !splashSeen) {
+      let started = false;
+      const startOnce = (delaySec: number) => {
+        if (started) return;
+        started = true;
+        if (introListener) {
+          window.removeEventListener('sw:intro-done', introListener);
+          introListener = null;
+        }
+        if (fallbackTimer !== null) {
+          window.clearTimeout(fallbackTimer);
+          fallbackTimer = null;
+        }
+        runCascade(delaySec);
+      };
+      introListener = () => startOnce(0.1);
+      window.addEventListener('sw:intro-done', introListener);
+      fallbackTimer = window.setTimeout(() => startOnce(0.04), 1400);
+    } else {
+      runCascade(0.04);
+    }
+  }
+
+  initHeroMount();
+  document.addEventListener('astro:before-swap', cleanupHeroMount);
+  document.addEventListener('astro:page-load', initHeroMount);
+</script>
