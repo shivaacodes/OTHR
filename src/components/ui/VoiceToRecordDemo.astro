@@ -21,24 +21,24 @@ const bars = [
 
 const columns = [
   { col: 'A', label: 'Supplier' },
-  { col: 'B', label: 'Lot' },
+  { col: 'B', label: 'Spice' },
   { col: 'C', label: 'Qty' },
   { col: 'D', label: 'Grade' },
   { col: 'E', label: 'Status' }
 ];
 
-// Two real business records extracted from ONE complex Malayalam/Manglish/English yard voice note
+// Two real Kerala spice trading records extracted from ONE complex Malayalam/Manglish/English yard voice note
 const records = [
   {
     recordIdx: 0,
     rowNum: 2,
     tag: '#1',
     cells: [
-      { colIdx: 0, label: 'Supplier', value: 'Nair Traders', cellValue: 'Nair Traders', mono: false, kind: 'normal' as const },
-      { colIdx: 1, label: 'Lot', value: '14', cellValue: 'Lot 14', mono: true, kind: 'normal' as const },
+      { colIdx: 0, label: 'Supplier', value: 'Rajan Agro', cellValue: 'Rajan Agro', mono: false, kind: 'normal' as const },
+      { colIdx: 1, label: 'Spice', value: 'Pepper', cellValue: 'Pepper', mono: false, kind: 'normal' as const },
       { colIdx: 2, label: 'Qty', value: '420 kg', cellValue: '420 kg', mono: true, kind: 'normal' as const },
-      { colIdx: 3, label: 'Grade', value: 'A', cellValue: 'Grade A', mono: false, kind: 'normal' as const },
-      { colIdx: 4, label: 'Flag', value: '1 bag unclear', cellValue: '1 bag ⚠', mono: false, kind: 'flag' as const }
+      { colIdx: 3, label: 'Grade', value: 'MG-1', cellValue: 'MG-1', mono: true, kind: 'normal' as const },
+      { colIdx: 4, label: 'Flag', value: '1 bag wet', cellValue: '1 wet ⚠', mono: false, kind: 'flag' as const }
     ]
   },
   {
@@ -46,11 +46,11 @@ const records = [
     rowNum: 3,
     tag: '#2',
     cells: [
-      { colIdx: 0, label: 'Supplier', value: 'Kochi Spice', cellValue: 'Kochi Spice', mono: false, kind: 'normal' as const },
-      { colIdx: 1, label: 'Lot', value: '15', cellValue: 'Lot 15', mono: true, kind: 'normal' as const },
-      { colIdx: 2, label: 'Qty', value: '280 kg', cellValue: '280 kg', mono: true, kind: 'normal' as const },
-      { colIdx: 3, label: 'Grade', value: 'B', cellValue: 'Grade B', mono: false, kind: 'normal' as const },
-      { colIdx: 4, label: 'Status', value: 'Verified', cellValue: 'OK ✓', mono: false, kind: 'ok' as const }
+      { colIdx: 0, label: 'Supplier', value: 'Kumily Agro', cellValue: 'Kumily Agro', mono: false, kind: 'normal' as const },
+      { colIdx: 1, label: 'Spice', value: 'Cardamom', cellValue: 'Cardamom', mono: false, kind: 'normal' as const },
+      { colIdx: 2, label: 'Qty', value: '180 kg', cellValue: '180 kg', mono: true, kind: 'normal' as const },
+      { colIdx: 3, label: 'Grade', value: '8mm', cellValue: '8mm Bold', mono: true, kind: 'normal' as const },
+      { colIdx: 4, label: 'Status', value: 'OK', cellValue: 'OK ✓', mono: false, kind: 'ok' as const }
     ]
   }
 ];
@@ -506,19 +506,19 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
           <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/[0.08]">
             <div class="inline-flex items-center gap-2 min-w-0">
               <span class="w-[18px] h-[18px] rounded-[3px] bg-[#16A34A]/25 border border-[#4ADE80]/35 text-[#86EFAC] font-mono text-[8.5px] font-semibold flex items-center justify-center shrink-0">
-                MC
+                KS
               </span>
               <span class="font-display font-medium text-[11.5px] text-white/95 truncate">
-                Malabar Cashew Co.
+                Kochi Spice Traders
               </span>
-              <span class="hidden sm:inline font-mono text-[9px] text-[#7FA092] shrink-0">· Kochi</span>
+              <span class="hidden sm:inline font-mono text-[9px] text-[#7FA092] shrink-0">· Ernakulam</span>
             </div>
             <div class="inline-flex items-center gap-1.5 shrink-0 font-mono text-[9.5px]">
               <span
                 data-vd-dash-delta
                 class="rounded-[3px] bg-[#4ADE80]/15 text-[#86EFAC] border border-[#4ADE80]/25 px-1.5 py-0.5 tabular-nums"
               >
-                +700 kg
+                +600 kg
               </span>
               <span class="rounded-[3px] bg-[#F59E0B]/15 text-[#FCD34D] border border-[#F59E0B]/25 px-1.5 py-0.5">
                 1 flag
@@ -728,7 +728,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
 
   .excel-grid-row {
     display: grid;
-    grid-template-columns: 22px minmax(0, 1.52fr) minmax(0, 0.84fr) minmax(0, 0.88fr) minmax(0, 0.94fr) minmax(0, 1.16fr);
+    grid-template-columns: 22px minmax(0, 1.32fr) minmax(0, 1.06fr) minmax(0, 0.88fr) minmax(0, 0.98fr) minmax(0, 1.04fr);
     align-items: stretch;
   }
 
@@ -1298,7 +1298,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         tl.to(
           counters,
           {
-            kg: 1510,
+            kg: 1420,
             pct: 94,
             duration: 0.78,
             ease: 'power2.out',
@@ -1647,7 +1647,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       if (dashPeak) gsap.set(dashPeak, { opacity: 1, scale: 1 });
       if (donutOk) gsap.set(donutOk, { strokeDashoffset: DONUT_CIRCUMFERENCE * (1 - 0.91) });
       if (donutFlag) gsap.set(donutFlag, { opacity: 1 });
-      if (kpiKg) kpiKg.textContent = '1,510';
+      if (kpiKg) kpiKg.textContent = '1,420';
       if (kpiPct) kpiPct.textContent = '94';
       setGuideStage(3);
     };

@@ -38,7 +38,7 @@ export const siteConfig = {
   tagline: 'We build systems that make business operations work better.',
   title: 'Sanchara Works | Business Systems & Operational Automation',
   description:
-    'Sanchara Works builds practical software and operational automation for cashew, dry fruits, spices, food distribution, seafood, logistics and growing businesses in Kerala, India.',
+    'Sanchara Works builds practical software and operational automation for seafood peeling sheds and feeder units, spice traders and packers, cashew units, food distribution, dry fruits and logistics businesses in Kerala, India.',
   category: 'Business Systems & Operational Automation',
 
   // Set PUBLIC_SITE_URL in Cloudflare when your Pages or custom domain is attached.
@@ -132,48 +132,51 @@ export const siteConfig = {
     }
   ] as ServiceItem[],
 
-  // Target industries we explore and serve
+  // Target industries ordered by Kerala operational priority: 1. Seafood, 2. Spices, 3. Cashew, then distribution & logistics
   industries: [
     {
-      id: 'cashew',
+      id: 'seafood',
       number: '01',
-      title: 'Cashew Processing & Trading',
-      shortLabel: 'Cashew Processing',
-      summary: 'From raw cashew intake and grading to batch records and dispatch.',
+      title: 'Seafood Pre-Processing & Trade',
+      shortLabel: 'Seafood Units',
+      summary:
+        'Built for peeling sheds, landing agents, pre-processing and feeder units across Aroor, Chandiroor and Kochi.',
       areas: [
-        'Raw cashew intake',
-        'Supplier and purchase records',
-        'Weight and grade tracking',
-        'Processing and batch records',
-        'Stock movement and dispatch'
-      ]
-    },
-    {
-      id: 'dry-fruits',
-      number: '02',
-      title: 'Dry Fruits & Imported Nuts',
-      shortLabel: 'Dry Fruits & Nuts',
-      summary: 'Manage bulk receiving, repacking inventory and wholesale orders cleanly.',
-      areas: [
-        'Bulk goods receiving',
-        'Product and supplier records',
-        'Grade and quantity tracking',
-        'Repacking and inventory',
-        'Wholesale order processing'
+        'Harbour landing & agent intake',
+        'Species, count & weight tracking',
+        'Peeling shed yield logs',
+        'Ice & quality check slips',
+        'Lot traceability to dispatch'
       ]
     },
     {
       id: 'spices',
-      number: '03',
-      title: 'Spices & Agricultural Products',
+      number: '02',
+      title: 'Spices & Agricultural Trade',
       shortLabel: 'Spices & Agri',
-      summary: 'Keep raw material intake, grading checks and dispatch papers together.',
+      summary:
+        'Built for mid-sized spice traders, brokers, grading and packing units across Ernakulam and Idukki.',
       areas: [
-        'Raw material intake',
-        'Quality and grading records',
-        'Supplier information',
-        'Batch tracking',
-        'Dispatch documentation'
+        'Raw spice lot & estate intake',
+        'Moisture & grade checks',
+        'Supplier & broker records',
+        'Batch cleaning & packing logs',
+        'Dispatch & trade paperwork'
+      ]
+    },
+    {
+      id: 'cashew',
+      number: '03',
+      title: 'Cashew Processing & Trading',
+      shortLabel: 'Cashew Processing',
+      summary:
+        'From raw cashew procurement and grading floors to batch records and dispatch around Kollam and across Kerala.',
+      areas: [
+        'Raw cashew intake',
+        'Supplier & purchase records',
+        'Weight & grade tracking',
+        'Processing & batch records',
+        'Stock movement & dispatch'
       ]
     },
     {
@@ -181,27 +184,27 @@ export const siteConfig = {
       number: '04',
       title: 'Food Import & Distribution',
       shortLabel: 'Food Distribution',
-      summary: 'Track goods receiving, warehouse transfers and order fulfilment.',
+      summary: 'Track goods receiving, warehouse transfers and order fulfilment without retyping slips.',
       areas: [
         'Goods receiving',
-        'Purchase and stock records',
+        'Purchase & stock records',
         'Warehouse transfers',
         'Order processing',
         'Distribution documentation'
       ]
     },
     {
-      id: 'seafood',
+      id: 'dry-fruits',
       number: '05',
-      title: 'Seafood Processing & Export',
-      shortLabel: 'Seafood Export',
-      summary: 'Organise lot intake, species weights, quality checks and traceability.',
+      title: 'Dry Fruits & Imported Nuts',
+      shortLabel: 'Dry Fruits & Nuts',
+      summary: 'Manage bulk receiving, repacking inventory and wholesale orders cleanly.',
       areas: [
-        'Lot intake',
-        'Species and grade records',
-        'Weight tracking',
-        'Quality documentation',
-        'Batch traceability'
+        'Bulk goods receiving',
+        'Product & supplier records',
+        'Grade & quantity tracking',
+        'Repacking & inventory',
+        'Wholesale order processing'
       ]
     },
     {
