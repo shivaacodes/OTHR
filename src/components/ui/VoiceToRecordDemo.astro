@@ -33,21 +33,37 @@ const fields = [
   { idx: 4, col: 'E', label: 'Flag', value: '1 bag unclear', cellValue: '1 bag ⚠', at: 0.80, flag: true }
 ];
 
+// Compact dashboard bar chart data (Today jumps up with the new +420 kg intake)
+const dashBars = [
+  { day: 'M', h: 38, active: false },
+  { day: 'T', h: 52, active: false },
+  { day: 'W', h: 46, active: false },
+  { day: 'T', h: 66, active: false },
+  { day: 'F', h: 58, active: false },
+  { day: 'S', h: 92, active: true }
+];
+
 const stageMeta = [
   { id: 0, num: '01', title: 'Voice note on WhatsApp' },
   { id: 1, num: '02', title: 'Validated business details' },
-  { id: 2, num: '03', title: 'Mapped straight to Excel' }
+  { id: 2, num: '03', title: 'Mapped straight to Excel' },
+  { id: 3, num: '04', title: 'Live centralized dashboard' }
 ];
 
-// Playful swooping S-curve paths for our animated dotted flow connectors
-const curvePath1 = 'M 294 3 C 294 25, 206 13, 206 38';
-const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
+// Alternating Right -> Left -> Right -> Left curved dotted flow paths
+const curvePath1 = 'M 326 2 C 326 22, 138 11, 138 32';
+const curvePath2 = 'M 134 2 C 134 22, 314 11, 314 32';
+const curvePath3 = 'M 318 2 C 318 22, 140 11, 140 32';
+
+// Smooth trend spline over the bar chart (viewBox 0 0 180 56)
+const dashTrendPath = 'M 12 42 C 30 34, 42 30, 56 32 C 72 34, 84 22, 102 20 C 120 18, 134 24, 148 16 C 158 10, 166 7, 170 6';
+const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
 ---
 
 <div
   class={`sw-voice-demo ${
     layout === 'split'
-      ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center max-w-5xl'
+      ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center max-w-6xl'
       : 'w-full'
   }`}
   data-voice-demo
@@ -55,7 +71,7 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
 >
   {audioSrc && <audio data-vd-audio preload="none" src={audioSrc} />}
 
-  {/* Minimal borderless 3-step indicator for /product split layout */}
+  {/* Minimal borderless 4-step indicator for /product split layout */}
   {layout === 'split' && (
     <ol class="lg:col-span-4 space-y-4" data-vd-side-guide>
       {stageMeta.map((s) => (
@@ -70,48 +86,48 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
     </ol>
   )}
 
-  {/* Clean, Overwrap-Free Below-by-Below Flow: WhatsApp Voice -> Validated Details -> Excel */}
+  {/* Responsive, Compact Zig-Zag Flow: Right (Voice) -> Left (Validation) -> Right (Excel) -> Left (Dashboard) */}
   <div
-    class={`${layout === 'split' ? 'lg:col-span-8' : 'w-full'} relative max-w-[520px] mx-auto lg:mx-0`}
+    class={`${layout === 'split' ? 'lg:col-span-8' : 'w-full'} relative flex flex-col w-full max-w-[560px] mx-auto lg:ml-auto lg:mr-0`}
     data-vd-feed
   >
-    <!-- Curved-arc flying word overlay -->
+    <!-- Curved-arc flying word overlay (Validation Left -> Excel Right) -->
     <div
       class="pointer-events-none absolute inset-0 z-40 overflow-visible"
       data-vd-flight-layer
       aria-hidden="true"
     ></div>
 
-    <!-- STEP 1: Standalone Hyperrealistic WhatsApp Voice Bubble (no outer card) -->
-    <div class="w-full flex items-end justify-end gap-2.5" data-vd-step-1>
+    <!-- =========================================================
+         STEP 1 (RIGHT): STANDALONE HYPERREALISTIC WHATSAPP VOICE BUBBLE
+         ========================================================= -->
+    <div class="w-full flex items-end justify-end gap-2" data-vd-step-1>
       <button
         type="button"
         data-vd-replay
-        class="mb-1 w-7 h-7 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/[0.12] flex items-center justify-center text-[#C9D8B6] hover:text-white transition-all active:scale-90 cursor-pointer shrink-0"
+        class="mb-1 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/[0.12] flex items-center justify-center text-[#C9D8B6] hover:text-white transition-all active:scale-90 cursor-pointer shrink-0"
         aria-label="Replay flow"
         title="Replay"
       >
-        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
           <path d="M3 3v5h5" />
         </svg>
       </button>
 
-      <div class="wa-voice-wrap w-full max-w-[358px] pr-[8px]">
+      <div class="wa-voice-wrap w-[88%] sm:w-[78%] max-w-[348px] pr-[8px]">
         <div
-          class="wa-voice-bubble relative bg-[#D9FDD3] text-[#111B21] rounded-[10px] rounded-tr-none px-[10px] pt-[8px] pb-[7px]"
+          class="wa-voice-bubble relative bg-[#D9FDD3] text-[#111B21] rounded-[10px] rounded-tr-none px-[9px] pt-[7px] pb-[6px]"
           data-vd-bubble
         >
-          <!-- Authentic WhatsApp curved top-right tail -->
           <svg class="wa-voice-tail" viewBox="0 0 8 13" width="8" height="13" aria-hidden="true">
             <path d="M0 0h5.25c1.65 0 2.22 1.15 1.16 2.55L0 11.4V0z" fill="#D9FDD3" />
           </svg>
 
           <!-- Audio controls row -->
-          <div class="flex items-center gap-[9px]">
-            <!-- Avatar + overlapping mic badge, morphing to 1x speed pill during playback -->
-            <div class="relative w-[44px] h-[44px] shrink-0 flex items-center justify-center">
-              <div data-vd-avatar class="relative w-[42px] h-[42px] transition-opacity duration-150">
+          <div class="flex items-center gap-[8px]">
+            <div class="relative w-[40px] h-[40px] shrink-0 flex items-center justify-center">
+              <div data-vd-avatar class="relative w-[38px] h-[38px] transition-opacity duration-150">
                 <div
                   class="w-full h-full rounded-full overflow-hidden ring-1 ring-black/[0.06] flex items-end justify-center"
                   style="background: linear-gradient(180deg, #D7E0E4 0%, #BDC9CF 100%);"
@@ -125,7 +141,7 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
                 <svg
                   data-vd-mic
                   viewBox="0 0 20 22"
-                  class="wa-mic-badge absolute -right-[3px] -bottom-[2px] w-[15px] h-[17px] text-[#00A884] transition-colors duration-200"
+                  class="wa-mic-badge absolute -right-[3px] -bottom-[2px] w-[14px] h-[16px] text-[#00A884] transition-colors duration-200"
                   aria-hidden="true"
                 >
                   <g fill="currentColor" stroke="#D9FDD3" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" style="paint-order: stroke;">
@@ -139,34 +155,32 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
               <button
                 type="button"
                 data-vd-speed
-                class="hidden h-[25px] min-w-[38px] px-2 rounded-full bg-[#54656F] hover:bg-[#3B4A54] active:scale-95 text-white text-[11px] font-semibold tabular-nums transition-all cursor-pointer"
+                class="hidden h-[23px] min-w-[36px] px-1.5 rounded-full bg-[#54656F] hover:bg-[#3B4A54] active:scale-95 text-white text-[10.5px] font-semibold tabular-nums transition-all cursor-pointer"
                 aria-label="Change playback speed"
               >
                 1×
               </button>
             </div>
 
-            <!-- Bare WhatsApp Play / Pause icon -->
             <button
               type="button"
               data-vd-play
-              class="w-[26px] h-[30px] flex items-center justify-center text-[#54656F] hover:text-[#3B4A54] active:scale-90 transition-all shrink-0 cursor-pointer"
+              class="w-[24px] h-[28px] flex items-center justify-center text-[#54656F] hover:text-[#3B4A54] active:scale-90 transition-all shrink-0 cursor-pointer"
               aria-label="Play voice note"
               aria-pressed="false"
             >
-              <svg data-vd-icon-play viewBox="0 0 24 24" class="w-[21px] h-[21px] translate-x-[1px]" fill="currentColor" aria-hidden="true">
+              <svg data-vd-icon-play viewBox="0 0 24 24" class="w-[20px] h-[20px] translate-x-[1px]" fill="currentColor" aria-hidden="true">
                 <path d="M6.8 4.45c0-1.12 1.21-1.82 2.18-1.26l11.2 6.55c.96.56.96 1.96 0 2.52l-11.2 6.55c-.97.56-2.18-.14-2.18-1.26V4.45z" />
               </svg>
-              <svg data-vd-icon-pause viewBox="0 0 24 24" class="w-[19px] h-[19px] hidden" fill="currentColor" aria-hidden="true">
+              <svg data-vd-icon-pause viewBox="0 0 24 24" class="w-[18px] h-[18px] hidden" fill="currentColor" aria-hidden="true">
                 <rect x="6" y="4.5" width="4" height="15" rx="1.4" />
                 <rect x="14" y="4.5" width="4" height="15" rx="1.4" />
               </svg>
             </button>
 
-            <!-- Waveform scrubber + Duration -->
             <div class="flex-1 min-w-0 pt-[2px] pr-[3px]">
               <div
-                class="wa-wave-track relative h-[26px] flex items-center gap-[2px] cursor-pointer select-none touch-none"
+                class="wa-wave-track relative h-[24px] flex items-center gap-[2px] cursor-pointer select-none touch-none"
                 data-vd-wave
                 role="slider"
                 tabindex="0"
@@ -185,18 +199,17 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
                 ))}
                 <span
                   data-vd-thumb
-                  class="wa-scrubber-thumb absolute top-1/2 left-[5.5px] w-[10.5px] h-[10.5px] rounded-full bg-[#00A884] pointer-events-none"
+                  class="wa-scrubber-thumb absolute top-1/2 left-[5px] w-[10px] h-[10px] rounded-full bg-[#00A884] pointer-events-none"
                   aria-hidden="true"
                 ></span>
               </div>
-              <div class="mt-[2px] text-[10.5px] leading-none text-[#667781] tabular-nums">
+              <div class="mt-[1px] text-[10px] leading-none text-[#667781] tabular-nums">
                 <span data-vd-time>0:05</span>
               </div>
             </div>
           </div>
 
-          <!-- Native WhatsApp in-bubble voice transcript -->
-          <div class="mt-[6px] pt-[5px] border-t border-[#0B141A]/[0.07] px-[2px] text-[12.5px] leading-[1.36] text-[#111B21]">
+          <div class="mt-[5px] pt-[4px] border-t border-[#0B141A]/[0.07] px-[2px] text-[12px] leading-[1.34] text-[#111B21]">
             {customTranscript ? (
               <span data-vd-transcript>{customTranscript}</span>
             ) : (
@@ -208,9 +221,9 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
                 <span class="wa-word wa-word-flag" data-wa-word="4" data-at="0.80">One bag weight unclear.</span>
               </span>
             )}
-            <span class="wa-meta-stamp float-right ml-[8px] mt-[3px] inline-flex items-center gap-[3px] text-[10.5px] leading-none text-[#667781] tabular-nums select-none">
+            <span class="wa-meta-stamp float-right ml-[8px] mt-[2px] inline-flex items-center gap-[3px] text-[10px] leading-none text-[#667781] tabular-nums select-none">
               <span>9:42 am</span>
-              <svg viewBox="0 0 16 11" width="15" height="10" fill="none" aria-hidden="true">
+              <svg viewBox="0 0 16 11" width="14" height="9.5" fill="none" aria-hidden="true">
                 <path d="M11.071.653a.457.457 0 0 0-.304-.102.493.493 0 0 0-.381.178l-6.19 7.636-2.405-2.272a.463.463 0 0 0-.336-.146.47.47 0 0 0-.343.146l-.311.31a.445.445 0 0 0-.14.337c0 .136.047.25.14.343l2.996 2.996a.724.724 0 0 0 .501.203.697.697 0 0 0 .546-.266l6.646-8.417a.497.497 0 0 0 .108-.299.441.441 0 0 0-.19-.374l-.337-.273zm3.553 0a.457.457 0 0 0-.304-.102.493.493 0 0 0-.381.178l-6.19 7.636-1.2-1.134-.642.79 1.797 1.796a.724.724 0 0 0 .501.203.697.697 0 0 0 .546-.266l6.646-8.417a.497.497 0 0 0 .108-.299.441.441 0 0 0-.19-.374l-.337-.273z" fill="#53BDEB" />
               </svg>
             </span>
@@ -219,74 +232,59 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
       </div>
     </div>
 
-    <!-- STEP 2: Curved Dotted Arrow -> Floating Transparent Squary Validation Tokens (ZERO outer card overwrap) -->
+    <!-- =========================================================
+         STEP 2 (LEFT): CURVED ARROW (R -> L) + TRANSPARENT VALIDATION TOKENS
+         ========================================================= -->
     <div class="vd-drawer" data-vd-step-2 data-open="false">
       <div class="vd-drawer-inner">
-        <div class="relative w-full h-[44px] flex items-center justify-center overflow-visible" aria-hidden="true">
-          <svg viewBox="0 0 420 46" class="w-full max-w-[440px] h-[44px] overflow-visible" fill="none">
+        <div class="relative w-full h-[34px] sm:h-[38px] flex items-center justify-center overflow-visible" aria-hidden="true">
+          <svg viewBox="0 0 440 38" class="w-full h-full overflow-visible" fill="none">
             <defs>
               <mask id={`${uid}-mask-1`}>
                 <path data-vd-line-mask="1" d={curvePath1} stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none" />
               </mask>
             </defs>
             <g mask={`url(#${uid}-mask-1)`}>
-              <path d={curvePath1} stroke="#A8E67A" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="2 7" class="vd-flow-dashes" />
-              <!-- Lightweight GPU-friendly dual-circle spark (zero SVG blur filter overhead) -->
+              <path d={curvePath1} stroke="#A8E67A" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2 7" class="vd-flow-dashes" />
               <g class="vd-flow-spark">
-                <circle r="5.5" fill="#D9FDD3" opacity="0.26" />
-                <circle r="2.7" fill="#D9FDD3" />
-                <animateMotion dur="1.35s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1" path={curvePath1} />
+                <circle r="5" fill="#D9FDD3" opacity="0.26" />
+                <circle r="2.5" fill="#D9FDD3" />
+                <animateMotion dur="1.3s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1" path={curvePath1} />
               </g>
             </g>
-            <g data-vd-arrow="1" style="transform-origin: 206px 39px;">
-              <path d="M 199.5 32.5 L 206 39.5 L 212.5 32.5" stroke="#A8E67A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            <g data-vd-arrow="1" style="transform-origin: 138px 33px;">
+              <path d="M 132 26.5 L 138 33.5 L 144 26.5" stroke="#A8E67A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
             </g>
           </svg>
         </div>
 
-        <!-- Direct, overwrap-free transparent squary validation tokens with crisp white text -->
-        <div data-vd-validation-group class="w-full flex flex-wrap items-center justify-center gap-2 py-0.5">
+        <!-- Left-aligned overwrap-free transparent squary validation tokens -->
+        <div data-vd-validation-group class="w-[94%] sm:w-[86%] mr-auto flex flex-wrap items-center justify-start gap-1.5 py-0.5">
           {fields.map((f) => (
             <div
               data-vd-bento-tile={f.idx}
-              class={`vd-bento-tile inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1.5 border transition-colors duration-200 ${
+              class={`vd-bento-tile inline-flex items-center gap-1.5 rounded-[4px] px-2 py-1 border transition-colors duration-200 ${
                 f.flag
                   ? 'bg-[#F59E0B]/[0.08] border-[#F59E0B]/35'
                   : 'bg-white/[0.03] border-white/15'
               }`}
             >
-              <span class={`font-mono text-[9px] uppercase tracking-[0.09em] ${f.flag ? 'text-[#FCD34D]/80' : 'text-[#9FB8B0]'}`}>
+              <span class={`font-mono text-[8.5px] uppercase tracking-[0.09em] ${f.flag ? 'text-[#FCD34D]/80' : 'text-[#9FB8B0]'}`}>
                 {f.label}
               </span>
               <span
                 data-vd-source-token={f.idx}
                 data-flight-label={f.cellValue}
-                class={`font-display font-medium text-[12.5px] leading-none ${
+                class={`font-display font-medium text-[12px] leading-none ${
                   f.flag ? 'text-[#FDE68A]' : 'text-white'
                 }`}
               >
                 {f.value}
               </span>
               {f.flag ? (
-                <span
-                  data-tile-valid
-                  class="text-[10px] leading-none text-[#FBBF24] opacity-0 transition-opacity duration-200"
-                  aria-hidden="true"
-                >
-                  !
-                </span>
+                <span data-tile-valid class="text-[10px] leading-none text-[#FBBF24] opacity-0 transition-opacity duration-200" aria-hidden="true">!</span>
               ) : (
-                <svg
-                  data-tile-valid
-                  viewBox="0 0 14 14"
-                  class="w-3 h-3 text-[#86EFAC] opacity-0 transition-opacity duration-200 shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
+                <svg data-tile-valid viewBox="0 0 14 14" class="w-2.5 h-2.5 text-[#86EFAC] opacity-0 transition-opacity duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="2.5 7.5 5.5 10.5 11.5 3.5" />
                 </svg>
               )}
@@ -296,55 +294,54 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
       </div>
     </div>
 
-    <!-- STEP 3: Curved Dotted Arrow -> Crisp Minimal Excel Sheet (only opens after Step 2 validation completes) -->
+    <!-- =========================================================
+         STEP 3 (RIGHT): CURVED ARROW (L -> R) + MINIMAL EXCEL SHEET
+         ========================================================= -->
     <div class="vd-drawer" data-vd-step-3 data-open="false">
       <div class="vd-drawer-inner">
-        <div class="relative w-full h-[44px] flex items-center justify-center overflow-visible" aria-hidden="true">
-          <svg viewBox="0 0 420 46" class="w-full max-w-[440px] h-[44px] overflow-visible" fill="none">
+        <div class="relative w-full h-[34px] sm:h-[38px] flex items-center justify-center overflow-visible" aria-hidden="true">
+          <svg viewBox="0 0 440 38" class="w-full h-full overflow-visible" fill="none">
             <defs>
               <mask id={`${uid}-mask-2`}>
                 <path data-vd-line-mask="2" d={curvePath2} stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none" />
               </mask>
             </defs>
             <g mask={`url(#${uid}-mask-2)`}>
-              <path d={curvePath2} stroke="#4ADE80" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="2 7" class="vd-flow-dashes" />
+              <path d={curvePath2} stroke="#4ADE80" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2 7" class="vd-flow-dashes" />
               <g class="vd-flow-spark">
-                <circle r="5.5" fill="#BBF7D0" opacity="0.26" />
-                <circle r="2.7" fill="#BBF7D0" />
-                <animateMotion dur="1.25s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1" path={curvePath2} />
+                <circle r="5" fill="#BBF7D0" opacity="0.26" />
+                <circle r="2.5" fill="#BBF7D0" />
+                <animateMotion dur="1.2s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1" path={curvePath2} />
               </g>
             </g>
-            <g data-vd-arrow="2" style="transform-origin: 234px 39px;">
-              <path d="M 227.5 32.5 L 234 39.5 L 240.5 32.5" stroke="#4ADE80" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            <g data-vd-arrow="2" style="transform-origin: 314px 33px;">
+              <path d="M 308 26.5 L 314 33.5 L 320 26.5" stroke="#4ADE80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
             </g>
           </svg>
         </div>
 
-        <!-- Crisp, hyperrealistic minimal Excel sheet (squary 6px corners so active cell border aligns flush) -->
+        <!-- Right-aligned crisp minimal Excel sheet -->
         <div
           data-vd-excel-card
-          class="vd-excel-card relative w-full rounded-[6px] bg-[#FFFFFF] text-[#0E2219] overflow-hidden"
+          class="vd-excel-card relative w-[95%] sm:w-[86%] ml-auto rounded-[6px] bg-[#FFFFFF] text-[#0E2219] overflow-hidden"
         >
-          <!-- Slim authentic Excel green header strip -->
-          <div class="bg-[#107C41] text-white px-2.5 py-1.5 flex items-center gap-2">
-            <span class="w-[16px] h-[16px] rounded-[2.5px] bg-white/20 flex items-center justify-center font-display font-bold text-[10px] shrink-0">
+          <div class="bg-[#107C41] text-white px-2.5 py-1 flex items-center gap-1.5">
+            <span class="w-[15px] h-[15px] rounded-[2.5px] bg-white/20 flex items-center justify-center font-display font-bold text-[9.5px] shrink-0">
               X
             </span>
-            <span class="font-mono text-[10.5px] tracking-[0.01em] text-white/95">Intake.xlsx</span>
+            <span class="font-mono text-[10px] tracking-[0.01em] text-white/95">Intake.xlsx</span>
           </div>
 
           <div class="relative bg-white" data-vd-excel-grid>
-            <!-- Animated Green Excel Active-Cell Focus Box + Fill Handle -->
             <div
               data-vd-excel-cursor
               class="pointer-events-none absolute z-20 border-[2px] border-[#107C41] bg-[#107C41]/[0.06] opacity-0"
               aria-hidden="true"
             >
-              <span class="absolute -right-[3.5px] -bottom-[3.5px] w-[5.5px] h-[5.5px] bg-[#107C41] border border-white"></span>
+              <span class="absolute -right-[3.5px] -bottom-[3.5px] w-[5px] h-[5px] bg-[#107C41] border border-white"></span>
             </div>
 
-            <!-- Column Letters (A B C D E) with live active-column tint -->
-            <div class="excel-grid-row bg-[#F3F5F2] border-b border-[#DFE4E0] font-mono text-[9.5px] text-[#6D7C72] select-none">
+            <div class="excel-grid-row bg-[#F3F5F2] border-b border-[#DFE4E0] font-mono text-[9px] text-[#6D7C72] select-none">
               <div class="excel-cell border-r border-[#DFE4E0] py-0.5 justify-center"></div>
               {fields.map((f, idx) => (
                 <div
@@ -356,31 +353,29 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
               ))}
             </div>
 
-            <!-- Row 1: Column Headers -->
-            <div class="excel-grid-row bg-[#FAFBF9] border-b border-[#E3E7E4] text-[10px] sm:text-[11px] font-semibold text-[#3B4C41]">
-              <div class="excel-cell bg-[#F3F5F2] border-r border-[#DFE4E0] font-mono text-[9.5px] font-normal text-[#7B8A80] justify-center">1</div>
+            <div class="excel-grid-row bg-[#FAFBF9] border-b border-[#E3E7E4] text-[9.5px] sm:text-[10.5px] font-semibold text-[#3B4C41]">
+              <div class="excel-cell bg-[#F3F5F2] border-r border-[#DFE4E0] font-mono text-[9px] font-normal text-[#7B8A80] justify-center">1</div>
               {fields.map((f, idx) => (
-                <div class={`excel-cell ${idx < 4 ? 'border-r border-[#E8ECE9]' : ''} px-1.5 sm:px-2 py-1 truncate`}>
+                <div class={`excel-cell ${idx < 4 ? 'border-r border-[#E8ECE9]' : ''} px-1.5 py-1 truncate`}>
                   {f.label}
                 </div>
               ))}
             </div>
 
-            <!-- Row 2: Live incoming row -->
-            <div class="excel-grid-row bg-white text-[10.5px] sm:text-[11.5px] font-medium text-[#0E2219]">
-              <div class="excel-cell bg-[#E7F4EC] border-r border-[#C9E3D2] font-mono text-[9.5px] font-semibold text-[#107C41] justify-center">2</div>
+            <div class="excel-grid-row bg-white text-[10px] sm:text-[11px] font-medium text-[#0E2219]">
+              <div class="excel-cell bg-[#E7F4EC] border-r border-[#C9E3D2] font-mono text-[9px] font-semibold text-[#107C41] justify-center">2</div>
               {fields.map((f, idx) => (
                 <div
                   data-vd-excel-cell={f.idx}
-                  class={`excel-cell relative ${idx < 4 ? 'border-r border-[#E4EAE5]' : ''} px-1.5 sm:px-2 py-2 overflow-hidden`}
+                  class={`excel-cell relative ${idx < 4 ? 'border-r border-[#E4EAE5]' : ''} px-1.5 py-1.5 overflow-hidden`}
                 >
                   <span
                     data-cell-val
                     class={`inline-flex items-center truncate opacity-0 ${
                       f.flag
-                        ? 'rounded-[3px] bg-[#FEF3C7] text-[#B45309] px-1.5 py-0.5 text-[9.5px] font-semibold'
+                        ? 'rounded-[3px] bg-[#FEF3C7] text-[#B45309] px-1 py-0.5 text-[9px] font-semibold'
                         : f.idx === 1 || f.idx === 2
-                          ? 'font-mono text-[10px] sm:text-[11px] text-[#0D261C]'
+                          ? 'font-mono text-[9.5px] sm:text-[10.5px] text-[#0D261C]'
                           : 'text-[#0D261C]'
                     }`}
                   >
@@ -388,6 +383,182 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
                   </span>
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         STEP 4 (LEFT): CURVED ARROW (R -> L) + CENTRALIZED LIVE DASHBOARD
+         Animated bars, glowing trend spline, radial donut gauge & live counters
+         ========================================================= -->
+    <div class="vd-drawer" data-vd-step-4 data-open="false">
+      <div class="vd-drawer-inner">
+        <div class="relative w-full h-[34px] sm:h-[38px] flex items-center justify-center overflow-visible" aria-hidden="true">
+          <svg viewBox="0 0 440 38" class="w-full h-full overflow-visible" fill="none">
+            <defs>
+              <mask id={`${uid}-mask-3`}>
+                <path data-vd-line-mask="3" d={curvePath3} stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none" />
+              </mask>
+            </defs>
+            <g mask={`url(#${uid}-mask-3)`}>
+              <path d={curvePath3} stroke="#53BDEB" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2 7" class="vd-flow-dashes" />
+              <g class="vd-flow-spark">
+                <circle r="5" fill="#BAE6FD" opacity="0.28" />
+                <circle r="2.5" fill="#E0F2FE" />
+                <animateMotion dur="1.25s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1" path={curvePath3} />
+              </g>
+            </g>
+            <g data-vd-arrow="3" style="transform-origin: 140px 33px;">
+              <path d="M 134 26.5 L 140 33.5 L 146 26.5" stroke="#53BDEB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Left-aligned Sleek Centralized Operations Dashboard -->
+        <div
+          data-vd-dash-card
+          class="vd-dash-card w-[95%] sm:w-[86%] mr-auto rounded-[8px] bg-[#0C261B] border border-white/[0.14] px-3 py-2.5 text-white"
+        >
+          <!-- Slim Dashboard Top Bar -->
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/[0.08]">
+            <div class="inline-flex items-center gap-1.5 min-w-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#4ADE80] shadow-[0_0_8px_#4ADE80] shrink-0"></span>
+              <span class="font-display font-medium text-[11.5px] text-white/95 truncate">Operations Dashboard</span>
+            </div>
+            <div class="inline-flex items-center gap-1.5 shrink-0 font-mono text-[9.5px]">
+              <span
+                data-vd-dash-delta
+                class="rounded-[3px] bg-[#4ADE80]/15 text-[#86EFAC] border border-[#4ADE80]/25 px-1.5 py-0.5 tabular-nums"
+              >
+                +420 kg
+              </span>
+              <span class="rounded-[3px] bg-[#F59E0B]/15 text-[#FCD34D] border border-[#F59E0B]/25 px-1.5 py-0.5">
+                1 flag
+              </span>
+            </div>
+          </div>
+
+          <!-- Compact Dual-Chart Grid: Animated Bar + Trend Spline | Animated Radial Donut + Live Total -->
+          <div class="grid grid-cols-12 gap-2.5 sm:gap-3 pt-2.5 items-center">
+            <!-- Left: Animated Intake Bar Chart + Glowing Trend Line -->
+            <div class="col-span-6 sm:col-span-7 flex flex-col gap-1">
+              <div class="flex items-center justify-between font-mono text-[8.5px] uppercase tracking-[0.08em] text-[#8FB0A2]">
+                <span>Intake volume</span>
+                <span class="text-white/90 tabular-nums"><span data-vd-kpi-kg>0</span> kg</span>
+              </div>
+
+              <div class="relative h-[58px] w-full pt-1">
+                <!-- Overlaid SVG smooth trend spline + gradient area -->
+                <svg
+                  viewBox="0 0 180 56"
+                  class="pointer-events-none absolute inset-0 w-full h-full overflow-visible z-10"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id={`${uid}-area-grad`} x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#4ADE80" stop-opacity="0.28" />
+                      <stop offset="100%" stop-color="#4ADE80" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    data-vd-dash-area
+                    d={dashAreaPath}
+                    fill={`url(#${uid}-area-grad)`}
+                    opacity="0"
+                  />
+                  <path
+                    data-vd-dash-line
+                    d={dashTrendPath}
+                    fill="none"
+                    stroke="#53BDEB"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <g data-vd-dash-peak style="transform-origin: 170px 6px;" opacity="0">
+                    <circle cx="170" cy="6" r="5.5" fill="#53BDEB" opacity="0.28" />
+                    <circle cx="170" cy="6" r="2.7" fill="#E0F2FE" />
+                  </g>
+                </svg>
+
+                <!-- 6 Jumpy Spring Bars -->
+                <div class="relative z-0 h-full flex items-end gap-1.5 px-1">
+                  {dashBars.map((b, i) => (
+                    <div class="flex-1 h-full flex flex-col items-center justify-end gap-0.5">
+                      <div class="w-full flex-1 flex items-end">
+                        <span
+                          data-vd-dash-bar={i}
+                          class={`w-full rounded-t-[2.5px] origin-bottom block ${
+                            b.active
+                              ? 'bg-gradient-to-t from-[#16A34A] to-[#4ADE80]'
+                              : 'bg-white/[0.16]'
+                          }`}
+                          style={`height: ${b.h}%;`}
+                        ></span>
+                      </div>
+                      <span class={`font-mono text-[8px] leading-none ${b.active ? 'text-[#86EFAC] font-semibold' : 'text-[#7F9E91]'}`}>
+                        {b.day}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Animated Radial Verification Donut + Micro Stats -->
+            <div class="col-span-6 sm:col-span-5 flex items-center justify-end gap-2 sm:gap-2.5 pl-2 border-l border-white/[0.08]">
+              <div class="relative w-[46px] h-[46px] sm:w-[54px] sm:h-[54px] shrink-0">
+                <svg viewBox="0 0 56 56" class="w-full h-full -rotate-90" aria-hidden="true">
+                  <!-- Track -->
+                  <circle cx="28" cy="28" r="22" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="5" />
+                  <!-- Verified emerald arc (94%) -->
+                  <circle
+                    data-vd-donut-ok
+                    cx="28"
+                    cy="28"
+                    r="22"
+                    fill="none"
+                    stroke="#4ADE80"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                    stroke-dasharray="138.23"
+                    stroke-dashoffset="138.23"
+                  />
+                  <!-- Flagged amber micro-arc -->
+                  <circle
+                    data-vd-donut-flag
+                    cx="28"
+                    cy="28"
+                    r="22"
+                    fill="none"
+                    stroke="#FBBF24"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                    stroke-dasharray="8 138.23"
+                    stroke-dashoffset="-128"
+                    opacity="0"
+                  />
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center font-mono text-[11px] font-semibold text-white tabular-nums">
+                  <span data-vd-kpi-pct>0</span>%
+                </div>
+              </div>
+
+              <div class="space-y-1.5 min-w-0 font-mono text-[8.5px]">
+                <div class="flex items-center gap-1.5 text-[#C8DFD4]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#4ADE80] shrink-0"></span>
+                  <span class="truncate">Verified</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-[#FDE68A]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#FBBF24] shrink-0"></span>
+                  <span class="truncate">Review</span>
+                </div>
+                <div class="text-[#88A89A] pt-0.5 tabular-nums">
+                  14 lots
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -402,8 +573,8 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
     grid-template-rows: 0fr;
     opacity: 0;
     transition:
-      grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.3s ease;
+      grid-template-rows 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.28s ease;
   }
 
   .vd-drawer[data-open="true"] {
@@ -413,7 +584,7 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
 
   .vd-drawer-inner {
     overflow: hidden;
-    padding: 0 2px 4px 2px;
+    padding: 0 2px 3px 2px;
   }
 
   .vd-flow-dashes {
@@ -434,7 +605,7 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.55),
       0 1px 0.5px rgba(11, 20, 26, 0.14),
-      0 16px 36px rgba(0, 0, 0, 0.38);
+      0 14px 32px rgba(0, 0, 0, 0.36);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -478,7 +649,7 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
   }
 
   .wa-word {
-    border-radius: 4px;
+    border-radius: 3px;
     padding: 0 2px;
     margin: 0 -2px;
     transition: background-color 0.2s ease, color 0.2s ease;
@@ -509,13 +680,19 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
 
   .vd-excel-card {
     box-shadow:
-      0 20px 44px -14px rgba(0, 0, 0, 0.46),
+      0 18px 40px -14px rgba(0, 0, 0, 0.45),
       0 3px 10px rgba(0, 0, 0, 0.18);
+  }
+
+  .vd-dash-card {
+    box-shadow:
+      0 20px 46px -14px rgba(0, 0, 0, 0.52),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 
   .excel-grid-row {
     display: grid;
-    grid-template-columns: 24px minmax(0, 1.5fr) minmax(0, 0.85fr) minmax(0, 0.88fr) minmax(0, 0.95fr) minmax(0, 1.15fr);
+    grid-template-columns: 22px minmax(0, 1.52fr) minmax(0, 0.84fr) minmax(0, 0.88fr) minmax(0, 0.94fr) minmax(0, 1.16fr);
     align-items: stretch;
   }
 
@@ -543,10 +720,10 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
     z-index: 50;
     display: inline-flex;
     align-items: center;
-    padding: 3px 9px;
+    padding: 2.5px 8px;
     border-radius: 4px;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
     white-space: nowrap;
     pointer-events: none;
@@ -571,6 +748,7 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
 
   const SIM_DURATION_MS = 5000;
   const SPEED_STEPS = [1, 1.5, 2] as const;
+  const DONUT_CIRCUMFERENCE = 138.23; // 2 * PI * 22
 
   function formatTime(seconds: number): string {
     const s = Math.max(0, Math.floor(seconds));
@@ -590,6 +768,7 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
     const guideItems = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-guide-step]'));
     const replayBtn = root.querySelector<HTMLButtonElement>('[data-vd-replay]');
 
+    // Step 1: WhatsApp Voice
     const bubble = root.querySelector<HTMLElement>('[data-vd-bubble]');
     const playBtn = root.querySelector<HTMLButtonElement>('[data-vd-play]');
     const speedBtn = root.querySelector<HTMLButtonElement>('[data-vd-speed]');
@@ -603,21 +782,39 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
     const waWords = Array.from(root.querySelectorAll<HTMLElement>('[data-wa-word]'));
     const audioEl = root.querySelector<HTMLAudioElement>('[data-vd-audio]');
 
+    // Curved dotted connectors (1, 2, 3)
     const lineMask1 = root.querySelector<SVGPathElement>('[data-vd-line-mask="1"]');
     const lineMask2 = root.querySelector<SVGPathElement>('[data-vd-line-mask="2"]');
+    const lineMask3 = root.querySelector<SVGPathElement>('[data-vd-line-mask="3"]');
     const arrow1 = root.querySelector<SVGGElement>('[data-vd-arrow="1"]');
     const arrow2 = root.querySelector<SVGGElement>('[data-vd-arrow="2"]');
+    const arrow3 = root.querySelector<SVGGElement>('[data-vd-arrow="3"]');
 
+    // Step 2: Transparent Validation Tokens
     const step2Drawer = root.querySelector<HTMLElement>('[data-vd-step-2]');
     const bentoTiles = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-bento-tile]'));
     const sourceTokens = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-source-token]'));
 
+    // Step 3: Excel Sheet
     const step3Drawer = root.querySelector<HTMLElement>('[data-vd-step-3]');
     const excelCard = root.querySelector<HTMLElement>('[data-vd-excel-card]');
     const excelGrid = root.querySelector<HTMLElement>('[data-vd-excel-grid]');
     const excelCursor = root.querySelector<HTMLElement>('[data-vd-excel-cursor]');
     const excelCells = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-excel-cell]'));
     const colLetters = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-col-letter]'));
+
+    // Step 4: Centralized Animated Dashboard
+    const step4Drawer = root.querySelector<HTMLElement>('[data-vd-step-4]');
+    const dashCard = root.querySelector<HTMLElement>('[data-vd-dash-card]');
+    const dashDelta = root.querySelector<HTMLElement>('[data-vd-dash-delta]');
+    const dashBars = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-dash-bar]'));
+    const dashLine = root.querySelector<SVGPathElement>('[data-vd-dash-line]');
+    const dashArea = root.querySelector<SVGPathElement>('[data-vd-dash-area]');
+    const dashPeak = root.querySelector<SVGGElement>('[data-vd-dash-peak]');
+    const donutOk = root.querySelector<SVGCircleElement>('[data-vd-donut-ok]');
+    const donutFlag = root.querySelector<SVGCircleElement>('[data-vd-donut-flag]');
+    const kpiKg = root.querySelector<HTMLElement>('[data-vd-kpi-kg]');
+    const kpiPct = root.querySelector<HTMLElement>('[data-vd-kpi-pct]');
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let useAudio = Boolean(audioEl && root.getAttribute('data-audio-src'));
@@ -631,7 +828,18 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
     let destroyed = false;
 
     const pendingTimers: number[] = [];
-    let activeTl: gsap.core.Timeline | null = null;
+    const activeTweens: Array<gsap.core.Animation> = [];
+
+    const track = <T extends gsap.core.Animation>(anim: T): T => {
+      activeTweens.push(anim);
+      return anim;
+    };
+
+    const killAllAnims = () => {
+      while (activeTweens.length) {
+        activeTweens.pop()?.kill();
+      }
+    };
 
     const schedule = (fn: () => void, ms: number) => {
       const id = window.setTimeout(() => {
@@ -702,33 +910,74 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
     const animateLineDraw = (maskPath: SVGPathElement | null, arrowEl: SVGGElement | null, delay = 0.04) => {
       if (maskPath) {
         const len = maskPath.getTotalLength();
-        gsap.fromTo(
-          maskPath,
-          { strokeDasharray: len, strokeDashoffset: len },
-          { strokeDashoffset: 0, duration: 0.48, delay, ease: 'power2.out' }
+        track(
+          gsap.fromTo(
+            maskPath,
+            { strokeDasharray: len, strokeDashoffset: len },
+            { strokeDashoffset: 0, duration: 0.44, delay, ease: 'power2.out' }
+          )
         );
       }
       if (arrowEl) {
-        gsap.fromTo(
-          arrowEl,
-          { opacity: 0, scale: 0.2, y: -5 },
-          { opacity: 1, scale: 1, y: 0, duration: 0.4, delay: delay + 0.28, ease: 'back.out(2.6)' }
+        track(
+          gsap.fromTo(
+            arrowEl,
+            { opacity: 0, scale: 0.2, y: -5 },
+            { opacity: 1, scale: 1, y: 0, duration: 0.38, delay: delay + 0.26, ease: 'back.out(2.6)' }
+          )
         );
       }
+    };
+
+    const resetDashboard = () => {
+      if (dashCard) {
+        gsap.killTweensOf(dashCard);
+        gsap.set(dashCard, { opacity: 0, y: 20, scale: 0.92, rotation: -0.5 });
+      }
+      if (dashDelta) {
+        gsap.killTweensOf(dashDelta);
+        gsap.set(dashDelta, { opacity: 0, scale: 0.7 });
+      }
+      dashBars.forEach((b) => {
+        gsap.killTweensOf(b);
+        gsap.set(b, { scaleY: 0, opacity: 0.2 });
+      });
+      if (dashLine) {
+        const len = dashLine.getTotalLength();
+        gsap.killTweensOf(dashLine);
+        gsap.set(dashLine, { strokeDasharray: len, strokeDashoffset: len });
+      }
+      if (dashArea) {
+        gsap.killTweensOf(dashArea);
+        gsap.set(dashArea, { opacity: 0 });
+      }
+      if (dashPeak) {
+        gsap.killTweensOf(dashPeak);
+        gsap.set(dashPeak, { opacity: 0, scale: 0.2 });
+      }
+      if (donutOk) {
+        gsap.killTweensOf(donutOk);
+        gsap.set(donutOk, { strokeDashoffset: DONUT_CIRCUMFERENCE });
+      }
+      if (donutFlag) {
+        gsap.killTweensOf(donutFlag);
+        gsap.set(donutFlag, { opacity: 0 });
+      }
+      if (kpiKg) kpiKg.textContent = '0';
+      if (kpiPct) kpiPct.textContent = '0';
     };
 
     const resetCascade = () => {
       clearTimers();
       clearFlights();
-      if (activeTl) {
-        activeTl.kill();
-        activeTl = null;
-      }
+      killAllAnims();
 
       step2Drawer?.setAttribute('data-open', 'false');
       step3Drawer?.setAttribute('data-open', 'false');
+      step4Drawer?.setAttribute('data-open', 'false');
       resetLine(lineMask1, arrow1);
       resetLine(lineMask2, arrow2);
+      resetLine(lineMask3, arrow3);
       setActiveCol(-1);
 
       bentoTiles.forEach((t) => {
@@ -739,7 +988,7 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
 
       if (excelCard) {
         gsap.killTweensOf(excelCard);
-        gsap.set(excelCard, { opacity: 0, y: 24, scale: 0.92, rotation: 0.5 });
+        gsap.set(excelCard, { opacity: 0, y: 20, scale: 0.92, rotation: 0.5 });
       }
 
       excelCells.forEach((cell) => {
@@ -757,16 +1006,104 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
         gsap.set(excelCursor, { opacity: 0 });
       }
 
+      resetDashboard();
       setGuideStage(0);
     };
 
-    const launchWordFromCardToExcel = (idx: number) => {
+    // STEP 4: Animate Centralized Dashboard (bars spring up, trend spline draws, radial donut sweeps, KPIs count up)
+    const revealDashboard = () => {
+      setGuideStage(3);
+      step4Drawer?.setAttribute('data-open', 'true');
+      animateLineDraw(lineMask3, arrow3, 0.04);
+
+      const tl = track(gsap.timeline({ delay: 0.16 }));
+
+      if (dashCard) {
+        tl.fromTo(
+          dashCard,
+          { opacity: 0, y: 22, scale: 0.91, rotation: -0.5 },
+          { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.54, ease: 'back.out(1.8)' },
+          0
+        );
+      }
+
+      // Jumpy staggered bar-chart growth
+      tl.to(
+        dashBars,
+        { scaleY: 1, opacity: 1, duration: 0.52, stagger: 0.055, ease: 'back.out(2.2)' },
+        0.16
+      );
+
+      // Draw smooth cyan trend spline & fade emerald area wash
+      if (dashLine) {
+        const len = dashLine.getTotalLength();
+        tl.fromTo(
+          dashLine,
+          { strokeDasharray: len, strokeDashoffset: len },
+          { strokeDashoffset: 0, duration: 0.72, ease: 'power2.out' },
+          0.26
+        );
+      }
+      if (dashArea) {
+        tl.to(dashArea, { opacity: 1, duration: 0.5, ease: 'power2.out' }, 0.34);
+      }
+      if (dashPeak) {
+        tl.fromTo(
+          dashPeak,
+          { opacity: 0, scale: 0.2 },
+          { opacity: 1, scale: 1, duration: 0.42, ease: 'back.out(2.8)' },
+          0.78
+        );
+      }
+
+      // Pop +420 kg delta badge
+      if (dashDelta) {
+        tl.fromTo(
+          dashDelta,
+          { opacity: 0, scale: 0.65 },
+          { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2.5)' },
+          0.42
+        );
+      }
+
+      // Sweep radial donut gauge (94% emerald + amber review sliver)
+      if (donutOk) {
+        const targetOffset = DONUT_CIRCUMFERENCE * (1 - 0.91);
+        tl.to(
+          donutOk,
+          { strokeDashoffset: targetOffset, duration: 0.85, ease: 'power3.out' },
+          0.22
+        );
+      }
+      if (donutFlag) {
+        tl.to(donutFlag, { opacity: 1, duration: 0.32, ease: 'power2.out' }, 0.82);
+      }
+
+      // Live KPI number count-ups
+      const counters = { kg: 0, pct: 0 };
+      tl.to(
+        counters,
+        {
+          kg: 1230,
+          pct: 94,
+          duration: 0.88,
+          ease: 'power2.out',
+          onUpdate: () => {
+            if (kpiKg) kpiKg.textContent = Math.round(counters.kg).toLocaleString('en-IN');
+            if (kpiPct) kpiPct.textContent = String(Math.round(counters.pct));
+          }
+        },
+        0.2
+      );
+    };
+
+    const launchWordFromCardToExcel = (idx: number, onLand?: () => void) => {
       const tokenEl = sourceTokens[idx];
       const tileEl = bentoTiles[idx];
       const cell = excelCells[idx];
       if (!tokenEl || !cell || !feed || !flightLayer) return;
 
-      // Batch all DOM layout reads before any writes (zero layout thrashing)
+      // Batch all layout reads before DOM mutations
       const feedRect = feed.getBoundingClientRect();
       const tokenRect = tokenEl.getBoundingClientRect();
       const cellRect = cell.getBoundingClientRect();
@@ -774,10 +1111,12 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
       const isFlag = idx === 4;
 
       if (tileEl) {
-        gsap.timeline()
-          .to(tileEl, { scale: 0.9, y: 2, duration: 0.1, ease: 'power2.in' })
-          .to(tileEl, { scale: 1.04, y: -2, duration: 0.16, ease: 'back.out(2.4)' })
-          .to(tileEl, { scale: 1, y: 0, duration: 0.16, ease: 'power2.out' });
+        track(
+          gsap.timeline()
+            .to(tileEl, { scale: 0.9, y: 2, duration: 0.1, ease: 'power2.in' })
+            .to(tileEl, { scale: 1.04, y: -2, duration: 0.15, ease: 'back.out(2.4)' })
+            .to(tileEl, { scale: 1, y: 0, duration: 0.15, ease: 'power2.out' })
+        );
       }
 
       const pill = document.createElement('span');
@@ -791,63 +1130,71 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
       const startX = tokenRect.left - feedRect.left;
       const startY = tokenRect.top - feedRect.top;
       const endX = cellRect.left - feedRect.left + 3;
-      const endY = cellRect.top - feedRect.top + (cellRect.height - 22) * 0.5;
-      const midX = (startX + endX) * 0.5 + (idx % 2 === 0 ? -20 : 20);
+      const endY = cellRect.top - feedRect.top + (cellRect.height - 20) * 0.5;
+      const midX = (startX + endX) * 0.5 + (idx % 2 === 0 ? -18 : 18);
       const midY = (startY + endY) * 0.5 - 14;
 
       gsap.set(pill, { x: startX, y: startY, scale: 0.92, opacity: 1, rotation: idx % 2 === 0 ? -5 : 5 });
 
       setActiveCol(idx);
       if (excelCursor && gridRect) {
-        gsap.to(excelCursor, {
-          opacity: 1,
-          x: cellRect.left - gridRect.left,
-          y: cellRect.top - gridRect.top,
-          width: cellRect.width,
-          height: cellRect.height,
-          duration: 0.34,
-          ease: 'back.out(1.9)'
-        });
+        track(
+          gsap.to(excelCursor, {
+            opacity: 1,
+            x: cellRect.left - gridRect.left,
+            y: cellRect.top - gridRect.top,
+            width: cellRect.width,
+            height: cellRect.height,
+            duration: 0.32,
+            ease: 'back.out(1.9)'
+          })
+        );
       }
 
-      gsap.timeline()
-        .to(pill, { scale: 1.12, duration: 0.18, ease: 'power2.out' }, 0)
-        .to(pill, { scale: 0.94, duration: 0.24, ease: 'power2.in' }, 0.18);
+      track(
+        gsap.timeline()
+          .to(pill, { scale: 1.12, duration: 0.17, ease: 'power2.out' }, 0)
+          .to(pill, { scale: 0.94, duration: 0.23, ease: 'power2.in' }, 0.17)
+      );
 
-      gsap.to(pill, {
-        duration: 0.42,
-        ease: 'power3.inOut',
-        rotation: 0,
-        motionPath: {
-          path: [
-            { x: startX, y: startY },
-            { x: midX, y: midY },
-            { x: endX, y: endY }
-          ],
-          curviness: 1.35
-        },
-        onComplete: () => {
-          pill.remove();
-          if (destroyed) return;
+      track(
+        gsap.to(pill, {
+          duration: 0.4,
+          ease: 'power3.inOut',
+          rotation: 0,
+          motionPath: {
+            path: [
+              { x: startX, y: startY },
+              { x: midX, y: midY },
+              { x: endX, y: endY }
+            ],
+            curviness: 1.35
+          },
+          onComplete: () => {
+            pill.remove();
+            if (destroyed) return;
 
-          tileEl?.classList.add('is-synced');
+            tileEl?.classList.add('is-synced');
 
-          if (excelCard) {
-            gsap.fromTo(excelCard, { y: 2.5 }, { y: 0, duration: 0.22, ease: 'back.out(2.6)', overwrite: 'auto' });
+            if (excelCard) {
+              gsap.fromTo(excelCard, { y: 2.5 }, { y: 0, duration: 0.2, ease: 'back.out(2.6)', overwrite: 'auto' });
+            }
+
+            const val = cell.querySelector<HTMLElement>('[data-cell-val]');
+            if (val) {
+              gsap.fromTo(val, { opacity: 0, scale: 0.62, y: 6 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: 'back.out(2.6)' });
+            }
+
+            gsap.fromTo(
+              cell,
+              { backgroundColor: isFlag ? 'rgba(245, 158, 11, 0.26)' : 'rgba(16, 124, 65, 0.2)' },
+              { backgroundColor: 'rgba(16, 124, 65, 0)', duration: 0.65, ease: 'power2.out' }
+            );
+
+            onLand?.();
           }
-
-          const val = cell.querySelector<HTMLElement>('[data-cell-val]');
-          if (val) {
-            gsap.fromTo(val, { opacity: 0, scale: 0.62, y: 6 }, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: 'back.out(2.6)' });
-          }
-
-          gsap.fromTo(
-            cell,
-            { backgroundColor: isFlag ? 'rgba(245, 158, 11, 0.26)' : 'rgba(16, 124, 65, 0.2)' },
-            { backgroundColor: 'rgba(16, 124, 65, 0)', duration: 0.68, ease: 'power2.out' }
-          );
-        }
-      });
+        })
+      );
     };
 
     const revealExcelAndMapWords = () => {
@@ -856,17 +1203,26 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
       animateLineDraw(lineMask2, arrow2, 0.04);
 
       if (excelCard) {
-        gsap.fromTo(
-          excelCard,
-          { opacity: 0, y: 24, scale: 0.91, rotation: 0.5 },
-          { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.56, delay: 0.16, ease: 'back.out(1.85)' }
+        track(
+          gsap.fromTo(
+            excelCard,
+            { opacity: 0, y: 20, scale: 0.91, rotation: 0.5 },
+            { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.52, delay: 0.14, ease: 'back.out(1.85)' }
+          )
         );
       }
 
-      const startFlightDelay = 640;
-      const stepGap = 270;
+      const startFlightDelay = 580;
+      const stepGap = 240;
       excelCells.forEach((_, idx) => {
-        schedule(() => launchWordFromCardToExcel(idx), startFlightDelay + idx * stepGap);
+        schedule(() => {
+          launchWordFromCardToExcel(idx, () => {
+            // ONLY after the last Excel cell lands does Arrow 3 + Dashboard render!
+            if (idx === excelCells.length - 1) {
+              schedule(revealDashboard, 320);
+            }
+          });
+        }, startFlightDelay + idx * stepGap);
       });
     };
 
@@ -875,24 +1231,24 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
       step2Drawer?.setAttribute('data-open', 'true');
       animateLineDraw(lineMask1, arrow1, 0.04);
 
-      activeTl = gsap.timeline();
-      activeTl.fromTo(
-        bentoTiles,
-        { opacity: 0, y: 10, scale: 0.88 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.4, stagger: 0.06, ease: 'back.out(2.1)' },
-        0.24
+      track(
+        gsap.fromTo(
+          bentoTiles,
+          { opacity: 0, y: 10, scale: 0.88 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.38, stagger: 0.055, delay: 0.2, ease: 'back.out(2.1)' }
+        )
       );
 
-      // Run clean per-field validation sweep first; ONLY after validation completes does Excel render & map
-      const validationStartMs = 800;
-      const validationGapMs = 170;
+      // Sequential per-field validation sweep; ONLY after all 5 validate does Excel render & map
+      const validationStartMs = 740;
+      const validationGapMs = 155;
       bentoTiles.forEach((tile, idx) => {
         schedule(() => {
           tile.classList.add('is-validated');
-          gsap.fromTo(tile, { scale: 0.96 }, { scale: 1, duration: 0.24, ease: 'back.out(2.2)' });
+          gsap.fromTo(tile, { scale: 0.96 }, { scale: 1, duration: 0.22, ease: 'back.out(2.2)' });
 
           if (idx === bentoTiles.length - 1) {
-            schedule(revealExcelAndMapWords, 340);
+            schedule(revealExcelAndMapWords, 300);
           }
         }, validationStartMs + idx * validationGapMs);
       });
@@ -905,7 +1261,7 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
       bars.forEach((bar, i) => bar.classList.toggle('is-played', i < litCount));
 
       if (thumb) {
-        thumb.style.left = `calc(5.5px + (100% - 11px) * ${p.toFixed(4)})`;
+        thumb.style.left = `calc(5px + (100% - 10px) * ${p.toFixed(4)})`;
       }
 
       if (wave) {
@@ -961,7 +1317,7 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
         setPlayingUI(false);
         stopLoop();
         simElapsed = durationMs;
-        schedule(revealValidationThenExcel, 200);
+        schedule(revealValidationThenExcel, 180);
         return;
       }
 
@@ -1003,10 +1359,13 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
       renderAudioProgress(1);
       step2Drawer?.setAttribute('data-open', 'true');
       step3Drawer?.setAttribute('data-open', 'true');
+      step4Drawer?.setAttribute('data-open', 'true');
       if (lineMask1) gsap.set(lineMask1, { strokeDashoffset: 0 });
       if (lineMask2) gsap.set(lineMask2, { strokeDashoffset: 0 });
+      if (lineMask3) gsap.set(lineMask3, { strokeDashoffset: 0 });
       if (arrow1) gsap.set(arrow1, { opacity: 1, scale: 1, y: 0 });
       if (arrow2) gsap.set(arrow2, { opacity: 1, scale: 1, y: 0 });
+      if (arrow3) gsap.set(arrow3, { opacity: 1, scale: 1, y: 0 });
       bentoTiles.forEach((t) => {
         t.classList.add('is-validated', 'is-synced');
         gsap.set(t, { opacity: 1, y: 0, scale: 1 });
@@ -1017,7 +1376,18 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
         if (val) gsap.set(val, { opacity: 1, scale: 1, y: 0 });
       });
       setActiveCol(excelCells.length - 1);
-      setGuideStage(2);
+
+      if (dashCard) gsap.set(dashCard, { opacity: 1, y: 0, scale: 1, rotation: 0 });
+      if (dashDelta) gsap.set(dashDelta, { opacity: 1, scale: 1 });
+      dashBars.forEach((b) => gsap.set(b, { scaleY: 1, opacity: 1 }));
+      if (dashLine) gsap.set(dashLine, { strokeDashoffset: 0 });
+      if (dashArea) gsap.set(dashArea, { opacity: 1 });
+      if (dashPeak) gsap.set(dashPeak, { opacity: 1, scale: 1 });
+      if (donutOk) gsap.set(donutOk, { strokeDashoffset: DONUT_CIRCUMFERENCE * (1 - 0.91) });
+      if (donutFlag) gsap.set(donutFlag, { opacity: 1 });
+      if (kpiKg) kpiKg.textContent = '1,230';
+      if (kpiPct) kpiPct.textContent = '94';
+      setGuideStage(3);
     };
 
     if (audioEl) {
@@ -1029,7 +1399,7 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
         renderAudioProgress(1);
         setPlayingUI(false);
         stopLoop();
-        schedule(revealValidationThenExcel, 200);
+        schedule(revealValidationThenExcel, 180);
       });
     }
 
@@ -1086,7 +1456,7 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
       } else if (ratio >= 1) {
         pauseVoice();
         if (step2Drawer?.getAttribute('data-open') !== 'true') {
-          schedule(revealValidationThenExcel, 200);
+          schedule(revealValidationThenExcel, 180);
         }
       }
     };
@@ -1118,7 +1488,6 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
       resetCascade();
       renderAudioProgress(0);
 
-      // Single IntersectionObserver both triggers auto-play once AND pauses CSS dash flow when off-screen
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -1127,7 +1496,7 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
               hasAutoPlayed = true;
               schedule(() => {
                 if (!isPlaying) playFlow(true);
-              }, 220);
+              }, 200);
             }
           });
         },
@@ -1142,7 +1511,7 @@ const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
       clearTimers();
       clearFlights();
       stopLoop();
-      activeTl?.kill();
+      killAllAnims();
       if (audioEl) audioEl.pause();
     });
   }
