@@ -21,7 +21,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
       : 'sticky top-0 bg-[#F5F3EC]'
   }`}
 >
-  <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-16 sm:h-[78px] flex items-center justify-between gap-4">
+  <div class="relative z-30 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-16 sm:h-[78px] flex items-center justify-between gap-4">
     <!-- Left: Official Logo + Nav -->
     <div class="flex items-center gap-8 xl:gap-11 min-w-0">
       <a
@@ -91,17 +91,27 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
     )}
   </div>
 
+  <!-- Backdrop scrim dimming page content behind open mobile menu (notch-safe, eliminates button confusion) -->
+  {!minimal && (
+    <div
+      id="mobile-nav-backdrop"
+      data-open="false"
+      aria-hidden="true"
+      class="lg:hidden absolute top-full left-0 right-0 h-[100dvh] z-10 bg-[#082016]/52 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-250 ease-out"
+    ></div>
+  )}
+
   <!-- Solid smooth animated mobile drawer (no nested backdrop-blur compositor bug) -->
   {!minimal && (
     <div
       id="mobile-nav-drawer"
       data-open="false"
       aria-hidden="true"
-      class="sw-drawer lg:hidden absolute top-full left-0 right-0 z-20 bg-[#F5F3EC] text-[#0E2219] shadow-[0_12px_32px_rgba(13,46,33,0.08)]"
+      class="sw-drawer lg:hidden absolute top-full left-0 right-0 z-20 bg-[#F5F3EC] text-[#0E2219] border-b border-[#D6D2C4] shadow-[0_18px_42px_rgba(8,32,22,0.18)]"
       aria-label="Mobile navigation"
     >
       <div class="sw-drawer-inner">
-        <div class="max-w-7xl mx-auto px-5 sm:px-6 py-4 space-y-0.5">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 pt-3 pb-5 space-y-0.5">
           {siteConfig.nav.map((item, idx) => (
             <a
               href={item.href}
@@ -113,7 +123,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
             </a>
           ))}
 
-          <div class="sw-drawer-cta pt-4 pb-1">
+          <div class="sw-drawer-cta pt-4">
             <a
               href="/#contact"
               data-mobile-nav-link
@@ -166,6 +176,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
   function applyDrawerState(isOpen: boolean) {
     const toggle = document.getElementById('mobile-menu-toggle');
     const drawer = document.getElementById('mobile-nav-drawer');
+    const backdrop = document.getElementById('mobile-nav-backdrop');
     const openIcon = document.getElementById('mobile-menu-icon-open');
     const closeIcon = document.getElementById('mobile-menu-icon-close');
     if (!toggle || !drawer || !openIcon || !closeIcon) return;
@@ -174,6 +185,14 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
     toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
     drawer.setAttribute('data-open', String(isOpen));
     drawer.setAttribute('aria-hidden', String(!isOpen));
+
+    if (backdrop) {
+      backdrop.setAttribute('data-open', String(isOpen));
+      backdrop.classList.toggle('opacity-100', isOpen);
+      backdrop.classList.toggle('pointer-events-auto', isOpen);
+      backdrop.classList.toggle('opacity-0', !isOpen);
+      backdrop.classList.toggle('pointer-events-none', !isOpen);
+    }
 
     if (isOpen) {
       drawer.removeAttribute('inert');
@@ -191,6 +210,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
   function initHeader() {
     const toggle = document.getElementById('mobile-menu-toggle');
     const drawer = document.getElementById('mobile-nav-drawer');
+    const backdrop = document.getElementById('mobile-nav-backdrop');
 
     applyDrawerState(false);
 
@@ -207,6 +227,10 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
         }
       };
     });
+
+    if (backdrop) {
+      backdrop.onclick = () => applyDrawerState(false);
+    }
 
     if (toggle && drawer) {
       toggle.onclick = (e) => {
