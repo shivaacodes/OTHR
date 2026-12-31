@@ -1,0 +1,457 @@
+---
+import Icon from './Icon.astro';
+
+export interface Props {
+  /** Optional real voice clip placed in /public (e.g. "/demo-voice.mp3"). Falls back smoothly to visual simulation if missing. */
+  audioSrc?: string;
+  /** Optional custom transcript snippet displayed under the voice bubble. */
+  transcript?: string;
+  /** Split layout side-by-side on desktop (for /product) vs stacked compact (for homepage column). */
+  layout?: 'stacked' | 'split';
+}
+
+const {
+  audioSrc = '',
+  transcript = '"Nair Traders, lot 14, 420 kg, Grade A, received this morning. One bag weight unclear."',
+  layout = 'stacked'
+} = Astro.props;
+
+const bars = [
+  28, 45, 72, 54, 88, 64, 38, 80, 94, 58,
+  40, 76, 86, 50, 32, 68, 92, 60, 44, 78,
+  52, 34, 70, 84, 56, 42, 66, 48
+];
+
+const fields = [
+  { key: 'Supplier', value: 'Nair Traders', at: 0.16, flag: false },
+  { key: 'Lot / Ref', value: 'Lot 14', at: 0.34, flag: false },
+  { key: 'Quantity', value: '420 kg', at: 0.52, flag: false },
+  { key: 'Grade', value: 'Grade A', at: 0.68, flag: false },
+  { key: 'Check', value: '1 bag weight flagged', at: 0.84, flag: true }
+];
+---
+
+<div
+  class={`sw-voice-demo ${
+    layout === 'split'
+      ? 'grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch max-w-4xl'
+      : 'space-y-3'
+  }`}
+  data-voice-demo
+  data-audio-src={audioSrc}
+>
+  {audioSrc && <audio data-vd-audio preload="none" src={audioSrc} />}
+
+  <!-- Left / Top: Realistic WhatsApp Voice Message Bubble -->
+  <div class={`${layout === 'split' ? 'lg:col-span-5 flex flex-col justify-center' : ''} bg-[#0F2A1F] border border-white/15 rounded-[10px] p-4 sm:p-5 space-y-3 shadow-[0_12px_30px_rgba(0,0,0,0.22)]`}>
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-8 h-8 rounded-full bg-[#6B7E2B] text-[#FBFAF6] font-display font-semibold text-xs flex items-center justify-center shrink-0">
+          S
+        </span>
+        <div class="min-w-0">
+          <div class="font-body font-medium text-xs text-white truncate leading-tight">
+            Floor supervisor
+          </div>
+          <div class="font-mono text-[10px] text-[#9FB8B0] leading-tight">
+            WhatsApp voice note
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        data-vd-replay
+        class="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#D5E0A8] hover:text-white transition-colors cursor-pointer shrink-0 py-1 px-1.5"
+        aria-label="Replay voice note demo"
+      >
+        <span>Replay</span>
+      </button>
+    </div>
+
+    <!-- WhatsApp-style outgoing/incoming voice pill -->
+    <div class="relative bg-[#173B2C] border border-white/10 rounded-[12px] rounded-tl-[3px] px-3 py-2.5 flex items-center gap-3">
+      <button
+        type="button"
+        data-vd-play
+        class="sw-press w-10 h-10 rounded-full bg-[#F5F3EC] hover:bg-white text-[#082016] flex items-center justify-center shrink-0 cursor-pointer"
+        aria-label="Play simulated voice note"
+        aria-pressed="false"
+      >
+        <svg data-vd-icon-play viewBox="0 0 24 24" class="w-4 h-4 translate-x-[1px]" fill="currentColor" aria-hidden="true">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+        <svg data-vd-icon-pause viewBox="0 0 24 24" class="w-4 h-4 hidden" fill="currentColor" aria-hidden="true">
+          <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+        </svg>
+      </button>
+
+      <!-- Waveform progress scrubber -->
+      <div class="flex-1 min-w-0 space-y-1.5">
+        <div
+          class="h-7 flex items-center gap-[2.5px] cursor-pointer select-none"
+          data-vd-wave
+          aria-hidden="true"
+        >
+          {bars.map((h, idx) => (
+            <span
+              data-vd-bar
+              data-bar-idx={idx}
+              class="flex-1 rounded-full bg-white/25 transition-colors duration-150"
+              style={`height: ${h}%;`}
+            ></span>
+          ))}
+        </div>
+
+        <div class="flex items-center justify-between font-mono text-[10px] text-[#B8CCC6] leading-none">
+          <span data-vd-time>0:00</span>
+          <span class="inline-flex items-center gap-1">
+            <span>09:42</span>
+            <svg viewBox="0 0 18 11" class="w-3.5 h-2.5 text-[#A8B86A]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 6 4.5 9.5 11.5 2" />
+              <polyline points="6.5 6 10 9.5 17 2" />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle transcript preview -->
+    <p
+      data-vd-transcript
+      class="font-mono text-[11px] sm:text-[11.5px] text-[#C8D4CE] leading-relaxed"
+    >
+      {transcript}
+    </p>
+  </div>
+
+  <!-- Animated flow connector (stacked mobile / split desktop) -->
+  {layout === 'stacked' && (
+    <div class="flex items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#A8B86A]" aria-hidden="true">
+      <span data-vd-status-dot class="w-1.5 h-1.5 rounded-full bg-[#A8B86A] transition-colors"></span>
+      <span data-vd-status>Ready to map fields</span>
+    </div>
+  )}
+
+  <!-- Right / Bottom: Auto-Mapping Structured Record -->
+  <div class={`${layout === 'split' ? 'lg:col-span-7 flex flex-col' : ''} bg-[#FBFAF6] text-[#0E2219] rounded-[8px] overflow-hidden shadow-[0_14px_36px_rgba(0,0,0,0.28)]`}>
+    <div class="bg-[#E9EDDC] px-4 sm:px-5 py-2.5 flex items-center justify-between gap-2 font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#4C5E18]">
+      <span>Structured record</span>
+      <span data-vd-header-state>Confirm before saving</span>
+    </div>
+
+    <div class="divide-y divide-[#E4E0D4] py-1 font-mono text-xs flex-1">
+      {fields.map((f) => (
+        <div
+          data-vd-row
+          data-at={f.at}
+          class="px-4 sm:px-5 py-2.5 flex items-center justify-between gap-3 transition-colors duration-300"
+        >
+          <span class="text-[#526356] shrink-0">{f.key}</span>
+          <span
+            data-vd-val
+            data-flag={f.flag ? 'true' : 'false'}
+            class={`relative text-right transition-all duration-300 ${
+              f.flag ? 'font-medium text-[#B56E2C]' : 'font-medium text-[#0D261C]'
+            }`}
+          >
+            <span data-vd-text class="inline-flex items-center gap-1.5">
+              {f.flag && (
+                <Icon name="CircleAlert" size={12} strokeWidth={2.2} class="text-[#B56E2C] shrink-0" />
+              )}
+              <span>{f.value}</span>
+            </span>
+            <span
+              data-vd-placeholder
+              aria-hidden="true"
+              class="hidden inline-block h-2.5 w-20 rounded-full bg-[#E3DFD3] animate-pulse align-middle"
+            ></span>
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  [data-voice-demo] [data-vd-row].is-pending [data-vd-text] {
+    display: none;
+  }
+
+  [data-voice-demo] [data-vd-row].is-pending [data-vd-placeholder] {
+    display: inline-block;
+  }
+
+  [data-voice-demo] [data-vd-row].is-revealed [data-vd-text] {
+    animation: vdPopIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  [data-voice-demo] [data-vd-row].is-active {
+    background-color: rgba(107, 126, 43, 0.08);
+  }
+
+  @keyframes vdPopIn {
+    0% {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-voice-demo] [data-vd-row].is-revealed [data-vd-text] {
+      animation: none;
+    }
+    [data-voice-demo] [data-vd-placeholder] {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const SIM_DURATION_MS = 7600;
+
+  function formatTime(seconds: number): string {
+    const s = Math.max(0, Math.floor(seconds));
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${m}:${rem < 10 ? '0' : ''}${rem}`;
+  }
+
+  function setupVoiceDemo(root: HTMLElement) {
+    if (root.getAttribute('data-vd-ready') === 'true') return;
+    root.setAttribute('data-vd-ready', 'true');
+
+    const playBtn = root.querySelector<HTMLButtonElement>('[data-vd-play]');
+    const replayBtn = root.querySelector<HTMLButtonElement>('[data-vd-replay]');
+    const iconPlay = root.querySelector<SVGElement>('[data-vd-icon-play]');
+    const iconPause = root.querySelector<SVGElement>('[data-vd-icon-pause]');
+    const timeEl = root.querySelector<HTMLElement>('[data-vd-time]');
+    const statusEl = root.querySelector<HTMLElement>('[data-vd-status]');
+    const headerState = root.querySelector<HTMLElement>('[data-vd-header-state]');
+    const statusDot = root.querySelector<HTMLElement>('[data-vd-status-dot]');
+    const bars = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-bar]'));
+    const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-row]'));
+    const wave = root.querySelector<HTMLElement>('[data-vd-wave]');
+    const audioEl = root.querySelector<HTMLAudioElement>('[data-vd-audio]');
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let useAudio = Boolean(audioEl && root.getAttribute('data-audio-src'));
+    let isPlaying = false;
+    let rafId = 0;
+    let simStart = 0;
+    let simElapsed = 0;
+    let hasAutoPlayed = false;
+
+    const getDurationMs = () => {
+      if (useAudio && audioEl && Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+        return audioEl.duration * 1000;
+      }
+      return SIM_DURATION_MS;
+    };
+
+    const renderProgress = (ratio: number) => {
+      const p = Math.min(1, Math.max(0, ratio));
+      const litCount = Math.round(p * bars.length);
+
+      bars.forEach((bar, i) => {
+        if (i < litCount) {
+          bar.classList.remove('bg-white/25');
+          bar.classList.add('bg-[#A8B86A]');
+        } else {
+          bar.classList.add('bg-white/25');
+          bar.classList.remove('bg-[#A8B86A]');
+        }
+      });
+
+      if (timeEl) {
+        timeEl.textContent = formatTime((p * getDurationMs()) / 1000);
+      }
+
+      let mapped = 0;
+      rows.forEach((row) => {
+        const at = parseFloat(row.getAttribute('data-at') || '0');
+        const wasRevealed = row.classList.contains('is-revealed');
+        if (p >= at) {
+          row.classList.remove('is-pending');
+          if (!wasRevealed && p > 0) {
+            row.classList.add('is-revealed');
+          }
+          mapped += 1;
+        } else {
+          row.classList.add('is-pending');
+          row.classList.remove('is-revealed', 'is-active');
+        }
+      });
+
+      rows.forEach((row) => {
+        const at = parseFloat(row.getAttribute('data-at') || '0');
+        const active = p >= at && p < at + 0.14 && p < 1;
+        row.classList.toggle('is-active', active);
+      });
+
+      if (statusEl) {
+        if (p === 0) {
+          statusEl.textContent = 'Press play to map fields';
+        } else if (p >= 1) {
+          statusEl.textContent = 'Ready for staff confirmation';
+        } else if (mapped === 0) {
+          statusEl.textContent = 'Listening to voice note...';
+        } else {
+          statusEl.textContent = `Mapped ${mapped} of ${rows.length} fields`;
+        }
+      }
+
+      if (headerState) {
+        headerState.textContent = p >= 1 ? '1 flagged · Confirm' : p > 0 ? 'Mapping...' : 'Confirm before saving';
+      }
+
+      if (statusDot) {
+        statusDot.classList.toggle('bg-[#B56E2C]', p >= 1);
+        statusDot.classList.toggle('bg-[#A8B86A]', p < 1);
+      }
+    };
+
+    const setPlayingUI = (playing: boolean) => {
+      isPlaying = playing;
+      playBtn?.setAttribute('aria-pressed', String(playing));
+      playBtn?.setAttribute('aria-label', playing ? 'Pause voice note' : 'Play voice note');
+      iconPlay?.classList.toggle('hidden', playing);
+      iconPause?.classList.toggle('hidden', !playing);
+    };
+
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const tick = (now: number) => {
+      if (!isPlaying) return;
+
+      let ratio = 0;
+      if (useAudio && audioEl && !audioEl.paused && getDurationMs() > 0) {
+        ratio = (audioEl.currentTime * 1000) / getDurationMs();
+      } else {
+        simElapsed = now - simStart;
+        ratio = simElapsed / SIM_DURATION_MS;
+      }
+
+      renderProgress(ratio);
+
+      if (ratio >= 1) {
+        setPlayingUI(false);
+        stopLoop();
+        simElapsed = SIM_DURATION_MS;
+        return;
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const play = (fromStart = false) => {
+      if (reduced) {
+        renderProgress(1);
+        return;
+      }
+      if (fromStart || simElapsed >= SIM_DURATION_MS) {
+        simElapsed = 0;
+        if (useAudio && audioEl) {
+          audioEl.currentTime = 0;
+        }
+      }
+
+      setPlayingUI(true);
+
+      if (useAudio && audioEl) {
+        audioEl.play().catch(() => {
+          // Graceful fallback to visual simulation if audio fails or is missing
+          useAudio = false;
+          simStart = performance.now() - simElapsed;
+        });
+      }
+
+      simStart = performance.now() - simElapsed;
+      stopLoop();
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const pause = () => {
+      setPlayingUI(false);
+      stopLoop();
+      if (useAudio && audioEl) {
+        audioEl.pause();
+      }
+    };
+
+    if (audioEl) {
+      audioEl.addEventListener('error', () => {
+        useAudio = false;
+      });
+      audioEl.addEventListener('ended', () => {
+        renderProgress(1);
+        setPlayingUI(false);
+        stopLoop();
+      });
+    }
+
+    playBtn?.addEventListener('click', () => {
+      if (isPlaying) pause();
+      else play(false);
+    });
+
+    replayBtn?.addEventListener('click', () => {
+      rows.forEach((r) => r.classList.remove('is-revealed', 'is-active'));
+      play(true);
+    });
+
+    wave?.addEventListener('click', (e) => {
+      const rect = wave.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      simElapsed = ratio * getDurationMs();
+      if (useAudio && audioEl && getDurationMs() > 0) {
+        audioEl.currentTime = (simElapsed / 1000);
+      }
+      renderProgress(ratio);
+      if (!isPlaying && ratio < 1) {
+        play(false);
+      }
+    });
+
+    if (reduced) {
+      renderProgress(1);
+      return;
+    }
+
+    // Start showing empty skeleton rows cleanly, then auto-play once when scrolled into view
+    renderProgress(0);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !hasAutoPlayed) {
+            hasAutoPlayed = true;
+            window.setTimeout(() => {
+              if (!isPlaying) play(true);
+            }, 350);
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(root);
+  }
+
+  function initAllVoiceDemos() {
+    document.querySelectorAll<HTMLElement>('[data-voice-demo]').forEach(setupVoiceDemo);
+  }
+
+  initAllVoiceDemos();
+  document.addEventListener('astro:page-load', initAllVoiceDemos);
+</script>

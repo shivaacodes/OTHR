@@ -1,5 +1,6 @@
 ---
 import Icon from '../ui/Icon.astro';
+import VoiceToRecordDemo from '../ui/VoiceToRecordDemo.astro';
 
 const workflowSteps = [
   'Send voice note, photo or text',
@@ -7,18 +8,7 @@ const workflowSteps = [
   'Key business fields extracted',
   'Missing or unclear values flagged',
   'Employee confirms details',
-  'Saved to records or sheets'
-];
-
-const sampleNote =
-  '"Nair Traders, lot 14, 420 kg, Grade A, received this morning. One bag weight unclear."';
-
-const sampleFields = [
-  { k: 'Supplier', v: 'Nair Traders' },
-  { k: 'Lot / Ref', v: 'Lot 14' },
-  { k: 'Quantity', v: '420 kg' },
-  { k: 'Grade', v: 'Grade A' },
-  { k: 'Check', v: '1 bag weight flagged', flag: true }
+  'Saved to records or Excel'
 ];
 ---
 
@@ -62,34 +52,9 @@ const sampleFields = [
         </div>
       </div>
 
-      <!-- Right: Single generalised WhatsApp -> structured record example -->
-      <div class="lg:col-span-6 space-y-3" data-reveal-card>
-        <div class="bg-white/8 border border-white/15 rounded-[6px] p-4 space-y-1.5">
-          <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#D5E0A8]">
-            <Icon name="MessageSquare" size={12} />
-            <span>Sample WhatsApp note</span>
-          </div>
-          <p class="font-mono text-xs sm:text-[13px] text-[#F5F3EC] leading-relaxed">
-            {sampleNote}
-          </p>
-        </div>
-
-        <div class="bg-[#FBFAF6] text-[#0E2219] rounded-[6px] overflow-hidden shadow-[0_14px_36px_rgba(0,0,0,0.28)]">
-          <div class="bg-[#E9EDDC] px-4 py-2 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#4C5E18]">
-            <span>Structured record</span>
-            <span>Confirm before saving</span>
-          </div>
-          <div class="divide-y divide-[#E4E0D4] px-4 py-1 font-mono text-xs">
-            {sampleFields.map((f) => (
-              <div class="py-2.5 flex flex-wrap items-center justify-between gap-2">
-                <span class="text-[#526356]">{f.k}</span>
-                <span class={f.flag ? 'font-medium text-[#B56E2C]' : 'font-medium text-[#0D261C]'}>
-                  {f.v}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
+      <!-- Right: Simulated WhatsApp voice note -> auto-mapping structured record -->
+      <div class="lg:col-span-6" data-reveal-card>
+        <VoiceToRecordDemo layout="stacked" />
       </div>
     </div>
 

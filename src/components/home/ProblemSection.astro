@@ -1,11 +1,5 @@
 ---
 import Icon from '../ui/Icon.astro';
-
-const outcomes = [
-  { num: '01', label: 'Entered once' },
-  { num: '02', label: 'Checked by staff' },
-  { num: '03', label: 'Proof attached' }
-];
 ---
 
 <section id="problem" class="bg-[#EFECE4] border-b border-[#D6D2C4] overflow-hidden">
@@ -107,29 +101,5 @@ const outcomes = [
       </div>
     </div>
 
-  </div>
-
-  <!-- Full-bleed edge-to-edge answer band -->
-  <div
-    class="dark-band w-full text-[#F5F3EC] border-t border-white/10"
-    style="background: radial-gradient(50% 140% at 88% 50%, rgba(107, 126, 43, 0.22) 0%, rgba(8, 32, 22, 0) 70%), #082016;"
-  >
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-7 sm:py-9 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
-      <div class="lg:col-span-5 flex items-center gap-3">
-        <span class="w-2.5 h-2.5 rounded-full bg-[#6B7E2B] shrink-0" aria-hidden="true"></span>
-        <span class="font-display font-semibold text-base sm:text-xl text-white tracking-[-0.015em]">
-          With Sanchara Works underneath.
-        </span>
-      </div>
-
-      <div class="lg:col-span-7 grid grid-cols-3 divide-x divide-white/15">
-        {outcomes.map((item, idx) => (
-          <div class={`flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2.5 ${idx === 0 ? 'pr-3 sm:pr-6' : idx === 2 ? 'pl-3 sm:pl-6' : 'px-3 sm:px-6'}`}>
-            <span class="font-mono text-[10px] sm:text-[11px] text-[#A8B86A]">{item.num}</span>
-            <span class="font-display font-medium text-xs sm:text-[15px] text-[#F5F3EC] leading-tight">{item.label}</span>
-          </div>
-        ))}
-      </div>
-    </div>
   </div>
 </section>
