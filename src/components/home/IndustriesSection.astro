@@ -2,13 +2,64 @@
 import Icon from '../ui/Icon.astro';
 import { siteConfig } from '../../config/site';
 
-const iconMap: Record<string, string> = {
-  cashew: 'Sprout',
-  'dry-fruits': 'Boxes',
-  spices: 'Leaf',
-  'food-distribution': 'Warehouse',
-  seafood: 'Fish',
-  logistics: 'Truck'
+interface IndustryTheme {
+  icon: string;
+  cardBg: string;
+  chipBg: string;
+  chipText: string;
+  chipHover: string;
+  accent: string;
+}
+
+const themes: Record<string, IndustryTheme> = {
+  cashew: {
+    icon: 'Sprout',
+    cardBg: 'bg-[#F7F2E8] hover:bg-[#FCF9F3]',
+    chipBg: 'bg-[#EDE0C6]',
+    chipText: 'text-[#734517]',
+    chipHover: 'group-hover:bg-[#734517] group-hover:text-[#FCF9F3]',
+    accent: 'text-[#8F5820]'
+  },
+  'dry-fruits': {
+    icon: 'Boxes',
+    cardBg: 'bg-[#F6EFEA] hover:bg-[#FCF8F5]',
+    chipBg: 'bg-[#EBDAD0]',
+    chipText: 'text-[#6E3B2B]',
+    chipHover: 'group-hover:bg-[#6E3B2B] group-hover:text-[#FCF8F5]',
+    accent: 'text-[#864B37]'
+  },
+  spices: {
+    icon: 'Leaf',
+    cardBg: 'bg-[#F1F4EA] hover:bg-[#F8FAF4]',
+    chipBg: 'bg-[#E0E7CD]',
+    chipText: 'text-[#435514]',
+    chipHover: 'group-hover:bg-[#435514] group-hover:text-[#F8FAF4]',
+    accent: 'text-[#5C7020]'
+  },
+  'food-distribution': {
+    icon: 'Warehouse',
+    cardBg: 'bg-[#EEF3F0] hover:bg-[#F6F9F7]',
+    chipBg: 'bg-[#DAE5DF]',
+    chipText: 'text-[#184736]',
+    chipHover: 'group-hover:bg-[#184736] group-hover:text-[#F6F9F7]',
+    accent: 'text-[#285E4B]'
+  },
+  seafood: {
+    icon: 'Fish',
+    cardBg: 'bg-[#EDF2F3] hover:bg-[#F5F9FA]',
+    chipBg: 'bg-[#D7E3E6]',
+    chipText: 'text-[#1B4A54]',
+    chipHover: 'group-hover:bg-[#1B4A54] group-hover:text-[#F5F9FA]',
+    accent: 'text-[#2B616D]'
+  },
+  logistics: {
+    icon: 'Truck',
+    cardBg: 'bg-[#F1F2EE] hover:bg-[#F8F9F6]',
+    chipBg: 'bg-[#DDE1D8]',
+    chipText: 'text-[#2A3A32]',
+    chipHover: 'group-hover:bg-[#2A3A32] group-hover:text-[#F8F9F6]',
+    accent: 'text-[#475950]'
+  }
 };
 ---
 
@@ -35,42 +86,45 @@ const iconMap: Record<string, string> = {
       </div>
     </div>
 
-    <!-- 6-Industry Hairline Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#C9C1B0]" data-reveal-group>
-      {siteConfig.industries.map((ind) => (
-        <a
-          href={`/industries#${ind.id}`}
-          data-reveal-item
-          class="group p-6 sm:p-7 border-r border-b border-[#C9C1B0] bg-[#EFECE4] hover:bg-[#FBFAF6] transition-colors flex flex-col justify-between gap-5"
-        >
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="w-9 h-9 rounded-[5px] bg-[#E3E7DC] text-[#0D2E21] group-hover:bg-[#0D2E21] group-hover:text-[#F5F3EC] transition-colors flex items-center justify-center shrink-0">
-                <Icon name={iconMap[ind.id] || 'Package'} size={17} />
-              </span>
-              <span class="font-mono text-[11px] text-[#6B7E2B]">{ind.number}</span>
+    <!-- 6-Industry Hairline Grid with subtle natural pigment themes -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#C9C1B0] border border-[#C9C1B0]" data-reveal-group>
+      {siteConfig.industries.map((ind) => {
+        const theme = themes[ind.id] || themes.logistics;
+        return (
+          <a
+            href={`/industries#${ind.id}`}
+            data-reveal-item
+            class={`group p-6 sm:p-7 ${theme.cardBg} transition-colors flex flex-col justify-between gap-5`}
+          >
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class={`w-9 h-9 rounded-[5px] ${theme.chipBg} ${theme.chipText} ${theme.chipHover} transition-colors flex items-center justify-center shrink-0`}>
+                  <Icon name={theme.icon} size={17} />
+                </span>
+                <span class={`font-mono text-[11px] ${theme.accent}`}>{ind.number}</span>
+              </div>
+
+              <h3 class="font-display font-semibold text-lg sm:text-[1.18rem] text-[#0D261C] tracking-[-0.015em] leading-snug">
+                {ind.title}
+              </h3>
+
+              <ul class="space-y-1.5 text-[13px] text-[#4B574F]">
+                {ind.areas.slice(0, 3).map((area) => (
+                  <li class="flex items-start gap-2 leading-snug">
+                    <span class={`${theme.accent} font-mono shrink-0`} aria-hidden="true">·</span>
+                    <span>{area}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <h3 class="font-display font-semibold text-lg sm:text-[1.18rem] text-[#0D261C] group-hover:text-[#6B7E2B] transition-colors tracking-[-0.015em] leading-snug">
-              {ind.title}
-            </h3>
-
-            <ul class="space-y-1.5 text-[13px] text-[#4B574F]">
-              {ind.areas.slice(0, 3).map((area) => (
-                <li class="flex items-start gap-2 leading-snug">
-                  <span class="text-[#6B7E2B] font-mono shrink-0" aria-hidden="true">·</span>
-                  <span>{area}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div class="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#526356] group-hover:text-[#0D2E21] transition-colors">
-            <span>View examples</span>
-            <Icon name="ArrowRight" size={12} class="transition-transform duration-200 group-hover:translate-x-0.5" />
-          </div>
-        </a>
-      ))}
+            <div class={`inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] ${theme.accent} group-hover:text-[#0D261C] transition-colors`}>
+              <span>View examples</span>
+              <Icon name="ArrowRight" size={12} class="transition-transform duration-200 group-hover:translate-x-0.5" />
+            </div>
+          </a>
+        );
+      })}
     </div>
 
     <p class="font-body text-xs text-[#526356]">

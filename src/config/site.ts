@@ -109,12 +109,12 @@ export const siteConfig = {
       number: '03',
       title: 'Operational Software',
       shortLabel: 'Operational Software',
-      summary: 'Replace scattered spreadsheets with simple tools built for daily work.',
+      summary: 'Practical tools that work alongside your existing spreadsheets.',
       detail:
-        'Off-the-shelf software rarely matches how a real office, godown or processing floor works. We build clean, easy-to-use tools around your daily tasks and staff roles.',
+        'Off-the-shelf software rarely matches how a real office, godown or processing floor works. We build clean, easy-to-use tools around your daily tasks so cleaner information flows into your records and sheets.',
       outcomes: [
         'Simple screens built separately for staff and owners',
-        'One live register instead of scattered Excel files',
+        'Structured records that export cleanly to Excel or Google Sheets',
         'Clear summaries made for daily decisions'
       ]
     },

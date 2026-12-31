@@ -3,13 +3,64 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/ui/Icon.astro';
 import { siteConfig, getWhatsappUrl } from '../config/site';
 
-const iconMap: Record<string, string> = {
-  cashew: 'Sprout',
-  'dry-fruits': 'Boxes',
-  spices: 'Leaf',
-  'food-distribution': 'Warehouse',
-  seafood: 'Fish',
-  logistics: 'Truck'
+interface IndustryTheme {
+  icon: string;
+  cardBg: string;
+  chipBg: string;
+  chipText: string;
+  accent: string;
+  divider: string;
+}
+
+const themes: Record<string, IndustryTheme> = {
+  cashew: {
+    icon: 'Sprout',
+    cardBg: 'bg-[#F7F2E8]',
+    chipBg: 'bg-[#EDE0C6]',
+    chipText: 'text-[#734517]',
+    accent: 'text-[#8F5820]',
+    divider: 'border-[#E6DAC2]'
+  },
+  'dry-fruits': {
+    icon: 'Boxes',
+    cardBg: 'bg-[#F6EFEA]',
+    chipBg: 'bg-[#EBDAD0]',
+    chipText: 'text-[#6E3B2B]',
+    accent: 'text-[#864B37]',
+    divider: 'border-[#E4D5CB]'
+  },
+  spices: {
+    icon: 'Leaf',
+    cardBg: 'bg-[#F1F4EA]',
+    chipBg: 'bg-[#E0E7CD]',
+    chipText: 'text-[#435514]',
+    accent: 'text-[#5C7020]',
+    divider: 'border-[#DCE3CA]'
+  },
+  'food-distribution': {
+    icon: 'Warehouse',
+    cardBg: 'bg-[#EEF3F0]',
+    chipBg: 'bg-[#DAE5DF]',
+    chipText: 'text-[#184736]',
+    accent: 'text-[#285E4B]',
+    divider: 'border-[#D5E0DA]'
+  },
+  seafood: {
+    icon: 'Fish',
+    cardBg: 'bg-[#EDF2F3]',
+    chipBg: 'bg-[#D7E3E6]',
+    chipText: 'text-[#1B4A54]',
+    accent: 'text-[#2B616D]',
+    divider: 'border-[#D2DEE1]'
+  },
+  logistics: {
+    icon: 'Truck',
+    cardBg: 'bg-[#F1F2EE]',
+    chipBg: 'bg-[#DDE1D8]',
+    chipText: 'text-[#2A3A32]',
+    accent: 'text-[#475950]',
+    divider: 'border-[#D9DDD4]'
+  }
 };
 
 const logisticsStops = [
@@ -42,46 +93,51 @@ const logisticsStops = [
 
   <!-- 6 Industry Breakdowns -->
   <section class="bg-[#EFECE4] border-b border-[#D6D2C4] py-14 sm:py-20">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#C9C1B0]" data-reveal-group>
-      {siteConfig.industries.map((ind) => (
-        <article
-          id={ind.id}
-          data-reveal-item
-          class="scroll-mt-24 p-6 sm:p-8 border-r border-b border-[#C9C1B0] bg-[#FBFAF6] space-y-5 flex flex-col justify-between"
-        >
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="w-10 h-10 rounded-[5px] bg-[#E3E7DC] text-[#0D2E21] flex items-center justify-center shrink-0">
-                <Icon name={iconMap[ind.id] || 'Package'} size={18} />
-              </span>
-              <span class="font-mono text-xs text-[#6B7E2B]">{ind.number}</span>
-            </div>
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#C9C1B0] border border-[#C9C1B0]" data-reveal-group>
+        {siteConfig.industries.map((ind) => {
+          const theme = themes[ind.id] || themes.logistics;
+          return (
+            <article
+              id={ind.id}
+              data-reveal-item
+              class={`scroll-mt-24 p-6 sm:p-8 ${theme.cardBg} space-y-5 flex flex-col justify-between`}
+            >
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class={`w-10 h-10 rounded-[5px] ${theme.chipBg} ${theme.chipText} flex items-center justify-center shrink-0`}>
+                    <Icon name={theme.icon} size={18} />
+                  </span>
+                  <span class={`font-mono text-xs ${theme.accent}`}>{ind.number}</span>
+                </div>
 
-            <div class="space-y-2">
-              <h2 class="font-display font-semibold text-xl text-[#0D261C] tracking-[-0.015em] leading-snug">
-                {ind.title}
-              </h2>
-              <p class="font-body text-sm text-[#4B574F] leading-relaxed">
-                {ind.summary}
-              </p>
-            </div>
+                <div class="space-y-2">
+                  <h2 class="font-display font-semibold text-xl text-[#0D261C] tracking-[-0.015em] leading-snug">
+                    {ind.title}
+                  </h2>
+                  <p class="font-body text-sm text-[#4B574F] leading-relaxed">
+                    {ind.summary}
+                  </p>
+                </div>
 
-            <ul class="space-y-2 pt-3 border-t border-[#E4E0D4] text-[13.5px] text-[#0E2219]">
-              {ind.areas.map((area) => (
-                <li class="flex items-start gap-2.5 leading-snug">
-                  <Icon name="Check" size={14} strokeWidth={2.25} class="text-[#6B7E2B] shrink-0 mt-0.5" />
-                  <span>{area}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </article>
-      ))}
+                <ul class={`space-y-2 pt-3 border-t ${theme.divider} text-[13.5px] text-[#0E2219]`}>
+                  {ind.areas.map((area) => (
+                    <li class="flex items-start gap-2.5 leading-snug">
+                      <Icon name="Check" size={14} strokeWidth={2.25} class={`${theme.accent} shrink-0 mt-0.5`} />
+                      <span>{area}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <p class="font-body text-xs text-[#526356]">
+        These represent the sectors Sanchara Works is structured to explore and serve. Each system is scoped and adapted to the individual business's workflow rather than implying pre-existing deployments across every category.
+      </p>
     </div>
-
-    <p class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-6 font-body text-xs text-[#526356]">
-      These represent the sectors Sanchara Works is structured to explore and serve. Each system is scoped and adapted to the individual business's workflow rather than implying pre-existing deployments across every category.
-    </p>
   </section>
 
   <!-- Centered Animated Logistics Route Tracker -->

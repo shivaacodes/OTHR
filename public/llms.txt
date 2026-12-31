@@ -13,7 +13,7 @@
 ## Core Capabilities
 - Workflow Automation: automate routine updates, approvals and follow-ups.
 - Document & Data Systems: turn bills, photos, voice notes and paper logs into searchable records.
-- Operational Software: focused daily tools built to replace scattered spreadsheets.
+- Operational Software: practical tools that work alongside your existing spreadsheets.
 - System Integration: keep WhatsApp, spreadsheets and business records in sync.
 
 ## Target Industries Explored & Served

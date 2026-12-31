@@ -65,6 +65,33 @@ const deliverables = [
   '30-day post-deployment bug-fix warranty'
 ];
 
+const workspaceFeatures = [
+  {
+    num: '01',
+    title: 'Business dashboard',
+    status: 'In build',
+    detail: 'Monitor incoming submissions, pending checks and approved records in one view.'
+  },
+  {
+    num: '02',
+    title: 'Familiar spreadsheets',
+    status: 'Core flow',
+    detail: 'Search, organise and export verified records straight into Excel or Google Sheets.'
+  },
+  {
+    num: '03',
+    title: 'Review and verification',
+    status: 'Core flow',
+    detail: 'Flag unclear or missing values so staff confirm details before they are saved.'
+  },
+  {
+    num: '04',
+    title: 'Team access',
+    status: 'Planned',
+    detail: 'Separate permissions for floor staff, supervisors and managers.'
+  }
+];
+
 const separateItems = [
   'Usage above the agreed daily WhatsApp or transcription volume inside your AMC plan.',
   'Separate modules added later (such as payroll, container billing or ERP sync).',
@@ -194,8 +221,50 @@ const separateItems = [
     </div>
   </section>
 
+  <!-- One Workspace: What You Get -->
+  <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-reveal data-y="10">
+        <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] text-[#0D261C] max-w-2xl">
+          One workspace. Your business records, organised.
+        </h2>
+        <span class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#526356] shrink-0">
+          Concept capabilities
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#D6D2C4] border border-[#D6D2C4]" data-reveal-group>
+        {workspaceFeatures.map((feat) => (
+          <div
+            data-reveal-item
+            class="p-6 bg-[#FBFAF6] space-y-3"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] text-[#6B7E2B]">{feat.num}</span>
+              <span
+                class={`font-mono text-[9.5px] uppercase tracking-[0.1em] px-2 py-0.5 rounded-[2px] ${
+                  feat.status === 'Core flow'
+                    ? 'bg-[#E9EDDC] text-[#4C5E18]'
+                    : 'bg-[#EFECE4] text-[#526356]'
+                }`}
+              >
+                {feat.status}
+              </span>
+            </div>
+            <h3 class="font-display font-semibold text-lg text-[#0D261C] tracking-[-0.015em]">
+              {feat.title}
+            </h3>
+            <p class="font-body text-sm text-[#4B574F] leading-relaxed">
+              {feat.detail}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- Deliverables & Commercial Summary -->
-  <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] py-14 sm:py-22">
+  <section class="bg-[#EFECE4] border-b border-[#D6D2C4] py-14 sm:py-22">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
       <div class="lg:col-span-7 space-y-6" data-reveal data-y="10">
         <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] text-[#0D261C]">
@@ -212,7 +281,7 @@ const separateItems = [
         </ul>
       </div>
 
-      <div class="lg:col-span-5 bg-[#EFECE4] border border-[#D6D2C4] rounded-[5px] p-6 sm:p-8 space-y-5" data-reveal data-y="12">
+      <div class="lg:col-span-5 bg-[#FBFAF6] border border-[#D6D2C4] rounded-[5px] p-6 sm:p-8 space-y-5" data-reveal data-y="12">
         <div class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#0D2E21]">
           Commercial summary
         </div>
