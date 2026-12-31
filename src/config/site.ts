@@ -114,7 +114,7 @@ export const siteConfig = {
         'Off-the-shelf software rarely matches how a real office, godown or processing floor works. We build clean, easy-to-use tools around your daily tasks so cleaner information flows into your records and sheets.',
       outcomes: [
         'Simple screens built separately for staff and owners',
-        'Structured records that export cleanly to Excel or Google Sheets',
+        'Structured records that export cleanly to Excel',
         'Clear summaries made for daily decisions'
       ]
     },
