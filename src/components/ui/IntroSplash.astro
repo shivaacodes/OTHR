@@ -32,6 +32,13 @@
   </div>
 </div>
 
+<style is:global>
+  html[data-sw-intro-seen="1"] #sw-intro-splash {
+    display: none !important;
+    pointer-events: none !important;
+  }
+</style>
+
 <script is:inline>
   (function () {
     var splash = document.getElementById('sw-intro-splash');
@@ -40,13 +47,22 @@
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var seen = false;
     try {
-      seen = sessionStorage.getItem('sw_intro_seen') === '1';
+      seen =
+        document.documentElement.getAttribute('data-sw-intro-seen') === '1' ||
+        sessionStorage.getItem('sw_intro_seen') === '1';
     } catch (e) {}
 
     if (reduced || seen) {
+      document.documentElement.setAttribute('data-sw-intro-seen', '1');
       splash.style.display = 'none';
+      splash.remove();
       return;
     }
+
+    // Mark seen immediately so fast repeat navigation never replays or stalls on the splash
+    try {
+      sessionStorage.setItem('sw_intro_seen', '1');
+    } catch (e) {}
 
     var bar = document.getElementById('sw-intro-bar');
     var inner = document.getElementById('sw-intro-inner');
@@ -55,9 +71,7 @@
     function dismiss() {
       if (dismissed) return;
       dismissed = true;
-      try {
-        sessionStorage.setItem('sw_intro_seen', '1');
-      } catch (e) {}
+      document.documentElement.setAttribute('data-sw-intro-seen', '1');
       if (inner) {
         inner.style.transform = 'translateY(-8px) scale(0.985)';
         inner.style.opacity = '0';
@@ -66,7 +80,8 @@
       splash.style.pointerEvents = 'none';
       setTimeout(function () {
         splash.style.display = 'none';
-      }, 520);
+        splash.remove();
+      }, 480);
     }
 
     requestAnimationFrame(function () {
@@ -76,6 +91,6 @@
     });
 
     splash.addEventListener('click', dismiss);
-    setTimeout(dismiss, 980);
+    setTimeout(dismiss, 900);
   })();
 </script>

@@ -6,10 +6,10 @@ import Icon from '../ui/Icon.astro';
   id="hero"
   class="relative lg:min-h-[88vh] lg:max-h-[920px] w-full flex flex-col justify-between overflow-hidden bg-[#F5F3EC] text-[#0E2219] border-b border-[#D6D2C4]"
 >
-  <!-- Subtle warm sage light on mobile/tablet -->
+  <!-- Soft flowy sage atmosphere on mobile/tablet (dissolves cleanly into #F5F3EC at top & bottom) -->
   <div
     class="pointer-events-none lg:hidden absolute inset-0"
-    style="background: radial-gradient(95% 58% at 100% 0%, rgba(217, 225, 208, 0.78) 0%, rgba(245, 243, 236, 0) 68%);"
+    style="background: radial-gradient(88% 54% at 88% 34%, rgba(217, 225, 208, 0.72) 0%, rgba(232, 237, 225, 0.34) 46%, rgba(245, 243, 236, 0) 78%), linear-gradient(180deg, #F5F3EC 0%, rgba(245, 243, 236, 0) 20%, rgba(245, 243, 236, 0) 84%, #F5F3EC 100%);"
     aria-hidden="true"
   ></div>
 
@@ -44,6 +44,11 @@ import Icon from '../ui/Icon.astro';
       <linearGradient id="sw-canvas-fade" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0%" stop-color="#F5F3EC" stop-opacity="1" />
         <stop offset="68%" stop-color="#F5F3EC" stop-opacity="0.88" />
+        <stop offset="100%" stop-color="#F5F3EC" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="sw-top-fade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F5F3EC" stop-opacity="0.92" />
+        <stop offset="45%" stop-color="#F5F3EC" stop-opacity="0.28" />
         <stop offset="100%" stop-color="#F5F3EC" stop-opacity="0" />
       </linearGradient>
       <pattern id="sw-rib-dark" width="6" height="20" patternUnits="userSpaceOnUse">
@@ -161,10 +166,12 @@ import Icon from '../ui/Icon.astro';
 
     <!-- Soft left fade behind copy -->
     <rect x="0" y="0" width="760" height="900" fill="url(#sw-canvas-fade)" />
+    <!-- Soft top fade so hero wash meets the viewport top flowingly -->
+    <rect x="0" y="0" width="1440" height="165" fill="url(#sw-top-fade)" />
   </svg>
 
-  <!-- Top spacer clearing the floating header -->
-  <div class="h-16 sm:h-20 shrink-0" aria-hidden="true"></div>
+  <!-- Top spacer clearing the floating desktop header -->
+  <div class="hidden lg:block h-20 shrink-0" aria-hidden="true"></div>
 
   <!-- Main Focal Block (tight natural rhythm on phones, airy editorial frame on desktop) -->
   <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full relative z-10 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:py-14">

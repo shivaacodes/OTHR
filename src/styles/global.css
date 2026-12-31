@@ -150,6 +150,13 @@
     pointer-events: auto;
   }
 
+  .sw-drawer[data-open="true"] > .sw-drawer-inner {
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
   .sw-drawer [data-mobile-nav-link] {
     opacity: 0;
     transform: translateY(-6px);

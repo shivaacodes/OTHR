@@ -225,6 +225,18 @@ const structuredDataSchema = {
       rel="stylesheet"
     />
 
+    <!-- Prevent intro splash from ever reappearing or stalling on repeat visits/swaps -->
+    <script is:inline>
+      try {
+        if (
+          sessionStorage.getItem('sw_intro_seen') === '1' ||
+          (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+        ) {
+          document.documentElement.setAttribute('data-sw-intro-seen', '1');
+        }
+      } catch (e) {}
+    </script>
+
     <!-- Structured Data (Organization, ProfessionalService, OfferCatalog, WebSite, WebPage, Breadcrumbs) -->
     {!noindex && (
       <script type="application/ld+json" set:html={JSON.stringify(structuredDataSchema)} />
@@ -250,9 +262,9 @@ const structuredDataSchema = {
       Skip to content
     </a>
 
-    <div class="bg-[#F5F3EC] relative z-10 w-full flex-1 overflow-x-clip">
-      <Header minimal={minimalNav} transparentOverHero={transparentHeader} />
+    <Header minimal={minimalNav} transparentOverHero={transparentHeader} />
 
+    <div class="bg-[#F5F3EC] relative z-10 w-full flex-1 overflow-x-clip">
       <main id="main-content">
         <slot />
       </main>
@@ -280,6 +292,26 @@ const structuredDataSchema = {
         }
         cleanupAnimations = initScrollAnimations();
       }
+
+      document.addEventListener('astro:before-swap', (event) => {
+        const swapEvent = event as unknown as { newDocument: Document };
+        const newDoc = swapEvent.newDocument;
+        if (!newDoc) return;
+
+        let seen = document.documentElement.getAttribute('data-sw-intro-seen') === '1';
+        try {
+          if (sessionStorage.getItem('sw_intro_seen') === '1') {
+            seen = true;
+          }
+        } catch {
+          // ignore storage errors
+        }
+
+        if (seen) {
+          newDoc.documentElement.setAttribute('data-sw-intro-seen', '1');
+          newDoc.getElementById('sw-intro-splash')?.remove();
+        }
+      });
 
       document.addEventListener('astro:page-load', initPage);
     </script>
