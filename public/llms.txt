@@ -28,6 +28,7 @@
 The operational intake workflow ("WhatsApp notes. Clean records.") is an adaptable working concept demonstrated with illustrative cashew, spices and seafood examples. It does not imply pre-existing deployments across all listed industries or perfect automated accuracy.
 
 ## Pricing
-- One-time implementation: ₹12,999 starting package for a mutually agreed scope (includes 30-day post-deployment bug-fix warranty; standard split 50% advance, 50% before handover).
-- Optional monthly maintenance: ₹1,999/month (not compulsory; covers routine checks, bug fixes for existing functionality, updates and remote support).
-- Additional customisation, substantial integrations, new modules, hosting, AI usage, WhatsApp charges and other third-party costs are quoted or billed separately.
+- Step 1 (14-Day Parallel Pilot): ₹0 free trial run capped at 1 line / 1 shift alongside existing registers, with daily Excel or Google Sheet exports.
+- Step 2 (Setup & Customisation): ₹18,000 to ₹25,000 one-time, billed only after the pilot succeeds. Includes register mapping, onboarding for up to 5 supervisors, 2 rounds of adjustments and a 30-day bug-fix warranty.
+- Step 3 (Maintenance & Server Support / AMC): ₹3,500 to ₹5,000/month (billed quarterly). Covers cloud hosting, daily backups, agreed WhatsApp and transcription server volume, updates and business-hours troubleshooting.
+- Separate modules (payroll, container billing, ERP sync) and multi-shift expansions are quoted separately.

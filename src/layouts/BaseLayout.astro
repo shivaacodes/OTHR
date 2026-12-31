@@ -96,23 +96,35 @@ const graphNodes: Record<string, unknown>[] = [
       itemListElement: [
         {
           '@type': 'Offer',
-          name: 'One-Time Software Implementation',
+          name: '14-Day Parallel Pilot',
           description:
-            'Design, development, deployment and onboarding for a defined small-to-medium operational software solution, with a 30-day bug-fix warranty.',
-          price: '12999',
+            'Free 14-day pilot on one line or shift alongside your existing register, including WhatsApp intake and daily Excel or Google Sheet exports.',
+          price: '0',
           priceCurrency: 'INR',
           url: `${baseUrl}/pricing`
         },
         {
           '@type': 'Offer',
-          name: 'Optional Monthly Maintenance',
+          name: 'Setup & Customisation',
           description:
-            'Optional ongoing system health checks, bug fixing for existing functionality, routine updates and remote technical support.',
-          price: '1999',
-          priceCurrency: 'INR',
+            'One-time setup (₹18,000 to ₹25,000) billed only after a successful pilot. Includes custom register mapping, onboarding for up to 5 supervisors, 2 adjustment rounds and a 30-day bug-fix warranty.',
+          priceSpecification: {
+            '@type': 'PriceSpecification',
+            minPrice: '18000',
+            maxPrice: '25000',
+            priceCurrency: 'INR'
+          },
+          url: `${baseUrl}/pricing`
+        },
+        {
+          '@type': 'Offer',
+          name: 'Maintenance & Server Support (AMC)',
+          description:
+            'Monthly maintenance and server support (₹3,500 to ₹5,000/month, billed quarterly) covering hosting, daily backups, agreed WhatsApp and transcription volume, updates and troubleshooting.',
           priceSpecification: {
             '@type': 'UnitPriceSpecification',
-            price: '1999',
+            minPrice: '3500',
+            maxPrice: '5000',
             priceCurrency: 'INR',
             unitText: 'MONTH'
           },

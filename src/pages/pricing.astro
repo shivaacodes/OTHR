@@ -3,45 +3,86 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/ui/Icon.astro';
 import { getWhatsappUrl } from '../config/site';
 
-const implementationIncludes = [
-  'Initial business workflow discussion and requirement mapping',
-  'Solution design and development of the agreed application',
-  'Backend and database setup where required',
-  'Basic user login and access control where applicable',
-  'Deployment, initial configuration and user onboarding',
-  'Handover documentation',
-  '30-day post-deployment bug-fix warranty'
+const stages = [
+  {
+    step: '01',
+    tag: '1 line · 1 shift',
+    title: '14-Day Parallel Pilot',
+    price: '₹0',
+    unit: 'free trial run',
+    summary:
+      'Test the workflow right alongside your existing paper register with zero disruption.',
+    points: [
+      'WhatsApp voice or photo intake for incoming lots',
+      'Daily auto-exported Excel or Google Sheet',
+      'Staff confirmation step for unclear entries',
+      'Clear success target agreed before Day 1'
+    ],
+    cta: 'Start a 14-Day Pilot',
+    message: "Hi Sanchara Works, I'd like to discuss a free 14-day parallel pilot for our unit.",
+    featured: false
+  },
+  {
+    step: '02',
+    tag: 'Only after pilot succeeds',
+    title: 'Setup & Customisation',
+    price: '₹18,000 to ₹25,000',
+    unit: 'one-time setup',
+    summary:
+      'Tailored around your exact register format, team roles and reporting needs.',
+    points: [
+      'Fields matched to your real slips and registers',
+      'Onboarding for up to 5 supervisors',
+      'One-click daily or batch summary export',
+      '2 rounds of register adjustments included',
+      '30-day post-launch bug-fix warranty'
+    ],
+    cta: 'Discuss Setup Scope',
+    message: "Hi Sanchara Works, I'd like to discuss the setup and customisation scope for our team.",
+    featured: true
+  },
+  {
+    step: '03',
+    tag: 'Billed quarterly',
+    title: 'Maintenance & Server Support',
+    price: '₹3,500 to ₹5,000',
+    unit: 'per month (AMC)',
+    summary:
+      'Ongoing upkeep like an AMC for your scales or cold storage. Not a software rental fee.',
+    points: [
+      'Cloud hosting, daily backups and system checks',
+      'WhatsApp and transcription server charges included (agreed volume)',
+      'Security and dependency updates',
+      'Same-day fixes for existing workflows during business hours'
+    ],
+    cta: 'Ask About AMC Support',
+    message: "Hi Sanchara Works, I'd like to ask about the monthly maintenance and server support (AMC) plan.",
+    featured: false
+  }
 ];
 
-const exampleApps = [
-  'Operational record management',
-  'Document tracking',
-  'Internal approval workflows',
-  'Basic inventory tools',
-  'Data collection & reporting',
-  'Small workflow automations'
-];
-
-const maintenanceIncludes = [
-  'Routine system health checks',
-  'Bug fixing for existing functionality',
-  'Basic technical troubleshooting',
-  'Backup monitoring where applicable',
-  'Routine security and dependency updates',
-  'Minor configuration assistance and remote support'
-];
-
-const maintenanceExcludes = [
-  'New application development or extra modules',
-  'Major feature additions or redesigns',
-  'New third-party integrations or large workflow changes',
-  'Unlimited custom development'
+const terms = [
+  {
+    num: '01',
+    title: 'Clear boundaries',
+    body: 'Setup includes up to 2 rounds of register adjustments. Separate modules added later (such as payroll, container billing or ERP sync) are quoted individually before any work starts.'
+  },
+  {
+    num: '02',
+    title: 'Quarterly AMC billing',
+    body: 'After a successful pilot, setup and the first quarter of Maintenance & Server Support are invoiced together to keep accounts simple (for example, ₹10,500 to ₹15,000 per quarter).'
+  },
+  {
+    num: '03',
+    title: 'Your data stays yours',
+    body: 'Every confirmed record exports cleanly to Excel or CSV anytime. Custom single-register builds outside the pilot workflow can also be quoted separately after a short call.'
+  }
 ];
 ---
 
 <BaseLayout
-  title="Pricing | ₹12,999 One-Time Implementation | Sanchara Works"
-  description="One-time ₹12,999 software implementation and optional ₹1,999/month maintenance. Pay once for implementation. Choose ongoing support only when you need it."
+  title="Pricing | 14-Day Pilot & AMC Support | Sanchara Works"
+  description="Start with a free 14-day parallel pilot. Pay ₹18,000 to ₹25,000 one-time setup only after it works, plus ₹3,500 to ₹5,000/month Maintenance & Server Support (AMC)."
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Pricing', path: '/pricing' }
@@ -51,193 +92,121 @@ const maintenanceExcludes = [
   <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] pt-12 sm:pt-20 pb-10 sm:pb-14">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-4 sm:space-y-5" data-reveal data-y="12">
       <h1 class="font-display font-semibold text-[2.1rem] sm:text-5xl lg:text-[3.5rem] tracking-[-0.03em] leading-[1.05] text-[#0D261C] max-w-3xl">
-        Pay once for implementation.<br class="hidden sm:inline" />
-        Support is <span class="text-[#6B7E2B]">optional.</span>
+        Prove it on one shift.<br class="hidden sm:inline" />
+        Pay only when it <span class="text-[#6B7E2B]">works.</span>
       </h1>
       <p class="font-body text-[15px] sm:text-lg text-[#4B574F] leading-relaxed max-w-2xl">
-        Pay once for implementation. Choose ongoing support only when you need it.
+        A straightforward three-step model built for processing floors, warehouses and export teams. Final pricing depends on your register complexity and daily message volume.
       </p>
     </div>
   </section>
 
-  <!-- Two Clearly Separated Offerings -->
+  <!-- 3-Step Pricing Ladder -->
   <section class="bg-[#EFECE4] border-b border-[#D6D2C4] py-12 sm:py-20">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch" data-reveal-group>
-
-      <!-- 01. One-time Implementation (Primary Offering) -->
-      <article
-        data-reveal-item
-        class="lg:col-span-7 bg-[#082016] text-[#F5F3EC] rounded-[6px] p-6 sm:p-10 flex flex-col justify-between gap-8 border border-[#082016]"
-      >
-        <div class="space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A8B86A]">
-              Implementation
-            </span>
-            <span class="font-mono text-[10.5px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-[3px] bg-white/10 text-[#DCE6E2]">
-              One-time payment
-            </span>
-          </div>
-
-          <div class="space-y-2.5">
-            <div class="font-display font-semibold text-4xl sm:text-[3.25rem] tracking-[-0.035em] leading-none text-white">
-              ₹12,999
-            </div>
-            <p class="font-body text-[15px] text-[#C8D4CE] leading-relaxed max-w-xl">
-              Get a practical software solution designed, developed and deployed around your business workflow.
-            </p>
-          </div>
-
-          <div class="pt-5 border-t border-white/15 space-y-3">
-            <div class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#9FB8B0]">
-              Included in standard scope
-            </div>
-            <ul class="space-y-2.5 text-sm text-[#EEF2EF]">
-              {implementationIncludes.map((item) => (
-                <li class="flex items-start gap-2.5">
-                  <Icon name="Check" size={15} strokeWidth={2.25} class="text-[#A8B86A] shrink-0 mt-0.5" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div class="pt-5 border-t border-white/12 space-y-3">
-            <div class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#9FB8B0]">
-              Typical examples
-            </div>
-            <div class="flex flex-wrap gap-2">
-              {exampleApps.map((app) => (
-                <span class="px-2.5 py-1 rounded-[3px] bg-white/8 border border-white/12 font-mono text-[11px] text-[#DCE6E2]">
-                  {app}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <p class="font-body text-xs text-[#9FB8B0] leading-relaxed">
-            Applies to a defined small-to-medium scope agreed before development. Complex multi-module builds or heavy integrations receive a separate quotation. Unlimited revisions are not included.
-          </p>
-        </div>
-
-        <a
-          href={getWhatsappUrl("Hi Sanchara Works, I'd like to discuss my requirements for a ₹12,999 software implementation.")}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="sw-press inline-flex items-center justify-center gap-2 bg-[#F5F3EC] hover:bg-white text-[#082016] text-sm font-semibold px-6 py-3.5 rounded-[5px] w-full sm:w-auto sm:self-start"
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch" data-reveal-group>
+      {stages.map((s) => (
+        <article
+          data-reveal-item
+          class={`rounded-[6px] p-6 sm:p-8 flex flex-col justify-between gap-7 border ${
+            s.featured
+              ? 'bg-[#082016] text-[#F5F3EC] border-[#082016]'
+              : 'bg-[#FBFAF6] text-[#0E2219] border-[#D6D2C4]'
+          }`}
         >
-          <span>Discuss Your Requirements</span>
-          <Icon name="ArrowUpRight" size={15} />
-        </a>
-      </article>
-
-      <!-- 02. Optional Maintenance (Clearly Separated) -->
-      <article
-        data-reveal-item
-        class="lg:col-span-5 bg-[#FBFAF6] text-[#0E2219] rounded-[6px] p-6 sm:p-10 flex flex-col justify-between gap-8 border border-[#C9C1B0]"
-      >
-        <div class="space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0D2E21]">
-              Maintenance
-            </span>
-            <span class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 rounded-[3px] bg-[#E9EDDC] text-[#4C5E18] border border-[#C8D3A8]">
-              OPTIONAL
-            </span>
-          </div>
-
-          <div class="space-y-2.5">
-            <div class="flex items-baseline gap-1.5">
-              <span class="font-display font-semibold text-4xl sm:text-[2.85rem] tracking-[-0.035em] leading-none text-[#0D261C]">
-                ₹1,999
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class={`font-mono text-[11px] uppercase tracking-[0.14em] ${s.featured ? 'text-[#A8B86A]' : 'text-[#6B7E2B]'}`}>
+                Step {s.step}
               </span>
-              <span class="font-mono text-sm text-[#4B574F]">/month</span>
+              <span
+                class={`font-mono text-[10px] uppercase tracking-[0.1em] px-2.5 py-1 rounded-[3px] ${
+                  s.featured
+                    ? 'bg-white/10 text-[#DCE6E2]'
+                    : 'bg-[#E9EDDC] text-[#4C5E18]'
+                }`}
+              >
+                {s.tag}
+              </span>
             </div>
-            <p class="font-body text-[15px] text-[#4B574F] leading-relaxed">
-              Keep your software maintained with ongoing technical assistance, routine checks and bug fixes.
-            </p>
-          </div>
 
-          <div class="pt-5 border-t border-[#E4E0D4] space-y-3">
-            <div class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#0D2E21]">
-              What is covered
+            <div class="space-y-2">
+              <h2 class={`font-display font-semibold text-xl sm:text-2xl tracking-[-0.02em] ${s.featured ? 'text-white' : 'text-[#0D261C]'}`}>
+                {s.title}
+              </h2>
+              <p class={`font-body text-sm leading-relaxed ${s.featured ? 'text-[#C8D4CE]' : 'text-[#4B574F]'}`}>
+                {s.summary}
+              </p>
             </div>
-            <ul class="space-y-2.5 text-sm text-[#0E2219]">
-              {maintenanceIncludes.map((item) => (
+
+            <div class={`pt-4 border-t space-y-1 ${s.featured ? 'border-white/15' : 'border-[#E4E0D4]'}`}>
+              <div class={`font-display font-semibold text-3xl sm:text-[2.1rem] tracking-[-0.03em] leading-tight ${s.featured ? 'text-white' : 'text-[#0D261C]'}`}>
+                {s.price}
+              </div>
+              <div class={`font-mono text-[11px] uppercase tracking-[0.1em] ${s.featured ? 'text-[#9FB8B0]' : 'text-[#6B766E]'}`}>
+                {s.unit}
+              </div>
+            </div>
+
+            <ul class="space-y-2.5 text-sm">
+              {s.points.map((pt) => (
                 <li class="flex items-start gap-2.5">
-                  <Icon name="Check" size={15} strokeWidth={2.25} class="text-[#6B7E2B] shrink-0 mt-0.5" />
-                  <span>{item}</span>
+                  <Icon
+                    name="Check"
+                    size={15}
+                    strokeWidth={2.25}
+                    class={`shrink-0 mt-0.5 ${s.featured ? 'text-[#A8B86A]' : 'text-[#6B7E2B]'}`}
+                  />
+                  <span class={s.featured ? 'text-[#EEF2EF]' : 'text-[#0E2219]'}>{pt}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div class="pt-5 border-t border-[#E4E0D4] space-y-2.5">
-            <div class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#6B766E]">
-              Quoted separately
-            </div>
-            <ul class="space-y-1.5 text-xs sm:text-[13px] text-[#4B574F] leading-relaxed">
-              {maintenanceExcludes.map((item) => (
-                <li class="flex items-start gap-2">
-                  <span class="text-[#B56E2C] font-mono shrink-0" aria-hidden="true">·</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+          <a
+            href={getWhatsappUrl(s.message)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={`sw-press inline-flex items-center justify-center gap-2 text-sm font-medium px-5 py-3 rounded-[5px] ${
+              s.featured
+                ? 'bg-[#F5F3EC] hover:bg-white text-[#082016]'
+                : 'bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC]'
+            }`}
+          >
+            <span>{s.cta}</span>
+            <Icon name="ArrowUpRight" size={14} />
+          </a>
+        </article>
+      ))}
+    </div>
 
-        <a
-          href={getWhatsappUrl("Hi Sanchara Works, I'd like to discuss the optional ₹1,999/month maintenance plan.")}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="sw-press inline-flex items-center justify-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-sm font-medium px-6 py-3.5 rounded-[5px] w-full sm:w-auto sm:self-start"
-        >
-          <span>Discuss Maintenance</span>
-          <Icon name="ArrowUpRight" size={15} />
-        </a>
-      </article>
-
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-6">
+      <p class="font-body text-xs sm:text-[13px] text-[#4B574F] max-w-3xl leading-relaxed">
+        Exact setup pricing, daily WhatsApp/transcription limits and AMC terms are confirmed in writing before rollout. High-volume multi-shift plants and large custom modules receive a dedicated quotation.
+      </p>
     </div>
   </section>
 
-  <!-- Clear Commercial Terms (Compact Hairline Ledger) -->
+  <!-- Clear Commercial Terms -->
   <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] py-12 sm:py-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 border-t-2 border-[#0D2E21]" data-reveal-group>
-
-      <!-- Without Maintenance -->
-      <div data-reveal-item class="py-7 md:py-9 md:pr-8 border-b md:border-b-0 md:border-r border-[#D6D2C4] space-y-3">
-        <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6B7E2B]">01 · Independence</span>
-        <h2 class="font-display font-semibold text-lg text-[#0D261C]">
-          Without maintenance
-        </h2>
-        <p class="font-body text-sm text-[#4B574F] leading-relaxed">
-          Monthly support is not compulsory. After handover, you keep using your software, your data stays yours, and you can request new work or add maintenance later. Outside the 30-day warranty, Sanchara Works does not provide proactive monitoring or ongoing support unless subscribed.
-        </p>
-      </div>
-
-      <!-- Infrastructure & API Costs -->
-      <div data-reveal-item class="py-7 md:py-9 md:px-8 border-b md:border-b-0 md:border-r border-[#D6D2C4] space-y-3">
-        <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6B7E2B]">02 · Separate costs</span>
-        <h2 class="font-display font-semibold text-lg text-[#0D261C]">
-          Infrastructure &amp; third-party fees
-        </h2>
-        <p class="font-body text-sm text-[#4B574F] leading-relaxed">
-          Hosting, cloud services, databases, storage, WhatsApp API, AI API and SMS charges are separate from both fees. We use customer-owned accounts wherever possible and communicate any managed hosting cost upfront. Free hosting is never promised.
-        </p>
-      </div>
-
-      <!-- Payment Terms -->
-      <div data-reveal-item class="py-7 md:py-9 md:pl-8 space-y-3">
-        <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6B7E2B]">03 · Payment split</span>
-        <h2 class="font-display font-semibold text-lg text-[#0D261C]">
-          50% advance, 50% on handover
-        </h2>
-        <p class="font-body text-sm text-[#4B574F] leading-relaxed">
-          Standard projects are billed 50% before development and 50% before final handover (approximately ₹6,499.50 + ₹6,499.50 for a ₹12,999 implementation). Exact scope and payment splits are confirmed in your written quotation.
-        </p>
-      </div>
-
+      {terms.map((t, idx) => (
+        <div
+          data-reveal-item
+          class={`py-7 md:py-9 border-b md:border-b-0 border-[#D6D2C4] space-y-2.5 ${
+            idx < terms.length - 1 ? 'md:border-r md:pr-8' : ''
+          } ${idx > 0 ? 'md:pl-8' : ''}`}
+        >
+          <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6B7E2B]">
+            {t.num}
+          </span>
+          <h2 class="font-display font-semibold text-lg text-[#0D261C]">
+            {t.title}
+          </h2>
+          <p class="font-body text-sm text-[#4B574F] leading-relaxed">
+            {t.body}
+          </p>
+        </div>
+      ))}
     </div>
 
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-10 flex flex-col sm:flex-row sm:items-center gap-4">
@@ -245,15 +214,14 @@ const maintenanceExcludes = [
         href="/#contact"
         class="sw-press inline-flex items-center justify-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-sm font-medium px-6 py-3.5 rounded-[5px]"
       >
-        <span>Send your requirements</span>
+        <span>Request a custom quote</span>
         <Icon name="ArrowRight" size={15} />
       </a>
       <a
-        href="/"
+        href="/product"
         class="inline-flex items-center justify-center sm:justify-start gap-2 text-sm font-medium text-[#0E2219] hover:text-[#6B7E2B] transition-colors"
       >
-        <Icon name="ArrowLeft" size={14} />
-        <span>Back to overview</span>
+        <span>See how the intake workflow works →</span>
       </a>
     </div>
   </section>
