@@ -202,7 +202,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
 
               <!-- Authentic WhatsApp bottom metadata: duration left, timestamp + blue ticks right -->
               <div class="flex items-center justify-between mt-[3px] text-[10.5px] leading-none text-[#667781] tabular-nums select-none">
-                <span data-vd-time>0:05</span>
+                <span data-vd-time>0:06</span>
                 <span class="inline-flex items-center gap-[3px]">
                   <span>9:42 am</span>
                   <svg viewBox="0 0 16 11" width="15" height="10" fill="none" aria-hidden="true">
@@ -233,7 +233,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
               <g class="vd-flow-spark">
                 <circle r="5" fill="#D9FDD3" opacity="0.26" />
                 <circle r="2.6" fill="#D9FDD3" />
-                <animateMotion dur="1.3s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1" path={curvePath1} />
+                <animateMotion dur="2.2s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1" path={curvePath1} />
               </g>
             </g>
             <g data-vd-arrow="1" style="transform-origin: 132px 46px;">
@@ -295,7 +295,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
               <g class="vd-flow-spark">
                 <circle r="5" fill="#BBF7D0" opacity="0.26" />
                 <circle r="2.6" fill="#BBF7D0" />
-                <animateMotion dur="1.2s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1" path={curvePath2} />
+                <animateMotion dur="2.1s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1" path={curvePath2} />
               </g>
             </g>
             <g data-vd-arrow="2" style="transform-origin: 288px 46px;">
@@ -390,7 +390,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
               <g class="vd-flow-spark">
                 <circle r="5" fill="#BAE6FD" opacity="0.28" />
                 <circle r="2.6" fill="#E0F2FE" />
-                <animateMotion dur="1.25s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1" path={curvePath3} />
+                <animateMotion dur="2.15s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1" path={curvePath3} />
               </g>
             </g>
             <g data-vd-arrow="3" style="transform-origin: 132px 46px;">
@@ -544,8 +544,8 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     grid-template-rows: 0fr;
     opacity: 0;
     transition:
-      grid-template-rows 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.28s ease;
+      grid-template-rows 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.42s ease;
   }
 
   .vd-drawer[data-open="true"] {
@@ -559,7 +559,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
   }
 
   .vd-flow-dashes {
-    animation: vdDashFlow 0.72s linear infinite;
+    animation: vdDashFlow 1.15s linear infinite;
   }
 
   [data-voice-demo][data-offscreen="true"] .vd-flow-dashes {
@@ -693,7 +693,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     gsap.registerPlugin(MotionPathPlugin);
   }
 
-  const SIM_DURATION_MS = 5000;
+  const SIM_DURATION_MS = 6000;
   const SPEED_STEPS = [1, 1.5, 2] as const;
   const DONUT_CIRCUMFERENCE = 138.23; // 2 * PI * 22
 
@@ -872,14 +872,14 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       }
     };
 
-    const animateLineDraw = (maskPath: SVGPathElement | null, arrowEl: SVGGElement | null, delay = 0.04) => {
+    const animateLineDraw = (maskPath: SVGPathElement | null, arrowEl: SVGGElement | null, delay = 0.08) => {
       if (maskPath) {
         const len = maskPath.getTotalLength();
         track(
           gsap.fromTo(
             maskPath,
             { strokeDasharray: len, strokeDashoffset: len },
-            { strokeDashoffset: 0, duration: 0.44, delay, ease: 'power2.out' }
+            { strokeDashoffset: 0, duration: 0.72, delay, ease: 'power2.out' }
           )
         );
       }
@@ -888,7 +888,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
           gsap.fromTo(
             arrowEl,
             { opacity: 0, scale: 0.2, y: -5 },
-            { opacity: 1, scale: 1, y: 0, duration: 0.38, delay: delay + 0.26, ease: 'back.out(2.6)' }
+            { opacity: 1, scale: 1, y: 0, duration: 0.46, delay: delay + 0.5, ease: 'back.out(2.5)' }
           )
         );
       }
@@ -978,23 +978,23 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     const revealDashboard = () => {
       setGuideStage(3);
       step4Drawer?.setAttribute('data-open', 'true');
-      animateLineDraw(lineMask3, arrow3, 0.04);
+      animateLineDraw(lineMask3, arrow3, 0.08);
 
-      const tl = track(gsap.timeline({ delay: 0.16 }));
+      const tl = track(gsap.timeline({ delay: 0.42 }));
 
       if (dashCard) {
         tl.fromTo(
           dashCard,
-          { opacity: 0, y: 22, scale: 0.91, rotation: -0.5 },
-          { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.54, ease: 'back.out(1.8)' },
+          { opacity: 0, y: 22, scale: 0.92, rotation: -0.4 },
+          { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.68, ease: 'back.out(1.7)' },
           0
         );
       }
 
       tl.to(
         dashBars,
-        { scaleY: 1, opacity: 1, duration: 0.52, stagger: 0.055, ease: 'back.out(2.2)' },
-        0.16
+        { scaleY: 1, opacity: 1, duration: 0.72, stagger: 0.11, ease: 'back.out(2.1)' },
+        0.26
       );
 
       if (dashLine) {
@@ -1002,19 +1002,19 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         tl.fromTo(
           dashLine,
           { strokeDasharray: len, strokeDashoffset: len },
-          { strokeDashoffset: 0, duration: 0.72, ease: 'power2.out' },
-          0.26
+          { strokeDashoffset: 0, duration: 1.15, ease: 'power2.out' },
+          0.42
         );
       }
       if (dashArea) {
-        tl.to(dashArea, { opacity: 1, duration: 0.5, ease: 'power2.out' }, 0.34);
+        tl.to(dashArea, { opacity: 1, duration: 0.8, ease: 'power2.out' }, 0.56);
       }
       if (dashPeak) {
         tl.fromTo(
           dashPeak,
           { opacity: 0, scale: 0.2 },
-          { opacity: 1, scale: 1, duration: 0.42, ease: 'back.out(2.8)' },
-          0.78
+          { opacity: 1, scale: 1, duration: 0.52, ease: 'back.out(2.6)' },
+          1.32
         );
       }
 
@@ -1022,8 +1022,8 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         tl.fromTo(
           dashDelta,
           { opacity: 0, scale: 0.65 },
-          { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2.5)' },
-          0.42
+          { opacity: 1, scale: 1, duration: 0.52, ease: 'back.out(2.4)' },
+          0.62
         );
       }
 
@@ -1031,12 +1031,12 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         const targetOffset = DONUT_CIRCUMFERENCE * (1 - 0.91);
         tl.to(
           donutOk,
-          { strokeDashoffset: targetOffset, duration: 0.85, ease: 'power3.out' },
-          0.22
+          { strokeDashoffset: targetOffset, duration: 1.25, ease: 'power3.out' },
+          0.38
         );
       }
       if (donutFlag) {
-        tl.to(donutFlag, { opacity: 1, duration: 0.32, ease: 'power2.out' }, 0.82);
+        tl.to(donutFlag, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 1.28);
       }
 
       const counters = { kg: 0, pct: 0 };
@@ -1045,14 +1045,14 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         {
           kg: 1230,
           pct: 94,
-          duration: 0.88,
+          duration: 1.3,
           ease: 'power2.out',
           onUpdate: () => {
             if (kpiKg) kpiKg.textContent = Math.round(counters.kg).toLocaleString('en-IN');
             if (kpiPct) kpiPct.textContent = String(Math.round(counters.pct));
           }
         },
-        0.2
+        0.34
       );
     };
 
@@ -1071,9 +1071,9 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       if (tileEl) {
         track(
           gsap.timeline()
-            .to(tileEl, { scale: 0.9, y: 2, duration: 0.1, ease: 'power2.in' })
-            .to(tileEl, { scale: 1.04, y: -2, duration: 0.15, ease: 'back.out(2.4)' })
-            .to(tileEl, { scale: 1, y: 0, duration: 0.15, ease: 'power2.out' })
+            .to(tileEl, { scale: 0.9, y: 2, duration: 0.12, ease: 'power2.in' })
+            .to(tileEl, { scale: 1.04, y: -2, duration: 0.18, ease: 'back.out(2.3)' })
+            .to(tileEl, { scale: 1, y: 0, duration: 0.18, ease: 'power2.out' })
         );
       }
 
@@ -1090,7 +1090,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       const endX = cellRect.left - feedRect.left + 3;
       const endY = cellRect.top - feedRect.top + (cellRect.height - 20) * 0.5;
       const midX = (startX + endX) * 0.5 + (idx % 2 === 0 ? -18 : 18);
-      const midY = (startY + endY) * 0.5 - 14;
+      const midY = (startY + endY) * 0.5 - 16;
 
       gsap.set(pill, { x: startX, y: startY, scale: 0.92, opacity: 1, rotation: idx % 2 === 0 ? -5 : 5 });
 
@@ -1103,22 +1103,22 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
             y: cellRect.top - gridRect.top,
             width: cellRect.width,
             height: cellRect.height,
-            duration: 0.32,
-            ease: 'back.out(1.9)'
+            duration: 0.44,
+            ease: 'back.out(1.8)'
           })
         );
       }
 
       track(
         gsap.timeline()
-          .to(pill, { scale: 1.12, duration: 0.17, ease: 'power2.out' }, 0)
-          .to(pill, { scale: 0.94, duration: 0.23, ease: 'power2.in' }, 0.17)
+          .to(pill, { scale: 1.12, duration: 0.28, ease: 'power2.out' }, 0)
+          .to(pill, { scale: 0.94, duration: 0.36, ease: 'power2.in' }, 0.28)
       );
 
       track(
         gsap.to(pill, {
-          duration: 0.4,
-          ease: 'power3.inOut',
+          duration: 0.64,
+          ease: 'power2.inOut',
           rotation: 0,
           motionPath: {
             path: [
@@ -1135,18 +1135,18 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
             tileEl?.classList.add('is-synced');
 
             if (excelCard) {
-              gsap.fromTo(excelCard, { y: 2.5 }, { y: 0, duration: 0.2, ease: 'back.out(2.6)', overwrite: 'auto' });
+              gsap.fromTo(excelCard, { y: 2.5 }, { y: 0, duration: 0.28, ease: 'back.out(2.4)', overwrite: 'auto' });
             }
 
             const val = cell.querySelector<HTMLElement>('[data-cell-val]');
             if (val) {
-              gsap.fromTo(val, { opacity: 0, scale: 0.62, y: 6 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: 'back.out(2.6)' });
+              gsap.fromTo(val, { opacity: 0, scale: 0.66, y: 6 }, { opacity: 1, scale: 1, y: 0, duration: 0.48, ease: 'back.out(2.4)' });
             }
 
             gsap.fromTo(
               cell,
               { backgroundColor: isFlag ? 'rgba(245, 158, 11, 0.26)' : 'rgba(16, 124, 65, 0.2)' },
-              { backgroundColor: 'rgba(16, 124, 65, 0)', duration: 0.65, ease: 'power2.out' }
+              { backgroundColor: 'rgba(16, 124, 65, 0)', duration: 0.85, ease: 'power2.out' }
             );
 
             onLand?.();
@@ -1158,25 +1158,25 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     const revealExcelAndMapWords = () => {
       setGuideStage(2);
       step3Drawer?.setAttribute('data-open', 'true');
-      animateLineDraw(lineMask2, arrow2, 0.04);
+      animateLineDraw(lineMask2, arrow2, 0.08);
 
       if (excelCard) {
         track(
           gsap.fromTo(
             excelCard,
-            { opacity: 0, y: 20, scale: 0.91, rotation: 0.5 },
-            { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.52, delay: 0.14, ease: 'back.out(1.85)' }
+            { opacity: 0, y: 20, scale: 0.92, rotation: 0.4 },
+            { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.64, delay: 0.36, ease: 'back.out(1.7)' }
           )
         );
       }
 
-      const startFlightDelay = 580;
-      const stepGap = 240;
+      const startFlightDelay = 1080;
+      const stepGap = 540;
       excelCells.forEach((_, idx) => {
         schedule(() => {
           launchWordFromCardToExcel(idx, () => {
             if (idx === excelCells.length - 1) {
-              schedule(revealDashboard, 320);
+              schedule(revealDashboard, 1100);
             }
           });
         }, startFlightDelay + idx * stepGap);
@@ -1186,25 +1186,25 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     const revealValidationThenExcel = () => {
       setGuideStage(1);
       step2Drawer?.setAttribute('data-open', 'true');
-      animateLineDraw(lineMask1, arrow1, 0.04);
+      animateLineDraw(lineMask1, arrow1, 0.08);
 
       track(
         gsap.fromTo(
           bentoTiles,
-          { opacity: 0, y: 10, scale: 0.88 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.38, stagger: 0.055, delay: 0.2, ease: 'back.out(2.1)' }
+          { opacity: 0, y: 12, scale: 0.88 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.48, stagger: 0.12, delay: 0.42, ease: 'back.out(2.0)' }
         )
       );
 
-      const validationStartMs = 740;
-      const validationGapMs = 155;
+      const validationStartMs = 1480;
+      const validationGapMs = 340;
       bentoTiles.forEach((tile, idx) => {
         schedule(() => {
           tile.classList.add('is-validated');
-          gsap.fromTo(tile, { scale: 0.96 }, { scale: 1, duration: 0.22, ease: 'back.out(2.2)' });
+          gsap.fromTo(tile, { scale: 0.95 }, { scale: 1, duration: 0.32, ease: 'back.out(2.1)' });
 
           if (idx === bentoTiles.length - 1) {
-            schedule(revealExcelAndMapWords, 300);
+            schedule(revealExcelAndMapWords, 950);
           }
         }, validationStartMs + idx * validationGapMs);
       });
@@ -1268,7 +1268,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         setPlayingUI(false);
         stopLoop();
         simElapsed = durationMs;
-        schedule(revealValidationThenExcel, 180);
+        schedule(revealValidationThenExcel, 650);
         return;
       }
 
@@ -1350,7 +1350,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         renderAudioProgress(1);
         setPlayingUI(false);
         stopLoop();
-        schedule(revealValidationThenExcel, 180);
+        schedule(revealValidationThenExcel, 650);
       });
     }
 
@@ -1407,7 +1407,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       } else if (ratio >= 1) {
         pauseVoice();
         if (step2Drawer?.getAttribute('data-open') !== 'true') {
-          schedule(revealValidationThenExcel, 180);
+          schedule(revealValidationThenExcel, 650);
         }
       }
     };
