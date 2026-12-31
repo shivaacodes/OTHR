@@ -1,23 +1,21 @@
 ---
-import Icon from './Icon.astro';
-
 export interface Props {
   /** Optional real voice clip placed in /public (e.g. "/demo-voice.mp3"). Falls back smoothly to visual simulation if missing. */
   audioSrc?: string;
-  /** Optional custom transcript snippet displayed inside the WhatsApp voice bubble (native WhatsApp transcript style). */
+  /** Optional custom transcript snippet displayed inside the WhatsApp voice bubble. */
   transcript?: string;
-  /** Split layout side-by-side on desktop (for /product) vs stacked compact (for homepage column). */
+  /** Split layout pairs minimal synchronized step captions on desktop (/product) vs standalone flow (homepage). */
   layout?: 'stacked' | 'split';
 }
 
 const {
   audioSrc = '',
-  transcript = 'Nair Traders, lot 14, 420 kg, Grade A, received this morning. One bag weight unclear.',
+  transcript = '',
   layout = 'stacked'
 } = Astro.props;
 
-// Clean any accidental surrounding quotes so native WhatsApp transcript reads naturally
-const cleanTranscript = transcript.trim().replace(/^["'“”]+|["'“”]+$/g, '');
+const uid = `vd-${Math.random().toString(36).slice(2, 8)}`;
+const customTranscript = transcript.trim().replace(/^["'“”]+|["'“”]+$/g, '');
 
 // Organic speech-cadence waveform (38 thin bars matching real WhatsApp voice note acoustics)
 const bars = [
@@ -28,267 +26,415 @@ const bars = [
 ];
 
 const fields = [
-  { key: 'Supplier', value: 'Nair Traders', at: 0.16, flag: false },
-  { key: 'Lot / Ref', value: 'Lot 14', at: 0.34, flag: false },
-  { key: 'Quantity', value: '420 kg', at: 0.52, flag: false },
-  { key: 'Grade', value: 'Grade A', at: 0.68, flag: false },
-  { key: 'Check', value: '1 bag weight flagged', at: 0.84, flag: true }
+  { idx: 0, col: 'A', label: 'Supplier', value: 'Nair Traders', cellValue: 'Nair Traders', at: 0.14, flag: false },
+  { idx: 1, col: 'B', label: 'Lot', value: 'Lot 14', cellValue: 'Lot 14', at: 0.32, flag: false },
+  { idx: 2, col: 'C', label: 'Qty', value: '420 kg', cellValue: '420 kg', at: 0.48, flag: false },
+  { idx: 3, col: 'D', label: 'Grade', value: 'Grade A', cellValue: 'Grade A', at: 0.64, flag: false },
+  { idx: 4, col: 'E', label: 'Flag', value: '1 bag unclear', cellValue: '1 bag ⚠', at: 0.80, flag: true }
 ];
+
+const stageMeta = [
+  { id: 0, num: '01', title: 'Voice note on WhatsApp' },
+  { id: 1, num: '02', title: 'Validated business details' },
+  { id: 2, num: '03', title: 'Mapped straight to Excel' }
+];
+
+// Playful swooping S-curve paths for our animated dotted flow connectors
+const curvePath1 = 'M 294 3 C 294 25, 206 13, 206 38';
+const curvePath2 = 'M 170 3 C 170 25, 234 13, 234 38';
 ---
 
 <div
   class={`sw-voice-demo ${
     layout === 'split'
-      ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center max-w-5xl'
-      : 'space-y-4'
+      ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center max-w-5xl'
+      : 'w-full'
   }`}
   data-voice-demo
   data-audio-src={audioSrc}
 >
   {audioSrc && <audio data-vd-audio preload="none" src={audioSrc} />}
 
-  <!-- Standalone Hyperrealistic WhatsApp Voice Message Bubble (no external card UI) -->
-  <div class={`${layout === 'split' ? 'lg:col-span-5 flex flex-col items-center lg:items-start gap-3' : 'flex flex-col items-center gap-3'}`}>
-    <div class="wa-voice-wrap w-full max-w-[368px] pr-[8px]">
-      <div
-        class="wa-voice-bubble relative bg-[#D9FDD3] text-[#111B21] rounded-[10px] rounded-tr-none px-[10px] pt-[8px] pb-[7px]"
-        data-vd-bubble
-      >
-        <!-- Authentic WhatsApp curved top-right bubble tail -->
-        <svg
-          class="wa-voice-tail"
-          viewBox="0 0 8 13"
-          width="8"
-          height="13"
-          aria-hidden="true"
+  {/* Minimal borderless 3-step indicator for /product split layout */}
+  {layout === 'split' && (
+    <ol class="lg:col-span-4 space-y-4" data-vd-side-guide>
+      {stageMeta.map((s) => (
+        <li
+          data-vd-guide-step={s.id}
+          class="vd-guide-item flex items-center gap-3 opacity-45 transition-opacity duration-300"
         >
-          <path
-            d="M0 0h5.25c1.65 0 2.22 1.15 1.16 2.55L0 11.4V0z"
-            fill="#D9FDD3"
-          />
-        </svg>
+          <span class="font-mono text-xs text-[#A8B86A]">{s.num}</span>
+          <span class="font-display font-medium text-base text-white">{s.title}</span>
+        </li>
+      ))}
+    </ol>
+  )}
 
-        <!-- Audio controls row: Avatar/Speed + Play/Pause + Waveform scrubber -->
-        <div class="flex items-center gap-[9px]">
-          <!-- Left slot: Real WhatsApp contact avatar with overlapping mic badge, morphing to 1x speed pill while playing -->
-          <div class="relative w-[48px] h-[48px] shrink-0 flex items-center justify-center">
-            <div
-              data-vd-avatar
-              class="relative w-[46px] h-[46px] transition-opacity duration-150"
-            >
-              <!-- Authentic WhatsApp contact silhouette avatar -->
-              <div
-                class="w-full h-full rounded-full overflow-hidden ring-1 ring-black/[0.06] flex items-end justify-center"
-                style="background: linear-gradient(180deg, #D7E0E4 0%, #BDC9CF 100%);"
-              >
-                <svg viewBox="0 0 46 46" class="w-full h-full" aria-hidden="true">
-                  <circle cx="23" cy="17.5" r="7.5" fill="#FFFFFF" />
-                  <path
-                    d="M9.5 41.5c1.6-7.6 7-12.2 13.5-12.2s11.9 4.6 13.5 12.2c.2 1 .4 2.5.4 4.5H9.1c0-2 .2-3.5.4-4.5z"
-                    fill="#FFFFFF"
-                  />
-                </svg>
-              </div>
+  {/* Clean, Overwrap-Free Below-by-Below Flow: WhatsApp Voice -> Validated Details -> Excel */}
+  <div
+    class={`${layout === 'split' ? 'lg:col-span-8' : 'w-full'} relative max-w-[520px] mx-auto lg:mx-0`}
+    data-vd-feed
+  >
+    <!-- Curved-arc flying word overlay -->
+    <div
+      class="pointer-events-none absolute inset-0 z-40 overflow-visible"
+      data-vd-flight-layer
+      aria-hidden="true"
+    ></div>
 
-              <!-- Iconic overlapping WhatsApp voice-note microphone badge -->
-              <svg
-                data-vd-mic
-                viewBox="0 0 20 22"
-                class="wa-mic-badge absolute -right-[3px] -bottom-[2px] w-[17px] h-[19px] text-[#00A884] transition-colors duration-200"
-                aria-hidden="true"
-              >
-                <g
-                  fill="currentColor"
-                  stroke="#D9FDD3"
-                  stroke-width="2.6"
-                  stroke-linejoin="round"
-                  stroke-linecap="round"
-                  style="paint-order: stroke;"
-                >
-                  <rect x="7" y="2.2" width="6" height="10.2" rx="3" />
-                  <path
-                    d="M4.2 9.8a5.8 5.8 0 0 0 11.6 0M10 15.6v3.2M7.2 18.8h5.6"
-                    fill="none"
-                    stroke="#D9FDD3"
-                    stroke-width="3.8"
-                  />
-                  <path
-                    d="M4.2 9.8a5.8 5.8 0 0 0 11.6 0M10 15.6v3.2M7.2 18.8h5.6"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.85"
-                  />
-                </g>
-              </svg>
-            </div>
-
-            <!-- Interactive 1x / 1.5x / 2x WhatsApp playback speed pill (shown while playing) -->
-            <button
-              type="button"
-              data-vd-speed
-              class="hidden h-[27px] min-w-[42px] px-2 rounded-full bg-[#54656F] hover:bg-[#3B4A54] active:scale-95 text-white text-[12px] font-semibold tracking-[-0.01em] tabular-nums transition-all cursor-pointer"
-              aria-label="Change playback speed"
-            >
-              1×
-            </button>
-          </div>
-
-          <!-- Play / Pause button (authentic bare WhatsApp icon on bubble surface) -->
-          <button
-            type="button"
-            data-vd-play
-            class="w-[28px] h-[34px] flex items-center justify-center text-[#54656F] hover:text-[#3B4A54] active:scale-90 transition-all shrink-0 cursor-pointer"
-            aria-label="Play voice note"
-            aria-pressed="false"
-          >
-            <svg
-              data-vd-icon-play
-              viewBox="0 0 24 24"
-              class="w-[23px] h-[23px] translate-x-[1px]"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M6.8 4.45c0-1.12 1.21-1.82 2.18-1.26l11.2 6.55c.96.56.96 1.96 0 2.52l-11.2 6.55c-.97.56-2.18-.14-2.18-1.26V4.45z" />
-            </svg>
-            <svg
-              data-vd-icon-pause
-              viewBox="0 0 24 24"
-              class="w-[21px] h-[21px] hidden"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <rect x="6" y="4.5" width="4" height="15" rx="1.4" />
-              <rect x="14" y="4.5" width="4" height="15" rx="1.4" />
-            </svg>
-          </button>
-
-          <!-- Waveform scrubber + Duration / Timestamp -->
-          <div class="flex-1 min-w-0 pt-[3px] pr-[3px]">
-            <div
-              class="wa-wave-track relative h-[30px] flex items-center gap-[2px] cursor-pointer select-none touch-none"
-              data-vd-wave
-              role="slider"
-              tabindex="0"
-              aria-label="Voice message playback position"
-              aria-valuemin="0"
-              aria-valuemax="100"
-              aria-valuenow="0"
-            >
-              {bars.map((h, idx) => (
-                <span
-                  data-vd-bar
-                  data-bar-idx={idx}
-                  class="wa-wave-bar flex-1 min-w-[2px] rounded-full bg-[#B1C8AE] transition-colors duration-75 pointer-events-none"
-                  style={`height: ${h}%;`}
-                ></span>
-              ))}
-
-              <!-- Live WhatsApp circular scrubber thumb (clamped cleanly within waveform bounds) -->
-              <span
-                data-vd-thumb
-                class="wa-scrubber-thumb absolute top-1/2 left-[5.5px] w-[11px] h-[11px] rounded-full bg-[#00A884] pointer-events-none"
-                aria-hidden="true"
-              ></span>
-            </div>
-
-            <!-- Bottom row under waveform: Duration left, and timestamp+ticks right (when no transcript) -->
-            <div class="flex items-center justify-between mt-[2px] text-[11px] leading-none text-[#667781] tabular-nums">
-              <span data-vd-time>0:08</span>
-              {!cleanTranscript && (
-                <span class="inline-flex items-center gap-[3px]">
-                  <span>9:42 am</span>
-                  <svg viewBox="0 0 16 11" width="16" height="11" fill="none" aria-hidden="true">
-                    <path
-                      d="M11.071.653a.457.457 0 0 0-.304-.102.493.493 0 0 0-.381.178l-6.19 7.636-2.405-2.272a.463.463 0 0 0-.336-.146.47.47 0 0 0-.343.146l-.311.31a.445.445 0 0 0-.14.337c0 .136.047.25.14.343l2.996 2.996a.724.724 0 0 0 .501.203.697.697 0 0 0 .546-.266l6.646-8.417a.497.497 0 0 0 .108-.299.441.441 0 0 0-.19-.374l-.337-.273zm3.553 0a.457.457 0 0 0-.304-.102.493.493 0 0 0-.381.178l-6.19 7.636-1.2-1.134-.642.79 1.797 1.796a.724.724 0 0 0 .501.203.697.697 0 0 0 .546-.266l6.646-8.417a.497.497 0 0 0 .108-.299.441.441 0 0 0-.19-.374l-.337-.273z"
-                      fill="#53BDEB"
-                    />
-                  </svg>
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
-
-        <!-- Native WhatsApp in-bubble voice transcript + bottom-right timestamp & blue double ticks -->
-        {cleanTranscript && (
-          <div class="mt-[7px] pt-[6px] border-t border-[#0B141A]/[0.07] px-[2px] text-[13px] leading-[1.36] text-[#111B21]">
-            <span data-vd-transcript>{cleanTranscript}</span>
-            <span class="wa-meta-stamp float-right ml-[10px] mt-[4px] inline-flex items-center gap-[3px] text-[11px] leading-none text-[#667781] tabular-nums select-none">
-              <span>9:42 am</span>
-              <svg viewBox="0 0 16 11" width="16" height="11" fill="none" aria-hidden="true">
-                <path
-                  d="M11.071.653a.457.457 0 0 0-.304-.102.493.493 0 0 0-.381.178l-6.19 7.636-2.405-2.272a.463.463 0 0 0-.336-.146.47.47 0 0 0-.343.146l-.311.31a.445.445 0 0 0-.14.337c0 .136.047.25.14.343l2.996 2.996a.724.724 0 0 0 .501.203.697.697 0 0 0 .546-.266l6.646-8.417a.497.497 0 0 0 .108-.299.441.441 0 0 0-.19-.374l-.337-.273zm3.553 0a.457.457 0 0 0-.304-.102.493.493 0 0 0-.381.178l-6.19 7.636-1.2-1.134-.642.79 1.797 1.796a.724.724 0 0 0 .501.203.697.697 0 0 0 .546-.266l6.646-8.417a.497.497 0 0 0 .108-.299.441.441 0 0 0-.19-.374l-.337-.273z"
-                  fill="#53BDEB"
-                />
-              </svg>
-            </span>
-          </div>
-        )}
-      </div>
-    </div>
-
-    <!-- Subtle live mapping status + unobtrusive replay trigger -->
-    <div class="flex items-center justify-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#A8B86A]">
-      <span data-vd-status-dot class="w-1.5 h-1.5 rounded-full bg-[#A8B86A] transition-colors"></span>
-      <span data-vd-status>Ready to map fields</span>
+    <!-- STEP 1: Standalone Hyperrealistic WhatsApp Voice Bubble (no outer card) -->
+    <div class="w-full flex items-end justify-end gap-2.5" data-vd-step-1>
       <button
         type="button"
         data-vd-replay
-        class="text-[#D5E0A8] hover:text-white underline underline-offset-4 decoration-[#A8B86A]/50 transition-colors cursor-pointer ml-1"
-        aria-label="Replay voice note demo"
+        class="mb-1 w-7 h-7 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/[0.12] flex items-center justify-center text-[#C9D8B6] hover:text-white transition-all active:scale-90 cursor-pointer shrink-0"
+        aria-label="Replay flow"
+        title="Replay"
       >
-        Replay
+        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
       </button>
-    </div>
-  </div>
 
-  <!-- Right / Bottom: Auto-Mapping Structured Record -->
-  <div class={`${layout === 'split' ? 'lg:col-span-7 flex flex-col' : ''} bg-[#FBFAF6] text-[#0E2219] rounded-[8px] overflow-hidden shadow-[0_14px_36px_rgba(0,0,0,0.28)]`}>
-    <div class="bg-[#E9EDDC] px-4 sm:px-5 py-2.5 flex items-center justify-between gap-2 font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#4C5E18]">
-      <span>Structured record</span>
-      <span data-vd-header-state>Confirm before saving</span>
-    </div>
-
-    <div class="divide-y divide-[#E4E0D4] py-1 font-mono text-xs flex-1">
-      {fields.map((f) => (
+      <div class="wa-voice-wrap w-full max-w-[358px] pr-[8px]">
         <div
-          data-vd-row
-          data-at={f.at}
-          class="px-4 sm:px-5 py-2.5 flex items-center justify-between gap-3 transition-colors duration-300"
+          class="wa-voice-bubble relative bg-[#D9FDD3] text-[#111B21] rounded-[10px] rounded-tr-none px-[10px] pt-[8px] pb-[7px]"
+          data-vd-bubble
         >
-          <span class="text-[#526356] shrink-0">{f.key}</span>
-          <span
-            data-vd-val
-            data-flag={f.flag ? 'true' : 'false'}
-            class={`relative text-right transition-all duration-300 ${
-              f.flag ? 'font-medium text-[#B56E2C]' : 'font-medium text-[#0D261C]'
-            }`}
-          >
-            <span data-vd-text class="inline-flex items-center gap-1.5">
-              {f.flag && (
-                <Icon name="CircleAlert" size={12} strokeWidth={2.2} class="text-[#B56E2C] shrink-0" />
-              )}
-              <span>{f.value}</span>
+          <!-- Authentic WhatsApp curved top-right tail -->
+          <svg class="wa-voice-tail" viewBox="0 0 8 13" width="8" height="13" aria-hidden="true">
+            <path d="M0 0h5.25c1.65 0 2.22 1.15 1.16 2.55L0 11.4V0z" fill="#D9FDD3" />
+          </svg>
+
+          <!-- Audio controls row -->
+          <div class="flex items-center gap-[9px]">
+            <!-- Avatar + overlapping mic badge, morphing to 1x speed pill during playback -->
+            <div class="relative w-[44px] h-[44px] shrink-0 flex items-center justify-center">
+              <div data-vd-avatar class="relative w-[42px] h-[42px] transition-opacity duration-150">
+                <div
+                  class="w-full h-full rounded-full overflow-hidden ring-1 ring-black/[0.06] flex items-end justify-center"
+                  style="background: linear-gradient(180deg, #D7E0E4 0%, #BDC9CF 100%);"
+                >
+                  <svg viewBox="0 0 46 46" class="w-full h-full" aria-hidden="true">
+                    <circle cx="23" cy="17.5" r="7.5" fill="#FFFFFF" />
+                    <path d="M9.5 41.5c1.6-7.6 7-12.2 13.5-12.2s11.9 4.6 13.5 12.2c.2 1 .4 2.5.4 4.5H9.1c0-2 .2-3.5.4-4.5z" fill="#FFFFFF" />
+                  </svg>
+                </div>
+
+                <svg
+                  data-vd-mic
+                  viewBox="0 0 20 22"
+                  class="wa-mic-badge absolute -right-[3px] -bottom-[2px] w-[15px] h-[17px] text-[#00A884] transition-colors duration-200"
+                  aria-hidden="true"
+                >
+                  <g fill="currentColor" stroke="#D9FDD3" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" style="paint-order: stroke;">
+                    <rect x="7" y="2.2" width="6" height="10.2" rx="3" />
+                    <path d="M4.2 9.8a5.8 5.8 0 0 0 11.6 0M10 15.6v3.2M7.2 18.8h5.6" fill="none" stroke="#D9FDD3" stroke-width="3.8" />
+                    <path d="M4.2 9.8a5.8 5.8 0 0 0 11.6 0M10 15.6v3.2M7.2 18.8h5.6" fill="none" stroke="currentColor" stroke-width="1.85" />
+                  </g>
+                </svg>
+              </div>
+
+              <button
+                type="button"
+                data-vd-speed
+                class="hidden h-[25px] min-w-[38px] px-2 rounded-full bg-[#54656F] hover:bg-[#3B4A54] active:scale-95 text-white text-[11px] font-semibold tabular-nums transition-all cursor-pointer"
+                aria-label="Change playback speed"
+              >
+                1×
+              </button>
+            </div>
+
+            <!-- Bare WhatsApp Play / Pause icon -->
+            <button
+              type="button"
+              data-vd-play
+              class="w-[26px] h-[30px] flex items-center justify-center text-[#54656F] hover:text-[#3B4A54] active:scale-90 transition-all shrink-0 cursor-pointer"
+              aria-label="Play voice note"
+              aria-pressed="false"
+            >
+              <svg data-vd-icon-play viewBox="0 0 24 24" class="w-[21px] h-[21px] translate-x-[1px]" fill="currentColor" aria-hidden="true">
+                <path d="M6.8 4.45c0-1.12 1.21-1.82 2.18-1.26l11.2 6.55c.96.56.96 1.96 0 2.52l-11.2 6.55c-.97.56-2.18-.14-2.18-1.26V4.45z" />
+              </svg>
+              <svg data-vd-icon-pause viewBox="0 0 24 24" class="w-[19px] h-[19px] hidden" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4.5" width="4" height="15" rx="1.4" />
+                <rect x="14" y="4.5" width="4" height="15" rx="1.4" />
+              </svg>
+            </button>
+
+            <!-- Waveform scrubber + Duration -->
+            <div class="flex-1 min-w-0 pt-[2px] pr-[3px]">
+              <div
+                class="wa-wave-track relative h-[26px] flex items-center gap-[2px] cursor-pointer select-none touch-none"
+                data-vd-wave
+                role="slider"
+                tabindex="0"
+                aria-label="Voice message playback position"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                {bars.map((h, idx) => (
+                  <span
+                    data-vd-bar
+                    data-bar-idx={idx}
+                    class="wa-wave-bar flex-1 min-w-[2px] rounded-full bg-[#B1C8AE] transition-colors duration-75 pointer-events-none"
+                    style={`height: ${h}%;`}
+                  ></span>
+                ))}
+                <span
+                  data-vd-thumb
+                  class="wa-scrubber-thumb absolute top-1/2 left-[5.5px] w-[10.5px] h-[10.5px] rounded-full bg-[#00A884] pointer-events-none"
+                  aria-hidden="true"
+                ></span>
+              </div>
+              <div class="mt-[2px] text-[10.5px] leading-none text-[#667781] tabular-nums">
+                <span data-vd-time>0:05</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Native WhatsApp in-bubble voice transcript -->
+          <div class="mt-[6px] pt-[5px] border-t border-[#0B141A]/[0.07] px-[2px] text-[12.5px] leading-[1.36] text-[#111B21]">
+            {customTranscript ? (
+              <span data-vd-transcript>{customTranscript}</span>
+            ) : (
+              <span data-vd-transcript>
+                <span class="wa-word" data-wa-word="0" data-at="0.14">Nair Traders</span>,{' '}
+                <span class="wa-word" data-wa-word="1" data-at="0.32">lot 14</span>,{' '}
+                <span class="wa-word" data-wa-word="2" data-at="0.48">420 kg</span>,{' '}
+                <span class="wa-word" data-wa-word="3" data-at="0.64">Grade A</span>, received this morning.{' '}
+                <span class="wa-word wa-word-flag" data-wa-word="4" data-at="0.80">One bag weight unclear.</span>
+              </span>
+            )}
+            <span class="wa-meta-stamp float-right ml-[8px] mt-[3px] inline-flex items-center gap-[3px] text-[10.5px] leading-none text-[#667781] tabular-nums select-none">
+              <span>9:42 am</span>
+              <svg viewBox="0 0 16 11" width="15" height="10" fill="none" aria-hidden="true">
+                <path d="M11.071.653a.457.457 0 0 0-.304-.102.493.493 0 0 0-.381.178l-6.19 7.636-2.405-2.272a.463.463 0 0 0-.336-.146.47.47 0 0 0-.343.146l-.311.31a.445.445 0 0 0-.14.337c0 .136.047.25.14.343l2.996 2.996a.724.724 0 0 0 .501.203.697.697 0 0 0 .546-.266l6.646-8.417a.497.497 0 0 0 .108-.299.441.441 0 0 0-.19-.374l-.337-.273zm3.553 0a.457.457 0 0 0-.304-.102.493.493 0 0 0-.381.178l-6.19 7.636-1.2-1.134-.642.79 1.797 1.796a.724.724 0 0 0 .501.203.697.697 0 0 0 .546-.266l6.646-8.417a.497.497 0 0 0 .108-.299.441.441 0 0 0-.19-.374l-.337-.273z" fill="#53BDEB" />
+              </svg>
             </span>
-            <span
-              data-vd-placeholder
-              aria-hidden="true"
-              class="h-2.5 w-20 rounded-full bg-[#E3DFD3] animate-pulse align-middle"
-            ></span>
-          </span>
+          </div>
         </div>
-      ))}
+      </div>
+    </div>
+
+    <!-- STEP 2: Curved Dotted Arrow -> Floating Transparent Squary Validation Tokens (ZERO outer card overwrap) -->
+    <div class="vd-drawer" data-vd-step-2 data-open="false">
+      <div class="vd-drawer-inner">
+        <div class="relative w-full h-[44px] flex items-center justify-center overflow-visible" aria-hidden="true">
+          <svg viewBox="0 0 420 46" class="w-full max-w-[440px] h-[44px] overflow-visible" fill="none">
+            <defs>
+              <mask id={`${uid}-mask-1`}>
+                <path data-vd-line-mask="1" d={curvePath1} stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none" />
+              </mask>
+            </defs>
+            <g mask={`url(#${uid}-mask-1)`}>
+              <path d={curvePath1} stroke="#A8E67A" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="2 7" class="vd-flow-dashes" />
+              <!-- Lightweight GPU-friendly dual-circle spark (zero SVG blur filter overhead) -->
+              <g class="vd-flow-spark">
+                <circle r="5.5" fill="#D9FDD3" opacity="0.26" />
+                <circle r="2.7" fill="#D9FDD3" />
+                <animateMotion dur="1.35s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1" path={curvePath1} />
+              </g>
+            </g>
+            <g data-vd-arrow="1" style="transform-origin: 206px 39px;">
+              <path d="M 199.5 32.5 L 206 39.5 L 212.5 32.5" stroke="#A8E67A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Direct, overwrap-free transparent squary validation tokens with crisp white text -->
+        <div data-vd-validation-group class="w-full flex flex-wrap items-center justify-center gap-2 py-0.5">
+          {fields.map((f) => (
+            <div
+              data-vd-bento-tile={f.idx}
+              class={`vd-bento-tile inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1.5 border transition-colors duration-200 ${
+                f.flag
+                  ? 'bg-[#F59E0B]/[0.08] border-[#F59E0B]/35'
+                  : 'bg-white/[0.03] border-white/15'
+              }`}
+            >
+              <span class={`font-mono text-[9px] uppercase tracking-[0.09em] ${f.flag ? 'text-[#FCD34D]/80' : 'text-[#9FB8B0]'}`}>
+                {f.label}
+              </span>
+              <span
+                data-vd-source-token={f.idx}
+                data-flight-label={f.cellValue}
+                class={`font-display font-medium text-[12.5px] leading-none ${
+                  f.flag ? 'text-[#FDE68A]' : 'text-white'
+                }`}
+              >
+                {f.value}
+              </span>
+              {f.flag ? (
+                <span
+                  data-tile-valid
+                  class="text-[10px] leading-none text-[#FBBF24] opacity-0 transition-opacity duration-200"
+                  aria-hidden="true"
+                >
+                  !
+                </span>
+              ) : (
+                <svg
+                  data-tile-valid
+                  viewBox="0 0 14 14"
+                  class="w-3 h-3 text-[#86EFAC] opacity-0 transition-opacity duration-200 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="2.5 7.5 5.5 10.5 11.5 3.5" />
+                </svg>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: Curved Dotted Arrow -> Crisp Minimal Excel Sheet (only opens after Step 2 validation completes) -->
+    <div class="vd-drawer" data-vd-step-3 data-open="false">
+      <div class="vd-drawer-inner">
+        <div class="relative w-full h-[44px] flex items-center justify-center overflow-visible" aria-hidden="true">
+          <svg viewBox="0 0 420 46" class="w-full max-w-[440px] h-[44px] overflow-visible" fill="none">
+            <defs>
+              <mask id={`${uid}-mask-2`}>
+                <path data-vd-line-mask="2" d={curvePath2} stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none" />
+              </mask>
+            </defs>
+            <g mask={`url(#${uid}-mask-2)`}>
+              <path d={curvePath2} stroke="#4ADE80" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="2 7" class="vd-flow-dashes" />
+              <g class="vd-flow-spark">
+                <circle r="5.5" fill="#BBF7D0" opacity="0.26" />
+                <circle r="2.7" fill="#BBF7D0" />
+                <animateMotion dur="1.25s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1" path={curvePath2} />
+              </g>
+            </g>
+            <g data-vd-arrow="2" style="transform-origin: 234px 39px;">
+              <path d="M 227.5 32.5 L 234 39.5 L 240.5 32.5" stroke="#4ADE80" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Crisp, hyperrealistic minimal Excel sheet (squary 6px corners so active cell border aligns flush) -->
+        <div
+          data-vd-excel-card
+          class="vd-excel-card relative w-full rounded-[6px] bg-[#FFFFFF] text-[#0E2219] overflow-hidden"
+        >
+          <!-- Slim authentic Excel green header strip -->
+          <div class="bg-[#107C41] text-white px-2.5 py-1.5 flex items-center gap-2">
+            <span class="w-[16px] h-[16px] rounded-[2.5px] bg-white/20 flex items-center justify-center font-display font-bold text-[10px] shrink-0">
+              X
+            </span>
+            <span class="font-mono text-[10.5px] tracking-[0.01em] text-white/95">Intake.xlsx</span>
+          </div>
+
+          <div class="relative bg-white" data-vd-excel-grid>
+            <!-- Animated Green Excel Active-Cell Focus Box + Fill Handle -->
+            <div
+              data-vd-excel-cursor
+              class="pointer-events-none absolute z-20 border-[2px] border-[#107C41] bg-[#107C41]/[0.06] opacity-0"
+              aria-hidden="true"
+            >
+              <span class="absolute -right-[3.5px] -bottom-[3.5px] w-[5.5px] h-[5.5px] bg-[#107C41] border border-white"></span>
+            </div>
+
+            <!-- Column Letters (A B C D E) with live active-column tint -->
+            <div class="excel-grid-row bg-[#F3F5F2] border-b border-[#DFE4E0] font-mono text-[9.5px] text-[#6D7C72] select-none">
+              <div class="excel-cell border-r border-[#DFE4E0] py-0.5 justify-center"></div>
+              {fields.map((f, idx) => (
+                <div
+                  data-vd-col-letter={f.idx}
+                  class={`excel-cell ${idx < 4 ? 'border-r border-[#DFE4E0]' : ''} py-0.5 justify-center transition-colors duration-200`}
+                >
+                  {f.col}
+                </div>
+              ))}
+            </div>
+
+            <!-- Row 1: Column Headers -->
+            <div class="excel-grid-row bg-[#FAFBF9] border-b border-[#E3E7E4] text-[10px] sm:text-[11px] font-semibold text-[#3B4C41]">
+              <div class="excel-cell bg-[#F3F5F2] border-r border-[#DFE4E0] font-mono text-[9.5px] font-normal text-[#7B8A80] justify-center">1</div>
+              {fields.map((f, idx) => (
+                <div class={`excel-cell ${idx < 4 ? 'border-r border-[#E8ECE9]' : ''} px-1.5 sm:px-2 py-1 truncate`}>
+                  {f.label}
+                </div>
+              ))}
+            </div>
+
+            <!-- Row 2: Live incoming row -->
+            <div class="excel-grid-row bg-white text-[10.5px] sm:text-[11.5px] font-medium text-[#0E2219]">
+              <div class="excel-cell bg-[#E7F4EC] border-r border-[#C9E3D2] font-mono text-[9.5px] font-semibold text-[#107C41] justify-center">2</div>
+              {fields.map((f, idx) => (
+                <div
+                  data-vd-excel-cell={f.idx}
+                  class={`excel-cell relative ${idx < 4 ? 'border-r border-[#E4EAE5]' : ''} px-1.5 sm:px-2 py-2 overflow-hidden`}
+                >
+                  <span
+                    data-cell-val
+                    class={`inline-flex items-center truncate opacity-0 ${
+                      f.flag
+                        ? 'rounded-[3px] bg-[#FEF3C7] text-[#B45309] px-1.5 py-0.5 text-[9.5px] font-semibold'
+                        : f.idx === 1 || f.idx === 2
+                          ? 'font-mono text-[10px] sm:text-[11px] text-[#0D261C]'
+                          : 'text-[#0D261C]'
+                    }`}
+                  >
+                    {f.cellValue}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
 <style>
+  .vd-drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s ease;
+  }
+
+  .vd-drawer[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .vd-drawer-inner {
+    overflow: hidden;
+    padding: 0 2px 4px 2px;
+  }
+
+  .vd-flow-dashes {
+    animation: vdDashFlow 0.7s linear infinite;
+  }
+
+  [data-voice-demo][data-offscreen="true"] .vd-flow-dashes {
+    animation-play-state: paused;
+  }
+
+  @keyframes vdDashFlow {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -18; }
+  }
+
   .wa-voice-bubble {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.55),
       0 1px 0.5px rgba(11, 20, 26, 0.14),
-      0 14px 34px rgba(0, 0, 0, 0.36);
+      0 16px 36px rgba(0, 0, 0, 0.38);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -331,49 +477,99 @@ const fields = [
     background-color: #54656F;
   }
 
-  [data-voice-demo] [data-vd-placeholder] {
-    display: none;
+  .wa-word {
+    border-radius: 4px;
+    padding: 0 2px;
+    margin: 0 -2px;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  [data-voice-demo] [data-vd-row].is-pending [data-vd-text] {
-    display: none;
+  .wa-word.is-spoken {
+    background-color: rgba(16, 124, 65, 0.15);
+    color: #08331B;
+    font-weight: 500;
   }
 
-  [data-voice-demo] [data-vd-row].is-pending [data-vd-placeholder] {
-    display: inline-block;
+  .wa-word.wa-word-flag.is-spoken {
+    background-color: rgba(217, 119, 6, 0.19);
+    color: #8A450A;
   }
 
-  [data-voice-demo] [data-vd-row].is-revealed [data-vd-text] {
-    animation: vdPopIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  .vd-bento-tile.is-validated {
+    border-color: rgba(134, 239, 172, 0.44);
   }
 
-  [data-voice-demo] [data-vd-row].is-active {
-    background-color: rgba(107, 126, 43, 0.08);
+  .vd-bento-tile.is-validated [data-tile-valid] {
+    opacity: 1;
   }
 
-  @keyframes vdPopIn {
-    0% {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  .vd-bento-tile.is-synced {
+    border-color: rgba(134, 239, 172, 0.6);
+  }
+
+  .vd-excel-card {
+    box-shadow:
+      0 20px 44px -14px rgba(0, 0, 0, 0.46),
+      0 3px 10px rgba(0, 0, 0, 0.18);
+  }
+
+  .excel-grid-row {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1.5fr) minmax(0, 0.85fr) minmax(0, 0.88fr) minmax(0, 0.95fr) minmax(0, 1.15fr);
+    align-items: stretch;
+  }
+
+  .excel-cell {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  [data-vd-col-letter].is-col-active {
+    background-color: #E7F4EC;
+    color: #107C41;
+    font-weight: 600;
+  }
+
+  .vd-guide-item.is-active,
+  .vd-guide-item.is-done {
+    opacity: 1;
+  }
+
+  :global(.vd-flying-pill) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 4px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.36), 0 0 0 1.5px rgba(16, 124, 65, 0.38);
+    will-change: transform, opacity;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    [data-voice-demo] [data-vd-row].is-revealed [data-vd-text] {
-      animation: none;
-    }
-    [data-voice-demo] [data-vd-placeholder] {
-      animation: none;
-    }
+    .vd-drawer { transition: none; }
+    .vd-flow-dashes { animation: none; }
+    .vd-flow-spark { display: none; }
   }
 </style>
 
 <script>
-  const SIM_DURATION_MS = 8000;
+  import gsap from 'gsap';
+  import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
+
+  if (typeof window !== 'undefined') {
+    gsap.registerPlugin(MotionPathPlugin);
+  }
+
+  const SIM_DURATION_MS = 5000;
   const SPEED_STEPS = [1, 1.5, 2] as const;
 
   function formatTime(seconds: number): string {
@@ -383,26 +579,45 @@ const fields = [
     return `${m}:${rem < 10 ? '0' : ''}${rem}`;
   }
 
+  const activeCleanups: Array<() => void> = [];
+
   function setupVoiceDemo(root: HTMLElement) {
     if (root.getAttribute('data-vd-ready') === 'true') return;
     root.setAttribute('data-vd-ready', 'true');
 
+    const feed = root.querySelector<HTMLElement>('[data-vd-feed]');
+    const flightLayer = root.querySelector<HTMLElement>('[data-vd-flight-layer]');
+    const guideItems = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-guide-step]'));
+    const replayBtn = root.querySelector<HTMLButtonElement>('[data-vd-replay]');
+
     const bubble = root.querySelector<HTMLElement>('[data-vd-bubble]');
     const playBtn = root.querySelector<HTMLButtonElement>('[data-vd-play]');
-    const replayBtn = root.querySelector<HTMLButtonElement>('[data-vd-replay]');
     const speedBtn = root.querySelector<HTMLButtonElement>('[data-vd-speed]');
     const avatarWrap = root.querySelector<HTMLElement>('[data-vd-avatar]');
     const iconPlay = root.querySelector<SVGElement>('[data-vd-icon-play]');
     const iconPause = root.querySelector<SVGElement>('[data-vd-icon-pause]');
     const timeEl = root.querySelector<HTMLElement>('[data-vd-time]');
-    const statusEl = root.querySelector<HTMLElement>('[data-vd-status]');
-    const headerState = root.querySelector<HTMLElement>('[data-vd-header-state]');
-    const statusDot = root.querySelector<HTMLElement>('[data-vd-status-dot]');
     const thumb = root.querySelector<HTMLElement>('[data-vd-thumb]');
     const bars = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-bar]'));
-    const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-row]'));
     const wave = root.querySelector<HTMLElement>('[data-vd-wave]');
+    const waWords = Array.from(root.querySelectorAll<HTMLElement>('[data-wa-word]'));
     const audioEl = root.querySelector<HTMLAudioElement>('[data-vd-audio]');
+
+    const lineMask1 = root.querySelector<SVGPathElement>('[data-vd-line-mask="1"]');
+    const lineMask2 = root.querySelector<SVGPathElement>('[data-vd-line-mask="2"]');
+    const arrow1 = root.querySelector<SVGGElement>('[data-vd-arrow="1"]');
+    const arrow2 = root.querySelector<SVGGElement>('[data-vd-arrow="2"]');
+
+    const step2Drawer = root.querySelector<HTMLElement>('[data-vd-step-2]');
+    const bentoTiles = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-bento-tile]'));
+    const sourceTokens = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-source-token]'));
+
+    const step3Drawer = root.querySelector<HTMLElement>('[data-vd-step-3]');
+    const excelCard = root.querySelector<HTMLElement>('[data-vd-excel-card]');
+    const excelGrid = root.querySelector<HTMLElement>('[data-vd-excel-grid]');
+    const excelCursor = root.querySelector<HTMLElement>('[data-vd-excel-cursor]');
+    const excelCells = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-excel-cell]'));
+    const colLetters = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-col-letter]'));
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let useAudio = Boolean(audioEl && root.getAttribute('data-audio-src'));
@@ -413,6 +628,39 @@ const fields = [
     let speedIndex = 0;
     let hasAutoPlayed = false;
     let hasListened = false;
+    let destroyed = false;
+
+    const pendingTimers: number[] = [];
+    let activeTl: gsap.core.Timeline | null = null;
+
+    const schedule = (fn: () => void, ms: number) => {
+      const id = window.setTimeout(() => {
+        if (!destroyed) fn();
+      }, ms);
+      pendingTimers.push(id);
+      return id;
+    };
+
+    const clearTimers = () => {
+      while (pendingTimers.length) {
+        const id = pendingTimers.pop();
+        if (id !== undefined) window.clearTimeout(id);
+      }
+    };
+
+    const clearFlights = () => {
+      if (flightLayer) {
+        gsap.killTweensOf(flightLayer.children);
+        flightLayer.innerHTML = '';
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
 
     const getDurationMs = () => {
       if (useAudio && audioEl && Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
@@ -428,13 +676,233 @@ const fields = [
       }
     };
 
-    const renderProgress = (ratio: number) => {
+    const setGuideStage = (stageIdx: number) => {
+      guideItems.forEach((item, i) => {
+        item.classList.toggle('is-active', i === stageIdx);
+        item.classList.toggle('is-done', i < stageIdx);
+      });
+    };
+
+    const setActiveCol = (idx: number) => {
+      colLetters.forEach((el, i) => el.classList.toggle('is-col-active', i === idx));
+    };
+
+    const resetLine = (maskPath: SVGPathElement | null, arrowEl: SVGGElement | null) => {
+      if (maskPath) {
+        const len = maskPath.getTotalLength();
+        gsap.killTweensOf(maskPath);
+        gsap.set(maskPath, { strokeDasharray: len, strokeDashoffset: len });
+      }
+      if (arrowEl) {
+        gsap.killTweensOf(arrowEl);
+        gsap.set(arrowEl, { opacity: 0, scale: 0.25, y: -5 });
+      }
+    };
+
+    const animateLineDraw = (maskPath: SVGPathElement | null, arrowEl: SVGGElement | null, delay = 0.04) => {
+      if (maskPath) {
+        const len = maskPath.getTotalLength();
+        gsap.fromTo(
+          maskPath,
+          { strokeDasharray: len, strokeDashoffset: len },
+          { strokeDashoffset: 0, duration: 0.48, delay, ease: 'power2.out' }
+        );
+      }
+      if (arrowEl) {
+        gsap.fromTo(
+          arrowEl,
+          { opacity: 0, scale: 0.2, y: -5 },
+          { opacity: 1, scale: 1, y: 0, duration: 0.4, delay: delay + 0.28, ease: 'back.out(2.6)' }
+        );
+      }
+    };
+
+    const resetCascade = () => {
+      clearTimers();
+      clearFlights();
+      if (activeTl) {
+        activeTl.kill();
+        activeTl = null;
+      }
+
+      step2Drawer?.setAttribute('data-open', 'false');
+      step3Drawer?.setAttribute('data-open', 'false');
+      resetLine(lineMask1, arrow1);
+      resetLine(lineMask2, arrow2);
+      setActiveCol(-1);
+
+      bentoTiles.forEach((t) => {
+        t.classList.remove('is-synced', 'is-validated');
+        gsap.killTweensOf(t);
+        gsap.set(t, { opacity: 0, y: 10, scale: 0.88 });
+      });
+
+      if (excelCard) {
+        gsap.killTweensOf(excelCard);
+        gsap.set(excelCard, { opacity: 0, y: 24, scale: 0.92, rotation: 0.5 });
+      }
+
+      excelCells.forEach((cell) => {
+        gsap.killTweensOf(cell);
+        gsap.set(cell, { backgroundColor: 'transparent' });
+        const val = cell.querySelector<HTMLElement>('[data-cell-val]');
+        if (val) {
+          gsap.killTweensOf(val);
+          gsap.set(val, { opacity: 0, scale: 0.62, y: 6 });
+        }
+      });
+
+      if (excelCursor) {
+        gsap.killTweensOf(excelCursor);
+        gsap.set(excelCursor, { opacity: 0 });
+      }
+
+      setGuideStage(0);
+    };
+
+    const launchWordFromCardToExcel = (idx: number) => {
+      const tokenEl = sourceTokens[idx];
+      const tileEl = bentoTiles[idx];
+      const cell = excelCells[idx];
+      if (!tokenEl || !cell || !feed || !flightLayer) return;
+
+      // Batch all DOM layout reads before any writes (zero layout thrashing)
+      const feedRect = feed.getBoundingClientRect();
+      const tokenRect = tokenEl.getBoundingClientRect();
+      const cellRect = cell.getBoundingClientRect();
+      const gridRect = excelGrid?.getBoundingClientRect();
+      const isFlag = idx === 4;
+
+      if (tileEl) {
+        gsap.timeline()
+          .to(tileEl, { scale: 0.9, y: 2, duration: 0.1, ease: 'power2.in' })
+          .to(tileEl, { scale: 1.04, y: -2, duration: 0.16, ease: 'back.out(2.4)' })
+          .to(tileEl, { scale: 1, y: 0, duration: 0.16, ease: 'power2.out' });
+      }
+
+      const pill = document.createElement('span');
+      pill.className = 'vd-flying-pill';
+      pill.style.background = isFlag ? '#FEF3C7' : '#FFFFFF';
+      pill.style.color = isFlag ? '#9A5311' : '#0D261C';
+      pill.style.border = isFlag ? '1px solid #F3C982' : '1px solid #86EFAC';
+      pill.textContent = tokenEl.getAttribute('data-flight-label') || tokenEl.textContent?.trim() || '';
+      flightLayer.appendChild(pill);
+
+      const startX = tokenRect.left - feedRect.left;
+      const startY = tokenRect.top - feedRect.top;
+      const endX = cellRect.left - feedRect.left + 3;
+      const endY = cellRect.top - feedRect.top + (cellRect.height - 22) * 0.5;
+      const midX = (startX + endX) * 0.5 + (idx % 2 === 0 ? -20 : 20);
+      const midY = (startY + endY) * 0.5 - 14;
+
+      gsap.set(pill, { x: startX, y: startY, scale: 0.92, opacity: 1, rotation: idx % 2 === 0 ? -5 : 5 });
+
+      setActiveCol(idx);
+      if (excelCursor && gridRect) {
+        gsap.to(excelCursor, {
+          opacity: 1,
+          x: cellRect.left - gridRect.left,
+          y: cellRect.top - gridRect.top,
+          width: cellRect.width,
+          height: cellRect.height,
+          duration: 0.34,
+          ease: 'back.out(1.9)'
+        });
+      }
+
+      gsap.timeline()
+        .to(pill, { scale: 1.12, duration: 0.18, ease: 'power2.out' }, 0)
+        .to(pill, { scale: 0.94, duration: 0.24, ease: 'power2.in' }, 0.18);
+
+      gsap.to(pill, {
+        duration: 0.42,
+        ease: 'power3.inOut',
+        rotation: 0,
+        motionPath: {
+          path: [
+            { x: startX, y: startY },
+            { x: midX, y: midY },
+            { x: endX, y: endY }
+          ],
+          curviness: 1.35
+        },
+        onComplete: () => {
+          pill.remove();
+          if (destroyed) return;
+
+          tileEl?.classList.add('is-synced');
+
+          if (excelCard) {
+            gsap.fromTo(excelCard, { y: 2.5 }, { y: 0, duration: 0.22, ease: 'back.out(2.6)', overwrite: 'auto' });
+          }
+
+          const val = cell.querySelector<HTMLElement>('[data-cell-val]');
+          if (val) {
+            gsap.fromTo(val, { opacity: 0, scale: 0.62, y: 6 }, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: 'back.out(2.6)' });
+          }
+
+          gsap.fromTo(
+            cell,
+            { backgroundColor: isFlag ? 'rgba(245, 158, 11, 0.26)' : 'rgba(16, 124, 65, 0.2)' },
+            { backgroundColor: 'rgba(16, 124, 65, 0)', duration: 0.68, ease: 'power2.out' }
+          );
+        }
+      });
+    };
+
+    const revealExcelAndMapWords = () => {
+      setGuideStage(2);
+      step3Drawer?.setAttribute('data-open', 'true');
+      animateLineDraw(lineMask2, arrow2, 0.04);
+
+      if (excelCard) {
+        gsap.fromTo(
+          excelCard,
+          { opacity: 0, y: 24, scale: 0.91, rotation: 0.5 },
+          { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.56, delay: 0.16, ease: 'back.out(1.85)' }
+        );
+      }
+
+      const startFlightDelay = 640;
+      const stepGap = 270;
+      excelCells.forEach((_, idx) => {
+        schedule(() => launchWordFromCardToExcel(idx), startFlightDelay + idx * stepGap);
+      });
+    };
+
+    const revealValidationThenExcel = () => {
+      setGuideStage(1);
+      step2Drawer?.setAttribute('data-open', 'true');
+      animateLineDraw(lineMask1, arrow1, 0.04);
+
+      activeTl = gsap.timeline();
+      activeTl.fromTo(
+        bentoTiles,
+        { opacity: 0, y: 10, scale: 0.88 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.4, stagger: 0.06, ease: 'back.out(2.1)' },
+        0.24
+      );
+
+      // Run clean per-field validation sweep first; ONLY after validation completes does Excel render & map
+      const validationStartMs = 800;
+      const validationGapMs = 170;
+      bentoTiles.forEach((tile, idx) => {
+        schedule(() => {
+          tile.classList.add('is-validated');
+          gsap.fromTo(tile, { scale: 0.96 }, { scale: 1, duration: 0.24, ease: 'back.out(2.2)' });
+
+          if (idx === bentoTiles.length - 1) {
+            schedule(revealExcelAndMapWords, 340);
+          }
+        }, validationStartMs + idx * validationGapMs);
+      });
+    };
+
+    const renderAudioProgress = (ratio: number) => {
       const p = Math.min(1, Math.max(0, ratio));
       const litCount = Math.round(p * bars.length);
 
-      bars.forEach((bar, i) => {
-        bar.classList.toggle('is-played', i < litCount);
-      });
+      bars.forEach((bar, i) => bar.classList.toggle('is-played', i < litCount));
 
       if (thumb) {
         thumb.style.left = `calc(5.5px + (100% - 11px) * ${p.toFixed(4)})`;
@@ -445,57 +913,14 @@ const fields = [
       }
 
       if (timeEl) {
-        // Authentic WhatsApp behavior: show total duration at rest (0% or 100%), live elapsed while playing/paused mid-clip
         const durSec = getDurationMs() / 1000;
-        if (p === 0 && !isPlaying) {
-          timeEl.textContent = formatTime(Math.ceil(durSec));
-        } else {
-          timeEl.textContent = formatTime(p * durSec);
-        }
+        timeEl.textContent = p === 0 && !isPlaying ? formatTime(Math.ceil(durSec)) : formatTime(p * durSec);
       }
 
-      let mapped = 0;
-      rows.forEach((row) => {
-        const at = parseFloat(row.getAttribute('data-at') || '0');
-        const wasRevealed = row.classList.contains('is-revealed');
-        if (p >= at) {
-          row.classList.remove('is-pending');
-          if (!wasRevealed && p > 0) {
-            row.classList.add('is-revealed');
-          }
-          mapped += 1;
-        } else {
-          row.classList.add('is-pending');
-          row.classList.remove('is-revealed', 'is-active');
-        }
+      waWords.forEach((w) => {
+        const at = parseFloat(w.getAttribute('data-at') || '0');
+        w.classList.toggle('is-spoken', p >= at && p > 0);
       });
-
-      rows.forEach((row) => {
-        const at = parseFloat(row.getAttribute('data-at') || '0');
-        const active = p >= at && p < at + 0.14 && p < 1;
-        row.classList.toggle('is-active', active);
-      });
-
-      if (statusEl) {
-        if (p === 0) {
-          statusEl.textContent = 'Press play to map fields';
-        } else if (p >= 1) {
-          statusEl.textContent = 'Ready for staff confirmation';
-        } else if (mapped === 0) {
-          statusEl.textContent = 'Listening to voice note...';
-        } else {
-          statusEl.textContent = `Mapped ${mapped} of ${rows.length} fields`;
-        }
-      }
-
-      if (headerState) {
-        headerState.textContent = p >= 1 ? '1 flagged · Confirm' : p > 0 ? 'Mapping...' : 'Confirm before saving';
-      }
-
-      if (statusDot) {
-        statusDot.classList.toggle('bg-[#B56E2C]', p >= 1);
-        statusDot.classList.toggle('bg-[#A8B86A]', p < 1);
-      }
     };
 
     const setPlayingUI = (playing: boolean) => {
@@ -504,20 +929,18 @@ const fields = [
       playBtn?.setAttribute('aria-label', playing ? 'Pause voice note' : 'Play voice note');
       iconPlay?.classList.toggle('hidden', playing);
       iconPause?.classList.toggle('hidden', !playing);
-      // Real WhatsApp swaps contact avatar into the 1x speed pill during active playback
       avatarWrap?.classList.toggle('hidden', playing);
       speedBtn?.classList.toggle('hidden', !playing);
     };
 
-    const stopLoop = () => {
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
+    const pauseVoice = () => {
+      setPlayingUI(false);
+      stopLoop();
+      if (useAudio && audioEl) audioEl.pause();
     };
 
     const tick = (now: number) => {
-      if (!isPlaying) return;
+      if (!isPlaying || destroyed) return;
 
       const durationMs = getDurationMs();
       let ratio = 0;
@@ -532,32 +955,34 @@ const fields = [
       }
       lastFrameTime = now;
 
-      renderProgress(ratio);
+      renderAudioProgress(ratio);
 
       if (ratio >= 1) {
         setPlayingUI(false);
         stopLoop();
         simElapsed = durationMs;
+        schedule(revealValidationThenExcel, 200);
         return;
       }
 
       rafId = window.requestAnimationFrame(tick);
     };
 
-    const play = (fromStart = false) => {
+    const playFlow = (fromStart = false) => {
       markListened();
 
       if (reduced) {
-        renderProgress(1);
+        showAllInstant();
         return;
       }
 
       const durationMs = getDurationMs();
       if (fromStart || simElapsed >= durationMs) {
+        resetCascade();
         simElapsed = 0;
-        rows.forEach((r) => r.classList.remove('is-revealed', 'is-active'));
-        if (useAudio && audioEl) {
-          audioEl.currentTime = 0;
+        if (useAudio && audioEl) audioEl.currentTime = 0;
+        if (bubble) {
+          gsap.fromTo(bubble, { scale: 0.94, y: 6 }, { scale: 1, y: 0, duration: 0.42, ease: 'back.out(2.2)' });
         }
       }
 
@@ -565,9 +990,7 @@ const fields = [
 
       if (useAudio && audioEl) {
         audioEl.playbackRate = SPEED_STEPS[speedIndex];
-        audioEl.play().catch(() => {
-          useAudio = false;
-        });
+        audioEl.play().catch(() => { useAudio = false; });
       }
 
       lastFrameTime = performance.now();
@@ -575,58 +998,64 @@ const fields = [
       rafId = window.requestAnimationFrame(tick);
     };
 
-    const pause = () => {
-      setPlayingUI(false);
-      stopLoop();
-      if (useAudio && audioEl) {
-        audioEl.pause();
-      }
+    const showAllInstant = () => {
+      markListened();
+      renderAudioProgress(1);
+      step2Drawer?.setAttribute('data-open', 'true');
+      step3Drawer?.setAttribute('data-open', 'true');
+      if (lineMask1) gsap.set(lineMask1, { strokeDashoffset: 0 });
+      if (lineMask2) gsap.set(lineMask2, { strokeDashoffset: 0 });
+      if (arrow1) gsap.set(arrow1, { opacity: 1, scale: 1, y: 0 });
+      if (arrow2) gsap.set(arrow2, { opacity: 1, scale: 1, y: 0 });
+      bentoTiles.forEach((t) => {
+        t.classList.add('is-validated', 'is-synced');
+        gsap.set(t, { opacity: 1, y: 0, scale: 1 });
+      });
+      if (excelCard) gsap.set(excelCard, { opacity: 1, y: 0, scale: 1, rotation: 0 });
+      excelCells.forEach((cell) => {
+        const val = cell.querySelector<HTMLElement>('[data-cell-val]');
+        if (val) gsap.set(val, { opacity: 1, scale: 1, y: 0 });
+      });
+      setActiveCol(excelCells.length - 1);
+      setGuideStage(2);
     };
 
     if (audioEl) {
       audioEl.addEventListener('loadedmetadata', () => {
-        if (!isPlaying && simElapsed === 0) renderProgress(0);
+        if (!isPlaying && simElapsed === 0) renderAudioProgress(0);
       });
-      audioEl.addEventListener('error', () => {
-        useAudio = false;
-      });
+      audioEl.addEventListener('error', () => { useAudio = false; });
       audioEl.addEventListener('ended', () => {
-        renderProgress(1);
+        renderAudioProgress(1);
         setPlayingUI(false);
         stopLoop();
+        schedule(revealValidationThenExcel, 200);
       });
     }
 
     playBtn?.addEventListener('click', () => {
-      if (isPlaying) pause();
-      else play(false);
+      if (isPlaying) pauseVoice();
+      else playFlow(false);
     });
 
-    replayBtn?.addEventListener('click', () => {
-      play(true);
-    });
+    replayBtn?.addEventListener('click', () => playFlow(true));
 
     speedBtn?.addEventListener('click', () => {
       speedIndex = (speedIndex + 1) % SPEED_STEPS.length;
       const rate = SPEED_STEPS[speedIndex];
       speedBtn.textContent = `${rate}×`;
-      if (useAudio && audioEl) {
-        audioEl.playbackRate = rate;
-      }
+      if (useAudio && audioEl) audioEl.playbackRate = rate;
     });
 
-    // Pointer scrubbing (click or drag across the WhatsApp waveform)
     const seekFromClientX = (clientX: number) => {
       if (!wave) return 0;
       const rect = wave.getBoundingClientRect();
       const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
       const durationMs = getDurationMs();
       simElapsed = ratio * durationMs;
-      if (useAudio && audioEl && durationMs > 0) {
-        audioEl.currentTime = simElapsed / 1000;
-      }
+      if (useAudio && audioEl && durationMs > 0) audioEl.currentTime = simElapsed / 1000;
       markListened();
-      renderProgress(ratio);
+      renderAudioProgress(ratio);
       return ratio;
     };
 
@@ -650,14 +1079,15 @@ const fields = [
       if (!isScrubbing || !wave) return;
       isScrubbing = false;
       wave.classList.remove('is-scrubbing');
-      if (wave.hasPointerCapture(e.pointerId)) {
-        wave.releasePointerCapture(e.pointerId);
-      }
+      if (wave.hasPointerCapture(e.pointerId)) wave.releasePointerCapture(e.pointerId);
       const ratio = seekFromClientX(e.clientX);
       if (ratio < 1 && (wasPlayingBeforeScrub || !isPlaying)) {
-        play(false);
+        playFlow(false);
       } else if (ratio >= 1) {
-        pause();
+        pauseVoice();
+        if (step2Drawer?.getAttribute('data-open') !== 'true') {
+          schedule(revealValidationThenExcel, 200);
+        }
       }
     };
 
@@ -672,48 +1102,63 @@ const fields = [
         const delta = e.key === 'ArrowRight' ? 0.1 : -0.1;
         const next = Math.min(1, Math.max(0, current + delta));
         simElapsed = next * durationMs;
-        if (useAudio && audioEl && durationMs > 0) {
-          audioEl.currentTime = simElapsed / 1000;
-        }
+        if (useAudio && audioEl && durationMs > 0) audioEl.currentTime = simElapsed / 1000;
         markListened();
-        renderProgress(next);
+        renderAudioProgress(next);
       } else if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
-        if (isPlaying) pause();
-        else play(false);
+        if (isPlaying) pauseVoice();
+        else playFlow(false);
       }
     });
 
     if (reduced) {
-      markListened();
-      renderProgress(1);
-      return;
+      showAllInstant();
+    } else {
+      resetCascade();
+      renderAudioProgress(0);
+
+      // Single IntersectionObserver both triggers auto-play once AND pauses CSS dash flow when off-screen
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            root.setAttribute('data-offscreen', entry.isIntersecting ? 'false' : 'true');
+            if (entry.isIntersecting && !hasAutoPlayed) {
+              hasAutoPlayed = true;
+              schedule(() => {
+                if (!isPlaying) playFlow(true);
+              }, 220);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      observer.observe(root);
+      activeCleanups.push(() => observer.disconnect());
     }
 
-    renderProgress(0);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !hasAutoPlayed) {
-            hasAutoPlayed = true;
-            window.setTimeout(() => {
-              if (!isPlaying) play(true);
-            }, 350);
-            observer.disconnect();
-          }
-        });
-      },
-      { threshold: 0.35 }
-    );
-
-    observer.observe(root);
+    activeCleanups.push(() => {
+      destroyed = true;
+      clearTimers();
+      clearFlights();
+      stopLoop();
+      activeTl?.kill();
+      if (audioEl) audioEl.pause();
+    });
   }
 
   function initAllVoiceDemos() {
     document.querySelectorAll<HTMLElement>('[data-voice-demo]').forEach(setupVoiceDemo);
   }
 
+  function cleanupAllVoiceDemos() {
+    while (activeCleanups.length) {
+      const fn = activeCleanups.pop();
+      fn?.();
+    }
+  }
+
   initAllVoiceDemos();
+  document.addEventListener('astro:before-swap', cleanupAllVoiceDemos);
   document.addEventListener('astro:page-load', initAllVoiceDemos);
 </script>
