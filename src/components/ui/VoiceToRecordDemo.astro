@@ -13,35 +13,65 @@ const {
 
 const uid = `vd-${Math.random().toString(36).slice(2, 8)}`;
 
-// Organic speech-cadence waveform (38 thin bars matching real WhatsApp voice note acoustics)
+// Complex 2-phrase noisy-yard vocal cadence waveform (40 thin bars: phrase 1 lot 14 -> brief yard dip -> phrase 2 lot 15)
 const bars = [
-  16, 28, 52, 74, 62, 34, 22, 48, 84, 92,
-  68, 42, 20, 18, 56, 86, 78, 46, 30, 64,
-  94, 82, 54, 24, 18, 44, 72, 88, 60, 38,
-  26, 62, 78, 66, 48, 32, 22, 16
+  18, 34, 62, 84, 70, 42, 28, 58, 92, 78,
+  48, 32, 74, 88, 60, 36, 22, 18, 24, 20,
+  26, 48, 76, 94, 80, 52, 34, 66, 86, 72,
+  44, 30, 68, 90, 64, 46, 32, 24, 20, 16
 ];
 
-const fields = [
-  { idx: 0, col: 'A', label: 'Supplier', value: 'Nair Traders', cellValue: 'Nair Traders', flag: false },
-  { idx: 1, col: 'B', label: 'Lot', value: 'Lot 14', cellValue: 'Lot 14', flag: false },
-  { idx: 2, col: 'C', label: 'Qty', value: '420 kg', cellValue: '420 kg', flag: false },
-  { idx: 3, col: 'D', label: 'Grade', value: 'Grade A', cellValue: 'Grade A', flag: false },
-  { idx: 4, col: 'E', label: 'Flag', value: '1 bag unclear', cellValue: '1 bag ⚠', flag: true }
+const columns = [
+  { col: 'A', label: 'Supplier' },
+  { col: 'B', label: 'Lot' },
+  { col: 'C', label: 'Qty' },
+  { col: 'D', label: 'Grade' },
+  { col: 'E', label: 'Status' }
 ];
 
-// Compact dashboard bar chart data (Today jumps up with the new +420 kg intake)
+// Two real business records extracted from ONE complex Malayalam/Manglish/English yard voice note
+const records = [
+  {
+    recordIdx: 0,
+    rowNum: 2,
+    tag: '#1',
+    hasFlag: true,
+    cells: [
+      { colIdx: 0, value: 'Nair Traders', cellValue: 'Nair Traders', mono: false, kind: 'normal' as const },
+      { colIdx: 1, value: 'Lot 14', cellValue: 'Lot 14', mono: true, kind: 'normal' as const },
+      { colIdx: 2, value: '420 kg', cellValue: '420 kg', mono: true, kind: 'normal' as const },
+      { colIdx: 3, value: 'Grade A', cellValue: 'Grade A', mono: false, kind: 'normal' as const },
+      { colIdx: 4, value: '1 bag unclear', cellValue: '1 bag ⚠', mono: false, kind: 'flag' as const }
+    ]
+  },
+  {
+    recordIdx: 1,
+    rowNum: 3,
+    tag: '#2',
+    hasFlag: false,
+    cells: [
+      { colIdx: 0, value: 'Kochi Spice', cellValue: 'Kochi Spice', mono: false, kind: 'normal' as const },
+      { colIdx: 1, value: 'Lot 15', cellValue: 'Lot 15', mono: true, kind: 'normal' as const },
+      { colIdx: 2, value: '280 kg', cellValue: '280 kg', mono: true, kind: 'normal' as const },
+      { colIdx: 3, value: 'Grade B', cellValue: 'Grade B', mono: false, kind: 'normal' as const },
+      { colIdx: 4, value: 'Verified', cellValue: 'OK ✓', mono: false, kind: 'ok' as const }
+    ]
+  }
+];
+
+// Compact dashboard bar chart data (Today jumps up with the combined +700 kg intake from both lots)
 const dashBars = [
-  { day: 'M', h: 38, active: false },
-  { day: 'T', h: 52, active: false },
-  { day: 'W', h: 46, active: false },
-  { day: 'T', h: 66, active: false },
-  { day: 'F', h: 58, active: false },
-  { day: 'S', h: 92, active: true }
+  { day: 'M', h: 36, active: false },
+  { day: 'T', h: 50, active: false },
+  { day: 'W', h: 44, active: false },
+  { day: 'T', h: 64, active: false },
+  { day: 'F', h: 56, active: false },
+  { day: 'S', h: 94, active: true }
 ];
 
 const stageMeta = [
   { id: 0, num: '01', title: 'Voice note on WhatsApp' },
-  { id: 1, num: '02', title: 'Validated business details' },
+  { id: 1, num: '02', title: 'Multi-record validation' },
   { id: 2, num: '03', title: 'Mapped straight to Excel' },
   { id: 3, num: '04', title: 'Live client dashboard' }
 ];
@@ -65,7 +95,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
   data-voice-demo
   data-audio-src={audioSrc}
 >
-  {audioSrc && <audio data-vd-audio preload="none" src={audioSrc} />}
+  {audioSrc && <audio data-vd-audio preload="metadata" src={audioSrc} />}
 
   {/* Minimal borderless 4-step indicator for /product split layout */}
   {layout === 'split' && (
@@ -82,7 +112,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     </ol>
   )}
 
-  {/* Responsive, Compact Zig-Zag Flow: Right (Voice) -> Left (Validation) -> Right (Excel) -> Left (Dashboard) */}
+  {/* Responsive, Compact Zig-Zag Flow: Right (Voice) -> Left (2 Validated Records) -> Right (2-Row Excel) -> Left (Dashboard) */}
   <div
     class={`${layout === 'split' ? 'lg:col-span-8' : 'w-full'} relative flex flex-col w-full max-w-[560px] mx-auto lg:ml-auto lg:mr-0`}
     data-vd-feed
@@ -95,7 +125,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     ></div>
 
     <!-- =========================================================
-         STEP 1 (RIGHT): PURE HYPERREALISTIC WHATSAPP VOICE BUBBLE (no keywords below)
+         STEP 1 (RIGHT): PURE HYPERREALISTIC WHATSAPP VOICE BUBBLE
          ========================================================= -->
     <div class="w-full flex items-end justify-end gap-2" data-vd-step-1>
       <button
@@ -202,7 +232,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
 
               <!-- Authentic WhatsApp bottom metadata: duration left, timestamp + blue ticks right -->
               <div class="flex items-center justify-between mt-[3px] text-[10.5px] leading-none text-[#667781] tabular-nums select-none">
-                <span data-vd-time>0:06</span>
+                <span data-vd-time>0:07</span>
                 <span class="inline-flex items-center gap-[3px]">
                   <span>9:42 am</span>
                   <svg viewBox="0 0 16 11" width="15" height="10" fill="none" aria-hidden="true">
@@ -217,11 +247,12 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     </div>
 
     <!-- =========================================================
-         STEP 2 (LEFT): CURVED ARROW (R -> L) + TRANSPARENT VALIDATION TOKENS
+         STEP 2 (LEFT): CURVED ARROW (R -> L) + TWO VALIDATED RECORDS
+         Slim, transparent, squary record strips — zero box-in-box overwrap
          ========================================================= -->
     <div class="vd-drawer" data-vd-step-2 data-open="false">
       <div class="vd-drawer-inner">
-        <div class="relative w-full h-[48px] sm:h-[46px] flex items-center justify-center overflow-visible" aria-hidden="true">
+        <div class="relative w-full h-[46px] sm:h-[44px] flex items-center justify-center overflow-visible" aria-hidden="true">
           <svg viewBox="0 0 420 52" class="w-full h-full overflow-visible" fill="none">
             <defs>
               <mask id={`${uid}-mask-1`}>
@@ -243,37 +274,51 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
           </svg>
         </div>
 
-        <!-- Left-aligned overwrap-free transparent squary validation tokens -->
-        <div data-vd-validation-group class="w-[94%] sm:w-[86%] mr-auto flex flex-wrap items-center justify-start gap-1.5 py-0.5">
-          {fields.map((f) => (
+        <!-- Left-aligned 2 compact squary transparent validated record strips -->
+        <div data-vd-validation-group class="w-[96%] sm:w-[90%] mr-auto space-y-1.5 py-0.5">
+          {records.map((rec) => (
             <div
-              data-vd-bento-tile={f.idx}
-              data-flag={f.flag ? 'true' : 'false'}
-              class={`vd-bento-tile inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1.5 border transition-colors duration-200 ${
-                f.flag
-                  ? 'bg-[#F59E0B]/[0.07] border-[#F59E0B]/30'
-                  : 'bg-white/[0.03] border-white/14'
+              data-vd-record-strip={rec.recordIdx}
+              data-has-flag={rec.hasFlag ? 'true' : 'false'}
+              class={`vd-record-strip rounded-[4px] border px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 transition-colors duration-200 ${
+                rec.hasFlag
+                  ? 'bg-[#F59E0B]/[0.05] border-white/15'
+                  : 'bg-white/[0.03] border-white/15'
               }`}
             >
-              <span class={`font-mono text-[8.5px] uppercase tracking-[0.09em] ${f.flag ? 'text-[#FCD34D]/80' : 'text-[#9FB8B0]'}`}>
-                {f.label}
-              </span>
-              <span
-                data-vd-source-token={f.idx}
-                data-flight-label={f.cellValue}
-                class={`font-display font-medium text-[12px] leading-none ${
-                  f.flag ? 'text-[#FDE68A]' : 'text-white'
-                }`}
-              >
-                {f.value}
-              </span>
-              {f.flag ? (
-                <svg data-tile-valid viewBox="0 0 14 14" class="w-3 h-3 text-[#FBBF24] opacity-0 transition-opacity duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+                <span class="font-mono text-[9px] text-[#88A89A] shrink-0">{rec.tag}</span>
+                {rec.cells.map((cell, ci) => (
+                  <span class="inline-flex items-center gap-1.5">
+                    {ci > 0 && <span class="text-white/20 text-[10px] select-none" aria-hidden="true">·</span>}
+                    <span
+                      data-vd-source-token={`${rec.recordIdx}-${cell.colIdx}`}
+                      data-flight-label={cell.cellValue}
+                      data-kind={cell.kind}
+                      class={`leading-none transition-colors duration-200 ${
+                        cell.kind === 'flag'
+                          ? 'font-display font-medium text-[11.5px] text-[#FDE68A]'
+                          : cell.kind === 'ok'
+                            ? 'font-mono text-[10.5px] text-[#86EFAC]'
+                            : cell.mono
+                              ? 'font-mono text-[11px] text-[#DCE6E0]'
+                              : 'font-display font-medium text-[12px] text-white'
+                      }`}
+                    >
+                      {cell.value}
+                    </span>
+                  </span>
+                ))}
+              </div>
+
+              <!-- Crisp per-record validation mark (amber alert for flagged record, green check for clean record) -->
+              {rec.hasFlag ? (
+                <svg data-strip-valid viewBox="0 0 14 14" class="w-3.5 h-3.5 text-[#FBBF24] opacity-0 transition-opacity duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="7" y1="3" x2="7" y2="7.8" />
                   <circle cx="7" cy="10.8" r="0.6" fill="currentColor" stroke="none" />
                 </svg>
               ) : (
-                <svg data-tile-valid viewBox="0 0 14 14" class="w-3 h-3 text-[#86EFAC] opacity-0 transition-opacity duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg data-strip-valid viewBox="0 0 14 14" class="w-3.5 h-3.5 text-[#86EFAC] opacity-0 transition-opacity duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="2.5 7.5 5.5 10.5 11.5 3.5" />
                 </svg>
               )}
@@ -284,11 +329,12 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     </div>
 
     <!-- =========================================================
-         STEP 3 (RIGHT): CURVED ARROW (L -> R) + SHARP 90° EXCEL SHEET
+         STEP 3 (RIGHT): CURVED ARROW (L -> R) + SHARP 90° 2-ROW EXCEL SHEET
+         Subtle Excel-tinted Row 1 header shade + 2 live mapped rows (Row 2 & Row 3)
          ========================================================= -->
     <div class="vd-drawer" data-vd-step-3 data-open="false">
       <div class="vd-drawer-inner">
-        <div class="relative w-full h-[48px] sm:h-[46px] flex items-center justify-center overflow-visible" aria-hidden="true">
+        <div class="relative w-full h-[46px] sm:h-[44px] flex items-center justify-center overflow-visible" aria-hidden="true">
           <svg viewBox="0 0 420 52" class="w-full h-full overflow-visible" fill="none">
             <defs>
               <mask id={`${uid}-mask-2`}>
@@ -313,7 +359,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         <!-- Right-aligned hyperrealistic sharp 90-degree Excel sheet -->
         <div
           data-vd-excel-card
-          class="vd-excel-card relative w-[95%] sm:w-[86%] ml-auto rounded-none bg-[#FFFFFF] text-[#0E2219] overflow-hidden"
+          class="vd-excel-card relative w-[96%] sm:w-[88%] ml-auto rounded-none bg-[#FFFFFF] text-[#0E2219] overflow-hidden"
         >
           <div class="bg-[#107C41] text-white px-2.5 py-1 flex items-center gap-1.5">
             <span class="w-[15px] h-[15px] rounded-none bg-white/20 flex items-center justify-center font-display font-bold text-[9.5px] shrink-0">
@@ -323,6 +369,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
           </div>
 
           <div class="relative bg-white" data-vd-excel-grid>
+            <!-- Animated Green Excel Active-Cell Focus Box + Fill Handle -->
             <div
               data-vd-excel-cursor
               class="pointer-events-none absolute z-20 border-[2px] border-[#107C41] bg-[#107C41]/[0.06] rounded-none opacity-0"
@@ -331,49 +378,67 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
               <span class="absolute -right-[3.5px] -bottom-[3.5px] w-[5px] h-[5px] bg-[#107C41] border border-white"></span>
             </div>
 
-            <div class="excel-grid-row bg-[#F3F5F2] border-b border-[#DFE4E0] font-mono text-[9px] text-[#6D7C72] select-none">
-              <div class="excel-cell border-r border-[#DFE4E0] py-0.5 justify-center"></div>
-              {fields.map((f, idx) => (
+            <!-- Column Letters (A B C D E) -->
+            <div class="excel-grid-row bg-[#F2F4F2] border-b border-[#DCE2DD] font-mono text-[9px] text-[#6A7970] select-none">
+              <div class="excel-cell border-r border-[#DCE2DD] py-0.5 justify-center"></div>
+              {columns.map((c, idx) => (
                 <div
-                  data-vd-col-letter={f.idx}
-                  class={`excel-cell ${idx < 4 ? 'border-r border-[#DFE4E0]' : ''} py-0.5 justify-center transition-colors duration-200`}
+                  data-vd-col-letter={idx}
+                  class={`excel-cell ${idx < 4 ? 'border-r border-[#DCE2DD]' : ''} py-0.5 justify-center transition-colors duration-200`}
                 >
-                  {f.col}
+                  {c.col}
                 </div>
               ))}
             </div>
 
-            <div class="excel-grid-row bg-[#FAFBF9] border-b border-[#E3E7E4] text-[9.5px] sm:text-[10.5px] font-semibold text-[#3B4C41]">
-              <div class="excel-cell bg-[#F3F5F2] border-r border-[#DFE4E0] font-mono text-[9px] font-normal text-[#7B8A80] justify-center">1</div>
-              {fields.map((f, idx) => (
-                <div class={`excel-cell ${idx < 4 ? 'border-r border-[#E8ECE9]' : ''} px-1.5 py-1 truncate`}>
-                  {f.label}
+            <!-- Row 1: Subtle tasteful Excel header shade (soft pale sage #EBF2EC, not brutal) -->
+            <div class="excel-grid-row bg-[#EBF2EC] border-b border-[#CEDDD1] text-[9.5px] sm:text-[10.5px] font-semibold text-[#1B432C]">
+              <div class="excel-cell bg-[#E3ECE5] border-r border-[#CEDDD1] font-mono text-[9px] font-normal text-[#567061] justify-center">1</div>
+              {columns.map((c, idx) => (
+                <div class={`excel-cell ${idx < 4 ? 'border-r border-[#D6E3D9]' : ''} px-1.5 py-1 truncate`}>
+                  {c.label}
                 </div>
               ))}
             </div>
 
-            <div class="excel-grid-row bg-white text-[10px] sm:text-[11px] font-medium text-[#0E2219]">
-              <div class="excel-cell bg-[#E7F4EC] border-r border-[#C9E3D2] font-mono text-[9px] font-semibold text-[#107C41] justify-center">2</div>
-              {fields.map((f, idx) => (
+            <!-- Rows 2 & 3: TWO live incoming records mapped cleanly from the single voice note -->
+            {records.map((rec, rIdx) => (
+              <div
+                class={`excel-grid-row ${
+                  rIdx === 0 ? 'bg-white border-b border-[#E6ECE7]' : 'bg-[#FAFCFA]'
+                } text-[10px] sm:text-[11px] font-medium text-[#0E2219]`}
+              >
                 <div
-                  data-vd-excel-cell={f.idx}
-                  class={`excel-cell relative ${idx < 4 ? 'border-r border-[#E4EAE5]' : ''} px-1.5 py-1.5 overflow-hidden`}
+                  data-vd-row-num={rec.recordIdx}
+                  class="excel-cell bg-[#F2F4F2] border-r border-[#DCE2DD] font-mono text-[9px] font-normal text-[#6A7970] justify-center transition-colors duration-200"
                 >
-                  <span
-                    data-cell-val
-                    class={`inline-flex items-center truncate opacity-0 ${
-                      f.flag
-                        ? 'rounded-[2px] bg-[#FEF3C7] text-[#B45309] px-1 py-0.5 text-[9px] font-semibold'
-                        : f.idx === 1 || f.idx === 2
-                          ? 'font-mono text-[9.5px] sm:text-[10.5px] text-[#0D261C]'
-                          : 'text-[#0D261C]'
-                    }`}
+                  {rec.rowNum}
+                </div>
+                {rec.cells.map((cell, cIdx) => (
+                  <div
+                    data-vd-excel-cell={`${rec.recordIdx}-${cIdx}`}
+                    data-rec-idx={rec.recordIdx}
+                    data-col-idx={cIdx}
+                    class={`excel-cell relative ${cIdx < 4 ? 'border-r border-[#E6ECE7]' : ''} px-1.5 py-1.5 overflow-hidden`}
                   >
-                    {f.cellValue}
-                  </span>
-                </div>
-              ))}
-            </div>
+                    <span
+                      data-cell-val
+                      class={`inline-flex items-center truncate opacity-0 ${
+                        cell.kind === 'flag'
+                          ? 'rounded-[2px] bg-[#FEF3C7] text-[#B45309] px-1 py-0.5 text-[9px] font-semibold'
+                          : cell.kind === 'ok'
+                            ? 'rounded-[2px] bg-[#E8F6EE] text-[#146C43] px-1 py-0.5 text-[9px] font-semibold'
+                            : cell.mono
+                              ? 'font-mono text-[9.5px] sm:text-[10.5px] text-[#0D261C]'
+                              : 'text-[#0D261C]'
+                      }`}
+                    >
+                      {cell.cellValue}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -384,7 +449,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
          ========================================================= -->
     <div class="vd-drawer" data-vd-step-4 data-open="false">
       <div class="vd-drawer-inner">
-        <div class="relative w-full h-[48px] sm:h-[46px] flex items-center justify-center overflow-visible" aria-hidden="true">
+        <div class="relative w-full h-[46px] sm:h-[44px] flex items-center justify-center overflow-visible" aria-hidden="true">
           <svg viewBox="0 0 420 52" class="w-full h-full overflow-visible" fill="none">
             <defs>
               <mask id={`${uid}-mask-3`}>
@@ -409,9 +474,8 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         <!-- Left-aligned Hyperrealistic Real-World Client Dashboard -->
         <div
           data-vd-dash-card
-          class="vd-dash-card w-[95%] sm:w-[86%] mr-auto rounded-[8px] bg-[#0C261B] border border-white/[0.14] px-3 py-2.5 text-white"
+          class="vd-dash-card w-[96%] sm:w-[88%] mr-auto rounded-[8px] bg-[#0C261B] border border-white/[0.14] px-3 py-2.5 text-white"
         >
-          <!-- Real-world business client header (Malabar Cashew Co. · Kochi) -->
           <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/[0.08]">
             <div class="inline-flex items-center gap-2 min-w-0">
               <span class="w-[18px] h-[18px] rounded-[3px] bg-[#16A34A]/25 border border-[#4ADE80]/35 text-[#86EFAC] font-mono text-[8.5px] font-semibold flex items-center justify-center shrink-0">
@@ -427,7 +491,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
                 data-vd-dash-delta
                 class="rounded-[3px] bg-[#4ADE80]/15 text-[#86EFAC] border border-[#4ADE80]/25 px-1.5 py-0.5 tabular-nums"
               >
-                +420 kg
+                +700 kg
               </span>
               <span class="rounded-[3px] bg-[#F59E0B]/15 text-[#FCD34D] border border-[#F59E0B]/25 px-1.5 py-0.5">
                 1 flag
@@ -437,14 +501,13 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
 
           <!-- Compact Dual-Chart Grid: Animated Bar + Trend Spline | Animated Radial Donut + Live Total -->
           <div class="grid grid-cols-12 gap-2.5 sm:gap-3 pt-2.5 items-center">
-            <!-- Left: Animated Intake Bar Chart + Glowing Trend Line -->
             <div class="col-span-6 sm:col-span-7 flex flex-col gap-1">
               <div class="flex items-center justify-between font-mono text-[8.5px] uppercase tracking-[0.08em] text-[#8FB0A2]">
                 <span>Intake volume</span>
                 <span class="text-white/90 tabular-nums"><span data-vd-kpi-kg>0</span> kg</span>
               </div>
 
-              <div class="relative h-[58px] w-full pt-1">
+              <div class="relative h-[56px] w-full pt-1">
                 <svg
                   viewBox="0 0 180 56"
                   class="pointer-events-none absolute inset-0 w-full h-full overflow-visible z-10"
@@ -488,7 +551,6 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
               </div>
             </div>
 
-            <!-- Right: Animated Radial Verification Donut + Micro Stats -->
             <div class="col-span-6 sm:col-span-5 flex items-center justify-end gap-2 sm:gap-2.5 pl-2 border-l border-white/[0.08]">
               <div class="relative w-[46px] h-[46px] sm:w-[54px] sm:h-[54px] shrink-0">
                 <svg viewBox="0 0 56 56" class="w-full h-full -rotate-90" aria-hidden="true">
@@ -534,7 +596,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
                   <span>Review</span>
                 </div>
                 <div class="text-[#88A89A] pt-0.5 tabular-nums">
-                  14 lots
+                  16 lots
                 </div>
               </div>
             </div>
@@ -620,21 +682,22 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     background-color: #54656F;
   }
 
-  .vd-bento-tile.is-validated {
-    border-color: rgba(134, 239, 172, 0.34);
+  /* Step 2 validated record strips */
+  .vd-record-strip.is-validated {
+    border-color: rgba(134, 239, 172, 0.36);
   }
 
-  .vd-bento-tile.is-validated [data-tile-valid] {
+  .vd-record-strip.is-validated [data-strip-valid] {
     opacity: 1;
   }
 
-  .vd-bento-tile.is-synced {
-    border-color: rgba(134, 239, 172, 0.44);
+  .vd-record-strip.is-synced {
+    border-color: rgba(134, 239, 172, 0.48);
   }
 
-  .vd-bento-tile[data-flag="true"].is-validated,
-  .vd-bento-tile[data-flag="true"].is-synced {
-    border-color: rgba(251, 191, 36, 0.52);
+  .vd-record-strip[data-has-flag="true"].is-validated,
+  .vd-record-strip[data-has-flag="true"].is-synced {
+    border-color: rgba(251, 191, 36, 0.5);
   }
 
   .vd-excel-card {
@@ -661,8 +724,9 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     min-width: 0;
   }
 
-  [data-vd-col-letter].is-col-active {
-    background-color: #E7F4EC;
+  [data-vd-col-letter].is-col-active,
+  [data-vd-row-num].is-row-active {
+    background-color: #E2F2E7;
     color: #107C41;
     font-weight: 600;
   }
@@ -705,7 +769,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     gsap.registerPlugin(MotionPathPlugin);
   }
 
-  const SIM_DURATION_MS = 6000;
+  const SIM_DURATION_MS = 7000; // Complex multi-record Manglish/Malayalam+English voice note (0:07)
   const SPEED_STEPS = [1, 1.5, 2] as const;
   const DONUT_CIRCUMFERENCE = 138.23; // 2 * PI * 22
 
@@ -748,18 +812,18 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     const arrow2 = root.querySelector<SVGGElement>('[data-vd-arrow="2"]');
     const arrow3 = root.querySelector<SVGGElement>('[data-vd-arrow="3"]');
 
-    // Step 2: Transparent Validation Tokens
+    // Step 2: Two Validated Record Strips
     const step2Drawer = root.querySelector<HTMLElement>('[data-vd-step-2]');
-    const bentoTiles = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-bento-tile]'));
-    const sourceTokens = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-source-token]'));
+    const recordStrips = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-record-strip]'));
 
-    // Step 3: Sharp 90-degree Excel Sheet
+    // Step 3: Sharp 90-degree 2-Row Excel Sheet
     const step3Drawer = root.querySelector<HTMLElement>('[data-vd-step-3]');
     const excelCard = root.querySelector<HTMLElement>('[data-vd-excel-card]');
     const excelGrid = root.querySelector<HTMLElement>('[data-vd-excel-grid]');
     const excelCursor = root.querySelector<HTMLElement>('[data-vd-excel-cursor]');
     const excelCells = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-excel-cell]'));
     const colLetters = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-col-letter]'));
+    const rowNums = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-row-num]'));
 
     // Step 4: Real-World Client Dashboard
     const step4Drawer = root.querySelector<HTMLElement>('[data-vd-step-4]');
@@ -775,7 +839,8 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     const kpiPct = root.querySelector<HTMLElement>('[data-vd-kpi-pct]');
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let useAudio = Boolean(audioEl && root.getAttribute('data-audio-src'));
+    let audioBroken = !Boolean(audioEl && root.getAttribute('data-audio-src'));
+    let audioPlayingThisRun = false;
     let isPlaying = false;
     let rafId = 0;
     let lastFrameTime = 0;
@@ -829,7 +894,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     };
 
     const getDurationMs = () => {
-      if (useAudio && audioEl && Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
+      if (!audioBroken && audioEl && Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
         return audioEl.duration * 1000;
       }
       return SIM_DURATION_MS;
@@ -849,16 +914,16 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       });
     };
 
-    let activeColIdx = -1;
+    let activeCellKey = '';
 
-    const setActiveCol = (idx: number) => {
-      activeColIdx = idx;
-      colLetters.forEach((el, i) => el.classList.toggle('is-col-active', i === idx));
+    const setActiveCellHeaders = (recIdx: number, colIdx: number) => {
+      colLetters.forEach((el, i) => el.classList.toggle('is-col-active', i === colIdx));
+      rowNums.forEach((el, i) => el.classList.toggle('is-row-active', i === recIdx));
     };
 
     const syncExcelCursorPosition = () => {
-      if (activeColIdx < 0 || !excelCursor || !excelGrid) return;
-      const cell = excelCells[activeColIdx];
+      if (!activeCellKey || !excelCursor || !excelGrid) return;
+      const cell = root.querySelector<HTMLElement>(`[data-vd-excel-cell="${activeCellKey}"]`);
       if (!cell) return;
       const gridRect = excelGrid.getBoundingClientRect();
       const cellRect = cell.getBoundingClientRect();
@@ -955,17 +1020,18 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       resetLine(lineMask1, arrow1);
       resetLine(lineMask2, arrow2);
       resetLine(lineMask3, arrow3);
-      setActiveCol(-1);
+      activeCellKey = '';
+      setActiveCellHeaders(-1, -1);
 
-      bentoTiles.forEach((t) => {
-        t.classList.remove('is-synced', 'is-validated');
-        gsap.killTweensOf(t);
-        gsap.set(t, { opacity: 0, y: 10, scale: 0.88 });
+      recordStrips.forEach((s) => {
+        s.classList.remove('is-synced', 'is-validated');
+        gsap.killTweensOf(s);
+        gsap.set(s, { opacity: 0, y: 12, scale: 0.92 });
       });
 
       if (excelCard) {
         gsap.killTweensOf(excelCard);
-        gsap.set(excelCard, { opacity: 0, y: 20, scale: 0.92, rotation: 0.5 });
+        gsap.set(excelCard, { opacity: 0, y: 20, scale: 0.92, rotation: 0.4 });
       }
 
       excelCells.forEach((cell) => {
@@ -974,7 +1040,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         const val = cell.querySelector<HTMLElement>('[data-cell-val]');
         if (val) {
           gsap.killTweensOf(val);
-          gsap.set(val, { opacity: 0, scale: 0.62, y: 6 });
+          gsap.set(val, { opacity: 0, scale: 0.66, y: 6 });
         }
       });
 
@@ -1055,7 +1121,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       tl.to(
         counters,
         {
-          kg: 1230,
+          kg: 1510,
           pct: 94,
           duration: 1.3,
           ease: 'power2.out',
@@ -1068,32 +1134,41 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       );
     };
 
-    const launchWordFromCardToExcel = (idx: number, onLand?: () => void) => {
-      const tokenEl = sourceTokens[idx];
-      const tileEl = bentoTiles[idx];
-      const cell = excelCells[idx];
+    const launchTokenIntoCell = (recIdx: number, colIdx: number, onLand?: () => void) => {
+      const key = `${recIdx}-${colIdx}`;
+      const tokenEl = root.querySelector<HTMLElement>(`[data-vd-source-token="${key}"]`);
+      const stripEl = recordStrips[recIdx];
+      const cell = root.querySelector<HTMLElement>(`[data-vd-excel-cell="${key}"]`);
       if (!tokenEl || !cell || !feed || !flightLayer) return;
 
       const feedRect = feed.getBoundingClientRect();
       const tokenRect = tokenEl.getBoundingClientRect();
       const cellRect = cell.getBoundingClientRect();
       const gridRect = excelGrid?.getBoundingClientRect();
-      const isFlag = idx === 4;
+      const kind = tokenEl.getAttribute('data-kind') || 'normal';
 
-      if (tileEl) {
-        track(
-          gsap.timeline()
-            .to(tileEl, { scale: 0.9, y: 2, duration: 0.12, ease: 'power2.in' })
-            .to(tileEl, { scale: 1.04, y: -2, duration: 0.18, ease: 'back.out(2.3)' })
-            .to(tileEl, { scale: 1, y: 0, duration: 0.18, ease: 'power2.out' })
-        );
-      }
+      // Subtle bounce on the source word as it peels off
+      track(
+        gsap.timeline()
+          .to(tokenEl, { opacity: 0.45, duration: 0.12 })
+          .to(tokenEl, { opacity: 1, duration: 0.25 })
+      );
 
       const pill = document.createElement('span');
       pill.className = 'vd-flying-pill';
-      pill.style.background = isFlag ? '#FEF3C7' : '#FFFFFF';
-      pill.style.color = isFlag ? '#9A5311' : '#0D261C';
-      pill.style.border = isFlag ? '1px solid #F3C982' : '1px solid #86EFAC';
+      if (kind === 'flag') {
+        pill.style.background = '#FEF3C7';
+        pill.style.color = '#9A5311';
+        pill.style.border = '1px solid #F3C982';
+      } else if (kind === 'ok') {
+        pill.style.background = '#E8F6EE';
+        pill.style.color = '#146C43';
+        pill.style.border = '1px solid #86EFAC';
+      } else {
+        pill.style.background = '#FFFFFF';
+        pill.style.color = '#0D261C';
+        pill.style.border = '1px solid #86EFAC';
+      }
       pill.textContent = tokenEl.getAttribute('data-flight-label') || tokenEl.textContent?.trim() || '';
       flightLayer.appendChild(pill);
 
@@ -1101,12 +1176,13 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       const startY = tokenRect.top - feedRect.top;
       const endX = cellRect.left - feedRect.left + 3;
       const endY = cellRect.top - feedRect.top + (cellRect.height - 20) * 0.5;
-      const midX = (startX + endX) * 0.5 + (idx % 2 === 0 ? -18 : 18);
-      const midY = (startY + endY) * 0.5 - 16;
+      const midX = (startX + endX) * 0.5 + (colIdx % 2 === 0 ? -16 : 16);
+      const midY = (startY + endY) * 0.5 - 15;
 
-      gsap.set(pill, { x: startX, y: startY, scale: 0.92, opacity: 1, rotation: idx % 2 === 0 ? -5 : 5 });
+      gsap.set(pill, { x: startX, y: startY, scale: 0.92, opacity: 1, rotation: colIdx % 2 === 0 ? -4 : 4 });
 
-      setActiveCol(idx);
+      activeCellKey = key;
+      setActiveCellHeaders(recIdx, colIdx);
       if (excelCursor && gridRect) {
         track(
           gsap.to(excelCursor, {
@@ -1115,7 +1191,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
             y: cellRect.top - gridRect.top,
             width: cellRect.width,
             height: cellRect.height,
-            duration: 0.44,
+            duration: 0.36,
             ease: 'back.out(1.8)'
           })
         );
@@ -1123,13 +1199,13 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
 
       track(
         gsap.timeline()
-          .to(pill, { scale: 1.12, duration: 0.28, ease: 'power2.out' }, 0)
-          .to(pill, { scale: 0.94, duration: 0.36, ease: 'power2.in' }, 0.28)
+          .to(pill, { scale: 1.1, duration: 0.24, ease: 'power2.out' }, 0)
+          .to(pill, { scale: 0.94, duration: 0.32, ease: 'power2.in' }, 0.24)
       );
 
       track(
         gsap.to(pill, {
-          duration: 0.64,
+          duration: 0.56,
           ease: 'power2.inOut',
           rotation: 0,
           motionPath: {
@@ -1138,27 +1214,32 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
               { x: midX, y: midY },
               { x: endX, y: endY }
             ],
-            curviness: 1.35
+            curviness: 1.3
           },
           onComplete: () => {
             pill.remove();
             if (destroyed) return;
 
-            tileEl?.classList.add('is-synced');
+            if (colIdx === 4) {
+              stripEl?.classList.add('is-synced');
+            }
 
             if (excelCard) {
-              gsap.fromTo(excelCard, { y: 2.5 }, { y: 0, duration: 0.28, ease: 'back.out(2.4)', overwrite: 'auto' });
+              gsap.fromTo(excelCard, { y: 2 }, { y: 0, duration: 0.24, ease: 'back.out(2.4)', overwrite: 'auto' });
             }
 
             const val = cell.querySelector<HTMLElement>('[data-cell-val]');
             if (val) {
-              gsap.fromTo(val, { opacity: 0, scale: 0.66, y: 6 }, { opacity: 1, scale: 1, y: 0, duration: 0.48, ease: 'back.out(2.4)' });
+              gsap.fromTo(val, { opacity: 0, scale: 0.68, y: 5 }, { opacity: 1, scale: 1, y: 0, duration: 0.44, ease: 'back.out(2.4)' });
             }
 
             gsap.fromTo(
               cell,
-              { backgroundColor: isFlag ? 'rgba(245, 158, 11, 0.26)' : 'rgba(16, 124, 65, 0.2)' },
-              { backgroundColor: 'rgba(16, 124, 65, 0)', duration: 0.85, ease: 'power2.out' }
+              {
+                backgroundColor:
+                  kind === 'flag' ? 'rgba(245, 158, 11, 0.26)' : 'rgba(16, 124, 65, 0.18)'
+              },
+              { backgroundColor: 'rgba(16, 124, 65, 0)', duration: 0.8, ease: 'power2.out' }
             );
 
             onLand?.();
@@ -1182,17 +1263,24 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         );
       }
 
-      const startFlightDelay = 1080;
-      const stepGap = 540;
-      excelCells.forEach((_, idx) => {
-        schedule(() => {
-          launchWordFromCardToExcel(idx, () => {
-            if (idx === excelCells.length - 1) {
-              schedule(revealDashboard, 1100);
-            }
-          });
-        }, startFlightDelay + idx * stepGap);
-      });
+      // Map Record 1 -> Row 2 (A2..E2), clean beat, then Record 2 -> Row 3 (A3..E3)
+      const startFlightDelay = 980;
+      const cellGap = 380;
+      const betweenRecordsPause = 440;
+
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 5; c++) {
+          const delay = startFlightDelay + r * (5 * cellGap + betweenRecordsPause) + c * cellGap;
+          const isLastCell = r === 1 && c === 4;
+          schedule(() => {
+            launchTokenIntoCell(r, c, () => {
+              if (isLastCell) {
+                schedule(revealDashboard, 1050);
+              }
+            });
+          }, delay);
+        }
+      }
     };
 
     const revealValidationThenExcel = () => {
@@ -1200,23 +1288,25 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       step2Drawer?.setAttribute('data-open', 'true');
       animateLineDraw(lineMask1, arrow1, 0.08);
 
+      // Reveal both extracted records cleanly one after the other
       track(
         gsap.fromTo(
-          bentoTiles,
-          { opacity: 0, y: 12, scale: 0.88 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.48, stagger: 0.12, delay: 0.42, ease: 'back.out(2.0)' }
+          recordStrips,
+          { opacity: 0, y: 12, scale: 0.92 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.24, delay: 0.42, ease: 'back.out(1.9)' }
         )
       );
 
-      const validationStartMs = 1480;
-      const validationGapMs = 340;
-      bentoTiles.forEach((tile, idx) => {
+      // Sequential validation sweep across Record #1 and Record #2; ONLY after both validate does Excel open
+      const validationStartMs = 1400;
+      const validationGapMs = 620;
+      recordStrips.forEach((strip, idx) => {
         schedule(() => {
-          tile.classList.add('is-validated');
-          gsap.fromTo(tile, { scale: 0.95 }, { scale: 1, duration: 0.32, ease: 'back.out(2.1)' });
+          strip.classList.add('is-validated');
+          gsap.fromTo(strip, { scale: 0.97 }, { scale: 1, duration: 0.32, ease: 'back.out(2.2)' });
 
-          if (idx === bentoTiles.length - 1) {
-            schedule(revealExcelAndMapWords, 950);
+          if (idx === recordStrips.length - 1) {
+            schedule(revealExcelAndMapWords, 920);
           }
         }, validationStartMs + idx * validationGapMs);
       });
@@ -1255,7 +1345,8 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     const pauseVoice = () => {
       setPlayingUI(false);
       stopLoop();
-      if (useAudio && audioEl) audioEl.pause();
+      audioPlayingThisRun = false;
+      if (audioEl && !audioBroken) audioEl.pause();
     };
 
     const tick = (now: number) => {
@@ -1264,7 +1355,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       const durationMs = getDurationMs();
       let ratio = 0;
 
-      if (useAudio && audioEl && !audioEl.paused && durationMs > 0) {
+      if (audioPlayingThisRun && !audioBroken && audioEl && !audioEl.paused && durationMs > 0) {
         ratio = (audioEl.currentTime * 1000) / durationMs;
         simElapsed = audioEl.currentTime * 1000;
       } else {
@@ -1279,6 +1370,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       if (ratio >= 1) {
         setPlayingUI(false);
         stopLoop();
+        audioPlayingThisRun = false;
         simElapsed = durationMs;
         schedule(revealValidationThenExcel, 650);
         return;
@@ -1299,7 +1391,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       if (fromStart || simElapsed >= durationMs) {
         resetCascade();
         simElapsed = 0;
-        if (useAudio && audioEl) audioEl.currentTime = 0;
+        if (audioEl && !audioBroken) audioEl.currentTime = 0;
         if (bubble) {
           gsap.fromTo(bubble, { scale: 0.94, y: 6 }, { scale: 1, y: 0, duration: 0.42, ease: 'back.out(2.2)' });
         }
@@ -1307,9 +1399,22 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
 
       setPlayingUI(true);
 
-      if (useAudio && audioEl) {
+      // Try real audio playback whenever audioSrc exists; gracefully fall back to visual simulation only for blocked autoplay
+      audioPlayingThisRun = false;
+      if (audioEl && !audioBroken) {
         audioEl.playbackRate = SPEED_STEPS[speedIndex];
-        audioEl.play().catch(() => { useAudio = false; });
+        const playPromise = audioEl.play();
+        if (playPromise) {
+          playPromise
+            .then(() => {
+              audioPlayingThisRun = true;
+            })
+            .catch(() => {
+              // Autoplay blocked by browser before user gesture — keep visual simulation running smoothly,
+              // and do NOT mark audioBroken so manual Play/Replay will play real sound!
+              audioPlayingThisRun = false;
+            });
+        }
       }
 
       lastFrameTime = performance.now();
@@ -1329,16 +1434,18 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       if (arrow1) gsap.set(arrow1, { opacity: 1, scale: 1, y: 0 });
       if (arrow2) gsap.set(arrow2, { opacity: 1, scale: 1, y: 0 });
       if (arrow3) gsap.set(arrow3, { opacity: 1, scale: 1, y: 0 });
-      bentoTiles.forEach((t) => {
-        t.classList.add('is-validated', 'is-synced');
-        gsap.set(t, { opacity: 1, y: 0, scale: 1 });
+      recordStrips.forEach((s) => {
+        s.classList.add('is-validated', 'is-synced');
+        gsap.set(s, { opacity: 1, y: 0, scale: 1 });
       });
       if (excelCard) gsap.set(excelCard, { opacity: 1, y: 0, scale: 1, rotation: 0 });
       excelCells.forEach((cell) => {
         const val = cell.querySelector<HTMLElement>('[data-cell-val]');
         if (val) gsap.set(val, { opacity: 1, scale: 1, y: 0 });
       });
-      setActiveCol(excelCells.length - 1);
+      activeCellKey = '1-4';
+      setActiveCellHeaders(1, 4);
+      syncExcelCursorPosition();
 
       if (dashCard) gsap.set(dashCard, { opacity: 1, y: 0, scale: 1, rotation: 0 });
       if (dashDelta) gsap.set(dashDelta, { opacity: 1, scale: 1 });
@@ -1348,7 +1455,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       if (dashPeak) gsap.set(dashPeak, { opacity: 1, scale: 1 });
       if (donutOk) gsap.set(donutOk, { strokeDashoffset: DONUT_CIRCUMFERENCE * (1 - 0.91) });
       if (donutFlag) gsap.set(donutFlag, { opacity: 1 });
-      if (kpiKg) kpiKg.textContent = '1,230';
+      if (kpiKg) kpiKg.textContent = '1,510';
       if (kpiPct) kpiPct.textContent = '94';
       setGuideStage(3);
     };
@@ -1357,11 +1464,15 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       audioEl.addEventListener('loadedmetadata', () => {
         if (!isPlaying && simElapsed === 0) renderAudioProgress(0);
       });
-      audioEl.addEventListener('error', () => { useAudio = false; });
+      audioEl.addEventListener('error', () => {
+        audioBroken = true;
+        audioPlayingThisRun = false;
+      });
       audioEl.addEventListener('ended', () => {
         renderAudioProgress(1);
         setPlayingUI(false);
         stopLoop();
+        audioPlayingThisRun = false;
         schedule(revealValidationThenExcel, 650);
       });
     }
@@ -1377,7 +1488,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       speedIndex = (speedIndex + 1) % SPEED_STEPS.length;
       const rate = SPEED_STEPS[speedIndex];
       speedBtn.textContent = `${rate}×`;
-      if (useAudio && audioEl) audioEl.playbackRate = rate;
+      if (audioEl && !audioBroken) audioEl.playbackRate = rate;
     });
 
     const seekFromClientX = (clientX: number) => {
@@ -1386,7 +1497,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
       const durationMs = getDurationMs();
       simElapsed = ratio * durationMs;
-      if (useAudio && audioEl && durationMs > 0) audioEl.currentTime = simElapsed / 1000;
+      if (audioEl && !audioBroken && durationMs > 0) audioEl.currentTime = simElapsed / 1000;
       markListened();
       renderAudioProgress(ratio);
       return ratio;
@@ -1435,7 +1546,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         const delta = e.key === 'ArrowRight' ? 0.1 : -0.1;
         const next = Math.min(1, Math.max(0, current + delta));
         simElapsed = next * durationMs;
-        if (useAudio && audioEl && durationMs > 0) audioEl.currentTime = simElapsed / 1000;
+        if (audioEl && !audioBroken && durationMs > 0) audioEl.currentTime = simElapsed / 1000;
         markListened();
         renderAudioProgress(next);
       } else if (e.key === ' ' || e.key === 'Enter') {
