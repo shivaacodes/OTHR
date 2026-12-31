@@ -1,0 +1,492 @@
+---
+import Icon from '../ui/Icon.astro';
+
+interface SkuSplit {
+  label: string;
+  count: string;
+  kg: string;
+  pct: number;
+  color: string;
+}
+
+interface SpiceBatch {
+  id: string;
+  tab: string;
+  skuHint: string;
+  bulkIn: {
+    supplier: string;
+    lot: string;
+    weight: string;
+    quality: string;
+    capture: string;
+  };
+  packaging: {
+    film: string;
+    batchCode: string;
+    labels: string;
+    capture: string;
+  };
+  skus: SkuSplit[];
+  packedTotal: string;
+  leaks: {
+    filmWaste: string;
+    samples: string;
+    processLoss: string;
+    reconciled: string;
+  };
+  dispatch: {
+    invoice: string;
+    buyer: string;
+    cases: string;
+    tracePrompt: string;
+    traceResult: string;
+  };
+}
+
+const batches: SpiceBatch[] = [
+  {
+    id: 'chilli',
+    tab: 'Chilli Powder',
+    skuHint: '25 kg bulk',
+    bulkIn: {
+      supplier: 'Guntur Spice Co.',
+      lot: 'Lot #GN-408',
+      weight: '25.0 kg',
+      quality: 'ASTA 85 · Moist 9.4%',
+      capture: 'Challan photo + QR tag'
+    },
+    packaging: {
+      film: 'Laminate roll: 1.42 kg',
+      batchCode: 'Stamp: CH-2604',
+      labels: '4 carton labels',
+      capture: 'End-of-shift roll check'
+    },
+    skus: [
+      { label: '100g', count: '120 pouches', kg: '12.0 kg', pct: 48, color: '#D95338' },
+      { label: '200g', count: '40 pouches', kg: '8.0 kg', pct: 32, color: '#E2953B' },
+      { label: '500g', count: '8 pouches', kg: '4.0 kg', pct: 16, color: '#86B856' }
+    ],
+    packedTotal: '24.0 kg good',
+    leaks: {
+      filmWaste: 'Film scrap: 0.18 kg',
+      samples: 'Samples: 4 x 100g (0.4 kg)',
+      processLoss: 'Dust / fill loss: 0.6 kg (2.4%)',
+      reconciled: '25.0 / 25.0 kg balanced'
+    },
+    dispatch: {
+      invoice: 'INV-1184',
+      buyer: 'Ernakulam Retail Dist.',
+      cases: '4 master cartons',
+      tracePrompt: 'Trace 100g pouch CH-2604',
+      traceResult: 'Pouch CH-2604 -> Lot #GN-408 (Guntur Spice Co., ASTA 85, Challan #408 attached)'
+    }
+  },
+  {
+    id: 'turmeric',
+    tab: 'Turmeric Powder',
+    skuHint: '50 kg bulk',
+    bulkIn: {
+      supplier: 'Erode Agro Mills',
+      lot: 'Lot #ER-219',
+      weight: '50.0 kg',
+      quality: 'Curcumin 4.2% · Moist 8.8%',
+      capture: 'Challan photo + QR tag'
+    },
+    packaging: {
+      film: 'Laminate roll: 2.35 kg',
+      batchCode: 'Stamp: TM-2611',
+      labels: '8 carton labels',
+      capture: 'End-of-shift roll check'
+    },
+    skus: [
+      { label: '50g', count: '200 pouches', kg: '10.0 kg', pct: 20, color: '#E5A823' },
+      { label: '100g', count: '240 pouches', kg: '24.0 kg', pct: 48, color: '#C9831D' },
+      { label: '500g', count: '30 pouches', kg: '15.0 kg', pct: 30, color: '#86B856' }
+    ],
+    packedTotal: '49.0 kg good',
+    leaks: {
+      filmWaste: 'Misprint rejects: 6 pouches',
+      samples: 'Samples: 4 x 100g (0.4 kg)',
+      processLoss: 'Dust / fill loss: 0.6 kg (1.2%)',
+      reconciled: '50.0 / 50.0 kg balanced'
+    },
+    dispatch: {
+      invoice: 'INV-1192',
+      buyer: 'Aluva Wholesale Mart',
+      cases: '8 master cartons',
+      tracePrompt: 'Trace 100g pouch TM-2611',
+      traceResult: 'Pouch TM-2611 -> Lot #ER-219 (Erode Agro Mills, Curcumin 4.2%, Challan #219 attached)'
+    }
+  },
+  {
+    id: 'pepper',
+    tab: 'Black Pepper',
+    skuHint: '25 kg MG-1',
+    bulkIn: {
+      supplier: 'Kumily Estate Agro',
+      lot: 'Lot #KM-104',
+      weight: '25.0 kg',
+      quality: 'MG-1 · Moist 10.6%',
+      capture: 'WhatsApp voice + slip photo'
+    },
+    packaging: {
+      film: 'Laminate roll: 1.15 kg',
+      batchCode: 'Stamp: BP-2609',
+      labels: '3 carton labels',
+      capture: 'End-of-shift roll check'
+    },
+    skus: [
+      { label: '50g', count: '100 pouches', kg: '5.0 kg', pct: 20, color: '#8FA89B' },
+      { label: '100g', count: '110 pouches', kg: '11.0 kg', pct: 44, color: '#53BDEB' },
+      { label: '1 kg', count: '8 packs', kg: '8.0 kg', pct: 32, color: '#86B856' }
+    ],
+    packedTotal: '24.0 kg good',
+    leaks: {
+      filmWaste: 'Film tear waste: 0.14 kg',
+      samples: 'Samples: 5 x 100g (0.5 kg)',
+      processLoss: 'Sieve / dust loss: 0.5 kg (2.0%)',
+      reconciled: '25.0 / 25.0 kg balanced'
+    },
+    dispatch: {
+      invoice: 'INV-1198',
+      buyer: 'Kochi HORECA Supply',
+      cases: '3 master cartons',
+      tracePrompt: 'Trace 100g pouch BP-2609',
+      traceResult: 'Pouch BP-2609 -> Lot #KM-104 (Kumily Estate Agro, MG-1, Slip #104 attached)'
+    }
+  }
+];
+---
+
+<div class="space-y-6" data-spice-batch-flow>
+  <!-- Interactive Spice Switcher + Reverse Trace Trigger -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Sample spice batches">
+      {batches.map((b, idx) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-batch-tab={b.id}
+          class={`sw-press inline-flex items-center gap-2 px-3.5 py-2 rounded-[5px] text-xs sm:text-[13px] font-medium border transition-colors cursor-pointer ${
+            idx === 0
+              ? 'bg-[#F5F3EC] text-[#082016] border-[#F5F3EC]'
+              : 'bg-white/[0.04] text-[#CFE0D6] border-white/15 hover:bg-white/[0.09] hover:text-white'
+          }`}
+        >
+          <span>{b.tab}</span>
+          <span class={`font-mono text-[10px] ${idx === 0 ? 'text-[#4B5E4F]' : 'text-[#8FAEA0]'}`}>
+            {b.skuHint}
+          </span>
+        </button>
+      ))}
+    </div>
+
+    <button
+      type="button"
+      data-trace-trigger
+      class="sw-press inline-flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-[5px] bg-[#A8B86A]/18 hover:bg-[#A8B86A]/28 border border-[#A8B86A]/45 text-[#E5F2B8] text-xs font-mono cursor-pointer transition-colors"
+    >
+      <Icon name="RotateCcw" size={13} />
+      <span data-trace-btn-label>{batches[0].dispatch.tracePrompt}</span>
+    </button>
+  </div>
+
+  <!-- 5-Stage End-to-End Golden Batch Ledger -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3 items-stretch" data-batch-cards>
+    <!-- Stage 01: Bulk Sack In -->
+    <article
+      data-batch-stage="1"
+      class="sb-stage-card rounded-[6px] bg-white/[0.035] border border-white/14 p-4 flex flex-col justify-between gap-3 transition-all duration-300"
+    >
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#A8B86A]">01 · Bulk In</span>
+          <span class="font-mono text-[10px] text-[#88A89A]" data-bf="bulk-weight">{batches[0].bulkIn.weight}</span>
+        </div>
+        <h3 class="font-display font-semibold text-[15px] text-white leading-snug" data-bf="bulk-supplier">
+          {batches[0].bulkIn.supplier}
+        </h3>
+        <div class="space-y-1 font-mono text-[11px]">
+          <div class="text-[#D9E8E0]" data-bf="bulk-lot">{batches[0].bulkIn.lot}</div>
+          <div class="text-[#FDE68A]/90 text-[10.5px]" data-bf="bulk-quality">{batches[0].bulkIn.quality}</div>
+        </div>
+      </div>
+      <div class="pt-2.5 border-t border-white/10 font-mono text-[10px] text-[#8FAEA0] flex items-center gap-1.5">
+        <Icon name="ScanLine" size={12} class="text-[#A8B86A] shrink-0" />
+        <span data-bf="bulk-capture">{batches[0].bulkIn.capture}</span>
+      </div>
+    </article>
+
+    <!-- Stage 02: Film & Labels Used -->
+    <article
+      data-batch-stage="2"
+      class="sb-stage-card rounded-[6px] bg-white/[0.035] border border-white/14 p-4 flex flex-col justify-between gap-3 transition-all duration-300"
+    >
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#A8B86A]">02 · Film &amp; Code</span>
+          <Icon name="Layers" size={13} class="text-[#88A89A]" />
+        </div>
+        <h3 class="font-display font-semibold text-[15px] text-white leading-snug" data-bf="pkg-code">
+          {batches[0].packaging.batchCode}
+        </h3>
+        <div class="space-y-1 font-mono text-[11px] text-[#CFE0D6]">
+          <div data-bf="pkg-film">{batches[0].packaging.film}</div>
+          <div class="text-[#9FB8AC]" data-bf="pkg-labels">{batches[0].packaging.labels}</div>
+        </div>
+      </div>
+      <div class="pt-2.5 border-t border-white/10 font-mono text-[10px] text-[#8FAEA0] flex items-center gap-1.5">
+        <Icon name="Check" size={12} class="text-[#86EFAC] shrink-0" />
+        <span data-bf="pkg-capture">{batches[0].packaging.capture}</span>
+      </div>
+    </article>
+
+    <!-- Stage 03: Multi-SKU Split Packed -->
+    <article
+      data-batch-stage="3"
+      class="sb-stage-card rounded-[6px] bg-white/[0.035] border border-white/14 p-4 flex flex-col justify-between gap-3 transition-all duration-300"
+    >
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#86EFAC]">03 · Cases Out</span>
+          <span class="font-mono text-[10px] text-[#86EFAC]" data-bf="packed-total">{batches[0].packedTotal}</span>
+        </div>
+
+        <!-- Stacked visual proportion bar -->
+        <div class="h-2 w-full rounded-full overflow-hidden bg-white/10 flex gap-[2px]" data-sku-bar>
+          {batches[0].skus.map((sku) => (
+            <span
+              class="h-full block transition-all duration-400"
+              style={`width: ${sku.pct}%; background-color: ${sku.color};`}
+            ></span>
+          ))}
+        </div>
+
+        <ul class="space-y-1.5 font-mono text-[10.5px]" data-sku-list>
+          {batches[0].skus.map((sku) => (
+            <li class="flex items-center justify-between gap-2 text-[#DCE8E1]">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full shrink-0" style={`background-color: ${sku.color};`}></span>
+                <span>{sku.label}</span>
+                <span class="text-[#8FAEA0]">({sku.count})</span>
+              </span>
+              <span class="tabular-nums text-white">{sku.kg}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="pt-2.5 border-t border-white/10 font-mono text-[10px] text-[#8FAEA0]">
+        Auto-split across pack sizes
+      </div>
+    </article>
+
+    <!-- Stage 04: Scrap, Samples & Exceptions -->
+    <article
+      data-batch-stage="4"
+      class="sb-stage-card rounded-[6px] bg-[#F59E0B]/[0.06] border border-[#F59E0B]/30 p-4 flex flex-col justify-between gap-3 transition-all duration-300"
+    >
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#FCD34D]">04 · Leaks &amp; Scrap</span>
+          <Icon name="CircleAlert" size={13} class="text-[#FBBF24]" />
+        </div>
+        <ul class="space-y-1.5 font-mono text-[10.5px] text-[#FDE68A]">
+          <li data-bf="leak-film">{batches[0].leaks.filmWaste}</li>
+          <li data-bf="leak-samples">{batches[0].leaks.samples}</li>
+          <li data-bf="leak-loss">{batches[0].leaks.processLoss}</li>
+        </ul>
+      </div>
+      <div class="pt-2.5 border-t border-[#F59E0B]/25 font-mono text-[10px] text-[#86EFAC] flex items-center gap-1.5">
+        <Icon name="Check" size={12} class="shrink-0" />
+        <span data-bf="leak-reconciled">{batches[0].leaks.reconciled}</span>
+      </div>
+    </article>
+
+    <!-- Stage 05: Distributor Invoice & Reverse Trace -->
+    <article
+      data-batch-stage="5"
+      class="sb-stage-card rounded-[6px] bg-white/[0.035] border border-white/14 p-4 flex flex-col justify-between gap-3 transition-all duration-300"
+    >
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#53BDEB]">05 · Dispatch Bill</span>
+          <span class="font-mono text-[10px] text-[#CFE0D6]" data-bf="disp-invoice">{batches[0].dispatch.invoice}</span>
+        </div>
+        <h3 class="font-display font-semibold text-[15px] text-white leading-snug" data-bf="disp-buyer">
+          {batches[0].dispatch.buyer}
+        </h3>
+        <div class="font-mono text-[11px] text-[#B7C9C0]" data-bf="disp-cases">
+          {batches[0].dispatch.cases}
+        </div>
+      </div>
+      <div class="pt-2.5 border-t border-white/10 font-mono text-[10px] text-[#9FD8F5] flex items-center gap-1.5">
+        <Icon name="FileSpreadsheet" size={12} class="shrink-0" />
+        <span>Ready for billing export</span>
+      </div>
+    </article>
+  </div>
+
+  <!-- Reverse Trace Result Bar -->
+  <div
+    data-trace-banner
+    class="rounded-[5px] border border-[#4ADE80]/30 bg-[#4ADE80]/[0.08] px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono"
+  >
+    <div class="flex items-center gap-2 text-[#DCFCE7] min-w-0">
+      <span class="w-2 h-2 rounded-full bg-[#4ADE80] shrink-0"></span>
+      <span data-bf="trace-result" class="leading-relaxed">{batches[0].dispatch.traceResult}</span>
+    </div>
+    <span class="text-[#86EFAC] text-[10.5px] shrink-0">2-second reverse lookup</span>
+  </div>
+</div>
+
+<style>
+  .sb-stage-card.is-traced {
+    border-color: rgba(134, 239, 172, 0.78);
+    background-color: rgba(74, 222, 128, 0.11);
+    box-shadow: 0 0 0 1px rgba(134, 239, 172, 0.35), 0 14px 32px rgba(0, 0, 0, 0.25);
+  }
+</style>
+
+<script define:vars={{ batchesData: batches }}>
+  function initSpiceBatchFlow() {
+    document.querySelectorAll('[data-spice-batch-flow]').forEach((root) => {
+      if (root.getAttribute('data-sb-ready') === 'true') return;
+      root.setAttribute('data-sb-ready', 'true');
+
+      const tabs = Array.from(root.querySelectorAll('[data-batch-tab]'));
+      const traceBtn = root.querySelector('[data-trace-trigger]');
+      const traceBtnLabel = root.querySelector('[data-trace-btn-label]');
+      const traceBanner = root.querySelector('[data-trace-banner]');
+      const stageCards = Array.from(root.querySelectorAll('[data-batch-stage]'));
+      const skuBar = root.querySelector('[data-sku-bar]');
+      const skuList = root.querySelector('[data-sku-list]');
+
+      let currentBatch = batchesData[0];
+      let traceTimers = [];
+
+      const clearTrace = () => {
+        traceTimers.forEach((id) => window.clearTimeout(id));
+        traceTimers = [];
+        stageCards.forEach((c) => c.classList.remove('is-traced'));
+      };
+
+      const setField = (key, text) => {
+        const el = root.querySelector(`[data-bf="${key}"]`);
+        if (el) el.textContent = text;
+      };
+
+      const renderBatch = (batch) => {
+        clearTrace();
+        currentBatch = batch;
+
+        setField('bulk-weight', batch.bulkIn.weight);
+        setField('bulk-supplier', batch.bulkIn.supplier);
+        setField('bulk-lot', batch.bulkIn.lot);
+        setField('bulk-quality', batch.bulkIn.quality);
+        setField('bulk-capture', batch.bulkIn.capture);
+
+        setField('pkg-code', batch.packaging.batchCode);
+        setField('pkg-film', batch.packaging.film);
+        setField('pkg-labels', batch.packaging.labels);
+        setField('pkg-capture', batch.packaging.capture);
+
+        setField('packed-total', batch.packedTotal);
+        if (skuBar) {
+          skuBar.innerHTML = batch.skus
+            .map((s) => `<span class="h-full block transition-all duration-300" style="width:${s.pct}%;background-color:${s.color};"></span>`)
+            .join('');
+        }
+        if (skuList) {
+          skuList.innerHTML = batch.skus
+            .map(
+              (s) =>
+                `<li class="flex items-center justify-between gap-2 text-[#DCE8E1]">` +
+                `<span class="inline-flex items-center gap-1.5">` +
+                `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color:${s.color};"></span>` +
+                `<span>${s.label}</span>` +
+                `<span class="text-[#8FAEA0]">(${s.count})</span>` +
+                `</span>` +
+                `<span class="tabular-nums text-white">${s.kg}</span>` +
+                `</li>`
+            )
+            .join('');
+        }
+
+        setField('leak-film', batch.leaks.filmWaste);
+        setField('leak-samples', batch.leaks.samples);
+        setField('leak-loss', batch.leaks.processLoss);
+        setField('leak-reconciled', batch.leaks.reconciled);
+
+        setField('disp-invoice', batch.dispatch.invoice);
+        setField('disp-buyer', batch.dispatch.buyer);
+        setField('disp-cases', batch.dispatch.cases);
+        setField('trace-result', batch.dispatch.traceResult);
+        if (traceBtnLabel) traceBtnLabel.textContent = batch.dispatch.tracePrompt;
+
+        tabs.forEach((tab) => {
+          const active = tab.getAttribute('data-batch-tab') === batch.id;
+          tab.setAttribute('aria-selected', String(active));
+          tab.className = `sw-press inline-flex items-center gap-2 px-3.5 py-2 rounded-[5px] text-xs sm:text-[13px] font-medium border transition-colors cursor-pointer ${
+            active
+              ? 'bg-[#F5F3EC] text-[#082016] border-[#F5F3EC]'
+              : 'bg-white/[0.04] text-[#CFE0D6] border-white/15 hover:bg-white/[0.09] hover:text-white'
+          }`;
+          const hint = tab.querySelector('span:last-child');
+          if (hint) {
+            hint.className = `font-mono text-[10px] ${active ? 'text-[#4B5E4F]' : 'text-[#8FAEA0]'}`;
+          }
+        });
+      };
+
+      const runReverseTrace = () => {
+        clearTrace();
+        // Sweep backwards from Dispatch (5) -> Cases Out (3) -> Batch Code (2) -> Supplier Bulk Lot (1)
+        const reverseOrder = ['5', '3', '2', '1'];
+        reverseOrder.forEach((stageNum, idx) => {
+          const id = window.setTimeout(() => {
+            const card = root.querySelector(`[data-batch-stage="${stageNum}"]`);
+            if (card) {
+              card.classList.add('is-traced');
+              card.animate(
+                [
+                  { transform: 'translateY(0) scale(1)' },
+                  { transform: 'translateY(-4px) scale(1.015)' },
+                  { transform: 'translateY(0) scale(1)' }
+                ],
+                { duration: 320, easing: 'cubic-bezier(0.22, 1.3, 0.36, 1)' }
+              );
+            }
+          }, idx * 190);
+          traceTimers.push(id);
+        });
+
+        const bannerId = window.setTimeout(() => {
+          if (traceBanner) {
+            traceBanner.animate(
+              [
+                { transform: 'scale(0.985)', borderColor: 'rgba(134, 239, 172, 0.9)' },
+                { transform: 'scale(1)', borderColor: 'rgba(74, 222, 128, 0.35)' }
+              ],
+              { duration: 420, easing: 'ease-out' }
+            );
+          }
+        }, reverseOrder.length * 190);
+        traceTimers.push(bannerId);
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const id = tab.getAttribute('data-batch-tab');
+          const found = batchesData.find((b) => b.id === id);
+          if (found) renderBatch(found);
+        });
+      });
+
+      traceBtn?.addEventListener('click', runReverseTrace);
+    });
+  }
+
+  initSpiceBatchFlow();
+  document.addEventListener('astro:page-load', initSpiceBatchFlow);
+</script>

@@ -129,6 +129,18 @@ const logisticsStops = [
                   ))}
                 </ul>
               </div>
+
+              {ind.id === 'spices' && (
+                <div class={`pt-4 border-t ${theme.divider}`}>
+                  <a
+                    href="/spices"
+                    class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0D2E21] hover:text-[#5C7020] transition-colors group"
+                  >
+                    <span>See Spice Repacking Flow</span>
+                    <Icon name="ArrowRight" size={14} class="transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </a>
+                </div>
+              )}
             </article>
           );
         })}
