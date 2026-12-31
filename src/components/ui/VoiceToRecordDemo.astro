@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 export interface Props {
   /** Optional real voice clip placed in /public (e.g. "/demo-voice.mp3"). Falls back smoothly to visual simulation if missing. */
   audioSrc?: string;
-  /** Optional custom transcript snippet displayed under the voice bubble. */
+  /** Optional custom transcript snippet displayed inside the WhatsApp voice bubble (native WhatsApp transcript style). */
   transcript?: string;
   /** Split layout side-by-side on desktop (for /product) vs stacked compact (for homepage column). */
   layout?: 'stacked' | 'split';
@@ -12,14 +12,19 @@ export interface Props {
 
 const {
   audioSrc = '',
-  transcript = '"Nair Traders, lot 14, 420 kg, Grade A, received this morning. One bag weight unclear."',
+  transcript = 'Nair Traders, lot 14, 420 kg, Grade A, received this morning. One bag weight unclear.',
   layout = 'stacked'
 } = Astro.props;
 
+// Clean any accidental surrounding quotes so native WhatsApp transcript reads naturally
+const cleanTranscript = transcript.trim().replace(/^["'“”]+|["'“”]+$/g, '');
+
+// Organic speech-cadence waveform (38 thin bars matching real WhatsApp voice note acoustics)
 const bars = [
-  28, 45, 72, 54, 88, 64, 38, 80, 94, 58,
-  40, 76, 86, 50, 32, 68, 92, 60, 44, 78,
-  52, 34, 70, 84, 56, 42, 66, 48
+  16, 28, 52, 74, 62, 34, 22, 48, 84, 92,
+  68, 42, 20, 18, 56, 86, 78, 46, 30, 64,
+  94, 82, 54, 24, 18, 44, 72, 88, 60, 38,
+  26, 62, 78, 66, 48, 32, 22, 16
 ];
 
 const fields = [
@@ -34,104 +39,208 @@ const fields = [
 <div
   class={`sw-voice-demo ${
     layout === 'split'
-      ? 'grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch max-w-4xl'
-      : 'space-y-3'
+      ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center max-w-5xl'
+      : 'space-y-4'
   }`}
   data-voice-demo
   data-audio-src={audioSrc}
 >
   {audioSrc && <audio data-vd-audio preload="none" src={audioSrc} />}
 
-  <!-- Left / Top: Realistic WhatsApp Voice Message Bubble -->
-  <div class={`${layout === 'split' ? 'lg:col-span-5 flex flex-col justify-center' : ''} bg-[#0F2A1F] border border-white/15 rounded-[10px] p-4 sm:p-5 space-y-3 shadow-[0_12px_30px_rgba(0,0,0,0.22)]`}>
-    <div class="flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span class="w-8 h-8 rounded-full bg-[#6B7E2B] text-[#FBFAF6] font-display font-semibold text-xs flex items-center justify-center shrink-0">
-          S
-        </span>
-        <div class="min-w-0">
-          <div class="font-body font-medium text-xs text-white truncate leading-tight">
-            Floor supervisor
+  <!-- Standalone Hyperrealistic WhatsApp Voice Message Bubble (no external card UI) -->
+  <div class={`${layout === 'split' ? 'lg:col-span-5 flex flex-col items-center lg:items-start gap-3' : 'flex flex-col items-center gap-3'}`}>
+    <div class="wa-voice-wrap w-full max-w-[368px] pr-[8px]">
+      <div
+        class="wa-voice-bubble relative bg-[#D9FDD3] text-[#111B21] rounded-[10px] rounded-tr-none px-[10px] pt-[8px] pb-[7px]"
+        data-vd-bubble
+      >
+        <!-- Authentic WhatsApp curved top-right bubble tail -->
+        <svg
+          class="wa-voice-tail"
+          viewBox="0 0 8 13"
+          width="8"
+          height="13"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 0h5.25c1.65 0 2.22 1.15 1.16 2.55L0 11.4V0z"
+            fill="#D9FDD3"
+          />
+        </svg>
+
+        <!-- Audio controls row: Avatar/Speed + Play/Pause + Waveform scrubber -->
+        <div class="flex items-center gap-[9px]">
+          <!-- Left slot: Real WhatsApp contact avatar with overlapping mic badge, morphing to 1x speed pill while playing -->
+          <div class="relative w-[48px] h-[48px] shrink-0 flex items-center justify-center">
+            <div
+              data-vd-avatar
+              class="relative w-[46px] h-[46px] transition-opacity duration-150"
+            >
+              <!-- Authentic WhatsApp contact silhouette avatar -->
+              <div
+                class="w-full h-full rounded-full overflow-hidden ring-1 ring-black/[0.06] flex items-end justify-center"
+                style="background: linear-gradient(180deg, #D7E0E4 0%, #BDC9CF 100%);"
+              >
+                <svg viewBox="0 0 46 46" class="w-full h-full" aria-hidden="true">
+                  <circle cx="23" cy="17.5" r="7.5" fill="#FFFFFF" />
+                  <path
+                    d="M9.5 41.5c1.6-7.6 7-12.2 13.5-12.2s11.9 4.6 13.5 12.2c.2 1 .4 2.5.4 4.5H9.1c0-2 .2-3.5.4-4.5z"
+                    fill="#FFFFFF"
+                  />
+                </svg>
+              </div>
+
+              <!-- Iconic overlapping WhatsApp voice-note microphone badge -->
+              <svg
+                data-vd-mic
+                viewBox="0 0 20 22"
+                class="wa-mic-badge absolute -right-[3px] -bottom-[2px] w-[17px] h-[19px] text-[#00A884] transition-colors duration-200"
+                aria-hidden="true"
+              >
+                <g
+                  fill="currentColor"
+                  stroke="#D9FDD3"
+                  stroke-width="2.6"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                  style="paint-order: stroke;"
+                >
+                  <rect x="7" y="2.2" width="6" height="10.2" rx="3" />
+                  <path
+                    d="M4.2 9.8a5.8 5.8 0 0 0 11.6 0M10 15.6v3.2M7.2 18.8h5.6"
+                    fill="none"
+                    stroke="#D9FDD3"
+                    stroke-width="3.8"
+                  />
+                  <path
+                    d="M4.2 9.8a5.8 5.8 0 0 0 11.6 0M10 15.6v3.2M7.2 18.8h5.6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.85"
+                  />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Interactive 1x / 1.5x / 2x WhatsApp playback speed pill (shown while playing) -->
+            <button
+              type="button"
+              data-vd-speed
+              class="hidden h-[27px] min-w-[42px] px-2 rounded-full bg-[#54656F] hover:bg-[#3B4A54] active:scale-95 text-white text-[12px] font-semibold tracking-[-0.01em] tabular-nums transition-all cursor-pointer"
+              aria-label="Change playback speed"
+            >
+              1×
+            </button>
           </div>
-          <div class="font-mono text-[10px] text-[#9FB8B0] leading-tight">
-            WhatsApp voice note
+
+          <!-- Play / Pause button (authentic bare WhatsApp icon on bubble surface) -->
+          <button
+            type="button"
+            data-vd-play
+            class="w-[28px] h-[34px] flex items-center justify-center text-[#54656F] hover:text-[#3B4A54] active:scale-90 transition-all shrink-0 cursor-pointer"
+            aria-label="Play voice note"
+            aria-pressed="false"
+          >
+            <svg
+              data-vd-icon-play
+              viewBox="0 0 24 24"
+              class="w-[23px] h-[23px] translate-x-[1px]"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M6.8 4.45c0-1.12 1.21-1.82 2.18-1.26l11.2 6.55c.96.56.96 1.96 0 2.52l-11.2 6.55c-.97.56-2.18-.14-2.18-1.26V4.45z" />
+            </svg>
+            <svg
+              data-vd-icon-pause
+              viewBox="0 0 24 24"
+              class="w-[21px] h-[21px] hidden"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <rect x="6" y="4.5" width="4" height="15" rx="1.4" />
+              <rect x="14" y="4.5" width="4" height="15" rx="1.4" />
+            </svg>
+          </button>
+
+          <!-- Waveform scrubber + Duration / Timestamp -->
+          <div class="flex-1 min-w-0 pt-[3px] pr-[3px]">
+            <div
+              class="wa-wave-track relative h-[30px] flex items-center gap-[2px] cursor-pointer select-none touch-none"
+              data-vd-wave
+              role="slider"
+              tabindex="0"
+              aria-label="Voice message playback position"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              {bars.map((h, idx) => (
+                <span
+                  data-vd-bar
+                  data-bar-idx={idx}
+                  class="wa-wave-bar flex-1 min-w-[2px] rounded-full bg-[#B1C8AE] transition-colors duration-75 pointer-events-none"
+                  style={`height: ${h}%;`}
+                ></span>
+              ))}
+
+              <!-- Live WhatsApp circular scrubber thumb (clamped cleanly within waveform bounds) -->
+              <span
+                data-vd-thumb
+                class="wa-scrubber-thumb absolute top-1/2 left-[5.5px] w-[11px] h-[11px] rounded-full bg-[#00A884] pointer-events-none"
+                aria-hidden="true"
+              ></span>
+            </div>
+
+            <!-- Bottom row under waveform: Duration left, and timestamp+ticks right (when no transcript) -->
+            <div class="flex items-center justify-between mt-[2px] text-[11px] leading-none text-[#667781] tabular-nums">
+              <span data-vd-time>0:08</span>
+              {!cleanTranscript && (
+                <span class="inline-flex items-center gap-[3px]">
+                  <span>9:42 am</span>
+                  <svg viewBox="0 0 16 11" width="16" height="11" fill="none" aria-hidden="true">
+                    <path
+                      d="M11.071.653a.457.457 0 0 0-.304-.102.493.493 0 0 0-.381.178l-6.19 7.636-2.405-2.272a.463.463 0 0 0-.336-.146.47.47 0 0 0-.343.146l-.311.31a.445.445 0 0 0-.14.337c0 .136.047.25.14.343l2.996 2.996a.724.724 0 0 0 .501.203.697.697 0 0 0 .546-.266l6.646-8.417a.497.497 0 0 0 .108-.299.441.441 0 0 0-.19-.374l-.337-.273zm3.553 0a.457.457 0 0 0-.304-.102.493.493 0 0 0-.381.178l-6.19 7.636-1.2-1.134-.642.79 1.797 1.796a.724.724 0 0 0 .501.203.697.697 0 0 0 .546-.266l6.646-8.417a.497.497 0 0 0 .108-.299.441.441 0 0 0-.19-.374l-.337-.273z"
+                      fill="#53BDEB"
+                    />
+                  </svg>
+                </span>
+              )}
+            </div>
           </div>
         </div>
-      </div>
 
+        <!-- Native WhatsApp in-bubble voice transcript + bottom-right timestamp & blue double ticks -->
+        {cleanTranscript && (
+          <div class="mt-[7px] pt-[6px] border-t border-[#0B141A]/[0.07] px-[2px] text-[13px] leading-[1.36] text-[#111B21]">
+            <span data-vd-transcript>{cleanTranscript}</span>
+            <span class="wa-meta-stamp float-right ml-[10px] mt-[4px] inline-flex items-center gap-[3px] text-[11px] leading-none text-[#667781] tabular-nums select-none">
+              <span>9:42 am</span>
+              <svg viewBox="0 0 16 11" width="16" height="11" fill="none" aria-hidden="true">
+                <path
+                  d="M11.071.653a.457.457 0 0 0-.304-.102.493.493 0 0 0-.381.178l-6.19 7.636-2.405-2.272a.463.463 0 0 0-.336-.146.47.47 0 0 0-.343.146l-.311.31a.445.445 0 0 0-.14.337c0 .136.047.25.14.343l2.996 2.996a.724.724 0 0 0 .501.203.697.697 0 0 0 .546-.266l6.646-8.417a.497.497 0 0 0 .108-.299.441.441 0 0 0-.19-.374l-.337-.273zm3.553 0a.457.457 0 0 0-.304-.102.493.493 0 0 0-.381.178l-6.19 7.636-1.2-1.134-.642.79 1.797 1.796a.724.724 0 0 0 .501.203.697.697 0 0 0 .546-.266l6.646-8.417a.497.497 0 0 0 .108-.299.441.441 0 0 0-.19-.374l-.337-.273z"
+                  fill="#53BDEB"
+                />
+              </svg>
+            </span>
+          </div>
+        )}
+      </div>
+    </div>
+
+    <!-- Subtle live mapping status + unobtrusive replay trigger -->
+    <div class="flex items-center justify-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#A8B86A]">
+      <span data-vd-status-dot class="w-1.5 h-1.5 rounded-full bg-[#A8B86A] transition-colors"></span>
+      <span data-vd-status>Ready to map fields</span>
       <button
         type="button"
         data-vd-replay
-        class="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#D5E0A8] hover:text-white transition-colors cursor-pointer shrink-0 py-1 px-1.5"
+        class="text-[#D5E0A8] hover:text-white underline underline-offset-4 decoration-[#A8B86A]/50 transition-colors cursor-pointer ml-1"
         aria-label="Replay voice note demo"
       >
-        <span>Replay</span>
+        Replay
       </button>
     </div>
-
-    <!-- WhatsApp-style outgoing/incoming voice pill -->
-    <div class="relative bg-[#173B2C] border border-white/10 rounded-[12px] rounded-tl-[3px] px-3 py-2.5 flex items-center gap-3">
-      <button
-        type="button"
-        data-vd-play
-        class="sw-press w-10 h-10 rounded-full bg-[#F5F3EC] hover:bg-white text-[#082016] flex items-center justify-center shrink-0 cursor-pointer"
-        aria-label="Play simulated voice note"
-        aria-pressed="false"
-      >
-        <svg data-vd-icon-play viewBox="0 0 24 24" class="w-4 h-4 translate-x-[1px]" fill="currentColor" aria-hidden="true">
-          <path d="M8 5v14l11-7z" />
-        </svg>
-        <svg data-vd-icon-pause viewBox="0 0 24 24" class="w-4 h-4 hidden" fill="currentColor" aria-hidden="true">
-          <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
-        </svg>
-      </button>
-
-      <!-- Waveform progress scrubber -->
-      <div class="flex-1 min-w-0 space-y-1.5">
-        <div
-          class="h-7 flex items-center gap-[2.5px] cursor-pointer select-none"
-          data-vd-wave
-          aria-hidden="true"
-        >
-          {bars.map((h, idx) => (
-            <span
-              data-vd-bar
-              data-bar-idx={idx}
-              class="flex-1 rounded-full bg-white/25 transition-colors duration-150"
-              style={`height: ${h}%;`}
-            ></span>
-          ))}
-        </div>
-
-        <div class="flex items-center justify-between font-mono text-[10px] text-[#B8CCC6] leading-none">
-          <span data-vd-time>0:00</span>
-          <span class="inline-flex items-center gap-1">
-            <span>09:42</span>
-            <svg viewBox="0 0 18 11" class="w-3.5 h-2.5 text-[#A8B86A]" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="1 6 4.5 9.5 11.5 2" />
-              <polyline points="6.5 6 10 9.5 17 2" />
-            </svg>
-          </span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Subtle transcript preview -->
-    <p
-      data-vd-transcript
-      class="font-mono text-[11px] sm:text-[11.5px] text-[#C8D4CE] leading-relaxed"
-    >
-      {transcript}
-    </p>
   </div>
-
-  <!-- Animated flow connector (stacked mobile / split desktop) -->
-  {layout === 'stacked' && (
-    <div class="flex items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#A8B86A]" aria-hidden="true">
-      <span data-vd-status-dot class="w-1.5 h-1.5 rounded-full bg-[#A8B86A] transition-colors"></span>
-      <span data-vd-status>Ready to map fields</span>
-    </div>
-  )}
 
   <!-- Right / Bottom: Auto-Mapping Structured Record -->
   <div class={`${layout === 'split' ? 'lg:col-span-7 flex flex-col' : ''} bg-[#FBFAF6] text-[#0E2219] rounded-[8px] overflow-hidden shadow-[0_14px_36px_rgba(0,0,0,0.28)]`}>
@@ -164,7 +273,7 @@ const fields = [
             <span
               data-vd-placeholder
               aria-hidden="true"
-              class="hidden inline-block h-2.5 w-20 rounded-full bg-[#E3DFD3] animate-pulse align-middle"
+              class="h-2.5 w-20 rounded-full bg-[#E3DFD3] animate-pulse align-middle"
             ></span>
           </span>
         </div>
@@ -174,6 +283,58 @@ const fields = [
 </div>
 
 <style>
+  .wa-voice-bubble {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      0 1px 0.5px rgba(11, 20, 26, 0.14),
+      0 14px 34px rgba(0, 0, 0, 0.36);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wa-voice-bubble::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+
+  .wa-voice-tail {
+    position: absolute;
+    top: 0;
+    right: -8px;
+    width: 8px;
+    height: 13px;
+    pointer-events: none;
+    filter: drop-shadow(0 1px 0.5px rgba(11, 20, 26, 0.12));
+  }
+
+  .wa-scrubber-thumb {
+    transform: translate(-50%, -50%);
+    box-shadow: 0 1px 2px rgba(11, 20, 26, 0.25);
+    transition: transform 0.14s ease, background-color 0.2s ease;
+  }
+
+  .wa-wave-track:hover .wa-scrubber-thumb,
+  .wa-wave-track.is-scrubbing .wa-scrubber-thumb {
+    transform: translate(-50%, -50%) scale(1.22);
+  }
+
+  [data-voice-demo] [data-vd-bubble].is-listened .wa-scrubber-thumb {
+    background-color: #53BDEB;
+  }
+
+  [data-voice-demo] [data-vd-bubble].is-listened .wa-mic-badge {
+    color: #53BDEB;
+  }
+
+  [data-voice-demo] [data-vd-bar].is-played {
+    background-color: #54656F;
+  }
+
+  [data-voice-demo] [data-vd-placeholder] {
+    display: none;
+  }
+
   [data-voice-demo] [data-vd-row].is-pending [data-vd-text] {
     display: none;
   }
@@ -212,7 +373,8 @@ const fields = [
 </style>
 
 <script>
-  const SIM_DURATION_MS = 7600;
+  const SIM_DURATION_MS = 8000;
+  const SPEED_STEPS = [1, 1.5, 2] as const;
 
   function formatTime(seconds: number): string {
     const s = Math.max(0, Math.floor(seconds));
@@ -225,14 +387,18 @@ const fields = [
     if (root.getAttribute('data-vd-ready') === 'true') return;
     root.setAttribute('data-vd-ready', 'true');
 
+    const bubble = root.querySelector<HTMLElement>('[data-vd-bubble]');
     const playBtn = root.querySelector<HTMLButtonElement>('[data-vd-play]');
     const replayBtn = root.querySelector<HTMLButtonElement>('[data-vd-replay]');
+    const speedBtn = root.querySelector<HTMLButtonElement>('[data-vd-speed]');
+    const avatarWrap = root.querySelector<HTMLElement>('[data-vd-avatar]');
     const iconPlay = root.querySelector<SVGElement>('[data-vd-icon-play]');
     const iconPause = root.querySelector<SVGElement>('[data-vd-icon-pause]');
     const timeEl = root.querySelector<HTMLElement>('[data-vd-time]');
     const statusEl = root.querySelector<HTMLElement>('[data-vd-status]');
     const headerState = root.querySelector<HTMLElement>('[data-vd-header-state]');
     const statusDot = root.querySelector<HTMLElement>('[data-vd-status-dot]');
+    const thumb = root.querySelector<HTMLElement>('[data-vd-thumb]');
     const bars = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-bar]'));
     const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-row]'));
     const wave = root.querySelector<HTMLElement>('[data-vd-wave]');
@@ -242,9 +408,11 @@ const fields = [
     let useAudio = Boolean(audioEl && root.getAttribute('data-audio-src'));
     let isPlaying = false;
     let rafId = 0;
-    let simStart = 0;
+    let lastFrameTime = 0;
     let simElapsed = 0;
+    let speedIndex = 0;
     let hasAutoPlayed = false;
+    let hasListened = false;
 
     const getDurationMs = () => {
       if (useAudio && audioEl && Number.isFinite(audioEl.duration) && audioEl.duration > 0) {
@@ -253,22 +421,37 @@ const fields = [
       return SIM_DURATION_MS;
     };
 
+    const markListened = () => {
+      if (!hasListened) {
+        hasListened = true;
+        bubble?.classList.add('is-listened');
+      }
+    };
+
     const renderProgress = (ratio: number) => {
       const p = Math.min(1, Math.max(0, ratio));
       const litCount = Math.round(p * bars.length);
 
       bars.forEach((bar, i) => {
-        if (i < litCount) {
-          bar.classList.remove('bg-white/25');
-          bar.classList.add('bg-[#A8B86A]');
-        } else {
-          bar.classList.add('bg-white/25');
-          bar.classList.remove('bg-[#A8B86A]');
-        }
+        bar.classList.toggle('is-played', i < litCount);
       });
 
+      if (thumb) {
+        thumb.style.left = `calc(5.5px + (100% - 11px) * ${p.toFixed(4)})`;
+      }
+
+      if (wave) {
+        wave.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+      }
+
       if (timeEl) {
-        timeEl.textContent = formatTime((p * getDurationMs()) / 1000);
+        // Authentic WhatsApp behavior: show total duration at rest (0% or 100%), live elapsed while playing/paused mid-clip
+        const durSec = getDurationMs() / 1000;
+        if (p === 0 && !isPlaying) {
+          timeEl.textContent = formatTime(Math.ceil(durSec));
+        } else {
+          timeEl.textContent = formatTime(p * durSec);
+        }
       }
 
       let mapped = 0;
@@ -321,6 +504,9 @@ const fields = [
       playBtn?.setAttribute('aria-label', playing ? 'Pause voice note' : 'Play voice note');
       iconPlay?.classList.toggle('hidden', playing);
       iconPause?.classList.toggle('hidden', !playing);
+      // Real WhatsApp swaps contact avatar into the 1x speed pill during active playback
+      avatarWrap?.classList.toggle('hidden', playing);
+      speedBtn?.classList.toggle('hidden', !playing);
     };
 
     const stopLoop = () => {
@@ -333,20 +519,25 @@ const fields = [
     const tick = (now: number) => {
       if (!isPlaying) return;
 
+      const durationMs = getDurationMs();
       let ratio = 0;
-      if (useAudio && audioEl && !audioEl.paused && getDurationMs() > 0) {
-        ratio = (audioEl.currentTime * 1000) / getDurationMs();
+
+      if (useAudio && audioEl && !audioEl.paused && durationMs > 0) {
+        ratio = (audioEl.currentTime * 1000) / durationMs;
+        simElapsed = audioEl.currentTime * 1000;
       } else {
-        simElapsed = now - simStart;
-        ratio = simElapsed / SIM_DURATION_MS;
+        const dt = lastFrameTime ? Math.max(0, now - lastFrameTime) : 0;
+        simElapsed += dt * SPEED_STEPS[speedIndex];
+        ratio = simElapsed / durationMs;
       }
+      lastFrameTime = now;
 
       renderProgress(ratio);
 
       if (ratio >= 1) {
         setPlayingUI(false);
         stopLoop();
-        simElapsed = SIM_DURATION_MS;
+        simElapsed = durationMs;
         return;
       }
 
@@ -354,12 +545,17 @@ const fields = [
     };
 
     const play = (fromStart = false) => {
+      markListened();
+
       if (reduced) {
         renderProgress(1);
         return;
       }
-      if (fromStart || simElapsed >= SIM_DURATION_MS) {
+
+      const durationMs = getDurationMs();
+      if (fromStart || simElapsed >= durationMs) {
         simElapsed = 0;
+        rows.forEach((r) => r.classList.remove('is-revealed', 'is-active'));
         if (useAudio && audioEl) {
           audioEl.currentTime = 0;
         }
@@ -368,14 +564,13 @@ const fields = [
       setPlayingUI(true);
 
       if (useAudio && audioEl) {
+        audioEl.playbackRate = SPEED_STEPS[speedIndex];
         audioEl.play().catch(() => {
-          // Graceful fallback to visual simulation if audio fails or is missing
           useAudio = false;
-          simStart = performance.now() - simElapsed;
         });
       }
 
-      simStart = performance.now() - simElapsed;
+      lastFrameTime = performance.now();
       stopLoop();
       rafId = window.requestAnimationFrame(tick);
     };
@@ -389,6 +584,9 @@ const fields = [
     };
 
     if (audioEl) {
+      audioEl.addEventListener('loadedmetadata', () => {
+        if (!isPlaying && simElapsed === 0) renderProgress(0);
+      });
       audioEl.addEventListener('error', () => {
         useAudio = false;
       });
@@ -405,29 +603,93 @@ const fields = [
     });
 
     replayBtn?.addEventListener('click', () => {
-      rows.forEach((r) => r.classList.remove('is-revealed', 'is-active'));
       play(true);
     });
 
-    wave?.addEventListener('click', (e) => {
-      const rect = wave.getBoundingClientRect();
-      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-      simElapsed = ratio * getDurationMs();
-      if (useAudio && audioEl && getDurationMs() > 0) {
-        audioEl.currentTime = (simElapsed / 1000);
+    speedBtn?.addEventListener('click', () => {
+      speedIndex = (speedIndex + 1) % SPEED_STEPS.length;
+      const rate = SPEED_STEPS[speedIndex];
+      speedBtn.textContent = `${rate}×`;
+      if (useAudio && audioEl) {
+        audioEl.playbackRate = rate;
       }
+    });
+
+    // Pointer scrubbing (click or drag across the WhatsApp waveform)
+    const seekFromClientX = (clientX: number) => {
+      if (!wave) return 0;
+      const rect = wave.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      const durationMs = getDurationMs();
+      simElapsed = ratio * durationMs;
+      if (useAudio && audioEl && durationMs > 0) {
+        audioEl.currentTime = simElapsed / 1000;
+      }
+      markListened();
       renderProgress(ratio);
-      if (!isPlaying && ratio < 1) {
+      return ratio;
+    };
+
+    let isScrubbing = false;
+    let wasPlayingBeforeScrub = false;
+
+    wave?.addEventListener('pointerdown', (e) => {
+      isScrubbing = true;
+      wasPlayingBeforeScrub = isPlaying;
+      wave.classList.add('is-scrubbing');
+      wave.setPointerCapture(e.pointerId);
+      seekFromClientX(e.clientX);
+    });
+
+    wave?.addEventListener('pointermove', (e) => {
+      if (!isScrubbing) return;
+      seekFromClientX(e.clientX);
+    });
+
+    const endScrub = (e: PointerEvent) => {
+      if (!isScrubbing || !wave) return;
+      isScrubbing = false;
+      wave.classList.remove('is-scrubbing');
+      if (wave.hasPointerCapture(e.pointerId)) {
+        wave.releasePointerCapture(e.pointerId);
+      }
+      const ratio = seekFromClientX(e.clientX);
+      if (ratio < 1 && (wasPlayingBeforeScrub || !isPlaying)) {
         play(false);
+      } else if (ratio >= 1) {
+        pause();
+      }
+    };
+
+    wave?.addEventListener('pointerup', endScrub);
+    wave?.addEventListener('pointercancel', endScrub);
+
+    wave?.addEventListener('keydown', (e) => {
+      const durationMs = getDurationMs();
+      const current = durationMs > 0 ? simElapsed / durationMs : 0;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const delta = e.key === 'ArrowRight' ? 0.1 : -0.1;
+        const next = Math.min(1, Math.max(0, current + delta));
+        simElapsed = next * durationMs;
+        if (useAudio && audioEl && durationMs > 0) {
+          audioEl.currentTime = simElapsed / 1000;
+        }
+        markListened();
+        renderProgress(next);
+      } else if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        if (isPlaying) pause();
+        else play(false);
       }
     });
 
     if (reduced) {
+      markListened();
       renderProgress(1);
       return;
     }
 
-    // Start showing empty skeleton rows cleanly, then auto-play once when scrolled into view
     renderProgress(0);
 
     const observer = new IntersectionObserver(
