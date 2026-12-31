@@ -2,13 +2,27 @@
 import Icon from '../ui/Icon.astro';
 import VoiceToRecordDemo from '../ui/VoiceToRecordDemo.astro';
 
-const workflowSteps = [
-  'Send voice note, photo or text',
-  'System processes the message',
-  'Key business fields extracted',
-  'Missing or unclear values flagged',
-  'Employee confirms details',
-  'Saved to records or Excel'
+const buyerGuarantees = [
+  {
+    num: '01',
+    title: 'Zero floor retraining',
+    detail: 'Staff keep sending voice notes or slip photos in Malayalam, English or Manglish.'
+  },
+  {
+    num: '02',
+    title: 'Nothing saves unverified',
+    detail: 'Unclear weights, lots or prices stay flagged for your staff to confirm first.'
+  },
+  {
+    num: '03',
+    title: 'Matches your real Excel',
+    detail: 'Mapped directly to your existing register columns, ready to download anytime.'
+  },
+  {
+    num: '04',
+    title: 'Live owner visibility',
+    detail: 'Catch missing lots or weight mismatches today — not at month-end.'
+  }
 ];
 ---
 
@@ -17,42 +31,49 @@ const workflowSteps = [
   class="dark-band bg-[#082016] text-[#F5F3EC] py-14 sm:py-22 overflow-hidden"
   style="background: radial-gradient(60% 100% at 88% 50%, rgba(107, 126, 43, 0.22) 0%, rgba(8, 32, 22, 0) 70%), #082016;"
 >
-  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <!-- Left: Headline, compact 6-step workflow & CTA -->
+      <!-- Left: Customer-POV clarity & objection killers (no repeating the visual steps) -->
       <div class="lg:col-span-6 space-y-6" data-reveal data-y="10">
-        <h2 class="font-display font-semibold text-[1.95rem] sm:text-4xl lg:text-[2.65rem] tracking-[-0.025em] leading-[1.07] text-white">
-          WhatsApp notes.<br />
-          <span class="text-[#A8B86A]">Clean records.</span>
-        </h2>
+        <div class="space-y-3">
+          <h2 class="font-display font-semibold text-[1.95rem] sm:text-4xl lg:text-[2.65rem] tracking-[-0.025em] leading-[1.07] text-white">
+            From one voice note<br />
+            to <span class="text-[#A8B86A]">clean daily records.</span>
+          </h2>
 
-        <p class="font-mono text-[11px] sm:text-xs text-[#C8D4CE] tracking-[0.04em]">
-          WhatsApp → Verification → Dashboard → Excel
-        </p>
+          <p class="font-mono text-[11px] sm:text-xs text-[#C8D4CE] tracking-[0.04em]">
+            WhatsApp → Validation → Excel → Live Dashboard
+          </p>
+        </div>
 
-        <!-- Clean numbered 6-step list -->
-        <ol class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-[13.5px] text-[#DCE6E2]">
-          {workflowSteps.map((step, i) => (
-            <li class="flex items-start gap-2.5 leading-snug">
-              <span class="font-mono text-[11px] text-[#A8B86A] shrink-0 mt-0.5">0{i + 1}</span>
-              <span>{step}</span>
+        <!-- 4 sharp buyer guarantees -->
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 pt-1">
+          {buyerGuarantees.map((item) => (
+            <li class="space-y-1">
+              <div class="flex items-baseline gap-2">
+                <span class="font-mono text-[11px] text-[#A8B86A] shrink-0">{item.num}</span>
+                <span class="font-display font-semibold text-[14.5px] text-white leading-snug">{item.title}</span>
+              </div>
+              <p class="pl-[22px] font-body text-[13px] text-[#B7C9C0] leading-relaxed">
+                {item.detail}
+              </p>
             </li>
           ))}
-        </ol>
+        </ul>
 
-        <div class="pt-1">
+        <div class="pt-1 flex flex-wrap items-center gap-5">
           <a
             href="/product"
             class="sw-press inline-flex items-center justify-center gap-2 bg-[#F5F3EC] hover:bg-white text-[#082016] text-sm font-semibold px-5 py-3 rounded-[5px] group"
           >
-            <span>See workflow details</span>
+            <span>See full workflow</span>
             <Icon name="ArrowRight" size={15} class="transition-transform duration-200 group-hover:translate-x-0.5" />
           </a>
         </div>
       </div>
 
-      <!-- Right: Simulated WhatsApp voice note -> auto-mapping structured record -->
+      <!-- Right: Live 4-step animated proof (WhatsApp -> Validated -> Excel -> Dashboard) -->
       <div class="lg:col-span-6" data-reveal-card>
         <VoiceToRecordDemo layout="stacked" />
       </div>

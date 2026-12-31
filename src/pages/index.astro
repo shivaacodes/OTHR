@@ -1,10 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSection from '../components/home/HeroSection.astro';
-import ProblemSection from '../components/home/ProblemSection.astro';
-import ServicesSection from '../components/home/ServicesSection.astro';
 import FeaturedSolutionSection from '../components/home/FeaturedSolutionSection.astro';
-import ApproachSection from '../components/home/ApproachSection.astro';
+import PilotOfferSection from '../components/home/PilotOfferSection.astro';
 import ContactSection from '../components/home/ContactSection.astro';
 import { siteConfig } from '../config/site';
 ---
@@ -16,9 +14,7 @@ import { siteConfig } from '../config/site';
   showIntro={true}
 >
   <HeroSection />
-  <ProblemSection />
-  <ServicesSection />
   <FeaturedSolutionSection />
-  <ApproachSection />
+  <PilotOfferSection />
   <ContactSection />
 </BaseLayout>

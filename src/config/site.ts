@@ -65,13 +65,12 @@ export const siteConfig = {
   // Only list verified, live Sanchara Works social URLs here.
   socials: [] as SocialLink[],
 
-  // Primary navigation (each item points to its own focused page)
+  // Primary navigation (4 distinct customer-POV destinations; CTA handles contact/pilot)
   nav: [
-    { label: 'Product', href: '/product' },
+    { label: 'How It Works', href: '/product' },
     { label: 'Industries', href: '/industries' },
     { label: 'Pricing', href: '/pricing' },
-    { label: 'About', href: '/about' },
-    { label: 'Contact', href: '/#contact' }
+    { label: 'About', href: '/about' }
   ],
 
   // Four core service areas
