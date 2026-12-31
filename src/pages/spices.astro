@@ -8,24 +8,28 @@ import { getWhatsappUrl } from '../config/site';
 const repackingRealities = [
   {
     num: '01',
+    dot: '#E5A823',
     tag: 'Vendor Lot Consistency',
     title: 'Track color, ASTA, oil & moisture shifts',
     body: 'When you buy pre-ground or semi-processed spices in bulk, one off-shade or damp sack can affect an entire retail run. Every incoming sack is logged with supplier lot, quality readings and challan photo before it reaches packing.'
   },
   {
     num: '02',
+    dot: '#D94B2B',
     tag: '10 to 30 Active SKUs',
     title: 'One bulk lot split across every pouch size',
     body: '50g, 100g, 200g, 500g, 1kg and private-label packs all draw from the same bulk stock. See exact bulk-to-pouch yields per SKU without chasing separate notebooks at shift close.'
   },
   {
     num: '03',
+    dot: '#C25216',
     tag: 'Where Margin Leaks Hide',
     title: 'Catch film waste, misprints & promo packs',
     body: 'Margins rarely vanish in one big mistake. Pouch film scrap, batch-code misprints, unrecorded sample packs and distributor expiry claims are logged in seconds as batch exceptions.'
   },
   {
     num: '04',
+    dot: '#9E6B24',
     tag: 'Minimum Floor Keystrokes',
     title: 'Built for dusty floors, not desk typing',
     body: 'Tools that ask operators to type every pouch run die in week two. Floor staff capture bulk challans by photo, scan lot QR codes, or send a quick Malayalam or Manglish WhatsApp voice note.'
@@ -63,20 +67,34 @@ const eveningOutcomes = [
     { name: 'Spices & Repacking', path: '/spices' }
   ]}
 >
-  <!-- Opening Hero: Crisp Editorial Split with Seamless Overhead Spice Platter -->
-  <section id="spices-hero" class="bg-[#F5F3EC] border-b border-[#D6D2C4] pt-10 sm:pt-16 pb-12 sm:pb-18 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+  <!-- Opening Hero: Sun-Warmed Saffron & Turmeric Parchment with Overhead Spice Platter -->
+  <section
+    id="spices-hero"
+    class="relative bg-[#FBF6EE] border-b border-[#E5D5BE] pt-10 sm:pt-16 pb-12 sm:pb-18 overflow-hidden"
+    style="background: radial-gradient(54% 78% at 78% 48%, rgba(235, 162, 36, 0.17) 0%, rgba(217, 75, 43, 0.06) 46%, rgba(251, 246, 238, 0) 76%), #FBF6EE;"
+  >
+    <!-- Subtle top spice-spectrum hairline accent (turmeric -> chilli -> cumin -> clove) -->
+    <div
+      class="pointer-events-none absolute top-0 left-0 right-0 h-[3px]"
+      style="background: linear-gradient(90deg, #E5A823 0%, #D94B2B 38%, #C26B1F 70%, #2A160C 100%);"
+      aria-hidden="true"
+    ></div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         <!-- Left: Direct, Zero-Bloat Spice Repacking Value -->
         <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.12em] text-[#526356]">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#6B7E2B]"></span>
+          <div class="inline-flex items-center gap-2 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.12em] text-[#8A4A14]">
+            <span class="inline-flex items-center gap-1" aria-hidden="true">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#E5A823]"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#D94B2B]"></span>
+            </span>
             <span>Spices &amp; Repacking · Kerala</span>
           </div>
 
           <h1
             data-spices-headline
-            class="font-display font-semibold text-[2.15rem] sm:text-5xl lg:text-[3.45rem] tracking-[-0.03em] leading-[1.06] text-[#0D261C]"
+            class="font-display font-semibold text-[2.15rem] sm:text-5xl lg:text-[3.45rem] tracking-[-0.03em] leading-[1.06] text-[#24140B]"
           >
             <span class="sp-word inline-block" data-sp-word="1">Every</span>{' '}
             <span class="sp-word inline-block" data-sp-word="1">bulk</span>{' '}
@@ -86,11 +104,11 @@ const eveningOutcomes = [
             <br class="hidden sm:inline" />
             <span class="sp-word inline-block" data-sp-word="2">100g</span>{' '}
             <span class="sp-word inline-block" data-sp-word="2">pouch,</span>{' '}
-            <span class="sp-word inline-block text-[#6B7E2B]" data-sp-word="accent">accounted</span>{' '}
-            <span class="sp-word inline-block text-[#6B7E2B]" data-sp-word="accent">for.</span>
+            <span class="sp-word inline-block text-[#C24A16]" data-sp-word="accent">accounted</span>{' '}
+            <span class="sp-word inline-block text-[#C24A16]" data-sp-word="accent">for.</span>
           </h1>
 
-          <p class="font-body text-[15px] sm:text-[16.5px] text-[#4B574F] leading-relaxed max-w-xl" data-sp-sub>
+          <p class="font-body text-[15px] sm:text-[16.5px] text-[#5C4535] leading-relaxed max-w-xl" data-sp-sub>
             Built for mid-sized spice repacking, blending and trading units running 10 to 30 SKUs across 50g, 100g, 200g, 500g and 1kg packs. Minimum floor keystrokes, zero heavy ERP, full traceability from supplier challan to distributor bill.
           </p>
 
@@ -99,16 +117,16 @@ const eveningOutcomes = [
             <a
               href="#golden-batch"
               data-sp-cta
-              class="sw-press inline-flex items-center justify-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-[13.5px] sm:text-[14.5px] font-medium px-4 sm:px-6 py-3 sm:py-3.5 rounded-[5px] whitespace-nowrap shrink-0 group"
+              class="sw-press inline-flex items-center justify-center gap-2 bg-[#2A160C] hover:bg-[#422313] text-[#FBF6EE] text-[13.5px] sm:text-[14.5px] font-medium px-4 sm:px-6 py-3 sm:py-3.5 rounded-[5px] whitespace-nowrap shrink-0 group shadow-[0_10px_24px_rgba(42,22,12,0.16)]"
             >
               <span>See Batch Flow</span>
-              <Icon name="ArrowDown" size={15} class="transition-transform duration-200 group-hover:translate-y-0.5" />
+              <Icon name="ArrowDown" size={15} class="text-[#F4B844] transition-transform duration-200 group-hover:translate-y-0.5" />
             </a>
 
             <a
               href="#voice-intake"
               data-sp-cta
-              class="inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14px] font-medium text-[#0E2219] hover:text-[#6B7E2B] transition-colors whitespace-nowrap shrink-0 group py-2"
+              class="inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14px] font-medium text-[#24140B] hover:text-[#C24A16] transition-colors whitespace-nowrap shrink-0 group py-2"
             >
               <span>Voice to Excel</span>
               <Icon name="ArrowRight" size={14} class="transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -116,16 +134,26 @@ const eveningOutcomes = [
           </div>
         </div>
 
-        <!-- Right: Overhead Spice Platter Blended Seamlessly into Warm Stone Canvas -->
+        <!-- Right: Overhead Spice Platter Framed by a Subtle Golden Turmeric Halo -->
         <div class="lg:col-span-5 flex items-center justify-center">
-          <div class="relative w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[410px] aspect-square flex items-center justify-center">
+          <div class="relative w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[420px] aspect-square flex items-center justify-center">
+            <!-- Delicate architectural saffron rings framing the circular wooden platter -->
+            <div
+              class="pointer-events-none absolute inset-3 rounded-full border border-[#D98A16]/20"
+              aria-hidden="true"
+            ></div>
+            <div
+              class="pointer-events-none absolute -inset-1 rounded-full border border-dashed border-[#C24A16]/15 sp-ring-spin"
+              aria-hidden="true"
+            ></div>
+
             <img
               data-sp-visual
-              src="/spices-platter.jpg"
+              src="/spices-platter.webp"
               alt="Overhead platter of ground turmeric, Kashmiri chilli, coriander, cumin, garam masala and black pepper"
               width="800"
               height="800"
-              class="w-full h-full object-contain mix-blend-multiply select-none pointer-events-none"
+              class="relative z-10 w-[94%] h-[94%] object-contain drop-shadow-[0_20px_32px_rgba(68,32,10,0.2)] select-none pointer-events-none"
               decoding="async"
               fetchpriority="high"
             />
@@ -135,34 +163,34 @@ const eveningOutcomes = [
     </div>
   </section>
 
-  <!-- Section 2: Interactive End-to-End Golden Batch Flow -->
+  <!-- Section 2: Interactive End-to-End Golden Batch Flow (Deep Roasted Clove + Saffron Glow) -->
   <section
     id="golden-batch"
-    class="dark-band bg-[#082016] text-[#F5F3EC] py-14 sm:py-22 overflow-hidden"
-    style="background: radial-gradient(58% 90% at 86% 24%, rgba(107, 126, 43, 0.2) 0%, rgba(8, 32, 22, 0) 70%), #082016;"
+    class="dark-band bg-[#1B110B] text-[#FBF6EE] py-14 sm:py-22 overflow-hidden"
+    style="background: radial-gradient(60% 88% at 86% 22%, rgba(229, 168, 35, 0.2) 0%, rgba(217, 75, 43, 0.09) 42%, rgba(27, 17, 11, 0) 74%), #1B110B;"
   >
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-8">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4" data-reveal data-y="10">
         <div class="space-y-2.5 max-w-2xl">
-          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10.5px] sm:text-xs text-[#A8B86A] tracking-[0.03em]">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10.5px] sm:text-xs text-[#F4B844] tracking-[0.03em]">
             <span>Bulk Sack In</span>
-            <Icon name="ArrowRight" size={11} class="text-[#A8B86A]/80 shrink-0" />
+            <Icon name="ArrowRight" size={11} class="text-[#F4B844]/80 shrink-0" />
             <span>Film &amp; Stamp</span>
-            <Icon name="ArrowRight" size={11} class="text-[#A8B86A]/80 shrink-0" />
+            <Icon name="ArrowRight" size={11} class="text-[#F4B844]/80 shrink-0" />
             <span>SKU Cases Out</span>
-            <Icon name="ArrowRight" size={11} class="text-[#A8B86A]/80 shrink-0" />
+            <Icon name="ArrowRight" size={11} class="text-[#F4B844]/80 shrink-0" />
             <span>Scrap &amp; Samples</span>
-            <Icon name="ArrowRight" size={11} class="text-[#A8B86A]/80 shrink-0" />
+            <Icon name="ArrowRight" size={11} class="text-[#F4B844]/80 shrink-0" />
             <span>Distributor Bill</span>
           </div>
-          <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl lg:text-[2.55rem] tracking-[-0.025em] leading-[1.08] text-white">
+          <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl lg:text-[2.55rem] tracking-[-0.025em] leading-[1.08] text-[#FFF9F0]">
             One Golden Batch,<br />
-            mapped <span class="text-[#A8B86A]">end to end.</span>
+            mapped <span class="text-[#F4B844]">end to end.</span>
           </h2>
         </div>
 
-        <p class="font-body text-sm text-[#B7C9C0] max-w-md leading-relaxed">
-          Switch between sample batches below or click <span class="text-[#E5F2B8] font-mono text-xs">Trace 100g pouch</span> to see how a retail complaint traces straight back to the incoming supplier lot.
+        <p class="font-body text-sm text-[#D8C5B2] max-w-md leading-relaxed">
+          Switch between sample batches below or click <span class="text-[#FDE68A] font-mono text-xs">Trace 100g pouch</span> to see how a retail complaint traces straight back to the incoming supplier lot.
         </p>
       </div>
 
@@ -170,55 +198,67 @@ const eveningOutcomes = [
     </div>
   </section>
 
-  <!-- Section 3: What Repacking Floors Actually Deal With (4 Specific Problem -> Solution Blocks) -->
-  <section id="repacking-realities" class="bg-[#F5F3EC] border-b border-[#D6D2C4] py-14 sm:py-22">
+  <!-- Section 3: What Repacking Floors Actually Deal With (Warm Parchment + Spice Spectrum Rule) -->
+  <section id="repacking-realities" class="bg-[#FBF6EE] border-b border-[#E5D5BE] py-14 sm:py-22">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
       <div class="space-y-2.5 max-w-2xl" data-reveal data-y="10">
-        <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl lg:text-[2.6rem] tracking-[-0.025em] leading-[1.08] text-[#0D261C]">
+        <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl lg:text-[2.6rem] tracking-[-0.025em] leading-[1.08] text-[#24140B]">
           Built for repacking floors,<br />
-          not <span class="text-[#6B7E2B]">heavy ERP desks.</span>
+          not <span class="text-[#C24A16]">heavy ERP desks.</span>
         </h2>
-        <p class="font-body text-[15px] text-[#4B574F] leading-relaxed max-w-xl">
+        <p class="font-body text-[15px] text-[#5C4535] leading-relaxed max-w-xl">
           Buying pre-ground or semi-processed bulk shifts the challenge from pulverizers to vendor lot consistency, multi-SKU splits and small daily margin leaks.
         </p>
       </div>
 
-      <div class="border-t-2 border-[#0D2E21] grid grid-cols-1 md:grid-cols-2" data-reveal-group>
-        {repackingRealities.map((item, idx) => (
-          <article
-            data-reveal-item
-            class={`py-7 sm:py-8 border-b border-[#D6D2C4] ${
-              idx % 2 === 0 ? 'md:pr-8 md:border-r md:border-r-[#D6D2C4]' : 'md:pl-8'
-            }`}
-          >
-            <div class="grid grid-cols-[24px_minmax(0,1fr)] gap-x-3 items-baseline">
-              <span class="font-mono text-xs text-[#6B7E2B] font-medium tabular-nums">{item.num}</span>
-              <div class="space-y-2 min-w-0">
-                <div class="font-mono text-[10.5px] uppercase tracking-[0.09em] text-[#526356]">
-                  {item.tag}
+      <div class="relative">
+        <div
+          class="h-[2px] w-full"
+          style="background: linear-gradient(90deg, #E5A823 0%, #D94B2B 45%, #2A160C 100%);"
+          aria-hidden="true"
+        ></div>
+        <div class="grid grid-cols-1 md:grid-cols-2" data-reveal-group>
+          {repackingRealities.map((item, idx) => (
+            <article
+              data-reveal-item
+              class={`py-7 sm:py-8 border-b border-[#E5D5BE] ${
+                idx % 2 === 0 ? 'md:pr-8 md:border-r md:border-r-[#E5D5BE]' : 'md:pl-8'
+              }`}
+            >
+              <div class="grid grid-cols-[24px_minmax(0,1fr)] gap-x-3 items-baseline">
+                <span class="font-mono text-xs text-[#B85D14] font-medium tabular-nums">{item.num}</span>
+                <div class="space-y-2 min-w-0">
+                  <div class="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.09em] text-[#7D5A3C]">
+                    <span class="w-1.5 h-1.5 rounded-full shrink-0" style={`background-color: ${item.dot};`} aria-hidden="true"></span>
+                    <span>{item.tag}</span>
+                  </div>
+                  <h3 class="font-display font-semibold text-lg sm:text-[1.25rem] text-[#24140B] tracking-[-0.015em] leading-snug">
+                    {item.title}
+                  </h3>
+                  <p class="font-body text-sm text-[#5C4535] leading-relaxed">
+                    {item.body}
+                  </p>
                 </div>
-                <h3 class="font-display font-semibold text-lg sm:text-[1.25rem] text-[#0E2219] tracking-[-0.015em] leading-snug">
-                  {item.title}
-                </h3>
-                <p class="font-body text-sm text-[#4B574F] leading-relaxed">
-                  {item.body}
-                </p>
               </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          ))}
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 4: Live Voice Note -> Validated -> Excel -> Dashboard Demo (Kerala Spices Example) -->
-  <section id="voice-intake" class="dark-band bg-[#082016] text-[#F5F3EC] py-14 sm:py-22 overflow-hidden">
+  <!-- Section 4: Live Voice Note -> Validated -> Excel -> Dashboard Demo (Warm Roasted Clove Backdrop) -->
+  <section
+    id="voice-intake"
+    class="dark-band bg-[#1B110B] text-[#FBF6EE] py-14 sm:py-22 overflow-hidden"
+    style="background: radial-gradient(56% 90% at 88% 50%, rgba(217, 138, 22, 0.16) 0%, rgba(27, 17, 11, 0) 70%), #1B110B;"
+  >
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-8">
       <div class="space-y-2.5 max-w-2xl" data-reveal data-y="10">
-        <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl tracking-[-0.025em] leading-[1.08] text-white">
-          Zero-typing intake from <span class="text-[#A8B86A]">WhatsApp.</span>
+        <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl tracking-[-0.025em] leading-[1.08] text-[#FFF9F0]">
+          Zero-typing intake from <span class="text-[#F4B844]">WhatsApp.</span>
         </h2>
-        <p class="font-body text-sm sm:text-[15px] text-[#B7C9C0] leading-relaxed">
+        <p class="font-body text-sm sm:text-[15px] text-[#D8C5B2] leading-relaxed">
           When a supervisor cannot sit at a computer on a busy packing shift, one Malayalam or Manglish voice note or challan photo drafts every incoming lot and flags wet or unclear bags before saving.
         </p>
       </div>
@@ -229,14 +269,14 @@ const eveningOutcomes = [
     </div>
   </section>
 
-  <!-- Section 5: Three Everyday Headaches Solved at Evening Close -->
-  <section id="evening-handover" class="bg-[#EFECE4] border-b border-[#D6D2C4] py-14 sm:py-22">
+  <!-- Section 5: Three Everyday Headaches Solved at Evening Close (Warm Cardamom-Sand Surface) -->
+  <section id="evening-handover" class="bg-[#F4EBDD] border-b border-[#DFCEB5] py-14 sm:py-22">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4" data-reveal data-y="10">
         <div class="space-y-2.5 max-w-2xl">
-          <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl tracking-[-0.025em] leading-[1.08] text-[#0D261C]">
+          <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl tracking-[-0.025em] leading-[1.08] text-[#24140B]">
             Cleaner shifts every evening.<br />
-            Fewer arguments at <span class="text-[#6B7E2B]">month-end.</span>
+            Fewer arguments at <span class="text-[#C24A16]">month-end.</span>
           </h2>
         </div>
 
@@ -245,14 +285,14 @@ const eveningOutcomes = [
             href={getWhatsappUrl("Hi Sanchara Works, I run a spice repacking/trading unit and would like to look at how this fits our batches.")}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 text-[#0D2E21] hover:text-[#6B7E2B] transition-colors group"
+            class="inline-flex items-center gap-1.5 text-[#2A160C] hover:text-[#C24A16] transition-colors group"
           >
             <span>Share your register on WhatsApp</span>
             <Icon name="ArrowUpRight" size={14} />
           </a>
           <a
             href="/industries"
-            class="inline-flex items-center gap-1.5 text-[#4B574F] hover:text-[#0D2E21] transition-colors group"
+            class="inline-flex items-center gap-1.5 text-[#6E523B] hover:text-[#24140B] transition-colors group"
           >
             <span>All industries</span>
             <Icon name="ArrowRight" size={14} class="transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -260,31 +300,51 @@ const eveningOutcomes = [
         </div>
       </div>
 
-      <div class="border-t-2 border-[#0D2E21]" data-reveal-group>
-        <div class="grid grid-cols-1 lg:grid-cols-3 lg:divide-x divide-[#C9C1B0]">
+      <div data-reveal-group>
+        <div
+          class="h-[2px] w-full"
+          style="background: linear-gradient(90deg, #E5A823 0%, #D94B2B 48%, #2A160C 100%);"
+          aria-hidden="true"
+        ></div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 lg:divide-x divide-[#DFCEB5]">
           {eveningOutcomes.map((item) => (
             <div
-              class="py-7 sm:py-8 lg:px-7 first:lg:pl-0 last:lg:pr-0 border-b border-[#C9C1B0] lg:border-b-0 space-y-3"
+              class="py-7 sm:py-8 lg:px-7 first:lg:pl-0 last:lg:pr-0 border-b border-[#DFCEB5] lg:border-b-0 space-y-3"
               data-reveal-item
             >
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs text-[#6B7E2B] font-medium">{item.num}</span>
-                <span class="font-mono text-[10.5px] uppercase tracking-[0.09em] text-[#526356]">{item.tag}</span>
+                <span class="font-mono text-xs text-[#B85D14] font-medium">{item.num}</span>
+                <span class="font-mono text-[10.5px] uppercase tracking-[0.09em] text-[#7D5A3C]">{item.tag}</span>
               </div>
-              <h3 class="font-display font-semibold text-xl text-[#0E2219] tracking-[-0.02em] leading-snug">
+              <h3 class="font-display font-semibold text-xl text-[#24140B] tracking-[-0.02em] leading-snug">
                 {item.title}
               </h3>
-              <p class="font-body text-sm text-[#4B574F] leading-relaxed">
+              <p class="font-body text-sm text-[#5C4535] leading-relaxed">
                 {item.body}
               </p>
             </div>
           ))}
         </div>
-        <div class="hidden lg:block border-b border-[#C9C1B0]"></div>
+        <div class="hidden lg:block border-b border-[#DFCEB5]"></div>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .sp-ring-spin {
+    animation: spSlowOrbit 48s linear infinite;
+  }
+
+  @keyframes spSlowOrbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sp-ring-spin { animation: none; }
+  }
+</style>
 
 <script>
   import gsap from 'gsap';

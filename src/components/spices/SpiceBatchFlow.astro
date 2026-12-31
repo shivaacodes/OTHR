@@ -12,6 +12,7 @@ interface SkuSplit {
 interface SpiceBatch {
   id: string;
   tab: string;
+  dotColor: string;
   skuHint: string;
   bulkIn: {
     supplier: string;
@@ -47,6 +48,7 @@ const batches: SpiceBatch[] = [
   {
     id: 'chilli',
     tab: 'Chilli Powder',
+    dotColor: '#D94B2B',
     skuHint: '25 kg bulk',
     bulkIn: {
       supplier: 'Guntur Spice Co.',
@@ -62,9 +64,9 @@ const batches: SpiceBatch[] = [
       capture: 'End-of-shift roll check'
     },
     skus: [
-      { label: '100g', count: '120 pouches', kg: '12.0 kg', pct: 48, color: '#D95338' },
-      { label: '200g', count: '40 pouches', kg: '8.0 kg', pct: 32, color: '#E2953B' },
-      { label: '500g', count: '8 pouches', kg: '4.0 kg', pct: 16, color: '#86B856' }
+      { label: '100g', count: '120 pouches', kg: '12.0 kg', pct: 48, color: '#D94B2B' },
+      { label: '200g', count: '40 pouches', kg: '8.0 kg', pct: 32, color: '#E89B2D' },
+      { label: '500g', count: '8 pouches', kg: '4.0 kg', pct: 16, color: '#94B34C' }
     ],
     packedTotal: '24.0 kg good',
     leaks: {
@@ -84,6 +86,7 @@ const batches: SpiceBatch[] = [
   {
     id: 'turmeric',
     tab: 'Turmeric Powder',
+    dotColor: '#E5A823',
     skuHint: '50 kg bulk',
     bulkIn: {
       supplier: 'Erode Agro Mills',
@@ -99,9 +102,9 @@ const batches: SpiceBatch[] = [
       capture: 'End-of-shift roll check'
     },
     skus: [
-      { label: '50g', count: '200 pouches', kg: '10.0 kg', pct: 20, color: '#E5A823' },
-      { label: '100g', count: '240 pouches', kg: '24.0 kg', pct: 48, color: '#C9831D' },
-      { label: '500g', count: '30 pouches', kg: '15.0 kg', pct: 30, color: '#86B856' }
+      { label: '50g', count: '200 pouches', kg: '10.0 kg', pct: 20, color: '#F4C144' },
+      { label: '100g', count: '240 pouches', kg: '24.0 kg', pct: 48, color: '#D98218' },
+      { label: '500g', count: '30 pouches', kg: '15.0 kg', pct: 30, color: '#94B34C' }
     ],
     packedTotal: '49.0 kg good',
     leaks: {
@@ -121,6 +124,7 @@ const batches: SpiceBatch[] = [
   {
     id: 'pepper',
     tab: 'Black Pepper',
+    dotColor: '#A68A72',
     skuHint: '25 kg MG-1',
     bulkIn: {
       supplier: 'Kumily Estate Agro',
@@ -136,9 +140,9 @@ const batches: SpiceBatch[] = [
       capture: 'End-of-shift roll check'
     },
     skus: [
-      { label: '50g', count: '100 pouches', kg: '5.0 kg', pct: 20, color: '#8FA89B' },
-      { label: '100g', count: '110 pouches', kg: '11.0 kg', pct: 44, color: '#53BDEB' },
-      { label: '1 kg', count: '8 packs', kg: '8.0 kg', pct: 32, color: '#86B856' }
+      { label: '50g', count: '100 pouches', kg: '5.0 kg', pct: 20, color: '#B59B82' },
+      { label: '100g', count: '110 pouches', kg: '11.0 kg', pct: 44, color: '#E89B2D' },
+      { label: '1 kg', count: '8 packs', kg: '8.0 kg', pct: 32, color: '#94B34C' }
     ],
     packedTotal: '24.0 kg good',
     leaks: {
@@ -170,12 +174,17 @@ const batches: SpiceBatch[] = [
           data-batch-tab={b.id}
           class={`sw-press inline-flex items-center gap-2 px-3.5 py-2 rounded-[5px] text-xs sm:text-[13px] font-medium border transition-colors cursor-pointer ${
             idx === 0
-              ? 'bg-[#F5F3EC] text-[#082016] border-[#F5F3EC]'
-              : 'bg-white/[0.04] text-[#CFE0D6] border-white/15 hover:bg-white/[0.09] hover:text-white'
+              ? 'bg-[#FBF6EE] text-[#24140B] border-[#FBF6EE] shadow-[0_6px_18px_rgba(0,0,0,0.22)]'
+              : 'bg-[#2A1910]/80 text-[#E7D8C7] border-[#F4B844]/18 hover:bg-[#352014] hover:border-[#F4B844]/35 hover:text-white'
           }`}
         >
+          <span
+            class="w-2 h-2 rounded-full shrink-0"
+            style={`background-color: ${b.dotColor};`}
+            aria-hidden="true"
+          ></span>
           <span>{b.tab}</span>
-          <span class={`font-mono text-[10px] ${idx === 0 ? 'text-[#4B5E4F]' : 'text-[#8FAEA0]'}`}>
+          <span data-tab-hint class={`font-mono text-[10px] ${idx === 0 ? 'text-[#7A5B43]' : 'text-[#BDA893]'}`}>
             {b.skuHint}
           </span>
         </button>
@@ -185,9 +194,9 @@ const batches: SpiceBatch[] = [
     <button
       type="button"
       data-trace-trigger
-      class="sw-press inline-flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-[5px] bg-[#A8B86A]/18 hover:bg-[#A8B86A]/28 border border-[#A8B86A]/45 text-[#E5F2B8] text-xs font-mono cursor-pointer transition-colors"
+      class="sw-press inline-flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-[5px] bg-[#F4B844]/16 hover:bg-[#F4B844]/26 border border-[#F4B844]/48 text-[#FDE68A] text-xs font-mono cursor-pointer transition-colors"
     >
-      <Icon name="RotateCcw" size={13} />
+      <Icon name="RotateCcw" size={13} class="text-[#F4B844]" />
       <span data-trace-btn-label>{batches[0].dispatch.tracePrompt}</span>
     </button>
   </div>
@@ -197,23 +206,23 @@ const batches: SpiceBatch[] = [
     <!-- Stage 01: Bulk Sack In -->
     <article
       data-batch-stage="1"
-      class="sb-stage-card rounded-[6px] bg-white/[0.035] border border-white/14 p-4 flex flex-col justify-between gap-3 transition-all duration-300"
+      class="sb-stage-card rounded-[6px] bg-[#26170F]/90 border border-[#F4B844]/18 p-4 flex flex-col justify-between gap-3 transition-all duration-300"
     >
       <div class="space-y-2.5">
         <div class="flex items-center justify-between">
-          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#A8B86A]">01 · Bulk In</span>
-          <span class="font-mono text-[10px] text-[#88A89A]" data-bf="bulk-weight">{batches[0].bulkIn.weight}</span>
+          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#F4B844]">01 · Bulk In</span>
+          <span class="font-mono text-[10px] text-[#CBB59F]" data-bf="bulk-weight">{batches[0].bulkIn.weight}</span>
         </div>
-        <h3 class="font-display font-semibold text-[15px] text-white leading-snug" data-bf="bulk-supplier">
+        <h3 class="font-display font-semibold text-[15px] text-[#FFF9F0] leading-snug" data-bf="bulk-supplier">
           {batches[0].bulkIn.supplier}
         </h3>
         <div class="space-y-1 font-mono text-[11px]">
-          <div class="text-[#D9E8E0]" data-bf="bulk-lot">{batches[0].bulkIn.lot}</div>
-          <div class="text-[#FDE68A]/90 text-[10.5px]" data-bf="bulk-quality">{batches[0].bulkIn.quality}</div>
+          <div class="text-[#F0E2D2]" data-bf="bulk-lot">{batches[0].bulkIn.lot}</div>
+          <div class="text-[#FBBF24] text-[10.5px]" data-bf="bulk-quality">{batches[0].bulkIn.quality}</div>
         </div>
       </div>
-      <div class="pt-2.5 border-t border-white/10 font-mono text-[10px] text-[#8FAEA0] flex items-center gap-1.5">
-        <Icon name="ScanLine" size={12} class="text-[#A8B86A] shrink-0" />
+      <div class="pt-2.5 border-t border-[#F4B844]/12 font-mono text-[10px] text-[#C2AB94] flex items-center gap-1.5">
+        <Icon name="ScanLine" size={12} class="text-[#F4B844] shrink-0" />
         <span data-bf="bulk-capture">{batches[0].bulkIn.capture}</span>
       </div>
     </article>
@@ -221,23 +230,23 @@ const batches: SpiceBatch[] = [
     <!-- Stage 02: Film & Labels Used -->
     <article
       data-batch-stage="2"
-      class="sb-stage-card rounded-[6px] bg-white/[0.035] border border-white/14 p-4 flex flex-col justify-between gap-3 transition-all duration-300"
+      class="sb-stage-card rounded-[6px] bg-[#26170F]/90 border border-[#F4B844]/18 p-4 flex flex-col justify-between gap-3 transition-all duration-300"
     >
       <div class="space-y-2.5">
         <div class="flex items-center justify-between">
-          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#A8B86A]">02 · Film &amp; Code</span>
-          <Icon name="Layers" size={13} class="text-[#88A89A]" />
+          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#F59E0B]">02 · Film &amp; Code</span>
+          <Icon name="Layers" size={13} class="text-[#CBB59F]" />
         </div>
-        <h3 class="font-display font-semibold text-[15px] text-white leading-snug" data-bf="pkg-code">
+        <h3 class="font-display font-semibold text-[15px] text-[#FFF9F0] leading-snug" data-bf="pkg-code">
           {batches[0].packaging.batchCode}
         </h3>
-        <div class="space-y-1 font-mono text-[11px] text-[#CFE0D6]">
+        <div class="space-y-1 font-mono text-[11px] text-[#EADACE]">
           <div data-bf="pkg-film">{batches[0].packaging.film}</div>
-          <div class="text-[#9FB8AC]" data-bf="pkg-labels">{batches[0].packaging.labels}</div>
+          <div class="text-[#C2AB94]" data-bf="pkg-labels">{batches[0].packaging.labels}</div>
         </div>
       </div>
-      <div class="pt-2.5 border-t border-white/10 font-mono text-[10px] text-[#8FAEA0] flex items-center gap-1.5">
-        <Icon name="Check" size={12} class="text-[#86EFAC] shrink-0" />
+      <div class="pt-2.5 border-t border-[#F4B844]/12 font-mono text-[10px] text-[#C2AB94] flex items-center gap-1.5">
+        <Icon name="Check" size={12} class="text-[#A3E635] shrink-0" />
         <span data-bf="pkg-capture">{batches[0].packaging.capture}</span>
       </div>
     </article>
@@ -245,15 +254,15 @@ const batches: SpiceBatch[] = [
     <!-- Stage 03: Multi-SKU Split Packed -->
     <article
       data-batch-stage="3"
-      class="sb-stage-card rounded-[6px] bg-white/[0.035] border border-white/14 p-4 flex flex-col justify-between gap-3 transition-all duration-300"
+      class="sb-stage-card rounded-[6px] bg-[#26170F]/90 border border-[#F4B844]/18 p-4 flex flex-col justify-between gap-3 transition-all duration-300"
     >
       <div class="space-y-2.5">
         <div class="flex items-center justify-between">
-          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#86EFAC]">03 · Cases Out</span>
-          <span class="font-mono text-[10px] text-[#86EFAC]" data-bf="packed-total">{batches[0].packedTotal}</span>
+          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#FCD34D]">03 · Cases Out</span>
+          <span class="font-mono text-[10px] text-[#A3E635]" data-bf="packed-total">{batches[0].packedTotal}</span>
         </div>
 
-        <!-- Stacked visual proportion bar -->
+        <!-- Stacked visual spice-toned proportion bar -->
         <div class="h-2 w-full rounded-full overflow-hidden bg-white/10 flex gap-[2px]" data-sku-bar>
           {batches[0].skus.map((sku) => (
             <span
@@ -265,39 +274,39 @@ const batches: SpiceBatch[] = [
 
         <ul class="space-y-1.5 font-mono text-[10.5px]" data-sku-list>
           {batches[0].skus.map((sku) => (
-            <li class="flex items-center justify-between gap-2 text-[#DCE8E1]">
+            <li class="flex items-center justify-between gap-2 text-[#F0E2D2]">
               <span class="inline-flex items-center gap-1.5">
                 <span class="w-1.5 h-1.5 rounded-full shrink-0" style={`background-color: ${sku.color};`}></span>
                 <span>{sku.label}</span>
-                <span class="text-[#8FAEA0]">({sku.count})</span>
+                <span class="text-[#BDA690]">({sku.count})</span>
               </span>
-              <span class="tabular-nums text-white">{sku.kg}</span>
+              <span class="tabular-nums text-[#FFF9F0]">{sku.kg}</span>
             </li>
           ))}
         </ul>
       </div>
-      <div class="pt-2.5 border-t border-white/10 font-mono text-[10px] text-[#8FAEA0]">
+      <div class="pt-2.5 border-t border-[#F4B844]/12 font-mono text-[10px] text-[#C2AB94]">
         Auto-split across pack sizes
       </div>
     </article>
 
-    <!-- Stage 04: Scrap, Samples & Exceptions -->
+    <!-- Stage 04: Scrap, Samples & Exceptions (Kashmiri chilli ember accent) -->
     <article
       data-batch-stage="4"
-      class="sb-stage-card rounded-[6px] bg-[#F59E0B]/[0.06] border border-[#F59E0B]/30 p-4 flex flex-col justify-between gap-3 transition-all duration-300"
+      class="sb-stage-card rounded-[6px] bg-[#D94B2B]/[0.12] border border-[#EA580C]/42 p-4 flex flex-col justify-between gap-3 transition-all duration-300"
     >
       <div class="space-y-2.5">
         <div class="flex items-center justify-between">
-          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#FCD34D]">04 · Leaks &amp; Scrap</span>
-          <Icon name="CircleAlert" size={13} class="text-[#FBBF24]" />
+          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#FB923C]">04 · Leaks &amp; Scrap</span>
+          <Icon name="CircleAlert" size={13} class="text-[#FB923C]" />
         </div>
-        <ul class="space-y-1.5 font-mono text-[10.5px] text-[#FDE68A]">
+        <ul class="space-y-1.5 font-mono text-[10.5px] text-[#FED7AA]">
           <li data-bf="leak-film">{batches[0].leaks.filmWaste}</li>
           <li data-bf="leak-samples">{batches[0].leaks.samples}</li>
           <li data-bf="leak-loss">{batches[0].leaks.processLoss}</li>
         </ul>
       </div>
-      <div class="pt-2.5 border-t border-[#F59E0B]/25 font-mono text-[10px] text-[#86EFAC] flex items-center gap-1.5">
+      <div class="pt-2.5 border-t border-[#EA580C]/28 font-mono text-[10px] text-[#A3E635] flex items-center gap-1.5">
         <Icon name="Check" size={12} class="shrink-0" />
         <span data-bf="leak-reconciled">{batches[0].leaks.reconciled}</span>
       </div>
@@ -306,45 +315,45 @@ const batches: SpiceBatch[] = [
     <!-- Stage 05: Distributor Invoice & Reverse Trace -->
     <article
       data-batch-stage="5"
-      class="sb-stage-card rounded-[6px] bg-white/[0.035] border border-white/14 p-4 flex flex-col justify-between gap-3 transition-all duration-300"
+      class="sb-stage-card rounded-[6px] bg-[#26170F]/90 border border-[#F4B844]/18 p-4 flex flex-col justify-between gap-3 transition-all duration-300"
     >
       <div class="space-y-2.5">
         <div class="flex items-center justify-between">
-          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#53BDEB]">05 · Dispatch Bill</span>
-          <span class="font-mono text-[10px] text-[#CFE0D6]" data-bf="disp-invoice">{batches[0].dispatch.invoice}</span>
+          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#FDBA74]">05 · Dispatch Bill</span>
+          <span class="font-mono text-[10px] text-[#F0E2D2]" data-bf="disp-invoice">{batches[0].dispatch.invoice}</span>
         </div>
-        <h3 class="font-display font-semibold text-[15px] text-white leading-snug" data-bf="disp-buyer">
+        <h3 class="font-display font-semibold text-[15px] text-[#FFF9F0] leading-snug" data-bf="disp-buyer">
           {batches[0].dispatch.buyer}
         </h3>
-        <div class="font-mono text-[11px] text-[#B7C9C0]" data-bf="disp-cases">
+        <div class="font-mono text-[11px] text-[#D7C2AE]" data-bf="disp-cases">
           {batches[0].dispatch.cases}
         </div>
       </div>
-      <div class="pt-2.5 border-t border-white/10 font-mono text-[10px] text-[#9FD8F5] flex items-center gap-1.5">
-        <Icon name="FileSpreadsheet" size={12} class="shrink-0" />
+      <div class="pt-2.5 border-t border-[#F4B844]/12 font-mono text-[10px] text-[#FDE68A] flex items-center gap-1.5">
+        <Icon name="FileSpreadsheet" size={12} class="text-[#F4B844] shrink-0" />
         <span>Ready for billing export</span>
       </div>
     </article>
   </div>
 
-  <!-- Reverse Trace Result Bar -->
+  <!-- Reverse Trace Result Bar (warm saffron glow) -->
   <div
     data-trace-banner
-    class="rounded-[5px] border border-[#4ADE80]/30 bg-[#4ADE80]/[0.08] px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono"
+    class="rounded-[5px] border border-[#F4B844]/38 bg-[#F4B844]/[0.1] px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono"
   >
-    <div class="flex items-center gap-2 text-[#DCFCE7] min-w-0">
-      <span class="w-2 h-2 rounded-full bg-[#4ADE80] shrink-0"></span>
+    <div class="flex items-center gap-2 text-[#FEF3C7] min-w-0">
+      <span class="w-2 h-2 rounded-full bg-[#F4B844] shrink-0"></span>
       <span data-bf="trace-result" class="leading-relaxed">{batches[0].dispatch.traceResult}</span>
     </div>
-    <span class="text-[#86EFAC] text-[10.5px] shrink-0">2-second reverse lookup</span>
+    <span class="text-[#F4B844] text-[10.5px] shrink-0">2-second reverse lookup</span>
   </div>
 </div>
 
 <style>
   .sb-stage-card.is-traced {
-    border-color: rgba(134, 239, 172, 0.78);
-    background-color: rgba(74, 222, 128, 0.11);
-    box-shadow: 0 0 0 1px rgba(134, 239, 172, 0.35), 0 14px 32px rgba(0, 0, 0, 0.25);
+    border-color: rgba(244, 184, 68, 0.85);
+    background-color: rgba(244, 184, 68, 0.14);
+    box-shadow: 0 0 0 1px rgba(244, 184, 68, 0.35), 0 14px 32px rgba(0, 0, 0, 0.34);
   }
 </style>
 
@@ -362,7 +371,6 @@ const batches: SpiceBatch[] = [
       const skuBar = root.querySelector('[data-sku-bar]');
       const skuList = root.querySelector('[data-sku-list]');
 
-      let currentBatch = batchesData[0];
       let traceTimers = [];
 
       const clearTrace = () => {
@@ -378,7 +386,6 @@ const batches: SpiceBatch[] = [
 
       const renderBatch = (batch) => {
         clearTrace();
-        currentBatch = batch;
 
         setField('bulk-weight', batch.bulkIn.weight);
         setField('bulk-supplier', batch.bulkIn.supplier);
@@ -401,13 +408,13 @@ const batches: SpiceBatch[] = [
           skuList.innerHTML = batch.skus
             .map(
               (s) =>
-                `<li class="flex items-center justify-between gap-2 text-[#DCE8E1]">` +
+                `<li class="flex items-center justify-between gap-2 text-[#F0E2D2]">` +
                 `<span class="inline-flex items-center gap-1.5">` +
                 `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color:${s.color};"></span>` +
                 `<span>${s.label}</span>` +
-                `<span class="text-[#8FAEA0]">(${s.count})</span>` +
+                `<span class="text-[#BDA690]">(${s.count})</span>` +
                 `</span>` +
-                `<span class="tabular-nums text-white">${s.kg}</span>` +
+                `<span class="tabular-nums text-[#FFF9F0]">${s.kg}</span>` +
                 `</li>`
             )
             .join('');
@@ -429,12 +436,12 @@ const batches: SpiceBatch[] = [
           tab.setAttribute('aria-selected', String(active));
           tab.className = `sw-press inline-flex items-center gap-2 px-3.5 py-2 rounded-[5px] text-xs sm:text-[13px] font-medium border transition-colors cursor-pointer ${
             active
-              ? 'bg-[#F5F3EC] text-[#082016] border-[#F5F3EC]'
-              : 'bg-white/[0.04] text-[#CFE0D6] border-white/15 hover:bg-white/[0.09] hover:text-white'
+              ? 'bg-[#FBF6EE] text-[#24140B] border-[#FBF6EE] shadow-[0_6px_18px_rgba(0,0,0,0.22)]'
+              : 'bg-[#2A1910]/80 text-[#E7D8C7] border-[#F4B844]/18 hover:bg-[#352014] hover:border-[#F4B844]/35 hover:text-white'
           }`;
-          const hint = tab.querySelector('span:last-child');
+          const hint = tab.querySelector('[data-tab-hint]');
           if (hint) {
-            hint.className = `font-mono text-[10px] ${active ? 'text-[#4B5E4F]' : 'text-[#8FAEA0]'}`;
+            hint.className = `font-mono text-[10px] ${active ? 'text-[#7A5B43]' : 'text-[#BDA893]'}`;
           }
         });
       };
@@ -465,8 +472,8 @@ const batches: SpiceBatch[] = [
           if (traceBanner) {
             traceBanner.animate(
               [
-                { transform: 'scale(0.985)', borderColor: 'rgba(134, 239, 172, 0.9)' },
-                { transform: 'scale(1)', borderColor: 'rgba(74, 222, 128, 0.35)' }
+                { transform: 'scale(0.985)', borderColor: 'rgba(244, 184, 68, 0.95)' },
+                { transform: 'scale(1)', borderColor: 'rgba(244, 184, 68, 0.38)' }
               ],
               { duration: 420, easing: 'ease-out' }
             );
