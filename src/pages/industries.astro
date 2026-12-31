@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/ui/Icon.astro';
-import { siteConfig, getWhatsappUrl } from '../config/site';
+import { siteConfig } from '../config/site';
 
 interface IndustryTheme {
   icon: string;
@@ -234,37 +234,6 @@ const logisticsStops = [
             ))}
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Next Step Strip -->
-  <section class="bg-[#EFECE4] border-b border-[#D6D2C4] py-12 sm:py-16">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-      <div class="space-y-1.5">
-        <h2 class="font-display font-semibold text-xl sm:text-2xl text-[#0D261C]">
-          Working in another operational sector?
-        </h2>
-        <p class="font-body text-sm text-[#4B574F]">
-          Tell us how your team tracks daily work and we will look at it together.
-        </p>
-      </div>
-      <div class="flex flex-wrap items-center gap-3 shrink-0">
-        <a
-          href={getWhatsappUrl("Hi Sanchara Works, I'd like to discuss a workflow in my business.")}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="sw-press inline-flex items-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-sm font-medium px-5 py-3 rounded-[5px]"
-        >
-          <span>Discuss a Workflow</span>
-          <Icon name="ArrowUpRight" size={14} />
-        </a>
-        <a
-          href="/product"
-          class="sw-press inline-flex items-center gap-2 border border-[#D6D2C4] hover:border-[#0D2E21] bg-[#FBFAF6] text-[#0E2219] text-sm font-medium px-5 py-3 rounded-[5px]"
-        >
-          <span>See How It Works</span>
-        </a>
       </div>
     </div>
   </section>
