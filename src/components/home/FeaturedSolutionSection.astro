@@ -10,40 +10,15 @@ const workflowSteps = [
   'Saved to records or sheets'
 ];
 
-const examples = [
-  {
-    id: 'cashew',
-    label: 'Cashew',
-    note: '"Rajan suppliers, raw cashew 420 kg, W320 grade, arrived morning."',
-    fields: [
-      { k: 'Supplier', v: 'Rajan Suppliers' },
-      { k: 'Raw weight', v: '420 kg' },
-      { k: 'Grade', v: 'W320' },
-      { k: 'Arrival date', v: 'Morning entry', flag: true }
-    ]
-  },
-  {
-    id: 'spices',
-    label: 'Spices',
-    note: '"Cardamom from Mani estate, 18 bags, bold grade. Moisture note missing."',
-    fields: [
-      { k: 'Product', v: 'Cardamom' },
-      { k: 'Supplier', v: 'Mani Estate' },
-      { k: 'Quantity', v: '18 bags' },
-      { k: 'Quality grade', v: 'Bold · moisture flagged', flag: true }
-    ]
-  },
-  {
-    id: 'seafood',
-    label: 'Seafood',
-    note: '"Lot 14, prawns, 210 kg, harbour source. One crate weight unclear."',
-    fields: [
-      { k: 'Lot ID', v: 'Lot 14' },
-      { k: 'Species', v: 'Prawns' },
-      { k: 'Weight', v: '210 kg · 1 flagged', flag: true },
-      { k: 'Source', v: 'Harbour boat' }
-    ]
-  }
+const sampleNote =
+  '"Nair Traders, lot 14, 420 kg, Grade A, received this morning. One bag weight unclear."';
+
+const sampleFields = [
+  { k: 'Supplier', v: 'Nair Traders' },
+  { k: 'Lot / Ref', v: 'Lot 14' },
+  { k: 'Quantity', v: '420 kg' },
+  { k: 'Grade', v: 'Grade A' },
+  { k: 'Check', v: '1 bag weight flagged', flag: true }
 ];
 ---
 
@@ -76,7 +51,7 @@ const examples = [
           ))}
         </ol>
 
-        <div class="flex flex-wrap items-center gap-4 pt-1">
+        <div class="pt-1">
           <a
             href="/product"
             class="sw-press inline-flex items-center justify-center gap-2 bg-[#F5F3EC] hover:bg-white text-[#082016] text-sm font-semibold px-5 py-3 rounded-[5px] group"
@@ -84,117 +59,39 @@ const examples = [
             <span>See workflow details</span>
             <Icon name="ArrowRight" size={15} class="transition-transform duration-200 group-hover:translate-x-0.5" />
           </a>
-          <a
-            href="/pricing"
-            class="text-xs font-mono uppercase tracking-[0.12em] text-[#B8CCC6] hover:text-white transition-colors py-1"
-          >
-            Free 14-day pilot →
-          </a>
         </div>
       </div>
 
-      <!-- Right: Interactive industry example switcher (Cashew / Spices / Seafood) -->
-      <div class="lg:col-span-6" data-reveal-card>
-        <div class="space-y-4">
-          <div class="inline-flex p-1 rounded-[5px] bg-white/8 border border-white/12 gap-1" role="tablist" aria-label="Example industries">
-            {examples.map((ex, idx) => (
-              <button
-                type="button"
-                role="tab"
-                data-example-tab={ex.id}
-                aria-selected={idx === 0 ? 'true' : 'false'}
-                tabindex={idx === 0 ? 0 : -1}
-                class={`px-3.5 py-1.5 rounded-[3px] font-mono text-[11px] uppercase tracking-[0.1em] transition-colors cursor-pointer ${
-                  idx === 0
-                    ? 'bg-[#F5F3EC] text-[#082016] font-medium'
-                    : 'text-[#C8D4CE] hover:text-white'
-                }`}
-              >
-                {ex.label}
-              </button>
+      <!-- Right: Single generalised WhatsApp -> structured record example -->
+      <div class="lg:col-span-6 space-y-3" data-reveal-card>
+        <div class="bg-white/8 border border-white/15 rounded-[6px] p-4 space-y-1.5">
+          <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#D5E0A8]">
+            <Icon name="MessageSquare" size={12} />
+            <span>Sample WhatsApp note</span>
+          </div>
+          <p class="font-mono text-xs sm:text-[13px] text-[#F5F3EC] leading-relaxed">
+            {sampleNote}
+          </p>
+        </div>
+
+        <div class="bg-[#FBFAF6] text-[#0E2219] rounded-[6px] overflow-hidden shadow-[0_14px_36px_rgba(0,0,0,0.28)]">
+          <div class="bg-[#E9EDDC] px-4 py-2 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#4C5E18]">
+            <span>Structured record</span>
+            <span>Confirm before saving</span>
+          </div>
+          <div class="divide-y divide-[#E4E0D4] px-4 py-1 font-mono text-xs">
+            {sampleFields.map((f) => (
+              <div class="py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[#526356]">{f.k}</span>
+                <span class={f.flag ? 'font-medium text-[#B56E2C]' : 'font-medium text-[#0D261C]'}>
+                  {f.v}
+                </span>
+              </div>
             ))}
           </div>
-
-          {examples.map((ex, idx) => (
-            <div
-              data-example-panel={ex.id}
-              class={idx === 0 ? 'space-y-3 sw-panel-enter' : 'hidden space-y-3 sw-panel-enter'}
-            >
-              <!-- Sample raw note -->
-              <div class="bg-white/8 border border-white/15 rounded-[6px] p-4 space-y-1.5">
-                <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#D5E0A8]">
-                  <Icon name="MessageSquare" size={12} />
-                  <span>Sample WhatsApp note</span>
-                </div>
-                <p class="font-mono text-xs sm:text-[13px] text-[#F5F3EC] leading-relaxed">
-                  {ex.note}
-                </p>
-              </div>
-
-              <!-- Extracted structured fields -->
-              <div class="bg-[#FBFAF6] text-[#0E2219] rounded-[6px] overflow-hidden shadow-[0_14px_36px_rgba(0,0,0,0.28)]">
-                <div class="bg-[#E9EDDC] px-4 py-2 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#4C5E18]">
-                  <span>Structured record · {ex.label}</span>
-                  <span>Confirm before saving</span>
-                </div>
-                <div class="divide-y divide-[#E4E0D4] px-4 py-1 font-mono text-xs">
-                  {ex.fields.map((f) => (
-                    <div class="py-2.5 flex flex-wrap items-center justify-between gap-2">
-                      <span class="text-[#526356]">{f.k}</span>
-                      <span class={f.flag ? 'font-medium text-[#B56E2C]' : 'font-medium text-[#0D261C]'}>
-                        {f.v}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </div>
 
   </div>
 </section>
-
-<script>
-  function initExampleTabs() {
-    const tabs = document.querySelectorAll<HTMLButtonElement>('[data-example-tab]');
-    const panels = document.querySelectorAll<HTMLElement>('[data-example-panel]');
-    if (!tabs.length || !panels.length) return;
-
-    tabs.forEach((tab, index) => {
-      tab.onclick = () => {
-        const target = tab.getAttribute('data-example-tab');
-        if (!target) return;
-
-        tabs.forEach((t) => {
-          const active = t === tab;
-          t.setAttribute('aria-selected', String(active));
-          t.setAttribute('tabindex', active ? '0' : '-1');
-          t.classList.toggle('bg-[#F5F3EC]', active);
-          t.classList.toggle('text-[#082016]', active);
-          t.classList.toggle('font-medium', active);
-          t.classList.toggle('text-[#C8D4CE]', !active);
-        });
-
-        panels.forEach((p) => {
-          const show = p.getAttribute('data-example-panel') === target;
-          p.classList.toggle('hidden', !show);
-        });
-      };
-
-      tab.onkeydown = (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        e.preventDefault();
-        const dir = e.key === 'ArrowRight' ? 1 : -1;
-        const next = tabs[(index + dir + tabs.length) % tabs.length];
-        next.focus();
-        next.click();
-      };
-    });
-  }
-
-  initExampleTabs();
-  document.addEventListener('astro:page-load', initExampleTabs);
-</script>
