@@ -46,10 +46,10 @@ const stageMeta = [
   { id: 3, num: '04', title: 'Live client dashboard' }
 ];
 
-// Graceful, generously arced alternating Right -> Left -> Right -> Left curved dotted paths (viewBox 0 0 420 52)
-const curvePath1 = 'M 288 3 C 288 33, 132 18, 132 45';
-const curvePath2 = 'M 132 3 C 132 33, 288 18, 288 45';
-const curvePath3 = 'M 288 3 C 288 33, 132 18, 132 45';
+// Graceful S-curves that straighten vertically before the arrowhead (zero wing collision)
+const curvePath1 = 'M 288 3 C 288 22, 132 14, 132 34 L 132 42';
+const curvePath2 = 'M 132 3 C 132 22, 288 14, 288 34 L 288 42';
+const curvePath3 = 'M 288 3 C 288 22, 132 14, 132 34 L 132 42';
 
 // Smooth trend spline over the bar chart (viewBox 0 0 180 56)
 const dashTrendPath = 'M 12 42 C 30 34, 42 30, 56 32 C 72 34, 84 22, 102 20 C 120 18, 134 24, 148 16 C 158 10, 166 7, 170 6';
@@ -229,15 +229,16 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
               </mask>
             </defs>
             <g mask={`url(#${uid}-mask-1)`}>
-              <path d={curvePath1} stroke="#A8E67A" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="2 7.5" class="vd-flow-dashes" />
+              <path d={curvePath1} stroke="#A8E67A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.5 8.5" class="vd-flow-dashes" />
               <g class="vd-flow-spark">
-                <circle r="5" fill="#D9FDD3" opacity="0.26" />
-                <circle r="2.6" fill="#D9FDD3" />
+                <circle r="4.6" fill="#D9FDD3" opacity="0.24" />
+                <circle r="2.2" fill="#E8FFE4" />
                 <animateMotion dur="2.2s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1" path={curvePath1} />
+                <animate attributeName="opacity" dur="2.2s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.1;0.74;0.88;1" />
               </g>
             </g>
-            <g data-vd-arrow="1" style="transform-origin: 132px 46px;">
-              <path d="M 126 39.5 L 132 46.5 L 138 39.5" stroke="#A8E67A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            <g data-vd-arrow="1" style="transform-origin: 132px 45px;">
+              <path d="M 126.5 39 L 132 45 L 137.5 39" stroke="#A8E67A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
             </g>
           </svg>
         </div>
@@ -247,10 +248,11 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
           {fields.map((f) => (
             <div
               data-vd-bento-tile={f.idx}
-              class={`vd-bento-tile inline-flex items-center gap-1.5 rounded-[4px] px-2 py-1 border transition-colors duration-200 ${
+              data-flag={f.flag ? 'true' : 'false'}
+              class={`vd-bento-tile inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1.5 border transition-colors duration-200 ${
                 f.flag
-                  ? 'bg-[#F59E0B]/[0.08] border-[#F59E0B]/35'
-                  : 'bg-white/[0.03] border-white/15'
+                  ? 'bg-[#F59E0B]/[0.07] border-[#F59E0B]/30'
+                  : 'bg-white/[0.03] border-white/14'
               }`}
             >
               <span class={`font-mono text-[8.5px] uppercase tracking-[0.09em] ${f.flag ? 'text-[#FCD34D]/80' : 'text-[#9FB8B0]'}`}>
@@ -266,9 +268,12 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
                 {f.value}
               </span>
               {f.flag ? (
-                <span data-tile-valid class="text-[10px] leading-none text-[#FBBF24] opacity-0 transition-opacity duration-200" aria-hidden="true">!</span>
+                <svg data-tile-valid viewBox="0 0 14 14" class="w-3 h-3 text-[#FBBF24] opacity-0 transition-opacity duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="3" x2="7" y2="7.8" />
+                  <circle cx="7" cy="10.8" r="0.6" fill="currentColor" stroke="none" />
+                </svg>
               ) : (
-                <svg data-tile-valid viewBox="0 0 14 14" class="w-2.5 h-2.5 text-[#86EFAC] opacity-0 transition-opacity duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg data-tile-valid viewBox="0 0 14 14" class="w-3 h-3 text-[#86EFAC] opacity-0 transition-opacity duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="2.5 7.5 5.5 10.5 11.5 3.5" />
                 </svg>
               )}
@@ -291,15 +296,16 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
               </mask>
             </defs>
             <g mask={`url(#${uid}-mask-2)`}>
-              <path d={curvePath2} stroke="#4ADE80" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="2 7.5" class="vd-flow-dashes" />
+              <path d={curvePath2} stroke="#4ADE80" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.5 8.5" class="vd-flow-dashes" />
               <g class="vd-flow-spark">
-                <circle r="5" fill="#BBF7D0" opacity="0.26" />
-                <circle r="2.6" fill="#BBF7D0" />
+                <circle r="4.6" fill="#BBF7D0" opacity="0.24" />
+                <circle r="2.2" fill="#DCFCE7" />
                 <animateMotion dur="2.1s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1" path={curvePath2} />
+                <animate attributeName="opacity" dur="2.1s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.1;0.74;0.88;1" />
               </g>
             </g>
-            <g data-vd-arrow="2" style="transform-origin: 288px 46px;">
-              <path d="M 282 39.5 L 288 46.5 L 294 39.5" stroke="#4ADE80" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            <g data-vd-arrow="2" style="transform-origin: 288px 45px;">
+              <path d="M 282.5 39 L 288 45 L 293.5 39" stroke="#4ADE80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
             </g>
           </svg>
         </div>
@@ -386,15 +392,16 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
               </mask>
             </defs>
             <g mask={`url(#${uid}-mask-3)`}>
-              <path d={curvePath3} stroke="#53BDEB" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="2 7.5" class="vd-flow-dashes" />
+              <path d={curvePath3} stroke="#53BDEB" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.5 8.5" class="vd-flow-dashes" />
               <g class="vd-flow-spark">
-                <circle r="5" fill="#BAE6FD" opacity="0.28" />
-                <circle r="2.6" fill="#E0F2FE" />
+                <circle r="4.6" fill="#BAE6FD" opacity="0.26" />
+                <circle r="2.2" fill="#E0F2FE" />
                 <animateMotion dur="2.15s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1" path={curvePath3} />
+                <animate attributeName="opacity" dur="2.15s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.1;0.74;0.88;1" />
               </g>
             </g>
-            <g data-vd-arrow="3" style="transform-origin: 132px 46px;">
-              <path d="M 126 39.5 L 132 46.5 L 138 39.5" stroke="#53BDEB" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            <g data-vd-arrow="3" style="transform-origin: 132px 45px;">
+              <path d="M 126.5 39 L 132 45 L 137.5 39" stroke="#53BDEB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
             </g>
           </svg>
         </div>
@@ -568,7 +575,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
 
   @keyframes vdDashFlow {
     from { stroke-dashoffset: 0; }
-    to { stroke-dashoffset: -19; }
+    to { stroke-dashoffset: -18; }
   }
 
   .wa-voice-bubble {
@@ -614,7 +621,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
   }
 
   .vd-bento-tile.is-validated {
-    border-color: rgba(134, 239, 172, 0.44);
+    border-color: rgba(134, 239, 172, 0.34);
   }
 
   .vd-bento-tile.is-validated [data-tile-valid] {
@@ -622,7 +629,12 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
   }
 
   .vd-bento-tile.is-synced {
-    border-color: rgba(134, 239, 172, 0.6);
+    border-color: rgba(134, 239, 172, 0.44);
+  }
+
+  .vd-bento-tile[data-flag="true"].is-validated,
+  .vd-bento-tile[data-flag="true"].is-synced {
+    border-color: rgba(251, 191, 36, 0.52);
   }
 
   .vd-excel-card {
