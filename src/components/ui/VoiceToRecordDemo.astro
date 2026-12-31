@@ -11,8 +11,6 @@ const {
   layout = 'stacked'
 } = Astro.props;
 
-const uid = `vd-${Math.random().toString(36).slice(2, 8)}`;
-
 // Complex 2-phrase noisy-yard vocal cadence waveform (40 thin bars: phrase 1 lot 14 -> brief yard dip -> phrase 2 lot 15)
 const bars = [
   18, 34, 62, 84, 70, 42, 28, 58, 92, 78,
@@ -78,6 +76,8 @@ const stageMeta = [
 const fallbackCurve1 = 'M 380 2 C 380 22, 185 16, 185 32 L 185 40';
 const fallbackCurve2 = 'M 195 2 C 195 22, 330 16, 330 32 L 330 40';
 const fallbackCurve3 = 'M 330 2 C 330 22, 210 16, 210 32 L 210 40';
+
+const uid = `vd-${Math.random().toString(36).slice(2, 8)}`;
 
 // Smooth trend spline over the bar chart (viewBox 0 0 180 56)
 const dashTrendPath = 'M 12 42 C 30 34, 42 30, 56 32 C 72 34, 84 22, 102 20 C 120 18, 134 24, 148 16 C 158 10, 166 7, 170 6';
@@ -245,30 +245,37 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     </div>
 
     <!-- =========================================================
-         STEP 2 (LEFT): ANCHORED CURVED ARROW (R -> L) + INDIVIDUAL VALIDATION CHIPS
-         Zero outer cards; compact single-row clusters per record on desktop
+         STEP 2 (LEFT): DOTTED -> LIGHT -> SOLID CONNECTOR (R -> L) + INDIVIDUAL VALIDATION CHIPS
          ========================================================= -->
     <div class="vd-drawer" data-vd-step-2 data-open="false">
       <div class="vd-drawer-inner">
         <div class="relative w-full h-[46px] sm:h-[44px] overflow-visible" aria-hidden="true">
           <svg data-vd-conn-svg="1" viewBox="0 0 560 44" class="w-full h-full overflow-visible block" fill="none">
-            <defs>
-              <mask id={`${uid}-mask-1`}>
-                <path data-vd-line-mask="1" d={fallbackCurve1} stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none" />
-              </mask>
-            </defs>
-            <g mask={`url(#${uid}-mask-1)`}>
-              <path
-                data-vd-conn-line="1"
-                d={fallbackCurve1}
-                stroke="#A8E67A"
-                stroke-opacity="0.82"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-dasharray="1.5 6"
-                class="vd-flow-dashes"
-              />
+            <!-- Faint dotted track visible before the light sweeps through -->
+            <path
+              data-vd-conn-dotted="1"
+              d={fallbackCurve1}
+              stroke="#A8E67A"
+              stroke-opacity="0.34"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-dasharray="2 5.5"
+            />
+            <!-- Crisp solid continuous line drawn cleanly right behind the light -->
+            <path
+              data-vd-conn-solid="1"
+              d={fallbackCurve1}
+              stroke="#A8E67A"
+              stroke-opacity="0.88"
+              stroke-width="1.9"
+              stroke-linecap="round"
+            />
+            <!-- Traveling light head (one clean pass, fades on arrival) -->
+            <g data-vd-conn-light="1" opacity="0">
+              <circle r="6" fill="#A8E67A" opacity="0.28" />
+              <circle r="2.5" fill="#EEFFE3" />
             </g>
+            <!-- Crisp arrowhead that snaps in on light arrival -->
             <g data-vd-arrow="1">
               <path data-vd-arrow-path="1" d="M 180.5 36.5 L 185 41.5 L 189.5 36.5" stroke="#A8E67A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
             </g>
@@ -293,7 +300,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
                   <div
                     data-vd-bento-tile={`${rec.recordIdx}-${cell.colIdx}`}
                     data-flag={cell.kind === 'flag' ? 'true' : 'false'}
-                    class={`vd-bento-tile inline-flex items-center gap-1 rounded-[4px] px-[7px] py-[5px] border transition-colors duration-250 ${
+                    class={`vd-bento-tile inline-flex items-center gap-1 rounded-[4px] px-[7px] py-[5px] border transition-colors duration-200 ${
                       cell.kind === 'flag'
                         ? 'bg-[#F59E0B]/[0.07] border-[#F59E0B]/30'
                         : 'bg-white/[0.03] border-white/14'
@@ -317,12 +324,12 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
                       {cell.value}
                     </span>
                     {cell.kind === 'flag' ? (
-                      <svg data-tile-valid viewBox="0 0 14 14" class="w-2.5 h-2.5 text-[#FBBF24] opacity-0 transition-opacity duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <svg data-tile-valid viewBox="0 0 14 14" class="w-2.5 h-2.5 text-[#FBBF24] opacity-0 transition-opacity duration-150 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <line x1="7" y1="3" x2="7" y2="7.8" />
                         <circle cx="7" cy="10.8" r="0.65" fill="currentColor" stroke="none" />
                       </svg>
                     ) : (
-                      <svg data-tile-valid viewBox="0 0 14 14" class="w-2.5 h-2.5 text-[#86EFAC] opacity-0 transition-opacity duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <svg data-tile-valid viewBox="0 0 14 14" class="w-2.5 h-2.5 text-[#86EFAC] opacity-0 transition-opacity duration-150 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polyline points="2.5 7.5 5.5 10.5 11.5 3.5" />
                       </svg>
                     )}
@@ -336,28 +343,32 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     </div>
 
     <!-- =========================================================
-         STEP 3 (RIGHT): ANCHORED CURVED ARROW (L -> R) + SHARP 90° 2-ROW EXCEL SHEET
+         STEP 3 (RIGHT): DOTTED -> LIGHT -> SOLID CONNECTOR (L -> R) + SHARP 90° 2-ROW EXCEL SHEET
          ========================================================= -->
     <div class="vd-drawer" data-vd-step-3 data-open="false">
       <div class="vd-drawer-inner">
         <div class="relative w-full h-[46px] sm:h-[44px] overflow-visible" aria-hidden="true">
           <svg data-vd-conn-svg="2" viewBox="0 0 560 44" class="w-full h-full overflow-visible block" fill="none">
-            <defs>
-              <mask id={`${uid}-mask-2`}>
-                <path data-vd-line-mask="2" d={fallbackCurve2} stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none" />
-              </mask>
-            </defs>
-            <g mask={`url(#${uid}-mask-2)`}>
-              <path
-                data-vd-conn-line="2"
-                d={fallbackCurve2}
-                stroke="#4ADE80"
-                stroke-opacity="0.82"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-dasharray="1.5 6"
-                class="vd-flow-dashes"
-              />
+            <path
+              data-vd-conn-dotted="2"
+              d={fallbackCurve2}
+              stroke="#4ADE80"
+              stroke-opacity="0.34"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-dasharray="2 5.5"
+            />
+            <path
+              data-vd-conn-solid="2"
+              d={fallbackCurve2}
+              stroke="#4ADE80"
+              stroke-opacity="0.88"
+              stroke-width="1.9"
+              stroke-linecap="round"
+            />
+            <g data-vd-conn-light="2" opacity="0">
+              <circle r="6" fill="#4ADE80" opacity="0.3" />
+              <circle r="2.5" fill="#E6FFEF" />
             </g>
             <g data-vd-arrow="2">
               <path data-vd-arrow-path="2" d="M 325.5 36.5 L 330 41.5 L 334.5 36.5" stroke="#4ADE80" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
@@ -454,28 +465,32 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     </div>
 
     <!-- =========================================================
-         STEP 4 (LEFT): ANCHORED CURVED ARROW (R -> L) + REAL-WORLD CLIENT DASHBOARD
+         STEP 4 (LEFT): DOTTED -> LIGHT -> SOLID CONNECTOR (R -> L) + REAL-WORLD CLIENT DASHBOARD
          ========================================================= -->
     <div class="vd-drawer" data-vd-step-4 data-open="false">
       <div class="vd-drawer-inner">
         <div class="relative w-full h-[46px] sm:h-[44px] overflow-visible" aria-hidden="true">
           <svg data-vd-conn-svg="3" viewBox="0 0 560 44" class="w-full h-full overflow-visible block" fill="none">
-            <defs>
-              <mask id={`${uid}-mask-3`}>
-                <path data-vd-line-mask="3" d={fallbackCurve3} stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none" />
-              </mask>
-            </defs>
-            <g mask={`url(#${uid}-mask-3)`}>
-              <path
-                data-vd-conn-line="3"
-                d={fallbackCurve3}
-                stroke="#53BDEB"
-                stroke-opacity="0.82"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-dasharray="1.5 6"
-                class="vd-flow-dashes"
-              />
+            <path
+              data-vd-conn-dotted="3"
+              d={fallbackCurve3}
+              stroke="#53BDEB"
+              stroke-opacity="0.34"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-dasharray="2 5.5"
+            />
+            <path
+              data-vd-conn-solid="3"
+              d={fallbackCurve3}
+              stroke="#53BDEB"
+              stroke-opacity="0.88"
+              stroke-width="1.9"
+              stroke-linecap="round"
+            />
+            <g data-vd-conn-light="3" opacity="0">
+              <circle r="6" fill="#53BDEB" opacity="0.3" />
+              <circle r="2.5" fill="#E6F7FF" />
             </g>
             <g data-vd-arrow="3">
               <path data-vd-arrow-path="3" d="M 205.5 36.5 L 210 41.5 L 214.5 36.5" stroke="#53BDEB" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
@@ -535,8 +550,8 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
                   <path data-vd-dash-area d={dashAreaPath} fill={`url(#${uid}-area-grad)`} opacity="0" />
                   <path data-vd-dash-line d={dashTrendPath} fill="none" stroke="#53BDEB" stroke-width="2" stroke-linecap="round" />
                   <g data-vd-dash-peak style="transform-origin: 170px 6px;" opacity="0">
-                    <circle cx="170" cy="6" r="5" fill="#53BDEB" opacity="0.25" />
-                    <circle cx="170" cy="6" r="2.4" fill="#E0F2FE" />
+                    <circle cx="170" cy="6" r="5" fill="#53BDEB" opacity="0.28" />
+                    <circle cx="170" cy="6" r="2.5" fill="#E0F2FE" />
                   </g>
                 </svg>
 
@@ -625,8 +640,8 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     grid-template-rows: 0fr;
     opacity: 0;
     transition:
-      grid-template-rows 0.58s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.36s ease;
+      grid-template-rows 0.4s cubic-bezier(0.22, 1.06, 0.36, 1),
+      opacity 0.24s ease;
   }
 
   .vd-drawer[data-open="true"] {
@@ -637,19 +652,6 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
   .vd-drawer-inner {
     overflow: hidden;
     padding: 0 2px 3px 2px;
-  }
-
-  .vd-flow-dashes {
-    animation: vdDashFlow 1.7s linear infinite;
-  }
-
-  [data-voice-demo][data-offscreen="true"] .vd-flow-dashes {
-    animation-play-state: paused;
-  }
-
-  @keyframes vdDashFlow {
-    from { stroke-dashoffset: 0; }
-    to { stroke-dashoffset: -15; }
   }
 
   .wa-voice-bubble {
@@ -696,7 +698,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
 
   /* Step 2 individual transparent validation chips */
   .vd-bento-tile.is-validated {
-    border-color: rgba(134, 239, 172, 0.42);
+    border-color: rgba(134, 239, 172, 0.45);
   }
 
   .vd-bento-tile.is-validated [data-tile-valid] {
@@ -704,12 +706,12 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
   }
 
   .vd-bento-tile.is-synced {
-    border-color: rgba(134, 239, 172, 0.54);
+    border-color: rgba(134, 239, 172, 0.58);
   }
 
   .vd-bento-tile[data-flag="true"].is-validated,
   .vd-bento-tile[data-flag="true"].is-synced {
-    border-color: rgba(251, 191, 36, 0.58);
+    border-color: rgba(251, 191, 36, 0.62);
   }
 
   .vd-excel-card {
@@ -762,13 +764,12 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     font-weight: 600;
     white-space: nowrap;
     pointer-events: none;
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
     will-change: transform, opacity;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .vd-drawer { transition: none; }
-    .vd-flow-dashes { animation: none; }
   }
 </style>
 
@@ -780,7 +781,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     gsap.registerPlugin(MotionPathPlugin);
   }
 
-  const SIM_DURATION_MS = 5200; // Snappy realistic voice note simulation (0:05); real audioSrc auto-uses exact clip duration
+  const SIM_DURATION_MS = 5000; // Snappy realistic voice note (0:05); real audioSrc auto-uses exact clip duration
   const SPEED_STEPS = [1, 1.5, 2] as const;
   const DONUT_CIRCUMFERENCE = 138.23; // 2 * PI * 22
 
@@ -815,21 +816,26 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     const wave = root.querySelector<HTMLElement>('[data-vd-wave]');
     const audioEl = root.querySelector<HTMLAudioElement>('[data-vd-audio]');
 
-    // Curved dotted connectors (1, 2, 3)
+    // Connectors (1, 2, 3): dotted guide -> light sweeps through -> crisp solid line + snapping arrowhead
     const connSvgs = [
       root.querySelector<SVGSVGElement>('[data-vd-conn-svg="1"]'),
       root.querySelector<SVGSVGElement>('[data-vd-conn-svg="2"]'),
       root.querySelector<SVGSVGElement>('[data-vd-conn-svg="3"]')
     ];
-    const connLines = [
-      root.querySelector<SVGPathElement>('[data-vd-conn-line="1"]'),
-      root.querySelector<SVGPathElement>('[data-vd-conn-line="2"]'),
-      root.querySelector<SVGPathElement>('[data-vd-conn-line="3"]')
+    const connDotted = [
+      root.querySelector<SVGPathElement>('[data-vd-conn-dotted="1"]'),
+      root.querySelector<SVGPathElement>('[data-vd-conn-dotted="2"]'),
+      root.querySelector<SVGPathElement>('[data-vd-conn-dotted="3"]')
     ];
-    const lineMasks = [
-      root.querySelector<SVGPathElement>('[data-vd-line-mask="1"]'),
-      root.querySelector<SVGPathElement>('[data-vd-line-mask="2"]'),
-      root.querySelector<SVGPathElement>('[data-vd-line-mask="3"]')
+    const connSolid = [
+      root.querySelector<SVGPathElement>('[data-vd-conn-solid="1"]'),
+      root.querySelector<SVGPathElement>('[data-vd-conn-solid="2"]'),
+      root.querySelector<SVGPathElement>('[data-vd-conn-solid="3"]')
+    ];
+    const connLights = [
+      root.querySelector<SVGGElement>('[data-vd-conn-light="1"]'),
+      root.querySelector<SVGGElement>('[data-vd-conn-light="2"]'),
+      root.querySelector<SVGGElement>('[data-vd-conn-light="3"]')
     ];
     const arrows = [
       root.querySelector<SVGGElement>('[data-vd-arrow="1"]'),
@@ -885,7 +891,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
 
     const pendingTimers: number[] = [];
     const activeTweens: Array<gsap.core.Animation> = [];
-    const connectorDrawn = [false, false, false];
+    const connectorDone = [false, false, false];
 
     const track = <T extends gsap.core.Animation>(anim: T): T => {
       activeTweens.push(anim);
@@ -974,11 +980,11 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
 
       pairs.forEach((p, i) => {
         const svg = connSvgs[i];
-        const line = connLines[i];
-        const mask = lineMasks[i];
+        const dotted = connDotted[i];
+        const solid = connSolid[i];
         const arrowGroup = arrows[i];
         const arrowPath = arrowPaths[i];
-        if (!svg || !line || !mask || !arrowGroup || !arrowPath) return;
+        if (!svg || !dotted || !solid || !arrowGroup || !arrowPath) return;
 
         const x1 = anchorX(p.from, p.fromBias, p.fromFb);
         const x2 = anchorX(p.to, p.toBias, p.toFb);
@@ -995,16 +1001,19 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         const ad = `M ${(x2 - 4.5).toFixed(1)} ${wingY.toFixed(1)} L ${x2.toFixed(1)} ${tipY.toFixed(1)} L ${(x2 + 4.5).toFixed(1)} ${wingY.toFixed(1)}`;
 
         svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-        line.setAttribute('d', d);
-        mask.setAttribute('d', d);
+        dotted.setAttribute('d', d);
+        solid.setAttribute('d', d);
         arrowPath.setAttribute('d', ad);
         arrowGroup.style.transformOrigin = `${x2.toFixed(1)}px ${tipY.toFixed(1)}px`;
 
-        const len = mask.getTotalLength();
-        if (connectorDrawn[i]) {
-          gsap.set(mask, { strokeDasharray: len, strokeDashoffset: 0 });
+        const len = solid.getTotalLength();
+        if (connectorDone[i]) {
+          solid.style.strokeDasharray = `${len}`;
+          solid.style.strokeDashoffset = '0';
+          gsap.set(dotted, { opacity: 0 });
         } else {
-          gsap.set(mask, { strokeDasharray: len, strokeDashoffset: len });
+          solid.style.strokeDasharray = `${len}`;
+          solid.style.strokeDashoffset = `${len}`;
         }
       });
     };
@@ -1041,54 +1050,106 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     };
 
     const resetLine = (idx: number) => {
-      connectorDrawn[idx] = false;
-      const maskPath = lineMasks[idx];
+      connectorDone[idx] = false;
+      const dotted = connDotted[idx];
+      const solid = connSolid[idx];
+      const light = connLights[idx];
       const arrowEl = arrows[idx];
-      if (maskPath) {
-        const len = maskPath.getTotalLength();
-        gsap.killTweensOf(maskPath);
-        gsap.set(maskPath, { strokeDasharray: len, strokeDashoffset: len });
+      if (dotted) {
+        gsap.killTweensOf(dotted);
+        gsap.set(dotted, { opacity: 0.36 });
+      }
+      if (solid) {
+        const len = solid.getTotalLength();
+        gsap.killTweensOf(solid);
+        solid.style.strokeDasharray = `${len}`;
+        solid.style.strokeDashoffset = `${len}`;
+      }
+      if (light) {
+        gsap.killTweensOf(light);
+        gsap.set(light, { opacity: 0 });
       }
       if (arrowEl) {
         gsap.killTweensOf(arrowEl);
-        gsap.set(arrowEl, { opacity: 0, y: -3 });
+        gsap.set(arrowEl, { opacity: 0, scale: 0.3, y: -4 });
       }
     };
 
-    const animateLineDraw = (idx: number, delay = 0.06) => {
+    // Dotted guide -> bright light zips through -> transforms cleanly into a crisp solid line + snappy arrowhead pop!
+    const animateLineBeam = (idx: number, onArrive?: () => void) => {
       syncConnectorPaths();
-      connectorDrawn[idx] = true;
-      const maskPath = lineMasks[idx];
+      const dotted = connDotted[idx];
+      const solid = connSolid[idx];
+      const light = connLights[idx];
       const arrowEl = arrows[idx];
-      if (maskPath) {
-        const len = maskPath.getTotalLength();
-        track(
-          gsap.fromTo(
-            maskPath,
-            { strokeDasharray: len, strokeDashoffset: len },
-            { strokeDashoffset: 0, duration: 0.56, delay, ease: 'power2.out' }
-          )
-        );
+      if (!solid || !dotted || !light) {
+        onArrive?.();
+        return;
       }
-      if (arrowEl) {
-        track(
-          gsap.fromTo(
-            arrowEl,
-            { opacity: 0, y: -3 },
-            { opacity: 1, y: 0, duration: 0.26, delay: delay + 0.44, ease: 'power2.out' }
-          )
-        );
-      }
+
+      const len = solid.getTotalLength();
+      const startPt = solid.getPointAtLength(0);
+      solid.style.strokeDasharray = `${len}`;
+      solid.style.strokeDashoffset = `${len}`;
+      gsap.set(dotted, { opacity: 0.42 });
+      light.setAttribute('transform', `translate(${startPt.x.toFixed(1)}, ${startPt.y.toFixed(1)})`);
+      gsap.set(light, { opacity: 0 });
+
+      const travelDur = 0.36;
+      const state = { p: 0 };
+      let arrivalFired = false;
+
+      track(
+        gsap.to(state, {
+          p: 1,
+          duration: travelDur,
+          ease: 'power2.inOut',
+          onStart: () => {
+            gsap.to(light, { opacity: 1, duration: 0.06, ease: 'power1.out' });
+          },
+          onUpdate: () => {
+            const dist = state.p * len;
+            solid.style.strokeDashoffset = String(Math.max(0, len - dist));
+            const pt = solid.getPointAtLength(dist);
+            light.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+
+            // Trigger the target UI right as the light arrives — zero lag!
+            if (!arrivalFired && state.p >= 0.86) {
+              arrivalFired = true;
+              if (arrowEl) {
+                track(
+                  gsap.fromTo(
+                    arrowEl,
+                    { opacity: 0, scale: 0.3, y: -4 },
+                    { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: 'back.out(2.8)' }
+                  )
+                );
+              }
+              onArrive?.();
+            }
+          },
+          onComplete: () => {
+            connectorDone[idx] = true;
+            solid.style.strokeDashoffset = '0';
+            gsap.to(light, { opacity: 0, duration: 0.14, ease: 'power2.out' });
+            gsap.to(dotted, { opacity: 0, duration: 0.18, ease: 'power2.out' });
+            if (!arrivalFired) {
+              arrivalFired = true;
+              onArrive?.();
+            }
+          }
+        })
+      );
     };
 
     const resetDashboard = () => {
       if (dashCard) {
         gsap.killTweensOf(dashCard);
-        gsap.set(dashCard, { opacity: 0, y: 14 });
+        gsap.set(dashCard, { opacity: 0, y: 18, scale: 0.93 });
       }
       if (dashDelta) {
         gsap.killTweensOf(dashDelta);
-        gsap.set(dashDelta, { opacity: 0, y: 4 });
+        gsap.set(dashDelta, { opacity: 0, scale: 0.65 });
       }
       dashBars.forEach((b) => {
         gsap.killTweensOf(b);
@@ -1105,7 +1166,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       }
       if (dashPeak) {
         gsap.killTweensOf(dashPeak);
-        gsap.set(dashPeak, { opacity: 0, scale: 0.4 });
+        gsap.set(dashPeak, { opacity: 0, scale: 0.25 });
       }
       if (donutOk) {
         gsap.killTweensOf(donutOk);
@@ -1136,18 +1197,18 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
 
       recTags.forEach((tag) => {
         gsap.killTweensOf(tag);
-        gsap.set(tag, { opacity: 0, x: -4 });
+        gsap.set(tag, { opacity: 0, x: -5 });
       });
 
       bentoTiles.forEach((t) => {
         t.classList.remove('is-synced', 'is-validated');
         gsap.killTweensOf(t);
-        gsap.set(t, { opacity: 0, y: 8, scale: 0.96 });
+        gsap.set(t, { opacity: 0, y: 12, scale: 0.84 });
       });
 
       if (excelCard) {
         gsap.killTweensOf(excelCard);
-        gsap.set(excelCard, { opacity: 0, y: 12 });
+        gsap.set(excelCard, { opacity: 0, y: 16, scale: 0.93 });
       }
 
       excelCells.forEach((cell) => {
@@ -1156,7 +1217,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         const val = cell.querySelector<HTMLElement>('[data-cell-val]');
         if (val) {
           gsap.killTweensOf(val);
-          gsap.set(val, { opacity: 0, y: 3 });
+          gsap.set(val, { opacity: 0, scale: 0.72, y: 5 });
         }
       });
 
@@ -1172,82 +1233,83 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     const revealDashboard = () => {
       setGuideStage(3);
       step4Drawer?.setAttribute('data-open', 'true');
-      animateLineDraw(2, 0.06);
 
-      const tl = track(gsap.timeline({ delay: 0.34 }));
+      animateLineBeam(2, () => {
+        const tl = track(gsap.timeline());
 
-      if (dashCard) {
-        tl.fromTo(
-          dashCard,
-          { opacity: 0, y: 14 },
-          { opacity: 1, y: 0, duration: 0.48, ease: 'power3.out' },
-          0
-        );
-      }
+        if (dashCard) {
+          tl.fromTo(
+            dashCard,
+            { opacity: 0, y: 18, scale: 0.93 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.44, ease: 'back.out(1.9)' },
+            0
+          );
+        }
 
-      tl.to(
-        dashBars,
-        { scaleY: 1, opacity: 1, duration: 0.56, stagger: 0.06, ease: 'power3.out' },
-        0.16
-      );
-
-      if (dashLine) {
-        const len = dashLine.getTotalLength();
-        tl.fromTo(
-          dashLine,
-          { strokeDasharray: len, strokeDashoffset: len },
-          { strokeDashoffset: 0, duration: 0.88, ease: 'power2.out' },
-          0.26
-        );
-      }
-      if (dashArea) {
-        tl.to(dashArea, { opacity: 1, duration: 0.65, ease: 'power2.out' }, 0.38);
-      }
-      if (dashPeak) {
-        tl.fromTo(
-          dashPeak,
-          { opacity: 0, scale: 0.4 },
-          { opacity: 1, scale: 1, duration: 0.36, ease: 'power2.out' },
-          1.0
-        );
-      }
-
-      if (dashDelta) {
-        tl.fromTo(
-          dashDelta,
-          { opacity: 0, y: 4 },
-          { opacity: 1, y: 0, duration: 0.36, ease: 'power2.out' },
-          0.42
-        );
-      }
-
-      if (donutOk) {
-        const targetOffset = DONUT_CIRCUMFERENCE * (1 - 0.91);
         tl.to(
-          donutOk,
-          { strokeDashoffset: targetOffset, duration: 0.95, ease: 'power3.out' },
-          0.24
+          dashBars,
+          { scaleY: 1, opacity: 1, duration: 0.52, stagger: 0.055, ease: 'back.out(2.3)' },
+          0.1
         );
-      }
-      if (donutFlag) {
-        tl.to(donutFlag, { opacity: 1, duration: 0.36, ease: 'power2.out' }, 0.96);
-      }
 
-      const counters = { kg: 0, pct: 0 };
-      tl.to(
-        counters,
-        {
-          kg: 1510,
-          pct: 94,
-          duration: 0.95,
-          ease: 'power2.out',
-          onUpdate: () => {
-            if (kpiKg) kpiKg.textContent = Math.round(counters.kg).toLocaleString('en-IN');
-            if (kpiPct) kpiPct.textContent = String(Math.round(counters.pct));
-          }
-        },
-        0.22
-      );
+        if (dashLine) {
+          const len = dashLine.getTotalLength();
+          tl.fromTo(
+            dashLine,
+            { strokeDasharray: len, strokeDashoffset: len },
+            { strokeDashoffset: 0, duration: 0.68, ease: 'power2.out' },
+            0.18
+          );
+        }
+        if (dashArea) {
+          tl.to(dashArea, { opacity: 1, duration: 0.48, ease: 'power2.out' }, 0.28);
+        }
+        if (dashPeak) {
+          tl.fromTo(
+            dashPeak,
+            { opacity: 0, scale: 0.25 },
+            { opacity: 1, scale: 1, duration: 0.36, ease: 'back.out(2.8)' },
+            0.76
+          );
+        }
+
+        if (dashDelta) {
+          tl.fromTo(
+            dashDelta,
+            { opacity: 0, scale: 0.65 },
+            { opacity: 1, scale: 1, duration: 0.36, ease: 'back.out(2.4)' },
+            0.24
+          );
+        }
+
+        if (donutOk) {
+          const targetOffset = DONUT_CIRCUMFERENCE * (1 - 0.91);
+          tl.to(
+            donutOk,
+            { strokeDashoffset: targetOffset, duration: 0.78, ease: 'power3.out' },
+            0.16
+          );
+        }
+        if (donutFlag) {
+          tl.to(donutFlag, { opacity: 1, duration: 0.3, ease: 'power2.out' }, 0.72);
+        }
+
+        const counters = { kg: 0, pct: 0 };
+        tl.to(
+          counters,
+          {
+            kg: 1510,
+            pct: 94,
+            duration: 0.78,
+            ease: 'power2.out',
+            onUpdate: () => {
+              if (kpiKg) kpiKg.textContent = Math.round(counters.kg).toLocaleString('en-IN');
+              if (kpiPct) kpiPct.textContent = String(Math.round(counters.pct));
+            }
+          },
+          0.14
+        );
+      });
     };
 
     const launchTokenIntoCell = (recIdx: number, colIdx: number, onLand?: () => void) => {
@@ -1263,12 +1325,12 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       const bounds = getCursorBounds(cell);
       const kind = tokenEl.getAttribute('data-kind') || 'normal';
 
-      // Subtle tactile dip on the source chip as its value leaves
+      // Snappy spring press on the source chip as its word launches
       if (tileEl) {
         track(
           gsap.timeline()
-            .to(tileEl, { opacity: 0.72, duration: 0.12, ease: 'power2.out' })
-            .to(tileEl, { opacity: 1, duration: 0.24, ease: 'power2.out' })
+            .to(tileEl, { scale: 0.91, duration: 0.09, ease: 'power2.out' })
+            .to(tileEl, { scale: 1, duration: 0.26, ease: 'back.out(2.4)' })
         );
       }
 
@@ -1294,12 +1356,12 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       const startY = tokenRect.top - feedRect.top;
       const endX = cellRect.left - feedRect.left + 4;
       const endY = cellRect.top - feedRect.top + (cellRect.height - 19) * 0.5;
-      const midX = (startX + endX) * 0.5;
-      const midY = (startY + endY) * 0.5 - 10;
+      const midX = (startX + endX) * 0.5 + (colIdx % 2 === 0 ? -10 : 10);
+      const midY = (startY + endY) * 0.5 - 12;
 
-      gsap.set(pill, { x: startX, y: startY, scale: 0.94, opacity: 0.96 });
+      gsap.set(pill, { x: startX, y: startY, scale: 0.92, opacity: 1 });
 
-      // Move Excel cursor cleanly so it arrives in exact sync with the incoming value
+      // Excel cursor snaps into target cell in tight sync with the flying value
       activeCellKey = key;
       setActiveCellHeaders(recIdx, colIdx);
       if (excelCursor && bounds) {
@@ -1307,16 +1369,22 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
           gsap.to(excelCursor, {
             opacity: 1,
             ...bounds,
-            duration: 0.26,
-            delay: 0.1,
-            ease: 'power3.out'
+            duration: 0.22,
+            delay: 0.06,
+            ease: 'back.out(1.85)'
           })
         );
       }
 
       track(
+        gsap.timeline()
+          .to(pill, { scale: 1.08, duration: 0.13, ease: 'power2.out' }, 0)
+          .to(pill, { scale: 0.96, duration: 0.15, ease: 'power2.in' }, 0.13)
+      );
+
+      track(
         gsap.to(pill, {
-          duration: 0.36,
+          duration: 0.28,
           ease: 'power2.inOut',
           motionPath: {
             path: [
@@ -1324,7 +1392,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
               { x: midX, y: midY },
               { x: endX, y: endY }
             ],
-            curviness: 1.15
+            curviness: 1.2
           },
           onComplete: () => {
             pill.remove();
@@ -1334,16 +1402,16 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
 
             const val = cell.querySelector<HTMLElement>('[data-cell-val]');
             if (val) {
-              gsap.fromTo(val, { opacity: 0, y: 3 }, { opacity: 1, y: 0, duration: 0.26, ease: 'power2.out' });
+              gsap.fromTo(val, { opacity: 0, scale: 0.72, y: 5 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: 'back.out(2.4)' });
             }
 
             gsap.fromTo(
               cell,
               {
                 backgroundColor:
-                  kind === 'flag' ? 'rgba(245, 158, 11, 0.22)' : 'rgba(16, 124, 65, 0.14)'
+                  kind === 'flag' ? 'rgba(245, 158, 11, 0.24)' : 'rgba(16, 124, 65, 0.16)'
               },
-              { backgroundColor: 'rgba(16, 124, 65, 0)', duration: 0.55, ease: 'power2.out' }
+              { backgroundColor: 'rgba(16, 124, 65, 0)', duration: 0.45, ease: 'power2.out' }
             );
 
             onLand?.();
@@ -1355,80 +1423,84 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     const revealExcelAndMapWords = () => {
       setGuideStage(2);
       step3Drawer?.setAttribute('data-open', 'true');
-      animateLineDraw(1, 0.06);
 
-      if (excelCard) {
-        track(
-          gsap.fromTo(
-            excelCard,
-            { opacity: 0, y: 12 },
-            { opacity: 1, y: 0, duration: 0.45, delay: 0.28, ease: 'power3.out' }
-          )
-        );
-      }
-
-      // Clean sequential flight: each value settles before the next launches (zero mid-air clutter)
-      const startFlightDelay = 780;
-      const cellGap = 390;
-      const betweenRecordsPause = 360;
-
-      for (let r = 0; r < 2; r++) {
-        for (let c = 0; c < 5; c++) {
-          const delay = startFlightDelay + r * (5 * cellGap + betweenRecordsPause) + c * cellGap;
-          const isLastCell = r === 1 && c === 4;
-          schedule(() => {
-            launchTokenIntoCell(r, c, () => {
-              if (isLastCell) {
-                schedule(revealDashboard, 540);
-              }
-            });
-          }, delay);
+      animateLineBeam(1, () => {
+        if (excelCard) {
+          track(
+            gsap.fromTo(
+              excelCard,
+              { opacity: 0, y: 16, scale: 0.93 },
+              { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: 'back.out(1.9)' }
+            )
+          );
         }
-      }
+
+        // Launch right as Intake.xlsx finishes popping in — zero dead lag!
+        const startFlightDelay = 280;
+        const cellGap = 250;
+        const betweenRecordsPause = 190;
+
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < 5; c++) {
+            const delay = startFlightDelay + r * (5 * cellGap + betweenRecordsPause) + c * cellGap;
+            const isLastCell = r === 1 && c === 4;
+            schedule(() => {
+              launchTokenIntoCell(r, c, () => {
+                if (isLastCell) {
+                  schedule(revealDashboard, 260);
+                }
+              });
+            }, delay);
+          }
+        }
+      });
     };
 
     const revealValidationThenExcel = () => {
       setGuideStage(1);
       step2Drawer?.setAttribute('data-open', 'true');
-      animateLineDraw(0, 0.06);
 
-      const rec1Tiles = bentoTiles.slice(0, 5);
-      const rec2Tiles = bentoTiles.slice(5, 10);
+      animateLineBeam(0, () => {
+        const rec1Tiles = bentoTiles.slice(0, 5);
+        const rec2Tiles = bentoTiles.slice(5, 10);
 
-      if (recTags[0]) {
-        track(gsap.to(recTags[0], { opacity: 1, x: 0, duration: 0.26, delay: 0.3, ease: 'power2.out' }));
-      }
-      track(
-        gsap.fromTo(
-          rec1Tiles,
-          { opacity: 0, y: 8, scale: 0.96 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.36, stagger: 0.055, delay: 0.34, ease: 'power3.out' }
-        )
-      );
+        if (recTags[0]) {
+          track(gsap.to(recTags[0], { opacity: 1, x: 0, duration: 0.2, ease: 'power2.out' }));
+        }
+        track(
+          gsap.fromTo(
+            rec1Tiles,
+            { opacity: 0, y: 12, scale: 0.84 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.36, stagger: 0.045, ease: 'back.out(2.2)' }
+          )
+        );
 
-      if (recTags[1]) {
-        track(gsap.to(recTags[1], { opacity: 1, x: 0, duration: 0.26, delay: 0.72, ease: 'power2.out' }));
-      }
-      track(
-        gsap.fromTo(
-          rec2Tiles,
-          { opacity: 0, y: 8, scale: 0.96 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.36, stagger: 0.055, delay: 0.76, ease: 'power3.out' }
-        )
-      );
+        if (recTags[1]) {
+          track(gsap.to(recTags[1], { opacity: 1, x: 0, duration: 0.2, delay: 0.22, ease: 'power2.out' }));
+        }
+        track(
+          gsap.fromTo(
+            rec2Tiles,
+            { opacity: 0, y: 12, scale: 0.84 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.36, stagger: 0.045, delay: 0.24, ease: 'back.out(2.2)' }
+          )
+        );
 
-      // Smooth per-chip validation wave across Record #1 then Record #2; ONLY after all validate does Excel open
-      const validationStartMs = 1220;
-      const chipGapMs = 95;
-      const betweenRecsMs = 160;
-      bentoTiles.forEach((tile, idx) => {
-        const extra = idx >= 5 ? betweenRecsMs : 0;
-        schedule(() => {
-          tile.classList.add('is-validated');
-          if (idx === bentoTiles.length - 1) {
-            schedule(revealExcelAndMapWords, 500);
-          }
-        }, validationStartMs + idx * chipGapMs + extra);
+        // Brisk, jumpy per-chip validation wave right after chips settle; ONLY after all validate does Excel open
+        const validationStartMs = 560;
+        const chipGapMs = 68;
+        const betweenRecsMs = 110;
+        bentoTiles.forEach((tile, idx) => {
+          const extra = idx >= 5 ? betweenRecsMs : 0;
+          schedule(() => {
+            tile.classList.add('is-validated');
+            gsap.fromTo(tile, { scale: 0.91 }, { scale: 1, duration: 0.26, ease: 'back.out(2.5)' });
+
+            if (idx === bentoTiles.length - 1) {
+              schedule(revealExcelAndMapWords, 240);
+            }
+          }, validationStartMs + idx * chipGapMs + extra);
+        });
       });
     };
 
@@ -1492,7 +1564,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         stopLoop();
         audioPlayingThisRun = false;
         simElapsed = durationMs;
-        schedule(revealValidationThenExcel, 360);
+        schedule(revealValidationThenExcel, 70);
         return;
       }
 
@@ -1513,7 +1585,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         simElapsed = 0;
         if (audioEl && !audioBroken) audioEl.currentTime = 0;
         if (bubble) {
-          gsap.fromTo(bubble, { scale: 0.985, y: 3 }, { scale: 1, y: 0, duration: 0.3, ease: 'power2.out' });
+          gsap.fromTo(bubble, { scale: 0.94, y: 6 }, { scale: 1, y: 0, duration: 0.36, ease: 'back.out(2.2)' });
         }
       }
 
@@ -1546,29 +1618,29 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       step2Drawer?.setAttribute('data-open', 'true');
       step3Drawer?.setAttribute('data-open', 'true');
       step4Drawer?.setAttribute('data-open', 'true');
-      connectorDrawn[0] = true;
-      connectorDrawn[1] = true;
-      connectorDrawn[2] = true;
+      connectorDone[0] = true;
+      connectorDone[1] = true;
+      connectorDone[2] = true;
       syncConnectorPaths();
       arrows.forEach((a) => {
-        if (a) gsap.set(a, { opacity: 1, y: 0 });
+        if (a) gsap.set(a, { opacity: 1, scale: 1, y: 0 });
       });
       recTags.forEach((tag) => gsap.set(tag, { opacity: 1, x: 0 }));
       bentoTiles.forEach((t) => {
         t.classList.add('is-validated', 'is-synced');
         gsap.set(t, { opacity: 1, y: 0, scale: 1 });
       });
-      if (excelCard) gsap.set(excelCard, { opacity: 1, y: 0 });
+      if (excelCard) gsap.set(excelCard, { opacity: 1, y: 0, scale: 1 });
       excelCells.forEach((cell) => {
         const val = cell.querySelector<HTMLElement>('[data-cell-val]');
-        if (val) gsap.set(val, { opacity: 1, y: 0 });
+        if (val) gsap.set(val, { opacity: 1, scale: 1, y: 0 });
       });
       activeCellKey = '1-4';
       setActiveCellHeaders(1, 4);
       syncExcelCursorPosition();
 
-      if (dashCard) gsap.set(dashCard, { opacity: 1, y: 0 });
-      if (dashDelta) gsap.set(dashDelta, { opacity: 1, y: 0 });
+      if (dashCard) gsap.set(dashCard, { opacity: 1, y: 0, scale: 1 });
+      if (dashDelta) gsap.set(dashDelta, { opacity: 1, scale: 1 });
       dashBars.forEach((b) => gsap.set(b, { scaleY: 1, opacity: 1 }));
       if (dashLine) gsap.set(dashLine, { strokeDashoffset: 0 });
       if (dashArea) gsap.set(dashArea, { opacity: 1 });
@@ -1593,7 +1665,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         setPlayingUI(false);
         stopLoop();
         audioPlayingThisRun = false;
-        schedule(revealValidationThenExcel, 360);
+        schedule(revealValidationThenExcel, 70);
       });
     }
 
@@ -1650,7 +1722,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       } else if (ratio >= 1) {
         pauseVoice();
         if (step2Drawer?.getAttribute('data-open') !== 'true') {
-          schedule(revealValidationThenExcel, 360);
+          schedule(revealValidationThenExcel, 70);
         }
       }
     };
@@ -1690,12 +1762,11 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            root.setAttribute('data-offscreen', entry.isIntersecting ? 'false' : 'true');
             if (entry.isIntersecting && !hasAutoPlayed) {
               hasAutoPlayed = true;
               schedule(() => {
                 if (!isPlaying) playFlow(true);
-              }, 200);
+              }, 120);
             }
           });
         },
