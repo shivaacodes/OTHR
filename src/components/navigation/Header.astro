@@ -15,10 +15,10 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
   id="site-header"
   data-over-hero={transparentOverHero ? 'true' : 'false'}
   data-scrolled="false"
-  class={`w-full shrink-0 z-50 pt-[env(safe-area-inset-top)] ${
+  class={`group/hdr w-full shrink-0 z-50 pt-[env(safe-area-inset-top)] ${
     transparentOverHero
-      ? 'sticky top-0 bg-[#F5F3EC] border-b border-transparent lg:fixed lg:top-0 lg:left-0 lg:right-0 lg:transition-[background-color,border-color,box-shadow] lg:duration-200 lg:data-[scrolled=false]:bg-transparent lg:data-[scrolled=false]:border-transparent lg:data-[scrolled=true]:bg-[#F5F3EC] lg:data-[scrolled=true]:border-[#D6D2C4] lg:data-[scrolled=true]:shadow-[0_4px_24px_rgba(13,46,33,0.06)]'
-      : 'sticky top-0 bg-[#F5F3EC] border-b border-transparent lg:border-[#D6D2C4]'
+      ? 'sticky top-0 bg-[#F5F3EC] lg:fixed lg:top-0 lg:left-0 lg:right-0 lg:transition-[background-color] lg:duration-200 lg:data-[scrolled=false]:bg-transparent lg:data-[scrolled=true]:bg-[#F5F3EC]'
+      : 'sticky top-0 bg-[#F5F3EC]'
   }`}
 >
   <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-16 sm:h-[78px] flex items-center justify-between gap-4">
@@ -91,9 +91,13 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
     )}
   </div>
 
-  <!-- Soft flowy fade beneath sticky mobile header so content melts in cleanly instead of hitting a sharp edge -->
+  <!-- Soft flowy fade beneath header so content melts in cleanly with no dividing line -->
   <div
-    class="pointer-events-none lg:hidden absolute left-0 right-0 top-full h-6 bg-gradient-to-b from-[#F5F3EC] via-[#F5F3EC]/55 to-transparent z-0"
+    class={`pointer-events-none absolute left-0 right-0 top-full h-6 bg-gradient-to-b from-[#F5F3EC] via-[#F5F3EC]/55 to-transparent z-0 ${
+      transparentOverHero
+        ? 'lg:opacity-0 group-data-[scrolled=true]/hdr:lg:opacity-100 lg:transition-opacity lg:duration-200'
+        : ''
+    }`}
     aria-hidden="true"
   ></div>
 
@@ -103,7 +107,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
       id="mobile-nav-drawer"
       data-open="false"
       aria-hidden="true"
-      class="sw-drawer lg:hidden absolute top-full left-0 right-0 z-20 data-[open=true]:border-t bg-[#F5F3EC] border-[#D6D2C4] text-[#0E2219] shadow-[0_12px_32px_rgba(13,46,33,0.08)]"
+      class="sw-drawer lg:hidden absolute top-full left-0 right-0 z-20 bg-[#F5F3EC] text-[#0E2219] shadow-[0_12px_32px_rgba(13,46,33,0.08)]"
       aria-label="Mobile navigation"
     >
       <div class="sw-drawer-inner">
