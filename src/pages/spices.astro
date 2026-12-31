@@ -2,30 +2,22 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/ui/Icon.astro';
 import SpiceBatchFlow from '../components/spices/SpiceBatchFlow.astro';
-import VoiceToRecordDemo from '../components/ui/VoiceToRecordDemo.astro';
 import { getWhatsappUrl } from '../config/site';
-
-const quickFacts = [
-  'ASTA, color & moisture logged',
-  '50g to 1kg SKU splits reconciled',
-  'Film scrap & samples tracked',
-  'Zero ERP desk typing'
-];
 ---
 
 <BaseLayout
-  title="Spices & Repacking Operations | Lot Traceability & Batch Yield | Sanchara Works"
-  description="Track bulk spice sacks, 50g to 1kg SKU runs, film scrap, 2-second pouch traceability and Excel handover with minimum floor typing."
+  title="Spices & Repacking Pipeline | Lot QC, Yield Guard & Traceability | Sanchara Works"
+  description="Real-world operational pipeline for Kerala spice repacking and trading units: WhatsApp challan intake with moisture hold, film and SKU tracking, live yield tolerance guard, and 2-second pouch recall."
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Industries', path: '/industries' },
     { name: 'Spices & Repacking', path: '/spices' }
   ]}
 >
-  <!-- Section 1: Crisp Warm-Spice Hero (No paragraph walls) -->
+  <!-- Section 1: Compact Warm-Spice Hero -->
   <section
     id="spices-hero"
-    class="relative bg-[#FBF6EE] border-b border-[#E5D5BE] pt-9 sm:pt-14 pb-10 sm:pb-14 overflow-hidden"
+    class="relative bg-[#FBF6EE] border-b border-[#E5D5BE] pt-8 sm:pt-12 pb-9 sm:pb-12 overflow-hidden"
     style="background: radial-gradient(54% 78% at 78% 48%, rgba(235, 162, 36, 0.17) 0%, rgba(217, 75, 43, 0.06) 46%, rgba(251, 246, 238, 0) 76%), #FBF6EE;"
   >
     <div
@@ -35,8 +27,8 @@ const quickFacts = [
     ></div>
 
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
-        <div class="lg:col-span-7 space-y-4 sm:space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+        <div class="lg:col-span-7 space-y-4">
           <div class="inline-flex items-center gap-2 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.12em] text-[#8A4A14]">
             <span class="inline-flex items-center gap-1" aria-hidden="true">
               <span class="w-1.5 h-1.5 rounded-full bg-[#E5A823]"></span>
@@ -47,55 +39,49 @@ const quickFacts = [
 
           <h1
             data-spices-headline
-            class="font-display font-semibold text-[2.15rem] sm:text-5xl lg:text-[3.45rem] tracking-[-0.03em] leading-[1.06] text-[#24140B]"
+            class="font-display font-semibold text-[2.1rem] sm:text-5xl lg:text-[3.35rem] tracking-[-0.03em] leading-[1.06] text-[#24140B]"
           >
-            <span class="sp-word inline-block" data-sp-word="1">Every</span>{' '}
+            <span class="sp-word inline-block" data-sp-word="1">From</span>{' '}
             <span class="sp-word inline-block" data-sp-word="1">bulk</span>{' '}
             <span class="sp-word inline-block" data-sp-word="1">sack</span>{' '}
             <span class="sp-word inline-block" data-sp-word="1">to</span>{' '}
-            <span class="sp-word inline-block" data-sp-word="1">every</span>{' '}
+            <span class="sp-word inline-block" data-sp-word="1">100g</span>{' '}
+            <span class="sp-word inline-block" data-sp-word="1">pouch.</span>{' '}
             <br class="hidden sm:inline" />
-            <span class="sp-word inline-block" data-sp-word="2">100g</span>{' '}
-            <span class="sp-word inline-block" data-sp-word="2">pouch,</span>{' '}
-            <span class="sp-word inline-block text-[#C24A16]" data-sp-word="accent">accounted</span>{' '}
-            <span class="sp-word inline-block text-[#C24A16]" data-sp-word="accent">for.</span>
+            <span class="sp-word inline-block text-[#C24A16]" data-sp-word="accent">Zero</span>{' '}
+            <span class="sp-word inline-block text-[#C24A16]" data-sp-word="accent">floor</span>{' '}
+            <span class="sp-word inline-block text-[#C24A16]" data-sp-word="accent">typing.</span>
           </h1>
 
-          <p class="font-body text-[15px] sm:text-[16.5px] text-[#5C4535] leading-relaxed max-w-lg" data-sp-sub>
-            Bulk lots, 50g to 1kg SKU splits, film scrap, and 2-second pouch traceability. Zero heavy ERP.
+          <p class="font-body text-[15px] text-[#5C4535] leading-relaxed max-w-lg" data-sp-sub>
+            How one spice repacking shift actually runs: moisture hold at intake, multi-SKU splits, live yield tolerance checks, and instant recall trace.
           </p>
 
           <div class="flex flex-nowrap sm:flex-wrap items-center gap-4 sm:gap-6 pt-1">
             <a
-              href="#golden-batch"
+              href="#pipeline"
               data-sp-cta
-              class="sw-press inline-flex items-center justify-center gap-2 bg-[#2A160C] hover:bg-[#422313] text-[#FBF6EE] text-[13.5px] sm:text-[14.5px] font-medium px-4 sm:px-6 py-3 sm:py-3.5 rounded-[5px] whitespace-nowrap shrink-0 group shadow-[0_10px_24px_rgba(42,22,12,0.16)]"
+              class="sw-press inline-flex items-center justify-center gap-2 bg-[#2A160C] hover:bg-[#422313] text-[#FBF6EE] text-[13.5px] sm:text-[14.5px] font-medium px-4 sm:px-6 py-3 rounded-[5px] whitespace-nowrap shrink-0 group shadow-[0_10px_24px_rgba(42,22,12,0.16)]"
             >
-              <span>See Batch Flow</span>
+              <span>Walk Through Pipeline</span>
               <Icon name="ArrowDown" size={15} class="text-[#F4B844] transition-transform duration-200 group-hover:translate-y-0.5" />
             </a>
 
             <a
-              href="#voice-intake"
+              href="/industries"
               data-sp-cta
               class="inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14px] font-medium text-[#24140B] hover:text-[#C24A16] transition-colors whitespace-nowrap shrink-0 group py-2"
             >
-              <span>Voice to Excel</span>
+              <span>All industries</span>
               <Icon name="ArrowRight" size={14} class="transition-transform duration-200 group-hover:translate-x-0.5" />
             </a>
           </div>
         </div>
 
         <div class="lg:col-span-5 flex items-center justify-center">
-          <div class="relative w-full max-w-[270px] sm:max-w-[340px] lg:max-w-[390px] aspect-square flex items-center justify-center">
-            <div
-              class="pointer-events-none absolute inset-3 rounded-full border border-[#D98A16]/20"
-              aria-hidden="true"
-            ></div>
-            <div
-              class="pointer-events-none absolute -inset-1 rounded-full border border-dashed border-[#C24A16]/15 sp-ring-spin"
-              aria-hidden="true"
-            ></div>
+          <div class="relative w-full max-w-[240px] sm:max-w-[310px] lg:max-w-[360px] aspect-square flex items-center justify-center">
+            <div class="pointer-events-none absolute inset-3 rounded-full border border-[#D98A16]/20" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute -inset-1 rounded-full border border-dashed border-[#C24A16]/15 sp-ring-spin" aria-hidden="true"></div>
 
             <img
               data-sp-visual
@@ -113,89 +99,29 @@ const quickFacts = [
     </div>
   </section>
 
-  <!-- Section 2: Interactive Golden Batch Flow (Visual proof, zero text walls) -->
+  <!-- Section 2: ONE Unified, Deeply Engineered Interactive Spice Repacking Pipeline -->
   <section
-    id="golden-batch"
-    class="dark-band bg-[#1B110B] text-[#FBF6EE] py-12 sm:py-18 overflow-hidden border-b border-[#F4B844]/12"
-    style="background: radial-gradient(60% 88% at 86% 22%, rgba(229, 168, 35, 0.2) 0%, rgba(217, 75, 43, 0.09) 42%, rgba(27, 17, 11, 0) 74%), #1B110B;"
+    id="pipeline"
+    class="dark-band bg-[#1B110B] text-[#FBF6EE] py-12 sm:py-16 overflow-hidden"
+    style="background: radial-gradient(60% 85% at 86% 20%, rgba(229, 168, 35, 0.2) 0%, rgba(217, 75, 43, 0.08) 42%, rgba(27, 17, 11, 0) 74%), #1B110B;"
   >
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-7">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3" data-reveal data-y="10">
-        <div class="space-y-2">
-          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10.5px] sm:text-xs text-[#F4B844] tracking-[0.03em]">
-            <span>Bulk Sack</span>
-            <Icon name="ArrowRight" size={11} class="text-[#F4B844]/80 shrink-0" />
-            <span>Film &amp; Stamp</span>
-            <Icon name="ArrowRight" size={11} class="text-[#F4B844]/80 shrink-0" />
-            <span>SKU Cases</span>
-            <Icon name="ArrowRight" size={11} class="text-[#F4B844]/80 shrink-0" />
-            <span>Scrap</span>
-            <Icon name="ArrowRight" size={11} class="text-[#F4B844]/80 shrink-0" />
-            <span>Bill</span>
-          </div>
-          <h2 class="font-display font-semibold text-[1.85rem] sm:text-4xl tracking-[-0.025em] leading-[1.08] text-[#FFF9F0]">
-            One batch, <span class="text-[#F4B844]">end to end.</span>
-          </h2>
-        </div>
-
-        <p class="font-mono text-[11px] text-[#CBB59F]">
-          Tap a spice or trace a pouch back to its supplier lot.
-        </p>
-      </div>
-
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-6">
       <SpiceBatchFlow />
 
-      <!-- Crisp 1-line scannable takeaways (replaces 270 words of repetitive paragraphs) -->
-      <div class="pt-3 border-t border-[#F4B844]/14 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] text-[#E6D5C3]">
-        {quickFacts.map((fact) => (
-          <span class="inline-flex items-center gap-1.5">
-            <Icon name="Check" size={12} strokeWidth={2.5} class="text-[#F4B844] shrink-0" />
-            <span>{fact}</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 3: Live Voice-to-Excel Floor Demo (Minimal header + clean bottom link) -->
-  <section
-    id="voice-intake"
-    class="dark-band bg-[#22150D] text-[#FBF6EE] py-12 sm:py-18 overflow-hidden"
-    style="background: radial-gradient(56% 90% at 88% 50%, rgba(217, 138, 22, 0.16) 0%, rgba(34, 21, 13, 0) 70%), #22150D;"
-  >
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-7">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3" data-reveal data-y="10">
-        <div class="space-y-1.5">
-          <h2 class="font-display font-semibold text-[1.85rem] sm:text-4xl tracking-[-0.025em] leading-[1.08] text-[#FFF9F0]">
-            No desk typing on a <span class="text-[#F4B844]">dusty floor.</span>
-          </h2>
-          <p class="font-mono text-[11px] sm:text-xs text-[#CBB59F]">
-            WhatsApp voice or challan photo to Excel and live dashboard.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-medium shrink-0">
-          <a
-            href={getWhatsappUrl("Hi Sanchara Works, I run a spice repacking/trading unit and would like to look at how this fits our batches.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 text-[#F4B844] hover:text-[#FDE68A] transition-colors"
-          >
-            <span>Share a register on WhatsApp</span>
-            <Icon name="ArrowUpRight" size={14} />
-          </a>
-          <a
-            href="/industries"
-            class="inline-flex items-center gap-1 text-[#CBB59F] hover:text-white transition-colors"
-          >
-            <span>All industries</span>
-            <Icon name="ArrowRight" size={13} />
-          </a>
-        </div>
-      </div>
-
-      <div data-reveal-card>
-        <VoiceToRecordDemo layout="split" />
+      <!-- Quiet 1-line closing strip (zero extra sections, zero bloat) -->
+      <div class="pt-4 border-t border-[#F4B844]/14 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px]">
+        <span class="text-[#CBB59F]">
+          Adapted to your real pack sizes, film rolls and billing sheets.
+        </span>
+        <a
+          href={getWhatsappUrl("Hi Sanchara Works, I run a spice repacking/trading unit and would like to share a sample batch register.")}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-[#F4B844] hover:text-[#FDE68A] font-medium transition-colors shrink-0"
+        >
+          <span>Send a sample register on WhatsApp</span>
+          <Icon name="ArrowUpRight" size={14} />
+        </a>
       </div>
     </div>
   </section>
@@ -227,13 +153,12 @@ const quickFacts = [
     if (!hero) return;
 
     const w1 = Array.from(hero.querySelectorAll<HTMLElement>('[data-sp-word="1"]'));
-    const w2 = Array.from(hero.querySelectorAll<HTMLElement>('[data-sp-word="2"]'));
     const accent = Array.from(hero.querySelectorAll<HTMLElement>('[data-sp-word="accent"]'));
     const sub = hero.querySelector<HTMLElement>('[data-sp-sub]');
     const ctas = Array.from(hero.querySelectorAll<HTMLElement>('[data-sp-cta]'));
     const visual = hero.querySelector<HTMLElement>('[data-sp-visual]');
 
-    const allWords = [...w1, ...w2, ...accent];
+    const allWords = [...w1, ...accent];
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       gsap.set([...allWords, ...(sub ? [sub] : []), ...ctas, ...(visual ? [visual] : [])], {
         opacity: 1,
@@ -243,20 +168,19 @@ const quickFacts = [
       return;
     }
 
-    gsap.set(allWords, { opacity: 0, y: 22, scale: 0.9 });
-    if (sub) gsap.set(sub, { opacity: 0, y: 12 });
-    gsap.set(ctas, { opacity: 0, y: 14, scale: 0.92 });
+    gsap.set(allWords, { opacity: 0, y: 20, scale: 0.9 });
+    if (sub) gsap.set(sub, { opacity: 0, y: 10 });
+    gsap.set(ctas, { opacity: 0, y: 12, scale: 0.92 });
     if (visual) gsap.set(visual, { opacity: 0, scale: 0.9, rotation: -4 });
 
     const tl = gsap.timeline({ delay: 0.04 });
     spicesTl = tl;
 
-    tl.to(w1, { opacity: 1, y: 0, scale: 1, duration: 0.4, stagger: 0.05, ease: 'back.out(2.1)', clearProps: 'transform' }, 0);
-    tl.to(w2, { opacity: 1, y: 0, scale: 1, duration: 0.4, stagger: 0.05, ease: 'back.out(2.15)', clearProps: 'transform' }, 0.24);
-    tl.to(accent, { opacity: 1, y: 0, scale: 1, duration: 0.45, stagger: 0.06, ease: 'back.out(2.6)', clearProps: 'transform' }, 0.36);
-    if (sub) tl.to(sub, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out', clearProps: 'transform' }, 0.46);
-    tl.to(ctas, { opacity: 1, y: 0, scale: 1, duration: 0.4, stagger: 0.08, ease: 'back.out(2.0)', clearProps: 'transform' }, 0.54);
-    if (visual) tl.to(visual, { opacity: 1, scale: 1, rotation: 0, duration: 0.72, ease: 'back.out(1.5)', clearProps: 'transform' }, 0.14);
+    tl.to(w1, { opacity: 1, y: 0, scale: 1, duration: 0.38, stagger: 0.045, ease: 'back.out(2.1)', clearProps: 'transform' }, 0);
+    tl.to(accent, { opacity: 1, y: 0, scale: 1, duration: 0.44, stagger: 0.055, ease: 'back.out(2.6)', clearProps: 'transform' }, 0.28);
+    if (sub) tl.to(sub, { opacity: 1, y: 0, duration: 0.38, ease: 'power3.out', clearProps: 'transform' }, 0.42);
+    tl.to(ctas, { opacity: 1, y: 0, scale: 1, duration: 0.38, stagger: 0.08, ease: 'back.out(2.0)', clearProps: 'transform' }, 0.5);
+    if (visual) tl.to(visual, { opacity: 1, scale: 1, rotation: 0, duration: 0.68, ease: 'back.out(1.5)', clearProps: 'transform' }, 0.12);
   }
 
   initSpicesHero();

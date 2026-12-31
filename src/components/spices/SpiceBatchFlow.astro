@@ -1,376 +1,521 @@
 ---
 import Icon from '../ui/Icon.astro';
 
-interface SkuSplit {
-  label: string;
-  count: string;
-  kg: string;
+interface SkuRow {
+  size: string;
+  pcs: number;
+  kg: number;
+  cartons: string;
   pct: number;
   color: string;
 }
 
-interface SpiceBatch {
+interface ExceptionToggle {
+  id: string;
+  label: string;
+  detail: string;
+  kg: number;
+}
+
+interface SpicePipelineData {
   id: string;
   tab: string;
   dotColor: string;
-  skuHint: string;
-  bulkIn: {
+  meta: string;
+  intake: {
+    voiceNote: string;
+    voiceTime: string;
     supplier: string;
-    lot: string;
-    weight: string;
-    quality: string;
-    capture: string;
+    challan: string;
+    lotId: string;
+    specs: string;
+    clearedText: string;
+    holdText: string;
   };
-  packaging: {
-    film: string;
-    batchCode: string;
-    labels: string;
-    capture: string;
+  packing: {
+    line: string;
+    batchStamp: string;
+    openedKg: number;
+    filmRoll: string;
+    filmUsed: string;
+    skus: SkuRow[];
+    goodKg: number;
   };
-  skus: SkuSplit[];
-  packedTotal: string;
-  leaks: {
-    filmWaste: string;
-    samples: string;
-    processLoss: string;
-    reconciled: string;
+  yieldCheck: {
+    tolerancePct: number;
+    exceptions: ExceptionToggle[];
   };
-  dispatch: {
+  output: {
     invoice: string;
     buyer: string;
-    cases: string;
-    tracePrompt: string;
-    traceResult: string;
+    stockRemaining: string;
+    excelRow: {
+      batch: string;
+      skuSummary: string;
+      buyer: string;
+    };
+    trace: {
+      pouchCode: string;
+      packedOn: string;
+      supplierLot: string;
+      impactScope: string;
+    };
   };
 }
 
-const batches: SpiceBatch[] = [
+const pipelines: SpicePipelineData[] = [
   {
     id: 'chilli',
     tab: 'Chilli Powder',
     dotColor: '#D94B2B',
-    skuHint: '25 kg bulk',
-    bulkIn: {
+    meta: 'Guntur · 25 kg run',
+    intake: {
+      voiceNote: '"Guntur 10 sack chilli vannu, 250 kg. Shade okay, 1 sack corner damp aanu."',
+      voiceTime: '0:06 · WhatsApp voice + challan photo',
       supplier: 'Guntur Spice Co.',
-      lot: 'Lot #GN-408',
-      weight: '25.0 kg',
-      quality: 'ASTA 85 · Moist 9.4%',
-      capture: 'Challan photo + QR tag'
+      challan: 'Challan #408',
+      lotId: 'LOT-GN408',
+      specs: 'ASTA 85 · Moist 9.4%',
+      clearedText: '9 sacks (225 kg) cleared to packing',
+      holdText: '1 sack (25 kg) held: corner moisture'
     },
-    packaging: {
-      film: 'Laminate roll: 1.42 kg',
-      batchCode: 'Stamp: CH-2604',
-      labels: '4 carton labels',
-      capture: 'End-of-shift roll check'
+    packing: {
+      line: 'Packing Line 2',
+      batchStamp: 'CH-2604',
+      openedKg: 25.0,
+      filmRoll: 'Roll #F-19 (6.40 -> 4.82 kg)',
+      filmUsed: '1.58 kg film used',
+      skus: [
+        { size: '100g', pcs: 120, kg: 12.0, cartons: '2 ctns', pct: 48, color: '#D94B2B' },
+        { size: '200g', pcs: 40, kg: 8.0, cartons: '1 ctn', pct: 32, color: '#E89B2D' },
+        { size: '500g', pcs: 8, kg: 4.0, cartons: '1 ctn', pct: 16, color: '#94B34C' }
+      ],
+      goodKg: 24.0
     },
-    skus: [
-      { label: '100g', count: '120 pouches', kg: '12.0 kg', pct: 48, color: '#D94B2B' },
-      { label: '200g', count: '40 pouches', kg: '8.0 kg', pct: 32, color: '#E89B2D' },
-      { label: '500g', count: '8 pouches', kg: '4.0 kg', pct: 16, color: '#94B34C' }
-    ],
-    packedTotal: '24.0 kg good',
-    leaks: {
-      filmWaste: 'Film scrap: 0.18 kg',
-      samples: 'Samples: 4 x 100g (0.4 kg)',
-      processLoss: 'Dust / fill loss: 0.6 kg (2.4%)',
-      reconciled: '25.0 / 25.0 kg balanced'
+    yieldCheck: {
+      tolerancePct: 2.5,
+      exceptions: [
+        { id: 'samples', label: 'Distributor samples', detail: '4 x 100g promo packs', kg: 0.4 },
+        { id: 'scrap', label: 'Seal & misprint rejects', detail: 'Batch stamp misalignment', kg: 0.18 }
+      ]
     },
-    dispatch: {
+    output: {
       invoice: 'INV-1184',
       buyer: 'Ernakulam Retail Dist.',
-      cases: '4 master cartons',
-      tracePrompt: 'Trace 100g pouch CH-2604',
-      traceResult: 'Pouch CH-2604 -> Lot #GN-408 (Guntur Spice Co., ASTA 85, Challan #408 attached)'
+      stockRemaining: 'LOT-GN408 balance: 200 kg (8 sacks)',
+      excelRow: {
+        batch: 'CH-2604',
+        skuSummary: '100g: 120 · 200g: 40 · 500g: 8',
+        buyer: 'Ernakulam Retail Dist.'
+      },
+      trace: {
+        pouchCode: 'CH-2604',
+        packedOn: 'Line 2 · Shift A',
+        supplierLot: 'LOT-GN408 · Guntur Spice Co. (ASTA 85 · Challan #408)',
+        impactScope: '4 cartons from this lot: 2 at Ernakulam Retail, 2 at Aluva Mart'
+      }
     }
   },
   {
     id: 'turmeric',
-    tab: 'Turmeric Powder',
+    tab: 'Turmeric',
     dotColor: '#E5A823',
-    skuHint: '50 kg bulk',
-    bulkIn: {
+    meta: 'Erode · 50 kg run',
+    intake: {
+      voiceNote: '"Erode turmeric 6 sack irakki, 300 kg. Color bright aanu, bill photo ittitund."',
+      voiceTime: '0:05 · Challan photo + voice note',
       supplier: 'Erode Agro Mills',
-      lot: 'Lot #ER-219',
-      weight: '50.0 kg',
-      quality: 'Curcumin 4.2% · Moist 8.8%',
-      capture: 'Challan photo + QR tag'
+      challan: 'Challan #219',
+      lotId: 'LOT-ER219',
+      specs: 'Curcumin 4.2% · Moist 8.8%',
+      clearedText: '6 sacks (300 kg) cleared to packing',
+      holdText: '0 sacks held · QC passed'
     },
-    packaging: {
-      film: 'Laminate roll: 2.35 kg',
-      batchCode: 'Stamp: TM-2611',
-      labels: '8 carton labels',
-      capture: 'End-of-shift roll check'
+    packing: {
+      line: 'Packing Line 1',
+      batchStamp: 'TM-2611',
+      openedKg: 50.0,
+      filmRoll: 'Roll #F-07 (8.10 -> 5.75 kg)',
+      filmUsed: '2.35 kg film used',
+      skus: [
+        { size: '50g', pcs: 200, kg: 10.0, cartons: '2 ctns', pct: 20, color: '#F4C144' },
+        { size: '100g', pcs: 230, kg: 23.0, cartons: '4 ctns', pct: 46, color: '#D98218' },
+        { size: '500g', pcs: 30, kg: 15.0, cartons: '2 ctns', pct: 30, color: '#94B34C' }
+      ],
+      goodKg: 48.0
     },
-    skus: [
-      { label: '50g', count: '200 pouches', kg: '10.0 kg', pct: 20, color: '#F4C144' },
-      { label: '100g', count: '240 pouches', kg: '24.0 kg', pct: 48, color: '#D98218' },
-      { label: '500g', count: '30 pouches', kg: '15.0 kg', pct: 30, color: '#94B34C' }
-    ],
-    packedTotal: '49.0 kg good',
-    leaks: {
-      filmWaste: 'Misprint rejects: 6 pouches',
-      samples: 'Samples: 4 x 100g (0.4 kg)',
-      processLoss: 'Dust / fill loss: 0.6 kg (1.2%)',
-      reconciled: '50.0 / 50.0 kg balanced'
+    yieldCheck: {
+      tolerancePct: 2.5,
+      exceptions: [
+        { id: 'samples', label: 'Buyer test samples', detail: '6 x 100g trade samples', kg: 0.6 },
+        { id: 'scrap', label: 'Pouch print rejects', detail: 'Smudged MRP / batch code', kg: 0.45 }
+      ]
     },
-    dispatch: {
+    output: {
       invoice: 'INV-1192',
       buyer: 'Aluva Wholesale Mart',
-      cases: '8 master cartons',
-      tracePrompt: 'Trace 100g pouch TM-2611',
-      traceResult: 'Pouch TM-2611 -> Lot #ER-219 (Erode Agro Mills, Curcumin 4.2%, Challan #219 attached)'
+      stockRemaining: 'LOT-ER219 balance: 250 kg (5 sacks)',
+      excelRow: {
+        batch: 'TM-2611',
+        skuSummary: '50g: 200 · 100g: 230 · 500g: 30',
+        buyer: 'Aluva Wholesale Mart'
+      },
+      trace: {
+        pouchCode: 'TM-2611',
+        packedOn: 'Line 1 · Shift A',
+        supplierLot: 'LOT-ER219 · Erode Agro Mills (Curcumin 4.2% · Challan #219)',
+        impactScope: '8 cartons from this lot: 5 at Aluva Mart, 3 in Kochi Godown'
+      }
     }
   },
   {
     id: 'pepper',
     tab: 'Black Pepper',
     dotColor: '#A68A72',
-    skuHint: '25 kg MG-1',
-    bulkIn: {
+    meta: 'Idukki MG-1 · 25 kg run',
+    intake: {
+      voiceNote: '"Kumily MG-1 pepper 4 bag vannu, 100 kg. 1 bag slightly wet, dry cheyyan vekkanam."',
+      voiceTime: '0:07 · WhatsApp voice + weigh slip',
       supplier: 'Kumily Estate Agro',
-      lot: 'Lot #KM-104',
-      weight: '25.0 kg',
-      quality: 'MG-1 · Moist 10.6%',
-      capture: 'WhatsApp voice + slip photo'
+      challan: 'Slip #104',
+      lotId: 'LOT-KM104',
+      specs: 'MG-1 · Moist 10.6%',
+      clearedText: '3 bags (75 kg) cleared to packing',
+      holdText: '1 bag (25 kg) held: high moisture'
     },
-    packaging: {
-      film: 'Laminate roll: 1.15 kg',
-      batchCode: 'Stamp: BP-2609',
-      labels: '3 carton labels',
-      capture: 'End-of-shift roll check'
+    packing: {
+      line: 'Packing Line 3',
+      batchStamp: 'BP-2609',
+      openedKg: 25.0,
+      filmRoll: 'Roll #F-24 (4.90 -> 3.75 kg)',
+      filmUsed: '1.15 kg film used',
+      skus: [
+        { size: '50g', pcs: 100, kg: 5.0, cartons: '1 ctn', pct: 20, color: '#B59B82' },
+        { size: '100g', pcs: 110, kg: 11.0, cartons: '2 ctns', pct: 44, color: '#E89B2D' },
+        { size: '1 kg', pcs: 8, kg: 8.0, cartons: '1 ctn', pct: 32, color: '#94B34C' }
+      ],
+      goodKg: 24.0
     },
-    skus: [
-      { label: '50g', count: '100 pouches', kg: '5.0 kg', pct: 20, color: '#B59B82' },
-      { label: '100g', count: '110 pouches', kg: '11.0 kg', pct: 44, color: '#E89B2D' },
-      { label: '1 kg', count: '8 packs', kg: '8.0 kg', pct: 32, color: '#94B34C' }
-    ],
-    packedTotal: '24.0 kg good',
-    leaks: {
-      filmWaste: 'Film tear waste: 0.14 kg',
-      samples: 'Samples: 5 x 100g (0.5 kg)',
-      processLoss: 'Sieve / dust loss: 0.5 kg (2.0%)',
-      reconciled: '25.0 / 25.0 kg balanced'
+    yieldCheck: {
+      tolerancePct: 2.5,
+      exceptions: [
+        { id: 'samples', label: 'HORECA buyer samples', detail: '5 x 100g sample packs', kg: 0.5 },
+        { id: 'scrap', label: 'Sieve & seal waste', detail: 'Broken dust + film trim', kg: 0.14 }
+      ]
     },
-    dispatch: {
+    output: {
       invoice: 'INV-1198',
       buyer: 'Kochi HORECA Supply',
-      cases: '3 master cartons',
-      tracePrompt: 'Trace 100g pouch BP-2609',
-      traceResult: 'Pouch BP-2609 -> Lot #KM-104 (Kumily Estate Agro, MG-1, Slip #104 attached)'
+      stockRemaining: 'LOT-KM104 balance: 50 kg (2 bags)',
+      excelRow: {
+        batch: 'BP-2609',
+        skuSummary: '50g: 100 · 100g: 110 · 1kg: 8',
+        buyer: 'Kochi HORECA Supply'
+      },
+      trace: {
+        pouchCode: 'BP-2609',
+        packedOn: 'Line 3 · Shift B',
+        supplierLot: 'LOT-KM104 · Kumily Estate Agro (MG-1 · Slip #104)',
+        impactScope: '4 cartons from this lot: all 4 dispatched to Kochi HORECA'
+      }
     }
   }
 ];
+
+const initial = pipelines[0];
+const initRawGap = +(initial.packing.openedKg - initial.packing.goodKg).toFixed(2);
+const initExcTotal = +initial.yieldCheck.exceptions.reduce((s, e) => s + e.kg, 0).toFixed(2);
+const initNetLoss = +Math.max(0, initRawGap - initExcTotal).toFixed(2);
+const initNetPct = +((initNetLoss / initial.packing.openedKg) * 100).toFixed(2);
 ---
 
-<div class="space-y-6" data-spice-batch-flow>
-  <!-- Interactive Spice Switcher + Reverse Trace Trigger -->
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-    <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Sample spice batches">
-      {batches.map((b, idx) => (
+<div class="space-y-6" data-spice-pipeline>
+  <!-- Top Bar: Real Spice Batch Switcher + Live Balance Pill -->
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Sample repacking batches">
+      {pipelines.map((p, idx) => (
         <button
           type="button"
           role="tab"
           aria-selected={idx === 0 ? 'true' : 'false'}
-          data-batch-tab={b.id}
+          data-sp-tab={p.id}
           class={`sw-press inline-flex items-center gap-2 px-3.5 py-2 rounded-[5px] text-xs sm:text-[13px] font-medium border transition-colors cursor-pointer ${
             idx === 0
               ? 'bg-[#FBF6EE] text-[#24140B] border-[#FBF6EE] shadow-[0_6px_18px_rgba(0,0,0,0.22)]'
-              : 'bg-[#2A1910]/80 text-[#E7D8C7] border-[#F4B844]/18 hover:bg-[#352014] hover:border-[#F4B844]/35 hover:text-white'
+              : 'bg-[#2A1910]/85 text-[#E7D8C7] border-[#F4B844]/18 hover:bg-[#352014] hover:border-[#F4B844]/35 hover:text-white'
           }`}
         >
-          <span
-            class="w-2 h-2 rounded-full shrink-0"
-            style={`background-color: ${b.dotColor};`}
-            aria-hidden="true"
-          ></span>
-          <span>{b.tab}</span>
-          <span data-tab-hint class={`font-mono text-[10px] ${idx === 0 ? 'text-[#7A5B43]' : 'text-[#BDA893]'}`}>
-            {b.skuHint}
+          <span class="w-2 h-2 rounded-full shrink-0" style={`background-color: ${p.dotColor};`} aria-hidden="true"></span>
+          <span>{p.tab}</span>
+          <span data-tab-meta class={`font-mono text-[10px] ${idx === 0 ? 'text-[#7A5B43]' : 'text-[#BDA893]'}`}>
+            {p.meta}
           </span>
         </button>
       ))}
     </div>
 
-    <button
-      type="button"
-      data-trace-trigger
-      class="sw-press inline-flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2 rounded-[5px] bg-[#F4B844]/16 hover:bg-[#F4B844]/26 border border-[#F4B844]/48 text-[#FDE68A] text-xs font-mono cursor-pointer transition-colors"
-    >
-      <Icon name="RotateCcw" size={13} class="text-[#F4B844]" />
-      <span data-trace-btn-label>{batches[0].dispatch.tracePrompt}</span>
-    </button>
-  </div>
-
-  <!-- 5-Stage End-to-End Golden Batch Ledger -->
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3 items-stretch" data-batch-cards>
-    <!-- Stage 01: Bulk Sack In -->
-    <article
-      data-batch-stage="1"
-      class="sb-stage-card rounded-[6px] bg-[#26170F]/90 border border-[#F4B844]/18 p-4 flex flex-col justify-between gap-3 transition-all duration-300"
-    >
-      <div class="space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#F4B844]">01 · Bulk In</span>
-          <span class="font-mono text-[10px] text-[#CBB59F]" data-bf="bulk-weight">{batches[0].bulkIn.weight}</span>
-        </div>
-        <h3 class="font-display font-semibold text-[15px] text-[#FFF9F0] leading-snug" data-bf="bulk-supplier">
-          {batches[0].bulkIn.supplier}
-        </h3>
-        <div class="space-y-1 font-mono text-[11px]">
-          <div class="text-[#F0E2D2]" data-bf="bulk-lot">{batches[0].bulkIn.lot}</div>
-          <div class="text-[#FBBF24] text-[10.5px]" data-bf="bulk-quality">{batches[0].bulkIn.quality}</div>
-        </div>
-      </div>
-      <div class="pt-2.5 border-t border-[#F4B844]/12 font-mono text-[10px] text-[#C2AB94] flex items-center gap-1.5">
-        <Icon name="ScanLine" size={12} class="text-[#F4B844] shrink-0" />
-        <span data-bf="bulk-capture">{batches[0].bulkIn.capture}</span>
-      </div>
-    </article>
-
-    <!-- Stage 02: Film & Labels Used -->
-    <article
-      data-batch-stage="2"
-      class="sb-stage-card rounded-[6px] bg-[#26170F]/90 border border-[#F4B844]/18 p-4 flex flex-col justify-between gap-3 transition-all duration-300"
-    >
-      <div class="space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#F59E0B]">02 · Film &amp; Code</span>
-          <Icon name="Layers" size={13} class="text-[#CBB59F]" />
-        </div>
-        <h3 class="font-display font-semibold text-[15px] text-[#FFF9F0] leading-snug" data-bf="pkg-code">
-          {batches[0].packaging.batchCode}
-        </h3>
-        <div class="space-y-1 font-mono text-[11px] text-[#EADACE]">
-          <div data-bf="pkg-film">{batches[0].packaging.film}</div>
-          <div class="text-[#C2AB94]" data-bf="pkg-labels">{batches[0].packaging.labels}</div>
-        </div>
-      </div>
-      <div class="pt-2.5 border-t border-[#F4B844]/12 font-mono text-[10px] text-[#C2AB94] flex items-center gap-1.5">
-        <Icon name="Check" size={12} class="text-[#A3E635] shrink-0" />
-        <span data-bf="pkg-capture">{batches[0].packaging.capture}</span>
-      </div>
-    </article>
-
-    <!-- Stage 03: Multi-SKU Split Packed -->
-    <article
-      data-batch-stage="3"
-      class="sb-stage-card rounded-[6px] bg-[#26170F]/90 border border-[#F4B844]/18 p-4 flex flex-col justify-between gap-3 transition-all duration-300"
-    >
-      <div class="space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#FCD34D]">03 · Cases Out</span>
-          <span class="font-mono text-[10px] text-[#A3E635]" data-bf="packed-total">{batches[0].packedTotal}</span>
-        </div>
-
-        <!-- Stacked visual spice-toned proportion bar -->
-        <div class="h-2 w-full rounded-full overflow-hidden bg-white/10 flex gap-[2px]" data-sku-bar>
-          {batches[0].skus.map((sku) => (
-            <span
-              class="h-full block transition-all duration-400"
-              style={`width: ${sku.pct}%; background-color: ${sku.color};`}
-            ></span>
-          ))}
-        </div>
-
-        <ul class="space-y-1.5 font-mono text-[10.5px]" data-sku-list>
-          {batches[0].skus.map((sku) => (
-            <li class="flex items-center justify-between gap-2 text-[#F0E2D2]">
-              <span class="inline-flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full shrink-0" style={`background-color: ${sku.color};`}></span>
-                <span>{sku.label}</span>
-                <span class="text-[#BDA690]">({sku.count})</span>
-              </span>
-              <span class="tabular-nums text-[#FFF9F0]">{sku.kg}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div class="pt-2.5 border-t border-[#F4B844]/12 font-mono text-[10px] text-[#C2AB94]">
-        Auto-split across pack sizes
-      </div>
-    </article>
-
-    <!-- Stage 04: Scrap, Samples & Exceptions (Kashmiri chilli ember accent) -->
-    <article
-      data-batch-stage="4"
-      class="sb-stage-card rounded-[6px] bg-[#D94B2B]/[0.12] border border-[#EA580C]/42 p-4 flex flex-col justify-between gap-3 transition-all duration-300"
-    >
-      <div class="space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#FB923C]">04 · Leaks &amp; Scrap</span>
-          <Icon name="CircleAlert" size={13} class="text-[#FB923C]" />
-        </div>
-        <ul class="space-y-1.5 font-mono text-[10.5px] text-[#FED7AA]">
-          <li data-bf="leak-film">{batches[0].leaks.filmWaste}</li>
-          <li data-bf="leak-samples">{batches[0].leaks.samples}</li>
-          <li data-bf="leak-loss">{batches[0].leaks.processLoss}</li>
-        </ul>
-      </div>
-      <div class="pt-2.5 border-t border-[#EA580C]/28 font-mono text-[10px] text-[#A3E635] flex items-center gap-1.5">
-        <Icon name="Check" size={12} class="shrink-0" />
-        <span data-bf="leak-reconciled">{batches[0].leaks.reconciled}</span>
-      </div>
-    </article>
-
-    <!-- Stage 05: Distributor Invoice & Reverse Trace -->
-    <article
-      data-batch-stage="5"
-      class="sb-stage-card rounded-[6px] bg-[#26170F]/90 border border-[#F4B844]/18 p-4 flex flex-col justify-between gap-3 transition-all duration-300"
-    >
-      <div class="space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#FDBA74]">05 · Dispatch Bill</span>
-          <span class="font-mono text-[10px] text-[#F0E2D2]" data-bf="disp-invoice">{batches[0].dispatch.invoice}</span>
-        </div>
-        <h3 class="font-display font-semibold text-[15px] text-[#FFF9F0] leading-snug" data-bf="disp-buyer">
-          {batches[0].dispatch.buyer}
-        </h3>
-        <div class="font-mono text-[11px] text-[#D7C2AE]" data-bf="disp-cases">
-          {batches[0].dispatch.cases}
-        </div>
-      </div>
-      <div class="pt-2.5 border-t border-[#F4B844]/12 font-mono text-[10px] text-[#FDE68A] flex items-center gap-1.5">
-        <Icon name="FileSpreadsheet" size={12} class="text-[#F4B844] shrink-0" />
-        <span>Ready for billing export</span>
-      </div>
-    </article>
-  </div>
-
-  <!-- Reverse Trace Result Bar (warm saffron glow) -->
-  <div
-    data-trace-banner
-    class="rounded-[5px] border border-[#F4B844]/38 bg-[#F4B844]/[0.1] px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono"
-  >
-    <div class="flex items-center gap-2 text-[#FEF3C7] min-w-0">
-      <span class="w-2 h-2 rounded-full bg-[#F4B844] shrink-0"></span>
-      <span data-bf="trace-result" class="leading-relaxed">{batches[0].dispatch.traceResult}</span>
+    <!-- Live Batch Reconciliation Pill (updates live when exceptions are toggled) -->
+    <div class="inline-flex flex-wrap items-center gap-x-3 gap-y-1 px-3.5 py-2 rounded-[5px] bg-[#26170F] border border-[#F4B844]/22 font-mono text-[11px] self-start lg:self-auto">
+      <span class="text-[#CBB59F]">Opened <strong class="text-[#FFF9F0] font-medium" data-pf="pill-opened">{initial.packing.openedKg.toFixed(1)} kg</strong></span>
+      <span class="text-[#F4B844]/30" aria-hidden="true">·</span>
+      <span class="text-[#CBB59F]">Packed <strong class="text-[#FFF9F0] font-medium" data-pf="pill-good">{initial.packing.goodKg.toFixed(1)} kg</strong></span>
+      <span class="text-[#F4B844]/30" aria-hidden="true">·</span>
+      <span data-pf="pill-status" class="text-[#A3E635] font-medium">
+        Net loss {initNetPct}% ✓
+      </span>
     </div>
-    <span class="text-[#F4B844] text-[10.5px] shrink-0">2-second reverse lookup</span>
+  </div>
+
+  <!-- Connected 4-Stage Real Floor Pipeline -->
+  <div class="space-y-4">
+    <!-- Row 1: Stage 01 (Godown Intake + QC Hold) -> Stage 02 (Packing Run + Film Roll) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+      <!-- STAGE 01: Godown Intake -->
+      <article
+        data-pipe-stage="1"
+        class="sp-pipe-card lg:col-span-6 rounded-[7px] bg-[#26170F]/92 border border-[#F4B844]/20 p-5 flex flex-col justify-between gap-4 transition-all duration-300"
+      >
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.11em] text-[#F4B844]">01 · Godown Intake &amp; QC Hold</span>
+            <span class="font-mono text-[11px] text-[#FDE68A] bg-[#F4B844]/12 border border-[#F4B844]/28 px-2 py-0.5 rounded-[3px]" data-pf="lot-id">
+              {initial.intake.lotId}
+            </span>
+          </div>
+
+          <!-- Realistic Manglish/English floor WhatsApp voice/challan input -->
+          <div class="rounded-[6px] bg-[#D9FDD3] text-[#111B21] px-3.5 py-2.5 space-y-1 shadow-[0_6px_16px_rgba(0,0,0,0.22)]">
+            <p class="text-[12.5px] leading-snug font-medium" data-pf="voice-note">
+              {initial.intake.voiceNote}
+            </p>
+            <div class="flex items-center justify-between text-[10px] text-[#54656F] font-mono">
+              <span data-pf="voice-time">{initial.intake.voiceTime}</span>
+              <span class="text-[#00A884] font-semibold">Auto-parsed ✓</span>
+            </div>
+          </div>
+
+          <!-- Structured Lot Details + QC Hold Split -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
+            <div class="rounded-[5px] bg-white/[0.03] border border-white/10 px-3 py-2 space-y-0.5">
+              <div class="font-mono text-[9.5px] uppercase tracking-[0.08em] text-[#BDA690]">Supplier &amp; Challan</div>
+              <div class="font-display font-semibold text-sm text-[#FFF9F0]" data-pf="supplier">{initial.intake.supplier}</div>
+              <div class="font-mono text-[10.5px] text-[#F4B844]" data-pf="specs">{initial.intake.challan} · {initial.intake.specs}</div>
+            </div>
+
+            <div class="rounded-[5px] bg-white/[0.03] border border-white/10 px-3 py-2 space-y-1.5 font-mono text-[10.5px]">
+              <div class="flex items-center gap-1.5 text-[#A3E635]">
+                <Icon name="Check" size={12} strokeWidth={2.5} class="shrink-0" />
+                <span data-pf="cleared">{initial.intake.clearedText}</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-[#FDBA74]" data-pf="hold-wrap">
+                <Icon name="CircleAlert" size={12} class="shrink-0 text-[#FB923C]" />
+                <span data-pf="hold">{initial.intake.holdText}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STAGE 02: Packing Run + Film Consumption -->
+      <article
+        data-pipe-stage="2"
+        class="sp-pipe-card lg:col-span-6 rounded-[7px] bg-[#26170F]/92 border border-[#F4B844]/20 p-5 flex flex-col justify-between gap-4 transition-all duration-300"
+      >
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.11em] text-[#F59E0B]">02 · Packing Floor &amp; Film Issue</span>
+            <span class="font-mono text-[11px] text-[#FFF9F0] bg-white/[0.07] border border-white/15 px-2 py-0.5 rounded-[3px]" data-pf="batch-stamp">
+              Stamp: {initial.packing.batchStamp}
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#D7C2AE] pb-2.5 border-b border-[#F4B844]/12">
+            <span data-pf="line-info">{initial.packing.line} · 1 sack ({initial.packing.openedKg.toFixed(1)} kg)</span>
+            <span class="text-[#FDE68A]" data-pf="film-info">{initial.packing.filmRoll} -> {initial.packing.filmUsed}</span>
+          </div>
+
+          <!-- Multi-SKU Split Bar + Compact SKU Table -->
+          <div class="space-y-2.5">
+            <div class="h-2.5 w-full rounded-full overflow-hidden bg-white/10 flex gap-[2px]" data-pf-sku-bar>
+              {initial.packing.skus.map((s) => (
+                <span class="h-full block transition-all duration-300" style={`width: ${s.pct}%; background-color: ${s.color};`}></span>
+              ))}
+            </div>
+
+            <div class="grid grid-cols-3 gap-2" data-pf-sku-grid>
+              {initial.packing.skus.map((s) => (
+                <div class="rounded-[5px] bg-white/[0.03] border border-white/10 px-2.5 py-2 space-y-0.5 font-mono">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="inline-flex items-center gap-1.5 text-[#FFF9F0] font-semibold">
+                      <span class="w-1.5 h-1.5 rounded-full" style={`background-color: ${s.color};`}></span>
+                      {s.size}
+                    </span>
+                    <span class="text-[#A3E635] tabular-nums">{s.kg.toFixed(1)} kg</span>
+                  </div>
+                  <div class="text-[10px] text-[#BDA690]">{s.pcs} pcs · {s.cartons}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2.5 border-t border-[#F4B844]/12 flex items-center justify-between font-mono text-[10.5px] text-[#C2AB94]">
+          <span>Operators only scan lot + weigh film roll</span>
+          <span class="text-[#A3E635] font-medium" data-pf="good-total">{initial.packing.goodKg.toFixed(1)} kg packed</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Row 2: Stage 03 (Interactive Live Yield Guard & Exception Toggles) -> Stage 04 (Excel Billing Row + 2-Second Complaint Lookup) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+      <!-- STAGE 03: Interactive Yield Guard & Silent Leak Reconciliation -->
+      <article
+        data-pipe-stage="3"
+        class="sp-pipe-card lg:col-span-6 rounded-[7px] bg-[#26170F]/92 border border-[#EA580C]/35 p-5 flex flex-col justify-between gap-4 transition-all duration-300"
+      >
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.11em] text-[#FB923C]">03 · Shift-Close Yield Guard</span>
+            <span
+              data-pf="yield-badge"
+              class="font-mono text-[10.5px] px-2 py-0.5 rounded-[3px] bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/35"
+            >
+              Within 2.5% limit ✓
+            </span>
+          </div>
+
+          <!-- Live Tolerance Meter -->
+          <div class="rounded-[5px] bg-[#190F09] border border-white/10 p-3 space-y-2">
+            <div class="flex items-center justify-between font-mono text-[11px]">
+              <span class="text-[#D7C2AE]">Unaccounted dust / process loss</span>
+              <span data-pf="loss-readout" class="text-[#A3E635] font-semibold tabular-nums">
+                {initNetLoss.toFixed(2)} kg ({initNetPct}%)
+              </span>
+            </div>
+            <div class="relative h-2 w-full rounded-full bg-white/10 overflow-hidden">
+              <!-- 2.5% threshold tick mark (scale 0%..5%) -->
+              <span class="absolute top-0 bottom-0 left-1/2 w-[2px] bg-[#F4B844]/85 z-10" title="2.5% tolerance limit"></span>
+              <span
+                data-pf="loss-bar"
+                class="block h-full rounded-full bg-[#A3E635] transition-all duration-300"
+                style={`width: ${Math.min(100, (initNetPct / 5) * 100)}%;`}
+              ></span>
+            </div>
+            <div class="flex items-center justify-between font-mono text-[9.5px] text-[#9E8772]">
+              <span>0%</span>
+              <span class="text-[#F4B844]">2.5% floor tolerance</span>
+              <span>5%+ flag</span>
+            </div>
+          </div>
+
+          <!-- Interactive 2-tap floor exception switches -->
+          <div class="space-y-2">
+            <div class="font-mono text-[10px] uppercase tracking-[0.08em] text-[#CBB59F]">
+              Tap exceptions logged on floor (test live math):
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" data-pf-exceptions>
+              {initial.yieldCheck.exceptions.map((ex) => (
+                <button
+                  type="button"
+                  data-exc-toggle={ex.id}
+                  aria-pressed="true"
+                  class="sw-press text-left rounded-[5px] px-3 py-2 border transition-colors cursor-pointer bg-[#F4B844]/14 border-[#F4B844]/45 text-[#FFF9F0]"
+                >
+                  <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+                    <span class="font-semibold">{ex.label}</span>
+                    <span class="text-[#F4B844] tabular-nums">-{ex.kg.toFixed(2)} kg</span>
+                  </div>
+                  <div class="font-mono text-[10px] text-[#D7C2AE] mt-0.5">{ex.detail}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STAGE 04: Billing Handover (Sharp Excel Row) + 2-Second Complaint Lookup -->
+      <article
+        data-pipe-stage="4"
+        class="sp-pipe-card lg:col-span-6 rounded-[7px] bg-[#26170F]/92 border border-[#F4B844]/20 p-5 flex flex-col justify-between gap-4 transition-all duration-300"
+      >
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.11em] text-[#FDE68A]">04 · Accounts Export &amp; Recall Trace</span>
+            <span class="font-mono text-[10.5px] text-[#CBB59F]" data-pf="invoice-tag">{initial.output.invoice}</span>
+          </div>
+
+          <!-- Sharp 90-degree Excel / Tally-ready handover strip -->
+          <div class="rounded-none bg-white text-[#0E2219] overflow-hidden shadow-[0_10px_24px_rgba(0,0,0,0.3)]">
+            <div class="bg-[#107C41] text-white px-2.5 py-1 flex items-center justify-between font-mono text-[10px]">
+              <span>Dispatch_Register.xlsx</span>
+              <span class="text-white/85">Tally / Billing Ready ✓</span>
+            </div>
+            <div class="grid grid-cols-12 bg-[#EBF2EC] border-b border-[#CEDDD1] text-[9.5px] font-semibold text-[#1B432C]">
+              <div class="col-span-2 px-2 py-1 border-r border-[#D6E3D9]">Batch</div>
+              <div class="col-span-5 px-2 py-1 border-r border-[#D6E3D9]">SKU Split</div>
+              <div class="col-span-3 px-2 py-1 border-r border-[#D6E3D9]">Buyer</div>
+              <div class="col-span-2 px-2 py-1">Loss</div>
+            </div>
+            <div class="grid grid-cols-12 bg-white text-[10px] font-mono text-[#0E2219] items-center">
+              <div class="col-span-2 px-2 py-1.5 border-r border-[#E6ECE7] font-semibold" data-pf="xl-batch">{initial.output.excelRow.batch}</div>
+              <div class="col-span-5 px-2 py-1.5 border-r border-[#E6ECE7] truncate" data-pf="xl-skus">{initial.output.excelRow.skuSummary}</div>
+              <div class="col-span-3 px-2 py-1.5 border-r border-[#E6ECE7] truncate font-sans" data-pf="xl-buyer">{initial.output.excelRow.buyer}</div>
+              <div class="col-span-2 px-2 py-1.5 font-semibold text-[#146C43]" data-pf="xl-loss">{initNetPct}%</div>
+            </div>
+          </div>
+
+          <!-- 2-Second Complaint Reverse Trace Box -->
+          <div class="rounded-[5px] bg-[#190F09] border border-[#F4B844]/28 p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-mono text-[10px] uppercase tracking-[0.08em] text-[#F4B844]">
+                Retail complaint lookup (by pouch stamp)
+              </div>
+              <button
+                type="button"
+                data-pf-trace-btn
+                class="sw-press inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[#F4B844]/18 hover:bg-[#F4B844]/30 border border-[#F4B844]/45 text-[#FDE68A] font-mono text-[10.5px] cursor-pointer transition-colors"
+              >
+                <Icon name="RotateCcw" size={11} />
+                <span data-pf="trace-btn">Trace {initial.output.trace.pouchCode}</span>
+              </button>
+            </div>
+
+            <div class="space-y-1 font-mono text-[11px]" data-pf-trace-box>
+              <div class="text-[#FFF9F0]" data-pf="trace-lot">{initial.output.trace.supplierLot}</div>
+              <div class="text-[#FDBA74] text-[10.5px]" data-pf="trace-scope">{initial.output.trace.impactScope}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-[#F4B844]/12 font-mono text-[10.5px] text-[#CBB59F] flex items-center justify-between gap-2">
+          <span data-pf="stock-balance">{initial.output.stockRemaining}</span>
+          <span class="text-[#A3E635]">Zero evening re-keying</span>
+        </div>
+      </article>
+    </div>
   </div>
 </div>
 
 <style>
-  .sb-stage-card.is-traced {
-    border-color: rgba(244, 184, 68, 0.85);
-    background-color: rgba(244, 184, 68, 0.14);
-    box-shadow: 0 0 0 1px rgba(244, 184, 68, 0.35), 0 14px 32px rgba(0, 0, 0, 0.34);
+  .sp-pipe-card.is-traced {
+    border-color: rgba(244, 184, 68, 0.88);
+    box-shadow: 0 0 0 1px rgba(244, 184, 68, 0.35), 0 16px 36px rgba(0, 0, 0, 0.36);
   }
 </style>
 
-<script define:vars={{ batchesData: batches }}>
-  function initSpiceBatchFlow() {
-    document.querySelectorAll('[data-spice-batch-flow]').forEach((root) => {
-      if (root.getAttribute('data-sb-ready') === 'true') return;
-      root.setAttribute('data-sb-ready', 'true');
+<script define:vars={{ pipelinesData: pipelines }}>
+  function initSpicePipeline() {
+    document.querySelectorAll('[data-spice-pipeline]').forEach((root) => {
+      if (root.getAttribute('data-sp-ready') === 'true') return;
+      root.setAttribute('data-sp-ready', 'true');
 
-      const tabs = Array.from(root.querySelectorAll('[data-batch-tab]'));
-      const traceBtn = root.querySelector('[data-trace-trigger]');
-      const traceBtnLabel = root.querySelector('[data-trace-btn-label]');
-      const traceBanner = root.querySelector('[data-trace-banner]');
-      const stageCards = Array.from(root.querySelectorAll('[data-batch-stage]'));
-      const skuBar = root.querySelector('[data-sku-bar]');
-      const skuList = root.querySelector('[data-sku-list]');
+      const tabs = Array.from(root.querySelectorAll('[data-sp-tab]'));
+      const stageCards = Array.from(root.querySelectorAll('[data-pipe-stage]'));
+      const traceBtn = root.querySelector('[data-pf-trace-btn]');
+      const excContainer = root.querySelector('[data-pf-exceptions]');
 
+      let current = pipelinesData[0];
+      let activeExcIds = new Set(current.yieldCheck.exceptions.map((e) => e.id));
       let traceTimers = [];
 
       const clearTrace = () => {
@@ -379,121 +524,191 @@ const batches: SpiceBatch[] = [
         stageCards.forEach((c) => c.classList.remove('is-traced'));
       };
 
-      const setField = (key, text) => {
-        const el = root.querySelector(`[data-bf="${key}"]`);
+      const setText = (key, text) => {
+        const el = root.querySelector(`[data-pf="${key}"]`);
         if (el) el.textContent = text;
       };
 
-      const renderBatch = (batch) => {
+      const updateYieldMath = () => {
+        const rawGap = Math.max(0, current.packing.openedKg - current.packing.goodKg);
+        const explained = current.yieldCheck.exceptions.reduce(
+          (sum, ex) => (activeExcIds.has(ex.id) ? sum + ex.kg : sum),
+          0
+        );
+        const netLoss = Math.max(0, rawGap - explained);
+        const netPct = (netLoss / current.packing.openedKg) * 100;
+        const ok = netPct <= current.yieldCheck.tolerancePct;
+
+        const readoutEl = root.querySelector('[data-pf="loss-readout"]');
+        const badgeEl = root.querySelector('[data-pf="yield-badge"]');
+        const barEl = root.querySelector('[data-pf="loss-bar"]');
+        const pillEl = root.querySelector('[data-pf="pill-status"]');
+        const xlLossEl = root.querySelector('[data-pf="xl-loss"]');
+
+        const pctStr = `${netPct.toFixed(2)}%`;
+        const readoutStr = `${netLoss.toFixed(2)} kg (${pctStr})`;
+
+        if (readoutEl) {
+          readoutEl.textContent = readoutStr;
+          readoutEl.className = `font-semibold tabular-nums ${ok ? 'text-[#A3E635]' : 'text-[#FB923C]'}`;
+        }
+        if (badgeEl) {
+          badgeEl.textContent = ok
+            ? `Within ${current.yieldCheck.tolerancePct}% limit ✓`
+            : `Over ${current.yieldCheck.tolerancePct}% limit · Flagged ⚠`;
+          badgeEl.className = ok
+            ? 'font-mono text-[10.5px] px-2 py-0.5 rounded-[3px] bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/35'
+            : 'font-mono text-[10.5px] px-2 py-0.5 rounded-[3px] bg-[#EA580C]/20 text-[#FDBA74] border border-[#EA580C]/50';
+        }
+        if (barEl) {
+          barEl.style.width = `${Math.min(100, Math.max(6, (netPct / 5) * 100))}%`;
+          barEl.className = `block h-full rounded-full transition-all duration-300 ${ok ? 'bg-[#A3E635]' : 'bg-[#FB923C]'}`;
+        }
+        if (pillEl) {
+          pillEl.textContent = ok ? `Net loss ${pctStr} ✓` : `Unexplained ${pctStr} ⚠`;
+          pillEl.className = `font-medium ${ok ? 'text-[#A3E635]' : 'text-[#FDBA74]'}`;
+        }
+        if (xlLossEl) {
+          xlLossEl.textContent = pctStr;
+          xlLossEl.className = `col-span-2 px-2 py-1.5 font-semibold ${ok ? 'text-[#146C43]' : 'text-[#B45309]'}`;
+        }
+      };
+
+      const renderExceptionButtons = () => {
+        if (!excContainer) return;
+        excContainer.innerHTML = current.yieldCheck.exceptions
+          .map((ex) => {
+            const on = activeExcIds.has(ex.id);
+            return (
+              `<button type="button" data-exc-toggle="${ex.id}" aria-pressed="${on}" class="sw-press text-left rounded-[5px] px-3 py-2 border transition-colors cursor-pointer ${
+                on
+                  ? 'bg-[#F4B844]/14 border-[#F4B844]/45 text-[#FFF9F0]'
+                  : 'bg-white/[0.02] border-white/12 text-[#9E8772] hover:border-white/25'
+              }">` +
+              `<div class="flex items-center justify-between gap-2 font-mono text-[11px]">` +
+              `<span class="font-semibold">${ex.label}</span>` +
+              `<span class="${on ? 'text-[#F4B844]' : 'text-[#7F6A57]'} tabular-nums">-${ex.kg.toFixed(2)} kg</span>` +
+              `</div>` +
+              `<div class="font-mono text-[10px] ${on ? 'text-[#D7C2AE]' : 'text-[#7F6A57]'} mt-0.5">${ex.detail}</div>` +
+              `</button>`
+            );
+          })
+          .join('');
+
+        excContainer.querySelectorAll('[data-exc-toggle]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-exc-toggle');
+            if (!id) return;
+            if (activeExcIds.has(id)) activeExcIds.delete(id);
+            else activeExcIds.add(id);
+            renderExceptionButtons();
+            updateYieldMath();
+          });
+        });
+      };
+
+      const renderPipeline = (p) => {
         clearTrace();
+        current = p;
+        activeExcIds = new Set(p.yieldCheck.exceptions.map((e) => e.id));
 
-        setField('bulk-weight', batch.bulkIn.weight);
-        setField('bulk-supplier', batch.bulkIn.supplier);
-        setField('bulk-lot', batch.bulkIn.lot);
-        setField('bulk-quality', batch.bulkIn.quality);
-        setField('bulk-capture', batch.bulkIn.capture);
+        setText('pill-opened', `${p.packing.openedKg.toFixed(1)} kg`);
+        setText('pill-good', `${p.packing.goodKg.toFixed(1)} kg`);
 
-        setField('pkg-code', batch.packaging.batchCode);
-        setField('pkg-film', batch.packaging.film);
-        setField('pkg-labels', batch.packaging.labels);
-        setField('pkg-capture', batch.packaging.capture);
+        setText('lot-id', p.intake.lotId);
+        setText('voice-note', p.intake.voiceNote);
+        setText('voice-time', p.intake.voiceTime);
+        setText('supplier', p.intake.supplier);
+        setText('specs', `${p.intake.challan} · ${p.intake.specs}`);
+        setText('cleared', p.intake.clearedText);
+        setText('hold', p.intake.holdText);
 
-        setField('packed-total', batch.packedTotal);
+        setText('batch-stamp', `Stamp: ${p.packing.batchStamp}`);
+        setText('line-info', `${p.packing.line} · 1 sack (${p.packing.openedKg.toFixed(1)} kg)`);
+        setText('film-info', `${p.packing.filmRoll} -> ${p.packing.filmUsed}`);
+        setText('good-total', `${p.packing.goodKg.toFixed(1)} kg packed`);
+
+        const skuBar = root.querySelector('[data-pf-sku-bar]');
         if (skuBar) {
-          skuBar.innerHTML = batch.skus
+          skuBar.innerHTML = p.packing.skus
             .map((s) => `<span class="h-full block transition-all duration-300" style="width:${s.pct}%;background-color:${s.color};"></span>`)
             .join('');
         }
-        if (skuList) {
-          skuList.innerHTML = batch.skus
+        const skuGrid = root.querySelector('[data-pf-sku-grid]');
+        if (skuGrid) {
+          skuGrid.innerHTML = p.packing.skus
             .map(
               (s) =>
-                `<li class="flex items-center justify-between gap-2 text-[#F0E2D2]">` +
-                `<span class="inline-flex items-center gap-1.5">` +
-                `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color:${s.color};"></span>` +
-                `<span>${s.label}</span>` +
-                `<span class="text-[#BDA690]">(${s.count})</span>` +
-                `</span>` +
-                `<span class="tabular-nums text-[#FFF9F0]">${s.kg}</span>` +
-                `</li>`
+                `<div class="rounded-[5px] bg-white/[0.03] border border-white/10 px-2.5 py-2 space-y-0.5 font-mono">` +
+                `<div class="flex items-center justify-between text-[11px]">` +
+                `<span class="inline-flex items-center gap-1.5 text-[#FFF9F0] font-semibold">` +
+                `<span class="w-1.5 h-1.5 rounded-full" style="background-color:${s.color};"></span>${s.size}</span>` +
+                `<span class="text-[#A3E635] tabular-nums">${s.kg.toFixed(1)} kg</span></div>` +
+                `<div class="text-[10px] text-[#BDA690]">${s.pcs} pcs · ${s.cartons}</div></div>`
             )
             .join('');
         }
 
-        setField('leak-film', batch.leaks.filmWaste);
-        setField('leak-samples', batch.leaks.samples);
-        setField('leak-loss', batch.leaks.processLoss);
-        setField('leak-reconciled', batch.leaks.reconciled);
-
-        setField('disp-invoice', batch.dispatch.invoice);
-        setField('disp-buyer', batch.dispatch.buyer);
-        setField('disp-cases', batch.dispatch.cases);
-        setField('trace-result', batch.dispatch.traceResult);
-        if (traceBtnLabel) traceBtnLabel.textContent = batch.dispatch.tracePrompt;
+        setText('invoice-tag', p.output.invoice);
+        setText('xl-batch', p.output.excelRow.batch);
+        setText('xl-skus', p.output.excelRow.skuSummary);
+        setText('xl-buyer', p.output.excelRow.buyer);
+        setText('trace-btn', `Trace ${p.output.trace.pouchCode}`);
+        setText('trace-lot', p.output.trace.supplierLot);
+        setText('trace-scope', p.output.trace.impactScope);
+        setText('stock-balance', p.output.stockRemaining);
 
         tabs.forEach((tab) => {
-          const active = tab.getAttribute('data-batch-tab') === batch.id;
+          const active = tab.getAttribute('data-sp-tab') === p.id;
           tab.setAttribute('aria-selected', String(active));
           tab.className = `sw-press inline-flex items-center gap-2 px-3.5 py-2 rounded-[5px] text-xs sm:text-[13px] font-medium border transition-colors cursor-pointer ${
             active
               ? 'bg-[#FBF6EE] text-[#24140B] border-[#FBF6EE] shadow-[0_6px_18px_rgba(0,0,0,0.22)]'
-              : 'bg-[#2A1910]/80 text-[#E7D8C7] border-[#F4B844]/18 hover:bg-[#352014] hover:border-[#F4B844]/35 hover:text-white'
+              : 'bg-[#2A1910]/85 text-[#E7D8C7] border-[#F4B844]/18 hover:bg-[#352014] hover:border-[#F4B844]/35 hover:text-white'
           }`;
-          const hint = tab.querySelector('[data-tab-hint]');
-          if (hint) {
-            hint.className = `font-mono text-[10px] ${active ? 'text-[#7A5B43]' : 'text-[#BDA893]'}`;
-          }
+          const meta = tab.querySelector('[data-tab-meta]');
+          if (meta) meta.className = `font-mono text-[10px] ${active ? 'text-[#7A5B43]' : 'text-[#BDA893]'}`;
         });
+
+        renderExceptionButtons();
+        updateYieldMath();
       };
 
       const runReverseTrace = () => {
         clearTrace();
-        // Sweep backwards from Dispatch (5) -> Cases Out (3) -> Batch Code (2) -> Supplier Bulk Lot (1)
-        const reverseOrder = ['5', '3', '2', '1'];
-        reverseOrder.forEach((stageNum, idx) => {
+        ['4', '2', '1'].forEach((stageNum, idx) => {
           const id = window.setTimeout(() => {
-            const card = root.querySelector(`[data-batch-stage="${stageNum}"]`);
+            const card = root.querySelector(`[data-pipe-stage="${stageNum}"]`);
             if (card) {
               card.classList.add('is-traced');
               card.animate(
                 [
                   { transform: 'translateY(0) scale(1)' },
-                  { transform: 'translateY(-4px) scale(1.015)' },
+                  { transform: 'translateY(-4px) scale(1.01)' },
                   { transform: 'translateY(0) scale(1)' }
                 ],
-                { duration: 320, easing: 'cubic-bezier(0.22, 1.3, 0.36, 1)' }
+                { duration: 300, easing: 'cubic-bezier(0.22, 1.3, 0.36, 1)' }
               );
             }
-          }, idx * 190);
+          }, idx * 200);
           traceTimers.push(id);
         });
-
-        const bannerId = window.setTimeout(() => {
-          if (traceBanner) {
-            traceBanner.animate(
-              [
-                { transform: 'scale(0.985)', borderColor: 'rgba(244, 184, 68, 0.95)' },
-                { transform: 'scale(1)', borderColor: 'rgba(244, 184, 68, 0.38)' }
-              ],
-              { duration: 420, easing: 'ease-out' }
-            );
-          }
-        }, reverseOrder.length * 190);
-        traceTimers.push(bannerId);
       };
 
       tabs.forEach((tab) => {
         tab.addEventListener('click', () => {
-          const id = tab.getAttribute('data-batch-tab');
-          const found = batchesData.find((b) => b.id === id);
-          if (found) renderBatch(found);
+          const id = tab.getAttribute('data-sp-tab');
+          const found = pipelinesData.find((p) => p.id === id);
+          if (found) renderPipeline(found);
         });
       });
 
       traceBtn?.addEventListener('click', runReverseTrace);
+      renderExceptionButtons();
+      updateYieldMath();
     });
   }
 
-  initSpiceBatchFlow();
-  document.addEventListener('astro:page-load', initSpiceBatchFlow);
+  initSpicePipeline();
+  document.addEventListener('astro:page-load', initSpicePipeline);
 </script>
