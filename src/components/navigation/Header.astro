@@ -15,7 +15,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
   id="site-header"
   data-over-hero={transparentOverHero ? 'true' : 'false'}
   data-scrolled="false"
-  class={`group/hdr w-full shrink-0 z-50 pt-[env(safe-area-inset-top)] ${
+  class={`w-full shrink-0 z-50 pt-[env(safe-area-inset-top)] ${
     transparentOverHero
       ? 'sticky top-0 bg-[#F5F3EC] lg:fixed lg:top-0 lg:left-0 lg:right-0 lg:transition-[background-color] lg:duration-200 lg:data-[scrolled=false]:bg-transparent lg:data-[scrolled=true]:bg-[#F5F3EC]'
       : 'sticky top-0 bg-[#F5F3EC]'
@@ -90,16 +90,6 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
       </div>
     )}
   </div>
-
-  <!-- Soft flowy fade beneath header so content melts in cleanly with no dividing line -->
-  <div
-    class={`pointer-events-none absolute left-0 right-0 top-full h-6 bg-gradient-to-b from-[#F5F3EC] via-[#F5F3EC]/55 to-transparent z-0 ${
-      transparentOverHero
-        ? 'lg:opacity-0 group-data-[scrolled=true]/hdr:lg:opacity-100 lg:transition-opacity lg:duration-200'
-        : ''
-    }`}
-    aria-hidden="true"
-  ></div>
 
   <!-- Solid smooth animated mobile drawer (no nested backdrop-blur compositor bug) -->
   {!minimal && (
