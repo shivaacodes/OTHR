@@ -92,43 +92,28 @@ const graphNodes: Record<string, unknown>[] = [
     },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Sanchara Works Offerings',
+      name: 'Sanchara Works Solutions',
       itemListElement: [
         {
           '@type': 'Offer',
-          name: '14-Day Parallel Pilot',
+          name: 'Parallel Shift Pilot',
           description:
-            'Free 14-day pilot on one line or shift alongside your existing register, including WhatsApp intake and daily Excel exports.',
-          price: '0',
-          priceCurrency: 'INR',
-          url: `${baseUrl}/pricing`
+            'Run our WhatsApp-to-Excel workflow quietly alongside your existing slips and registers on one real shift.',
+          url: `${baseUrl}/product`
         },
         {
           '@type': 'Offer',
-          name: 'Setup & Customisation',
+          name: 'Custom Workflow & Register Setup',
           description:
-            'One-time setup (₹18,000 to ₹25,000) billed only after a successful pilot. Includes custom register mapping, onboarding for up to 5 supervisors, 2 adjustment rounds and a 30-day bug-fix warranty.',
-          priceSpecification: {
-            '@type': 'PriceSpecification',
-            minPrice: '18000',
-            maxPrice: '25000',
-            priceCurrency: 'INR'
-          },
-          url: `${baseUrl}/pricing`
+            'Tailored around your exact Excel register columns, validation rules, staff roles, and live owner dashboard.',
+          url: `${baseUrl}/product`
         },
         {
           '@type': 'Offer',
-          name: 'Maintenance & Server Support (AMC)',
+          name: 'Ongoing Support & Maintenance',
           description:
-            'Monthly maintenance and server support (₹3,500 to ₹5,000/month, billed quarterly) covering hosting, daily backups, agreed WhatsApp and transcription volume, updates and troubleshooting.',
-          priceSpecification: {
-            '@type': 'UnitPriceSpecification',
-            minPrice: '3500',
-            maxPrice: '5000',
-            priceCurrency: 'INR',
-            unitText: 'MONTH'
-          },
-          url: `${baseUrl}/pricing`
+            'Managed hosting, daily backups, WhatsApp pipeline upkeep, and direct engineering support in Malayalam and English.',
+          url: `${baseUrl}/product`
         }
       ]
     },

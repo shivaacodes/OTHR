@@ -4,24 +4,21 @@ import Icon from '../ui/Icon.astro';
 const steps = [
   {
     num: '01',
-    title: '14-Day Parallel Pilot',
-    price: '₹0',
-    unit: 'free trial run',
-    body: 'Run it alongside your existing paper slips and WhatsApp groups on one real shift. Zero disruption, zero upfront cost.'
+    tag: 'Your existing format',
+    title: 'Share one real register',
+    body: 'Send us a sample of your current Excel sheet, paper slip, or daily WhatsApp update. We map the exact columns your team already uses.'
   },
   {
     num: '02',
-    title: 'One-Time Setup',
-    price: '₹18k – ₹25k',
-    unit: 'pay only after pilot works',
-    body: 'Tailored around your exact Excel register columns, staff roles, and daily reports — with onboarding included.'
+    tag: 'Zero floor disruption',
+    title: 'Run quietly in parallel',
+    body: 'Your staff keep sending voice notes and slip photos in Malayalam, English or Manglish on WhatsApp — nothing changes on the floor.'
   },
   {
     num: '03',
-    title: 'Monthly Maintenance',
-    price: '₹3.5k – ₹5k',
-    unit: 'per month (AMC)',
-    body: 'Cloud hosting, WhatsApp server charges, daily backups, and direct WhatsApp support — like an AMC for your scales, not software rent.'
+    tag: 'Built around your reality',
+    title: 'Shape it together',
+    body: 'Review the daily Excel sheets and dashboard with your team first. Roll out only what genuinely fits your shift volume and workflow.'
   }
 ];
 ---
@@ -32,20 +29,20 @@ const steps = [
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4" data-reveal data-y="10">
       <div class="space-y-2.5 max-w-2xl">
         <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl lg:text-[2.65rem] tracking-[-0.025em] leading-[1.08] text-[#0D261C]">
-          Prove it on one shift.<br />
-          Pay only when it <span class="text-[#6B7E2B]">works.</span>
+          Test it on one real shift.<br />
+          Zero disruption to your <span class="text-[#6B7E2B]">floor.</span>
         </h2>
         <p class="font-body text-[15px] text-[#4B574F] leading-relaxed max-w-xl">
-          No heavy ERP contracts or per-user seat fees. Test it with your real slips first, keep your Excel format, and decide after 14 days.
+          No heavy software switch or staff retraining. We run it quietly alongside your existing slips and Excel register so you can see how it fits real daily work.
         </p>
       </div>
 
       <div class="flex flex-wrap items-center gap-x-6 gap-y-2 shrink-0 text-[13.5px] font-medium">
         <a
-          href="/pricing"
+          href="/product"
           class="inline-flex items-center gap-1.5 text-[#0D2E21] hover:text-[#6B7E2B] transition-colors group"
         >
-          <span>Full pricing &amp; terms</span>
+          <span>See full workflow</span>
           <Icon name="ArrowRight" size={14} class="transition-transform duration-200 group-hover:translate-x-0.5" />
         </a>
         <a
@@ -58,7 +55,7 @@ const steps = [
       </div>
     </div>
 
-    <!-- Clean 3-column architectural ledger (no bloated card wrappers) -->
+    <!-- Clean 3-column architectural ledger (pilot-first, zero premature pricing) -->
     <div class="border-t-2 border-[#0D2E21]" data-reveal-group>
       <div class="grid grid-cols-1 lg:grid-cols-3 lg:divide-x divide-[#D6D2C4]">
         {steps.map((s) => (
@@ -69,17 +66,12 @@ const steps = [
             <div class="space-y-3">
               <div class="flex items-center justify-between">
                 <span class="font-mono text-xs text-[#6B7E2B] font-medium">{s.num}</span>
-                <span class="font-mono text-[10.5px] uppercase tracking-[0.09em] text-[#526356]">{s.unit}</span>
+                <span class="font-mono text-[10.5px] uppercase tracking-[0.09em] text-[#526356]">{s.tag}</span>
               </div>
 
-              <div class="space-y-1">
-                <h3 class="font-display font-semibold text-lg text-[#0E2219] tracking-[-0.015em]">
-                  {s.title}
-                </h3>
-                <div class="font-display font-semibold text-2xl sm:text-[1.7rem] text-[#0D2E21] tracking-[-0.03em]">
-                  {s.price}
-                </div>
-              </div>
+              <h3 class="font-display font-semibold text-xl sm:text-[1.35rem] text-[#0E2219] tracking-[-0.02em] leading-snug">
+                {s.title}
+              </h3>
 
               <p class="font-body text-sm text-[#4B574F] leading-relaxed">
                 {s.body}

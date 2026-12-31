@@ -5,202 +5,113 @@ import { getWhatsappUrl } from '../config/site';
 
 const stages = [
   {
-    title: '14-Day Parallel Pilot',
-    price: '₹0',
-    unit: 'free trial run',
-    summary:
-      'Test the workflow using photos or short voice notes of slips your team already writes.',
-    points: [
-      'WhatsApp voice or photo intake for incoming lots',
-      'Daily auto-exported Excel sheet',
-      'Staff confirmation step for unclear entries',
-      'Clear success target agreed before Day 1'
-    ],
-    cta: 'Start a 14-Day Pilot',
-    message: "Hi Sanchara Works, I'd like to discuss a free 14-day parallel pilot for our unit.",
-    featured: false
-  },
-  {
-    title: 'Setup & Customisation',
-    price: '₹18,000 to ₹25,000',
-    unit: 'one-time setup',
-    summary:
-      'Tailored around your exact register format, team roles and reporting needs.',
-    points: [
-      'Fields matched to your real slips and registers',
-      'Onboarding for up to 5 supervisors',
-      'One-click daily or batch summary export',
-      '2 rounds of register adjustments included',
-      '30-day post-launch bug-fix warranty'
-    ],
-    cta: 'Discuss Setup Scope',
-    message: "Hi Sanchara Works, I'd like to discuss the setup and customisation scope for our team.",
-    featured: true
-  },
-  {
-    title: 'Maintenance & Server Support',
-    price: '₹3,500 to ₹5,000',
-    unit: 'per month (AMC)',
-    summary:
-      'Ongoing upkeep like an AMC for your scales or cold storage. Not a software rental fee.',
-    points: [
-      'Cloud hosting, daily backups and system checks',
-      'WhatsApp and transcription server charges included (agreed volume)',
-      'Security and dependency updates',
-      'Priority WhatsApp support & fixes for existing workflows (within 1 business day)'
-    ],
-    cta: 'Ask About AMC Support',
-    message: "Hi Sanchara Works, I'd like to ask about the monthly maintenance and server support (AMC) plan.",
-    featured: false
-  }
-];
-
-const terms = [
-  {
     num: '01',
-    title: 'Clear boundaries',
-    body: 'Setup includes up to 2 rounds of register adjustments. Separate modules added later (such as payroll, container billing or ERP sync) are quoted individually before any work starts.'
+    title: 'Walk Through One Shift',
+    summary:
+      'Show us a real voice note, paper slip, or Excel register your team uses today so we understand how your floor actually works.',
+    points: [
+      'Review your existing register columns and daily handover',
+      'Identify where weights, lots or grades get retyped or missed',
+      'Map out a simple parallel workflow with zero floor changes'
+    ]
   },
   {
     num: '02',
-    title: 'Quarterly AMC billing',
-    body: 'After a successful pilot, setup and the first quarter of Maintenance & Server Support are invoiced together to keep accounts simple (for example, ₹10,500 to ₹15,000 per quarter).'
+    title: 'Run a Quiet Parallel Pilot',
+    summary:
+      'Test the workflow alongside your existing process on one real line or shift before making any long-term decisions.',
+    points: [
+      'WhatsApp voice note or slip photo intake in Malayalam, English or Manglish',
+      'Staff validation step so unclear values never save unverified',
+      'Clean daily Excel export and live owner dashboard'
+    ]
   },
   {
     num: '03',
-    title: 'Your data stays yours',
-    body: 'Every confirmed record exports cleanly to Excel or CSV anytime. Custom single-register builds outside the pilot workflow can also be quoted separately after a short call.'
+    title: 'Scope Around Your Volume',
+    summary:
+      'Every unit has different shift volumes, registers and reporting needs — we tailor rollout and support only after you see it working.',
+    points: [
+      'Configured around your exact sheets, roles and categories',
+      'Direct onboarding and WhatsApp support in Malayalam or English',
+      'Your confirmed records always export cleanly to Excel or CSV'
+    ]
   }
 ];
 ---
 
 <BaseLayout
-  title="Pricing | 14-Day Pilot & AMC Support | Sanchara Works"
-  description="Start with a free 14-day parallel pilot. Pay ₹18,000 to ₹25,000 one-time setup only after it works, plus ₹3,500 to ₹5,000/month Maintenance & Server Support (AMC)."
+  title="How Engagement Works | Sanchara Works"
+  description="Start with a quiet parallel pilot on one real shift. Every rollout is scoped around your actual register format and daily workflow."
+  noindex={true}
   breadcrumbs={[
     { name: 'Home', path: '/' },
-    { name: 'Pricing', path: '/pricing' }
+    { name: 'Pilot & Rollout', path: '/pricing' }
   ]}
 >
-  <!-- Opening Header -->
   <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] pt-12 sm:pt-20 pb-10 sm:pb-14">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-4 sm:space-y-5" data-reveal data-y="12">
       <h1 class="font-display font-semibold text-[2.1rem] sm:text-5xl lg:text-[3.5rem] tracking-[-0.03em] leading-[1.05] text-[#0D261C] max-w-3xl">
-        Prove it on one shift.<br class="hidden sm:inline" />
-        Pay only when it <span class="text-[#6B7E2B]">works.</span>
+        Start with one shift.<br class="hidden sm:inline" />
+        Tailored to your <span class="text-[#6B7E2B]">workflow.</span>
       </h1>
       <p class="font-body text-[15px] sm:text-lg text-[#4B574F] leading-relaxed max-w-2xl">
-        A straightforward three-step model built for processing floors, warehouses and export teams. Final pricing depends on your register complexity and daily message volume.
+        No rigid packages or one-size-fits-all plans. Every processing floor and trading desk runs differently, so we begin with a practical parallel run on your real slips and shape the scope together.
       </p>
     </div>
   </section>
 
-  <!-- 3-Step Pricing Ladder -->
   <section class="bg-[#EFECE4] border-b border-[#D6D2C4] py-12 sm:py-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch" data-reveal-group>
       {stages.map((s) => (
         <article
           data-reveal-item
-          class={`rounded-[6px] p-6 sm:p-8 flex flex-col justify-between gap-7 border ${
-            s.featured
-              ? 'bg-[#082016] text-[#F5F3EC] border-[#082016]'
-              : 'bg-[#FBFAF6] text-[#0E2219] border-[#D6D2C4]'
-          }`}
+          class="rounded-[6px] p-6 sm:p-8 flex flex-col justify-between gap-7 border bg-[#FBFAF6] text-[#0E2219] border-[#D6D2C4]"
         >
           <div class="space-y-5">
             <div class="space-y-2">
-              <h2 class={`font-display font-semibold text-xl sm:text-2xl tracking-[-0.02em] ${s.featured ? 'text-white' : 'text-[#0D261C]'}`}>
+              <span class="font-mono text-xs text-[#6B7E2B] font-medium block">{s.num}</span>
+              <h2 class="font-display font-semibold text-xl sm:text-2xl tracking-[-0.02em] text-[#0D261C]">
                 {s.title}
               </h2>
-              <p class={`font-body text-sm leading-relaxed ${s.featured ? 'text-[#C8D4CE]' : 'text-[#4B574F]'}`}>
+              <p class="font-body text-sm leading-relaxed text-[#4B574F]">
                 {s.summary}
               </p>
             </div>
 
-            <div class={`pt-4 border-t space-y-1 ${s.featured ? 'border-white/15' : 'border-[#E4E0D4]'}`}>
-              <div class={`font-display font-semibold text-3xl sm:text-[2.1rem] tracking-[-0.03em] leading-tight ${s.featured ? 'text-white' : 'text-[#0D261C]'}`}>
-                {s.price}
-              </div>
-              <div class={`font-mono text-[11px] uppercase tracking-[0.1em] ${s.featured ? 'text-[#9FB8B0]' : 'text-[#6B766E]'}`}>
-                {s.unit}
-              </div>
-            </div>
-
-            <ul class="space-y-2.5 text-sm">
+            <ul class="space-y-2.5 text-sm pt-4 border-t border-[#E4E0D4]">
               {s.points.map((pt) => (
                 <li class="flex items-start gap-2.5">
                   <Icon
                     name="Check"
                     size={15}
                     strokeWidth={2.25}
-                    class={`shrink-0 mt-0.5 ${s.featured ? 'text-[#A8B86A]' : 'text-[#6B7E2B]'}`}
+                    class="shrink-0 mt-0.5 text-[#6B7E2B]"
                   />
-                  <span class={s.featured ? 'text-[#EEF2EF]' : 'text-[#0E2219]'}>{pt}</span>
+                  <span class="text-[#0E2219]">{pt}</span>
                 </li>
               ))}
             </ul>
           </div>
-
-          <a
-            href={getWhatsappUrl(s.message)}
-            target="_blank"
-            rel="noopener noreferrer"
-            class={`sw-press inline-flex items-center justify-center gap-2 text-sm font-medium px-5 py-3 rounded-[5px] ${
-              s.featured
-                ? 'bg-[#F5F3EC] hover:bg-white text-[#082016]'
-                : 'bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC]'
-            }`}
-          >
-            <span>{s.cta}</span>
-            <Icon name="ArrowUpRight" size={14} />
-          </a>
         </article>
-      ))}
-    </div>
-
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-6">
-      <p class="font-body text-xs sm:text-[13px] text-[#4B574F] max-w-3xl leading-relaxed">
-        Exact setup pricing, daily WhatsApp/transcription limits and AMC terms are confirmed in writing before rollout. High-volume multi-shift plants and large custom modules receive a dedicated quotation.
-      </p>
-    </div>
-  </section>
-
-  <!-- Clear Commercial Terms -->
-  <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] py-12 sm:py-20">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 border-t-2 border-[#0D2E21]" data-reveal-group>
-      {terms.map((t, idx) => (
-        <div
-          data-reveal-item
-          class={`py-7 md:py-9 border-b md:border-b-0 border-[#D6D2C4] space-y-2.5 ${
-            idx < terms.length - 1 ? 'md:border-r md:pr-8' : ''
-          } ${idx > 0 ? 'md:pl-8' : ''}`}
-        >
-          <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6B7E2B]">
-            {t.num}
-          </span>
-          <h2 class="font-display font-semibold text-lg text-[#0D261C]">
-            {t.title}
-          </h2>
-          <p class="font-body text-sm text-[#4B574F] leading-relaxed">
-            {t.body}
-          </p>
-        </div>
       ))}
     </div>
 
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-10 flex flex-col sm:flex-row sm:items-center gap-4">
       <a
-        href="/#contact"
+        href={getWhatsappUrl("Hi Sanchara Works, I'd like to discuss running a pilot on our daily workflow.")}
+        target="_blank"
+        rel="noopener noreferrer"
         class="sw-press inline-flex items-center justify-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-sm font-medium px-6 py-3.5 rounded-[5px]"
       >
-        <span>Request a custom quote</span>
-        <Icon name="ArrowRight" size={15} />
+        <span>Message on WhatsApp</span>
+        <Icon name="ArrowUpRight" size={15} />
       </a>
       <a
-        href="/product"
+        href="/#contact"
         class="inline-flex items-center justify-center sm:justify-start gap-2 text-sm font-medium text-[#0E2219] hover:text-[#6B7E2B] transition-colors"
       >
-        <span>See how the intake workflow works →</span>
+        <span>Or send a note about your workflow →</span>
       </a>
     </div>
   </section>
