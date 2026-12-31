@@ -2,20 +2,16 @@
 export interface Props {
   /** Optional real voice clip placed in /public (e.g. "/demo-voice.mp3"). Falls back smoothly to visual simulation if missing. */
   audioSrc?: string;
-  /** Optional custom transcript snippet displayed inside the WhatsApp voice bubble. */
-  transcript?: string;
   /** Split layout pairs minimal synchronized step captions on desktop (/product) vs standalone flow (homepage). */
   layout?: 'stacked' | 'split';
 }
 
 const {
   audioSrc = '',
-  transcript = '',
   layout = 'stacked'
 } = Astro.props;
 
 const uid = `vd-${Math.random().toString(36).slice(2, 8)}`;
-const customTranscript = transcript.trim().replace(/^["'“”]+|["'“”]+$/g, '');
 
 // Organic speech-cadence waveform (38 thin bars matching real WhatsApp voice note acoustics)
 const bars = [
@@ -26,11 +22,11 @@ const bars = [
 ];
 
 const fields = [
-  { idx: 0, col: 'A', label: 'Supplier', value: 'Nair Traders', cellValue: 'Nair Traders', at: 0.14, flag: false },
-  { idx: 1, col: 'B', label: 'Lot', value: 'Lot 14', cellValue: 'Lot 14', at: 0.32, flag: false },
-  { idx: 2, col: 'C', label: 'Qty', value: '420 kg', cellValue: '420 kg', at: 0.48, flag: false },
-  { idx: 3, col: 'D', label: 'Grade', value: 'Grade A', cellValue: 'Grade A', at: 0.64, flag: false },
-  { idx: 4, col: 'E', label: 'Flag', value: '1 bag unclear', cellValue: '1 bag ⚠', at: 0.80, flag: true }
+  { idx: 0, col: 'A', label: 'Supplier', value: 'Nair Traders', cellValue: 'Nair Traders', flag: false },
+  { idx: 1, col: 'B', label: 'Lot', value: 'Lot 14', cellValue: 'Lot 14', flag: false },
+  { idx: 2, col: 'C', label: 'Qty', value: '420 kg', cellValue: '420 kg', flag: false },
+  { idx: 3, col: 'D', label: 'Grade', value: 'Grade A', cellValue: 'Grade A', flag: false },
+  { idx: 4, col: 'E', label: 'Flag', value: '1 bag unclear', cellValue: '1 bag ⚠', flag: true }
 ];
 
 // Compact dashboard bar chart data (Today jumps up with the new +420 kg intake)
@@ -47,13 +43,13 @@ const stageMeta = [
   { id: 0, num: '01', title: 'Voice note on WhatsApp' },
   { id: 1, num: '02', title: 'Validated business details' },
   { id: 2, num: '03', title: 'Mapped straight to Excel' },
-  { id: 3, num: '04', title: 'Live centralized dashboard' }
+  { id: 3, num: '04', title: 'Live client dashboard' }
 ];
 
-// Alternating Right -> Left -> Right -> Left curved dotted flow paths
-const curvePath1 = 'M 326 2 C 326 22, 138 11, 138 32';
-const curvePath2 = 'M 134 2 C 134 22, 314 11, 314 32';
-const curvePath3 = 'M 318 2 C 318 22, 140 11, 140 32';
+// Graceful, generously arced alternating Right -> Left -> Right -> Left curved dotted paths (viewBox 0 0 420 52)
+const curvePath1 = 'M 288 3 C 288 33, 132 18, 132 45';
+const curvePath2 = 'M 132 3 C 132 33, 288 18, 288 45';
+const curvePath3 = 'M 288 3 C 288 33, 132 18, 132 45';
 
 // Smooth trend spline over the bar chart (viewBox 0 0 180 56)
 const dashTrendPath = 'M 12 42 C 30 34, 42 30, 56 32 C 72 34, 84 22, 102 20 C 120 18, 134 24, 148 16 C 158 10, 166 7, 170 6';
@@ -99,7 +95,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     ></div>
 
     <!-- =========================================================
-         STEP 1 (RIGHT): STANDALONE HYPERREALISTIC WHATSAPP VOICE BUBBLE
+         STEP 1 (RIGHT): PURE HYPERREALISTIC WHATSAPP VOICE BUBBLE (no keywords below)
          ========================================================= -->
     <div class="w-full flex items-end justify-end gap-2" data-vd-step-1>
       <button
@@ -115,19 +111,19 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         </svg>
       </button>
 
-      <div class="wa-voice-wrap w-[88%] sm:w-[78%] max-w-[348px] pr-[8px]">
+      <div class="wa-voice-wrap w-[84%] sm:w-[70%] max-w-[316px] pr-[8px]">
         <div
-          class="wa-voice-bubble relative bg-[#D9FDD3] text-[#111B21] rounded-[10px] rounded-tr-none px-[9px] pt-[7px] pb-[6px]"
+          class="wa-voice-bubble relative bg-[#D9FDD3] text-[#111B21] rounded-[10px] rounded-tr-none px-[9px] pt-[8px] pb-[6px]"
           data-vd-bubble
         >
           <svg class="wa-voice-tail" viewBox="0 0 8 13" width="8" height="13" aria-hidden="true">
             <path d="M0 0h5.25c1.65 0 2.22 1.15 1.16 2.55L0 11.4V0z" fill="#D9FDD3" />
           </svg>
 
-          <!-- Audio controls row -->
+          <!-- Pure Real-World WhatsApp Voice Note Row -->
           <div class="flex items-center gap-[8px]">
-            <div class="relative w-[40px] h-[40px] shrink-0 flex items-center justify-center">
-              <div data-vd-avatar class="relative w-[38px] h-[38px] transition-opacity duration-150">
+            <div class="relative w-[42px] h-[42px] shrink-0 flex items-center justify-center">
+              <div data-vd-avatar class="relative w-[40px] h-[40px] transition-opacity duration-150">
                 <div
                   class="w-full h-full rounded-full overflow-hidden ring-1 ring-black/[0.06] flex items-end justify-center"
                   style="background: linear-gradient(180deg, #D7E0E4 0%, #BDC9CF 100%);"
@@ -141,7 +137,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
                 <svg
                   data-vd-mic
                   viewBox="0 0 20 22"
-                  class="wa-mic-badge absolute -right-[3px] -bottom-[2px] w-[14px] h-[16px] text-[#00A884] transition-colors duration-200"
+                  class="wa-mic-badge absolute -right-[3px] -bottom-[2px] w-[15px] h-[17px] text-[#00A884] transition-colors duration-200"
                   aria-hidden="true"
                 >
                   <g fill="currentColor" stroke="#D9FDD3" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" style="paint-order: stroke;">
@@ -155,7 +151,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
               <button
                 type="button"
                 data-vd-speed
-                class="hidden h-[23px] min-w-[36px] px-1.5 rounded-full bg-[#54656F] hover:bg-[#3B4A54] active:scale-95 text-white text-[10.5px] font-semibold tabular-nums transition-all cursor-pointer"
+                class="hidden h-[24px] min-w-[38px] px-1.5 rounded-full bg-[#54656F] hover:bg-[#3B4A54] active:scale-95 text-white text-[10.5px] font-semibold tabular-nums transition-all cursor-pointer"
                 aria-label="Change playback speed"
               >
                 1×
@@ -165,22 +161,22 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
             <button
               type="button"
               data-vd-play
-              class="w-[24px] h-[28px] flex items-center justify-center text-[#54656F] hover:text-[#3B4A54] active:scale-90 transition-all shrink-0 cursor-pointer"
+              class="w-[24px] h-[30px] flex items-center justify-center text-[#54656F] hover:text-[#3B4A54] active:scale-90 transition-all shrink-0 cursor-pointer"
               aria-label="Play voice note"
               aria-pressed="false"
             >
-              <svg data-vd-icon-play viewBox="0 0 24 24" class="w-[20px] h-[20px] translate-x-[1px]" fill="currentColor" aria-hidden="true">
+              <svg data-vd-icon-play viewBox="0 0 24 24" class="w-[21px] h-[21px] translate-x-[1px]" fill="currentColor" aria-hidden="true">
                 <path d="M6.8 4.45c0-1.12 1.21-1.82 2.18-1.26l11.2 6.55c.96.56.96 1.96 0 2.52l-11.2 6.55c-.97.56-2.18-.14-2.18-1.26V4.45z" />
               </svg>
-              <svg data-vd-icon-pause viewBox="0 0 24 24" class="w-[18px] h-[18px] hidden" fill="currentColor" aria-hidden="true">
+              <svg data-vd-icon-pause viewBox="0 0 24 24" class="w-[19px] h-[19px] hidden" fill="currentColor" aria-hidden="true">
                 <rect x="6" y="4.5" width="4" height="15" rx="1.4" />
                 <rect x="14" y="4.5" width="4" height="15" rx="1.4" />
               </svg>
             </button>
 
-            <div class="flex-1 min-w-0 pt-[2px] pr-[3px]">
+            <div class="flex-1 min-w-0 pt-[3px] pr-[2px]">
               <div
-                class="wa-wave-track relative h-[24px] flex items-center gap-[2px] cursor-pointer select-none touch-none"
+                class="wa-wave-track relative h-[26px] flex items-center gap-[2px] cursor-pointer select-none touch-none"
                 data-vd-wave
                 role="slider"
                 tabindex="0"
@@ -199,34 +195,22 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
                 ))}
                 <span
                   data-vd-thumb
-                  class="wa-scrubber-thumb absolute top-1/2 left-[5px] w-[10px] h-[10px] rounded-full bg-[#00A884] pointer-events-none"
+                  class="wa-scrubber-thumb absolute top-1/2 left-[5px] w-[10.5px] h-[10.5px] rounded-full bg-[#00A884] pointer-events-none"
                   aria-hidden="true"
                 ></span>
               </div>
-              <div class="mt-[1px] text-[10px] leading-none text-[#667781] tabular-nums">
+
+              <!-- Authentic WhatsApp bottom metadata: duration left, timestamp + blue ticks right -->
+              <div class="flex items-center justify-between mt-[3px] text-[10.5px] leading-none text-[#667781] tabular-nums select-none">
                 <span data-vd-time>0:05</span>
+                <span class="inline-flex items-center gap-[3px]">
+                  <span>9:42 am</span>
+                  <svg viewBox="0 0 16 11" width="15" height="10" fill="none" aria-hidden="true">
+                    <path d="M11.071.653a.457.457 0 0 0-.304-.102.493.493 0 0 0-.381.178l-6.19 7.636-2.405-2.272a.463.463 0 0 0-.336-.146.47.47 0 0 0-.343.146l-.311.31a.445.445 0 0 0-.14.337c0 .136.047.25.14.343l2.996 2.996a.724.724 0 0 0 .501.203.697.697 0 0 0 .546-.266l6.646-8.417a.497.497 0 0 0 .108-.299.441.441 0 0 0-.19-.374l-.337-.273zm3.553 0a.457.457 0 0 0-.304-.102.493.493 0 0 0-.381.178l-6.19 7.636-1.2-1.134-.642.79 1.797 1.796a.724.724 0 0 0 .501.203.697.697 0 0 0 .546-.266l6.646-8.417a.497.497 0 0 0 .108-.299.441.441 0 0 0-.19-.374l-.337-.273z" fill="#53BDEB" />
+                  </svg>
+                </span>
               </div>
             </div>
-          </div>
-
-          <div class="mt-[5px] pt-[4px] border-t border-[#0B141A]/[0.07] px-[2px] text-[12px] leading-[1.34] text-[#111B21]">
-            {customTranscript ? (
-              <span data-vd-transcript>{customTranscript}</span>
-            ) : (
-              <span data-vd-transcript>
-                <span class="wa-word" data-wa-word="0" data-at="0.14">Nair Traders</span>,{' '}
-                <span class="wa-word" data-wa-word="1" data-at="0.32">lot 14</span>,{' '}
-                <span class="wa-word" data-wa-word="2" data-at="0.48">420 kg</span>,{' '}
-                <span class="wa-word" data-wa-word="3" data-at="0.64">Grade A</span>, received this morning.{' '}
-                <span class="wa-word wa-word-flag" data-wa-word="4" data-at="0.80">One bag weight unclear.</span>
-              </span>
-            )}
-            <span class="wa-meta-stamp float-right ml-[8px] mt-[2px] inline-flex items-center gap-[3px] text-[10px] leading-none text-[#667781] tabular-nums select-none">
-              <span>9:42 am</span>
-              <svg viewBox="0 0 16 11" width="14" height="9.5" fill="none" aria-hidden="true">
-                <path d="M11.071.653a.457.457 0 0 0-.304-.102.493.493 0 0 0-.381.178l-6.19 7.636-2.405-2.272a.463.463 0 0 0-.336-.146.47.47 0 0 0-.343.146l-.311.31a.445.445 0 0 0-.14.337c0 .136.047.25.14.343l2.996 2.996a.724.724 0 0 0 .501.203.697.697 0 0 0 .546-.266l6.646-8.417a.497.497 0 0 0 .108-.299.441.441 0 0 0-.19-.374l-.337-.273zm3.553 0a.457.457 0 0 0-.304-.102.493.493 0 0 0-.381.178l-6.19 7.636-1.2-1.134-.642.79 1.797 1.796a.724.724 0 0 0 .501.203.697.697 0 0 0 .546-.266l6.646-8.417a.497.497 0 0 0 .108-.299.441.441 0 0 0-.19-.374l-.337-.273z" fill="#53BDEB" />
-              </svg>
-            </span>
           </div>
         </div>
       </div>
@@ -237,23 +221,23 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
          ========================================================= -->
     <div class="vd-drawer" data-vd-step-2 data-open="false">
       <div class="vd-drawer-inner">
-        <div class="relative w-full h-[34px] sm:h-[38px] flex items-center justify-center overflow-visible" aria-hidden="true">
-          <svg viewBox="0 0 440 38" class="w-full h-full overflow-visible" fill="none">
+        <div class="relative w-full h-[48px] sm:h-[46px] flex items-center justify-center overflow-visible" aria-hidden="true">
+          <svg viewBox="0 0 420 52" class="w-full h-full overflow-visible" fill="none">
             <defs>
               <mask id={`${uid}-mask-1`}>
                 <path data-vd-line-mask="1" d={curvePath1} stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none" />
               </mask>
             </defs>
             <g mask={`url(#${uid}-mask-1)`}>
-              <path d={curvePath1} stroke="#A8E67A" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2 7" class="vd-flow-dashes" />
+              <path d={curvePath1} stroke="#A8E67A" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="2 7.5" class="vd-flow-dashes" />
               <g class="vd-flow-spark">
                 <circle r="5" fill="#D9FDD3" opacity="0.26" />
-                <circle r="2.5" fill="#D9FDD3" />
+                <circle r="2.6" fill="#D9FDD3" />
                 <animateMotion dur="1.3s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1" path={curvePath1} />
               </g>
             </g>
-            <g data-vd-arrow="1" style="transform-origin: 138px 33px;">
-              <path d="M 132 26.5 L 138 33.5 L 144 26.5" stroke="#A8E67A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <g data-vd-arrow="1" style="transform-origin: 132px 46px;">
+              <path d="M 126 39.5 L 132 46.5 L 138 39.5" stroke="#A8E67A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
             </g>
           </svg>
         </div>
@@ -295,38 +279,38 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     </div>
 
     <!-- =========================================================
-         STEP 3 (RIGHT): CURVED ARROW (L -> R) + MINIMAL EXCEL SHEET
+         STEP 3 (RIGHT): CURVED ARROW (L -> R) + SHARP 90° EXCEL SHEET
          ========================================================= -->
     <div class="vd-drawer" data-vd-step-3 data-open="false">
       <div class="vd-drawer-inner">
-        <div class="relative w-full h-[34px] sm:h-[38px] flex items-center justify-center overflow-visible" aria-hidden="true">
-          <svg viewBox="0 0 440 38" class="w-full h-full overflow-visible" fill="none">
+        <div class="relative w-full h-[48px] sm:h-[46px] flex items-center justify-center overflow-visible" aria-hidden="true">
+          <svg viewBox="0 0 420 52" class="w-full h-full overflow-visible" fill="none">
             <defs>
               <mask id={`${uid}-mask-2`}>
                 <path data-vd-line-mask="2" d={curvePath2} stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none" />
               </mask>
             </defs>
             <g mask={`url(#${uid}-mask-2)`}>
-              <path d={curvePath2} stroke="#4ADE80" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2 7" class="vd-flow-dashes" />
+              <path d={curvePath2} stroke="#4ADE80" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="2 7.5" class="vd-flow-dashes" />
               <g class="vd-flow-spark">
                 <circle r="5" fill="#BBF7D0" opacity="0.26" />
-                <circle r="2.5" fill="#BBF7D0" />
+                <circle r="2.6" fill="#BBF7D0" />
                 <animateMotion dur="1.2s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1" path={curvePath2} />
               </g>
             </g>
-            <g data-vd-arrow="2" style="transform-origin: 314px 33px;">
-              <path d="M 308 26.5 L 314 33.5 L 320 26.5" stroke="#4ADE80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <g data-vd-arrow="2" style="transform-origin: 288px 46px;">
+              <path d="M 282 39.5 L 288 46.5 L 294 39.5" stroke="#4ADE80" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
             </g>
           </svg>
         </div>
 
-        <!-- Right-aligned crisp minimal Excel sheet -->
+        <!-- Right-aligned hyperrealistic sharp 90-degree Excel sheet -->
         <div
           data-vd-excel-card
-          class="vd-excel-card relative w-[95%] sm:w-[86%] ml-auto rounded-[6px] bg-[#FFFFFF] text-[#0E2219] overflow-hidden"
+          class="vd-excel-card relative w-[95%] sm:w-[86%] ml-auto rounded-none bg-[#FFFFFF] text-[#0E2219] overflow-hidden"
         >
           <div class="bg-[#107C41] text-white px-2.5 py-1 flex items-center gap-1.5">
-            <span class="w-[15px] h-[15px] rounded-[2.5px] bg-white/20 flex items-center justify-center font-display font-bold text-[9.5px] shrink-0">
+            <span class="w-[15px] h-[15px] rounded-none bg-white/20 flex items-center justify-center font-display font-bold text-[9.5px] shrink-0">
               X
             </span>
             <span class="font-mono text-[10px] tracking-[0.01em] text-white/95">Intake.xlsx</span>
@@ -335,7 +319,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
           <div class="relative bg-white" data-vd-excel-grid>
             <div
               data-vd-excel-cursor
-              class="pointer-events-none absolute z-20 border-[2px] border-[#107C41] bg-[#107C41]/[0.06] opacity-0"
+              class="pointer-events-none absolute z-20 border-[2px] border-[#107C41] bg-[#107C41]/[0.06] rounded-none opacity-0"
               aria-hidden="true"
             >
               <span class="absolute -right-[3.5px] -bottom-[3.5px] w-[5px] h-[5px] bg-[#107C41] border border-white"></span>
@@ -373,7 +357,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
                     data-cell-val
                     class={`inline-flex items-center truncate opacity-0 ${
                       f.flag
-                        ? 'rounded-[3px] bg-[#FEF3C7] text-[#B45309] px-1 py-0.5 text-[9px] font-semibold'
+                        ? 'rounded-[2px] bg-[#FEF3C7] text-[#B45309] px-1 py-0.5 text-[9px] font-semibold'
                         : f.idx === 1 || f.idx === 2
                           ? 'font-mono text-[9.5px] sm:text-[10.5px] text-[#0D261C]'
                           : 'text-[#0D261C]'
@@ -390,42 +374,46 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     </div>
 
     <!-- =========================================================
-         STEP 4 (LEFT): CURVED ARROW (R -> L) + CENTRALIZED LIVE DASHBOARD
-         Animated bars, glowing trend spline, radial donut gauge & live counters
+         STEP 4 (LEFT): CURVED ARROW (R -> L) + REAL-WORLD CLIENT DASHBOARD
          ========================================================= -->
     <div class="vd-drawer" data-vd-step-4 data-open="false">
       <div class="vd-drawer-inner">
-        <div class="relative w-full h-[34px] sm:h-[38px] flex items-center justify-center overflow-visible" aria-hidden="true">
-          <svg viewBox="0 0 440 38" class="w-full h-full overflow-visible" fill="none">
+        <div class="relative w-full h-[48px] sm:h-[46px] flex items-center justify-center overflow-visible" aria-hidden="true">
+          <svg viewBox="0 0 420 52" class="w-full h-full overflow-visible" fill="none">
             <defs>
               <mask id={`${uid}-mask-3`}>
                 <path data-vd-line-mask="3" d={curvePath3} stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none" />
               </mask>
             </defs>
             <g mask={`url(#${uid}-mask-3)`}>
-              <path d={curvePath3} stroke="#53BDEB" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2 7" class="vd-flow-dashes" />
+              <path d={curvePath3} stroke="#53BDEB" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="2 7.5" class="vd-flow-dashes" />
               <g class="vd-flow-spark">
                 <circle r="5" fill="#BAE6FD" opacity="0.28" />
-                <circle r="2.5" fill="#E0F2FE" />
+                <circle r="2.6" fill="#E0F2FE" />
                 <animateMotion dur="1.25s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1" path={curvePath3} />
               </g>
             </g>
-            <g data-vd-arrow="3" style="transform-origin: 140px 33px;">
-              <path d="M 134 26.5 L 140 33.5 L 146 26.5" stroke="#53BDEB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <g data-vd-arrow="3" style="transform-origin: 132px 46px;">
+              <path d="M 126 39.5 L 132 46.5 L 138 39.5" stroke="#53BDEB" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
             </g>
           </svg>
         </div>
 
-        <!-- Left-aligned Sleek Centralized Operations Dashboard -->
+        <!-- Left-aligned Hyperrealistic Real-World Client Dashboard -->
         <div
           data-vd-dash-card
           class="vd-dash-card w-[95%] sm:w-[86%] mr-auto rounded-[8px] bg-[#0C261B] border border-white/[0.14] px-3 py-2.5 text-white"
         >
-          <!-- Slim Dashboard Top Bar -->
+          <!-- Real-world business client header (Malabar Cashew Co. · Kochi) -->
           <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/[0.08]">
-            <div class="inline-flex items-center gap-1.5 min-w-0">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#4ADE80] shadow-[0_0_8px_#4ADE80] shrink-0"></span>
-              <span class="font-display font-medium text-[11.5px] text-white/95 truncate">Operations Dashboard</span>
+            <div class="inline-flex items-center gap-2 min-w-0">
+              <span class="w-[18px] h-[18px] rounded-[3px] bg-[#16A34A]/25 border border-[#4ADE80]/35 text-[#86EFAC] font-mono text-[8.5px] font-semibold flex items-center justify-center shrink-0">
+                MC
+              </span>
+              <span class="font-display font-medium text-[11.5px] text-white/95 truncate">
+                Malabar Cashew Co.
+              </span>
+              <span class="hidden sm:inline font-mono text-[9px] text-[#7FA092] shrink-0">· Kochi</span>
             </div>
             <div class="inline-flex items-center gap-1.5 shrink-0 font-mono text-[9.5px]">
               <span
@@ -450,7 +438,6 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
               </div>
 
               <div class="relative h-[58px] w-full pt-1">
-                <!-- Overlaid SVG smooth trend spline + gradient area -->
                 <svg
                   viewBox="0 0 180 56"
                   class="pointer-events-none absolute inset-0 w-full h-full overflow-visible z-10"
@@ -463,34 +450,21 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
                       <stop offset="100%" stop-color="#4ADE80" stop-opacity="0" />
                     </linearGradient>
                   </defs>
-                  <path
-                    data-vd-dash-area
-                    d={dashAreaPath}
-                    fill={`url(#${uid}-area-grad)`}
-                    opacity="0"
-                  />
-                  <path
-                    data-vd-dash-line
-                    d={dashTrendPath}
-                    fill="none"
-                    stroke="#53BDEB"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  />
+                  <path data-vd-dash-area d={dashAreaPath} fill={`url(#${uid}-area-grad)`} opacity="0" />
+                  <path data-vd-dash-line d={dashTrendPath} fill="none" stroke="#53BDEB" stroke-width="2" stroke-linecap="round" />
                   <g data-vd-dash-peak style="transform-origin: 170px 6px;" opacity="0">
                     <circle cx="170" cy="6" r="5.5" fill="#53BDEB" opacity="0.28" />
                     <circle cx="170" cy="6" r="2.7" fill="#E0F2FE" />
                   </g>
                 </svg>
 
-                <!-- 6 Jumpy Spring Bars -->
                 <div class="relative z-0 h-full flex items-end gap-1.5 px-1">
                   {dashBars.map((b, i) => (
                     <div class="flex-1 h-full flex flex-col items-center justify-end gap-0.5">
                       <div class="w-full flex-1 flex items-end">
                         <span
                           data-vd-dash-bar={i}
-                          class={`w-full rounded-t-[2.5px] origin-bottom block ${
+                          class={`w-full rounded-t-[2px] origin-bottom block ${
                             b.active
                               ? 'bg-gradient-to-t from-[#16A34A] to-[#4ADE80]'
                               : 'bg-white/[0.16]'
@@ -511,9 +485,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
             <div class="col-span-6 sm:col-span-5 flex items-center justify-end gap-2 sm:gap-2.5 pl-2 border-l border-white/[0.08]">
               <div class="relative w-[46px] h-[46px] sm:w-[54px] sm:h-[54px] shrink-0">
                 <svg viewBox="0 0 56 56" class="w-full h-full -rotate-90" aria-hidden="true">
-                  <!-- Track -->
                   <circle cx="28" cy="28" r="22" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="5" />
-                  <!-- Verified emerald arc (94%) -->
                   <circle
                     data-vd-donut-ok
                     cx="28"
@@ -526,7 +498,6 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
                     stroke-dasharray="138.23"
                     stroke-dashoffset="138.23"
                   />
-                  <!-- Flagged amber micro-arc -->
                   <circle
                     data-vd-donut-flag
                     cx="28"
@@ -541,7 +512,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
                     opacity="0"
                   />
                 </svg>
-                <div class="absolute inset-0 flex items-center justify-center font-mono text-[11px] font-semibold text-white tabular-nums">
+                <div class="absolute inset-0 flex items-center justify-center font-mono text-[10.5px] sm:text-[11px] font-semibold text-white tabular-nums">
                   <span data-vd-kpi-pct>0</span>%
                 </div>
               </div>
@@ -549,11 +520,11 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
               <div class="space-y-1.5 min-w-0 font-mono text-[8.5px]">
                 <div class="flex items-center gap-1.5 text-[#C8DFD4]">
                   <span class="w-1.5 h-1.5 rounded-full bg-[#4ADE80] shrink-0"></span>
-                  <span class="truncate">Verified</span>
+                  <span>Verified</span>
                 </div>
                 <div class="flex items-center gap-1.5 text-[#FDE68A]">
                   <span class="w-1.5 h-1.5 rounded-full bg-[#FBBF24] shrink-0"></span>
-                  <span class="truncate">Review</span>
+                  <span>Review</span>
                 </div>
                 <div class="text-[#88A89A] pt-0.5 tabular-nums">
                   14 lots
@@ -588,7 +559,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
   }
 
   .vd-flow-dashes {
-    animation: vdDashFlow 0.7s linear infinite;
+    animation: vdDashFlow 0.72s linear infinite;
   }
 
   [data-voice-demo][data-offscreen="true"] .vd-flow-dashes {
@@ -597,7 +568,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
 
   @keyframes vdDashFlow {
     from { stroke-dashoffset: 0; }
-    to { stroke-dashoffset: -18; }
+    to { stroke-dashoffset: -19; }
   }
 
   .wa-voice-bubble {
@@ -607,12 +578,6 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       0 1px 0.5px rgba(11, 20, 26, 0.14),
       0 14px 32px rgba(0, 0, 0, 0.36);
     -webkit-font-smoothing: antialiased;
-  }
-
-  .wa-voice-bubble::after {
-    content: "";
-    display: block;
-    clear: both;
   }
 
   .wa-voice-tail {
@@ -646,24 +611,6 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
 
   [data-voice-demo] [data-vd-bar].is-played {
     background-color: #54656F;
-  }
-
-  .wa-word {
-    border-radius: 3px;
-    padding: 0 2px;
-    margin: 0 -2px;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-
-  .wa-word.is-spoken {
-    background-color: rgba(16, 124, 65, 0.15);
-    color: #08331B;
-    font-weight: 500;
-  }
-
-  .wa-word.wa-word-flag.is-spoken {
-    background-color: rgba(217, 119, 6, 0.19);
-    color: #8A450A;
   }
 
   .vd-bento-tile.is-validated {
@@ -721,7 +668,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     display: inline-flex;
     align-items: center;
     padding: 2.5px 8px;
-    border-radius: 4px;
+    border-radius: 2px;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 10.5px;
     font-weight: 600;
@@ -768,7 +715,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     const guideItems = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-guide-step]'));
     const replayBtn = root.querySelector<HTMLButtonElement>('[data-vd-replay]');
 
-    // Step 1: WhatsApp Voice
+    // Step 1: Pure WhatsApp Voice Bubble
     const bubble = root.querySelector<HTMLElement>('[data-vd-bubble]');
     const playBtn = root.querySelector<HTMLButtonElement>('[data-vd-play]');
     const speedBtn = root.querySelector<HTMLButtonElement>('[data-vd-speed]');
@@ -779,7 +726,6 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     const thumb = root.querySelector<HTMLElement>('[data-vd-thumb]');
     const bars = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-bar]'));
     const wave = root.querySelector<HTMLElement>('[data-vd-wave]');
-    const waWords = Array.from(root.querySelectorAll<HTMLElement>('[data-wa-word]'));
     const audioEl = root.querySelector<HTMLAudioElement>('[data-vd-audio]');
 
     // Curved dotted connectors (1, 2, 3)
@@ -795,7 +741,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     const bentoTiles = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-bento-tile]'));
     const sourceTokens = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-source-token]'));
 
-    // Step 3: Excel Sheet
+    // Step 3: Sharp 90-degree Excel Sheet
     const step3Drawer = root.querySelector<HTMLElement>('[data-vd-step-3]');
     const excelCard = root.querySelector<HTMLElement>('[data-vd-excel-card]');
     const excelGrid = root.querySelector<HTMLElement>('[data-vd-excel-grid]');
@@ -803,7 +749,7 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
     const excelCells = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-excel-cell]'));
     const colLetters = Array.from(root.querySelectorAll<HTMLElement>('[data-vd-col-letter]'));
 
-    // Step 4: Centralized Animated Dashboard
+    // Step 4: Real-World Client Dashboard
     const step4Drawer = root.querySelector<HTMLElement>('[data-vd-step-4]');
     const dashCard = root.querySelector<HTMLElement>('[data-vd-dash-card]');
     const dashDelta = root.querySelector<HTMLElement>('[data-vd-dash-delta]');
@@ -891,8 +837,27 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       });
     };
 
+    let activeColIdx = -1;
+
     const setActiveCol = (idx: number) => {
+      activeColIdx = idx;
       colLetters.forEach((el, i) => el.classList.toggle('is-col-active', i === idx));
+    };
+
+    const syncExcelCursorPosition = () => {
+      if (activeColIdx < 0 || !excelCursor || !excelGrid) return;
+      const cell = excelCells[activeColIdx];
+      if (!cell) return;
+      const gridRect = excelGrid.getBoundingClientRect();
+      const cellRect = cell.getBoundingClientRect();
+      if (cellRect.width <= 0 || cellRect.height <= 0) return;
+      gsap.set(excelCursor, {
+        opacity: 1,
+        x: cellRect.left - gridRect.left,
+        y: cellRect.top - gridRect.top,
+        width: cellRect.width,
+        height: cellRect.height
+      });
     };
 
     const resetLine = (maskPath: SVGPathElement | null, arrowEl: SVGGElement | null) => {
@@ -1010,7 +975,6 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       setGuideStage(0);
     };
 
-    // STEP 4: Animate Centralized Dashboard (bars spring up, trend spline draws, radial donut sweeps, KPIs count up)
     const revealDashboard = () => {
       setGuideStage(3);
       step4Drawer?.setAttribute('data-open', 'true');
@@ -1027,14 +991,12 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         );
       }
 
-      // Jumpy staggered bar-chart growth
       tl.to(
         dashBars,
         { scaleY: 1, opacity: 1, duration: 0.52, stagger: 0.055, ease: 'back.out(2.2)' },
         0.16
       );
 
-      // Draw smooth cyan trend spline & fade emerald area wash
       if (dashLine) {
         const len = dashLine.getTotalLength();
         tl.fromTo(
@@ -1056,7 +1018,6 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         );
       }
 
-      // Pop +420 kg delta badge
       if (dashDelta) {
         tl.fromTo(
           dashDelta,
@@ -1066,7 +1027,6 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         );
       }
 
-      // Sweep radial donut gauge (94% emerald + amber review sliver)
       if (donutOk) {
         const targetOffset = DONUT_CIRCUMFERENCE * (1 - 0.91);
         tl.to(
@@ -1079,7 +1039,6 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         tl.to(donutFlag, { opacity: 1, duration: 0.32, ease: 'power2.out' }, 0.82);
       }
 
-      // Live KPI number count-ups
       const counters = { kg: 0, pct: 0 };
       tl.to(
         counters,
@@ -1103,7 +1062,6 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       const cell = excelCells[idx];
       if (!tokenEl || !cell || !feed || !flightLayer) return;
 
-      // Batch all layout reads before DOM mutations
       const feedRect = feed.getBoundingClientRect();
       const tokenRect = tokenEl.getBoundingClientRect();
       const cellRect = cell.getBoundingClientRect();
@@ -1217,7 +1175,6 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       excelCells.forEach((_, idx) => {
         schedule(() => {
           launchWordFromCardToExcel(idx, () => {
-            // ONLY after the last Excel cell lands does Arrow 3 + Dashboard render!
             if (idx === excelCells.length - 1) {
               schedule(revealDashboard, 320);
             }
@@ -1239,7 +1196,6 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         )
       );
 
-      // Sequential per-field validation sweep; ONLY after all 5 validate does Excel render & map
       const validationStartMs = 740;
       const validationGapMs = 155;
       bentoTiles.forEach((tile, idx) => {
@@ -1272,11 +1228,6 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
         const durSec = getDurationMs() / 1000;
         timeEl.textContent = p === 0 && !isPlaying ? formatTime(Math.ceil(durSec)) : formatTime(p * durSec);
       }
-
-      waWords.forEach((w) => {
-        const at = parseFloat(w.getAttribute('data-at') || '0');
-        w.classList.toggle('is-spoken', p >= at && p > 0);
-      });
     };
 
     const setPlayingUI = (playing: boolean) => {
@@ -1506,12 +1457,15 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       activeCleanups.push(() => observer.disconnect());
     }
 
+    window.addEventListener('resize', syncExcelCursorPosition);
+
     activeCleanups.push(() => {
       destroyed = true;
       clearTimers();
       clearFlights();
       stopLoop();
       killAllAnims();
+      window.removeEventListener('resize', syncExcelCursorPosition);
       if (audioEl) audioEl.pause();
     });
   }
