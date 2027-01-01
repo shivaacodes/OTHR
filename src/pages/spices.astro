@@ -8,46 +8,46 @@ const stages = [
   {
     id: 'sack',
     num: '01',
-    short: 'Sack',
-    title: 'Stop hunting for where 4% of your chili lot disappeared.',
-    meta: 'Bulk sack intake',
+    short: 'Stock In',
+    title: 'Stop wondering where 4% of your chilli lot went.',
+    meta: 'Bulk sacks',
     today:
-      'Moisture checks and missing-weight claims sit in supplier WhatsApp chats and handwritten challans until month-end.',
+      'Moisture issues and weight shortages sit inside WhatsApp chats and paper slips until month-end.',
     sanchara:
-      'Staff send one slip photo or Malayalam voice note. Damaged or high-moisture sacks stay flagged before entering the packing room.'
+      'Staff send one slip photo or Malayalam voice note. Damp or short sacks are flagged before packing starts.'
   },
   {
     id: 'blend',
     num: '02',
-    short: 'Blend',
-    title: 'Track blending runs and changeover downtime cleanly.',
-    meta: 'Batch & downtime',
+    short: 'Blending',
+    title: 'See blending output and line changeover time.',
+    meta: 'Batch log',
     today:
-      'Line changeovers between 50g, 100g and 500g pouches eat hours silently with zero record of why output dipped.',
+      'Switching machines between 50g, 100g and 500g eats hours with no clear record of what slowed the line.',
     sanchara:
-      'Operators log batch start and line changeover in one quick tap, separating blending loss from actual machine downtime.'
+      'Staff tap once when a batch starts or switches size, keeping changeover time separate from actual packing loss.'
   },
   {
     id: 'pack',
     num: '03',
-    short: 'Pack',
-    title: 'One wrong MRP print costs more than a week of profit.',
-    meta: 'FSSAI / MRP / EXP',
+    short: 'Packing',
+    title: 'One wrong MRP print hurts more than a slow day.',
+    meta: 'MRP / Expiry',
     today:
-      'Smudged batch codes, film scrap and overfill giveaway get bundled into a rough estimate at the end of the week.',
+      'Bad prints, film waste and extra powder per pouch get guessed roughly at the end of the week.',
     sanchara:
-      'Batch stamp, MRP, expiry and FSSAI code tie straight to film roll issue, flagging scrap and overfill giveaway per SKU.'
+      'Batch code, MRP, expiry and FSSAI details stay tied to the film roll so scrap and extra weight are clear per size.'
   },
   {
     id: 'accounts',
     num: '04',
-    short: 'Tally / Vyapar',
+    short: 'Accounts',
     title: 'Know what left the godown before accounts asks.',
-    meta: 'Reconciliation',
+    meta: 'Tally / Vyapar',
     today:
-      'Accounts spends Friday nights matching godown registers against distributor returns, Excel sheets and Vyapar entries.',
+      'Accounts spends hours matching godown books against returns, Excel files and Vyapar bills.',
     sanchara:
-      'Verified carton counts export straight to Tally or Vyapar-ready Excel rows, with 2-second recall lookup by pouch stamp.'
+      'Checked carton counts export cleanly for Tally or Vyapar, and any pouch code traces back to its sack in seconds.'
   }
 ];
 ---
@@ -87,7 +87,7 @@ const stages = [
           </h1>
 
           <p class="font-body text-[15px] text-[#57534E] leading-relaxed max-w-lg" data-sp-sub>
-            Film scrap, overfill giveaway, changeover downtime and godown vs. Vyapar mismatches. Built to keep your packing ledger calm and margin-tight.
+            Keep track of bulk sacks, pouches packed, film waste, changeover time and stock differences with Tally or Vyapar.
           </p>
 
           <div class="pt-1">
@@ -96,7 +96,7 @@ const stages = [
               data-sp-cta
               class="sw-press inline-flex items-center justify-center gap-2 bg-[#1C1917] hover:bg-[#2E2926] text-[#FAF8F5] text-[13.5px] sm:text-[14.5px] font-medium px-5 sm:px-6 py-3 rounded-[5px] whitespace-nowrap shrink-0 group"
             >
-              <span>Walk Through One Shift</span>
+              <span>See Each Step</span>
               <Icon name="ArrowDown" size={15} class="text-[#F59E0B] transition-transform duration-200 group-hover:translate-y-0.5" />
             </a>
           </div>
@@ -127,7 +127,7 @@ const stages = [
   <!-- Section 2: Sticky Progress Bar + 4 Tappable Floor Switch Cards -->
   <FloorSwitchStages
     theme="spices"
-    heading="One packing shift, side by side."
+    heading="How a packing day runs."
     stages={stages}
   />
 </BaseLayout>

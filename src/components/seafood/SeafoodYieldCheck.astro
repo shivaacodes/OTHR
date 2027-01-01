@@ -5,7 +5,7 @@ const checks = [
   {
     id: 'pd',
     label: 'Peeled & Deveined',
-    lot: 'LOT #SF-104 | 40FT REEFER | -18°C LOGGED',
+    lot: 'Lot SF-104 · -18°C',
     rawKg: 500,
     finalKg: 315.5,
     targetPct: 66.0,
@@ -21,7 +21,7 @@ const checks = [
   {
     id: 'hlso',
     label: 'Headless Shell-On',
-    lot: 'LOT #SF-108 | 40FT REEFER | -18°C LOGGED',
+    lot: 'Lot SF-108 · -18°C',
     rawKg: 500,
     finalKg: 368.0,
     targetPct: 72.5,
@@ -37,7 +37,7 @@ const checks = [
   {
     id: 'iqf',
     label: 'IQF Block',
-    lot: 'LOT #SF-112 | 40FT REEFER | -19°C LOGGED',
+    lot: 'Lot SF-112 · -19°C',
     rawKg: 500,
     finalKg: 342.0,
     targetPct: 70.0,
@@ -60,17 +60,14 @@ const init = checks[0];
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#E2E8F0]">
     <div class="space-y-0.5">
       <div class="font-display font-semibold text-base sm:text-lg text-[#0F172A] tracking-[-0.015em]">
-        Yield leak tap-check
+        Quick yield check
       </div>
       <p class="font-body text-xs sm:text-[13px] text-[#475569]">
-        Catch a shift drop before the container seals. Sample 500 kg lot.
+        Sample 500 kg lot. Compare raw weight against final output.
       </p>
     </div>
 
     <div class="flex flex-wrap items-center gap-2">
-      <span class="font-mono text-[10px] uppercase tracking-[0.06em] px-2 py-1 rounded-[3px] bg-[#E6F4F1] text-[#0F766E] border border-[#99D5CC]">
-        MPEDA / EU TRACEABLE
-      </span>
       <span
         data-yc="status"
         class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] px-2.5 py-1 rounded-[3px] bg-[#FEF2F2] text-[#B91C1C] border border-[#FECACA]"
@@ -138,10 +135,10 @@ const init = checks[0];
   <div class="space-y-2.5">
     <div class="space-y-1">
       <div class="flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.08em] text-[#64748B]">
-        <span>Dock</span>
-        <span>Peel</span>
-        <span>Freeze</span>
-        <span>Container</span>
+        <span>Unloading</span>
+        <span>Peeling</span>
+        <span>Freezing</span>
+        <span>Loading</span>
       </div>
       <div class="h-2 w-full rounded-full bg-[#E2E8F0] overflow-hidden">
         <div
