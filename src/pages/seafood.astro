@@ -2,55 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FloorFlowDiagram from '../components/ui/FloorFlowDiagram.astro';
 import MediaPreviewSlot from '../components/ui/MediaPreviewSlot.astro';
-import FloorSwitchStages from '../components/ui/FloorSwitchStages.astro';
 import WhatYouGetStrip from '../components/ui/WhatYouGetStrip.astro';
-
-const stages = [
-  {
-    id: 'dock',
-    num: '01',
-    short: 'Unloading',
-    title: 'No more reading wet weight slips at 9 PM.',
-    meta: 'Harbour bills',
-    today:
-      'Weight slips arrive wet and hard to read, scattered across driver phones and separate books.',
-    sanchara:
-      'Staff send one photo or Malayalam voice note at unloading. Species, count, agent and ice condition are saved immediately.'
-  },
-  {
-    id: 'peel',
-    num: '02',
-    short: 'Peeling',
-    title: 'See low peeling yield today, not next week.',
-    meta: 'Meat weight',
-    today:
-      'Table weights get added up after the shift ends. By the time a drop shows up, the fish is already packed.',
-    sanchara:
-      'Raw weight vs peeled meat updates as trays come in across PDTO, PUD and HLSO, so supervisors spot drops right away.'
-  },
-  {
-    id: 'freeze',
-    num: '03',
-    short: 'Freezing',
-    title: 'Glaze % and freezer readings in one place.',
-    meta: 'Freezer logs',
-    today:
-      'Drip loss, glaze checks and cold room temperatures sit on separate clipboards for each shift.',
-    sanchara:
-      'Each freezing run ties its temperature, drip loss and glaze % directly back to the same lot.'
-  },
-  {
-    id: 'export',
-    num: '04',
-    short: 'Loading',
-    title: 'Find any carton’s harbour bill in seconds.',
-    meta: 'Master cartons',
-    today:
-      'When a buyer or audit asks which boat a carton came from, staff spend hours checking old bills and books.',
-    sanchara:
-      'Every master carton stays linked to its unloading bill, peeling shift and freezer log.'
-  }
-];
 ---
 
 <BaseLayout
@@ -112,14 +64,7 @@ const stages = [
     </div>
   </section>
 
-  <!-- Section 2: Clean zero-bloat ledger directly after how seafood moves -->
-  <FloorSwitchStages
-    theme="seafood"
-    heading="How a shift runs, unloading to loading."
-    stages={stages}
-  />
-
-  <!-- Section 3: Dashboard preview + Demo video slots -->
+  <!-- Section 2: Dashboard preview + Demo video slots -->
   <section class="bg-[#F4F7F9] py-12 sm:py-16">
     <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
       <MediaPreviewSlot

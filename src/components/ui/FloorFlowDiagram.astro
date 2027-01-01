@@ -52,9 +52,8 @@ const cfg = isSpices
   <!-- Frameless open-canvas 2×2 illustrated steps (larger SVG art directly on ground, zero outer card box) -->
   <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-20 gap-y-8 sm:gap-y-10 py-2">
     {cfg.steps.map((step, idx) => (
-      <a
-        href={`#${step.id}`}
-        class="group relative flex items-center gap-4 sm:gap-6 py-1 transition-transform duration-200 hover:-translate-y-0.5"
+      <div
+        class="group relative flex items-center gap-4 sm:gap-6 py-1"
       >
         <!-- Subtle gutter arrow strictly between left & right columns -->
         {(idx === 0 || idx === 2) && (
@@ -219,14 +218,14 @@ const cfg = isSpices
               {step.chip}
             </span>
           </div>
-          <div class={`font-display font-semibold text-[1.08rem] sm:text-xl tracking-[-0.02em] leading-snug ${cfg.title} group-hover:underline underline-offset-4`}>
+          <div class={`font-display font-semibold text-[1.08rem] sm:text-xl tracking-[-0.02em] leading-snug ${cfg.title}`}>
             {step.label}
           </div>
           <p class={`font-body text-[13px] sm:text-sm leading-snug ${cfg.muted}`}>
             {step.detail}
           </p>
         </div>
-      </a>
+      </div>
     ))}
   </div>
 

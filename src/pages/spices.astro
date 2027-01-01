@@ -2,55 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FloorFlowDiagram from '../components/ui/FloorFlowDiagram.astro';
 import MediaPreviewSlot from '../components/ui/MediaPreviewSlot.astro';
-import FloorSwitchStages from '../components/ui/FloorSwitchStages.astro';
 import WhatYouGetStrip from '../components/ui/WhatYouGetStrip.astro';
-
-const stages = [
-  {
-    id: 'sack',
-    num: '01',
-    short: 'Stock In',
-    title: 'Stop wondering where 4% of your chilli lot went.',
-    meta: 'Bulk sacks',
-    today:
-      'Moisture issues and weight shortages sit inside WhatsApp chats and paper slips until month-end.',
-    sanchara:
-      'Staff send one slip photo or Malayalam voice note. Damp or short sacks are flagged before packing starts.'
-  },
-  {
-    id: 'blend',
-    num: '02',
-    short: 'Blending',
-    title: 'See blending output and line changeover time.',
-    meta: 'Batch log',
-    today:
-      'Switching machines between 50g, 100g and 500g eats hours with no clear record of what slowed the line.',
-    sanchara:
-      'Staff tap once when a batch starts or switches size, keeping changeover time separate from actual packing loss.'
-  },
-  {
-    id: 'pack',
-    num: '03',
-    short: 'Packing',
-    title: 'One wrong MRP print hurts more than a slow day.',
-    meta: 'MRP / Expiry',
-    today:
-      'Bad prints, film waste and extra powder per pouch get guessed roughly at the end of the week.',
-    sanchara:
-      'Batch code, MRP, expiry and FSSAI details stay tied to the film roll so scrap and extra weight are clear per size.'
-  },
-  {
-    id: 'accounts',
-    num: '04',
-    short: 'Accounts',
-    title: 'Know what left the godown before accounts asks.',
-    meta: 'Tally / Vyapar',
-    today:
-      'Accounts spends hours matching godown books against returns, Excel files and Vyapar bills.',
-    sanchara:
-      'Checked carton counts export cleanly for Tally or Vyapar, and any pouch code traces back to its sack in seconds.'
-  }
-];
 ---
 
 <BaseLayout
@@ -114,14 +66,7 @@ const stages = [
     </div>
   </section>
 
-  <!-- Section 2: Clean zero-bloat ledger directly after how spices move -->
-  <FloorSwitchStages
-    theme="spices"
-    heading="How a packing day runs."
-    stages={stages}
-  />
-
-  <!-- Section 3: Dashboard preview + Demo video slots -->
+  <!-- Section 2: Dashboard preview + Demo video slots -->
   <section class="bg-[#FAF8F5] py-12 sm:py-16">
     <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
       <MediaPreviewSlot
