@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FloorFlowDiagram from '../components/ui/FloorFlowDiagram.astro';
 import SeafoodYieldCheck from '../components/seafood/SeafoodYieldCheck.astro';
 import FloorSwitchStages from '../components/ui/FloorSwitchStages.astro';
 
@@ -105,7 +106,10 @@ const stages = [
         </div>
       </div>
 
-      <!-- Right under the hero: 1-tap Yield Leak Tap-Check -->
+      <!-- High-detail schematic diagram + demo video slot above calculator -->
+      <FloorFlowDiagram theme="seafood" />
+
+      <!-- Right under the diagram: 1-tap Yield Leak Tap-Check -->
       <SeafoodYieldCheck />
     </div>
   </section>

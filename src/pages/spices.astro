@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FloorFlowDiagram from '../components/ui/FloorFlowDiagram.astro';
 import SpiceSkuCalculator from '../components/spices/SpiceSkuCalculator.astro';
 import FloorSwitchStages from '../components/ui/FloorSwitchStages.astro';
 
@@ -107,7 +108,10 @@ const stages = [
         </div>
       </div>
 
-      <!-- Right under the hero: 1-tap SKU Batch Reconciliation Calculator -->
+      <!-- High-detail schematic diagram + demo video slot above calculator -->
+      <FloorFlowDiagram theme="spices" />
+
+      <!-- Right under the diagram: 1-tap SKU Batch Reconciliation Calculator -->
       <SpiceSkuCalculator />
     </div>
   </section>
