@@ -99,18 +99,13 @@ function isNavActive(href: string): boolean {
           aria-label="Primary navigation"
           class="relative hidden lg:flex items-center gap-1"
         >
-          <!-- Framer-style shared-element sliding pill indicator (spring-animated via GSAP) -->
+          <!-- Framer-style shared-element squircle selector (glides smoothly only on route selection) -->
           <span
             id="nav-active-pill"
             aria-hidden="true"
-            class="pointer-events-none absolute top-0 left-0 h-full rounded-full opacity-0 z-0 will-change-transform"
+            class="pointer-events-none absolute top-[2px] bottom-[2px] left-0 rounded-[9px] opacity-0 z-0 will-change-transform"
             style={`background-color: ${palette.pillBg};`}
-          >
-            <span
-              class="absolute left-1/2 -translate-x-1/2 bottom-[3px] w-4 h-[2px] rounded-full"
-              style={`background-color: ${palette.pillDot};`}
-            ></span>
-          </span>
+          ></span>
 
           {siteConfig.nav.map((item) => {
             const active = isNavActive(item.href);
@@ -120,7 +115,7 @@ function isNavActive(href: string): boolean {
                 data-nav-item
                 data-nav-href={item.href}
                 aria-current={active ? 'page' : undefined}
-                class={`relative z-10 px-3.5 py-2 rounded-full text-[13.5px] font-medium transition-colors whitespace-nowrap ${
+                class={`relative z-10 px-3.5 py-2 rounded-[9px] text-[13.5px] font-medium transition-colors duration-200 whitespace-nowrap ${
                   active ? palette.activeText : palette.idleText
                 }`}
               >
@@ -365,14 +360,14 @@ function isNavActive(href: string): boolean {
       const target = getMetrics(activeLink);
       const prev = window.__swNavPill;
       if (prev && prev.path !== currentPath && !reduced && target.w > 0) {
-        // Spring glide from previous page's selected nav item (Framer layoutId feel)
+        // Classy, calm expo glide from the previous selected route to the new one
         gsap.set(pill, { x: prev.x, width: prev.w, opacity: 1 });
         gsap.to(pill, {
           x: target.x,
           width: target.w,
           opacity: 1,
-          duration: 0.48,
-          ease: 'back.out(1.25)'
+          duration: 0.56,
+          ease: 'expo.out'
         });
       } else {
         movePill(activeLink, true);
@@ -382,16 +377,39 @@ function isNavActive(href: string): boolean {
       gsap.set(pill, { opacity: 0 });
     }
 
+    // Hovering only shifts link text color softly; the selector moves only on actual selection
     links.forEach((link) => {
-      link.onmouseenter = () => movePill(link, false);
-      link.onfocus = () => movePill(link, false);
       link.onclick = () => {
         const { x, w } = getMetrics(link);
-        window.__swNavPill = { x, w, path: currentPath };
+        if (activeLink && activeLink !== link && !reduced) {
+          gsap.killTweensOf(pill);
+          gsap.to(pill, {
+            x,
+            width: w,
+            opacity: 1,
+            duration: 0.56,
+            ease: 'expo.out'
+          });
+        }
       };
     });
 
-    nav.onmouseleave = () => movePill(activeLink, false);
+    nav.onmouseleave = null;
+  }
+
+  function snapshotNavPill() {
+    const nav = document.getElementById('primary-nav');
+    const pill = document.getElementById('nav-active-pill');
+    if (!nav || !pill) return;
+    const navRect = nav.getBoundingClientRect();
+    const pillRect = pill.getBoundingClientRect();
+    if (pillRect.width > 0) {
+      window.__swNavPill = {
+        x: pillRect.left - navRect.left,
+        w: pillRect.width,
+        path: window.location.pathname.replace(/\/$/, '') || '/'
+      };
+    }
   }
 
   function initHeader() {
@@ -436,6 +454,7 @@ function isNavActive(href: string): boolean {
 
     if (!headerListenersBound) {
       headerListenersBound = true;
+      document.addEventListener('astro:before-swap', snapshotNavPill);
       window.addEventListener('scroll', scheduleHeaderSync, { passive: true });
       window.addEventListener('resize', () => {
         scheduleHeaderSync();
