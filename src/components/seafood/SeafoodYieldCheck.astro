@@ -15,7 +15,8 @@ const checks = [
     status: 'HOLD',
     statusTone: 'warn',
     progressPct: 72,
-    note: 'Yield 63.1% is 2.9% below target (14.5 kg missing on this shift).'
+    note: 'Yield 63.1% is 2.9% below target (14.5 kg missing on this shift).',
+    mlNote: '"പൂവാലൻ 12 ക്രേറ്റ് വന്നു, 60/70 കൗണ്ട്, 1.8°C."'
   },
   {
     id: 'hlso',
@@ -30,7 +31,8 @@ const checks = [
     status: 'PASSED',
     statusTone: 'ok',
     progressPct: 86,
-    note: 'Yield 73.6% clears target by 1.1%. Cleared for master cartons.'
+    note: 'Yield 73.6% clears target by 1.1%. Cleared for master cartons.',
+    mlNote: '"വനാമി 500 കിലോ HLSO കട്ട്, ഐസ് ചെക്ക് ok."'
   },
   {
     id: 'iqf',
@@ -45,7 +47,8 @@ const checks = [
     status: 'HOLD',
     statusTone: 'warn',
     progressPct: 64,
-    note: 'Yield 68.4% is 1.6% below target. Check glaze % and drip runoff.'
+    note: 'Yield 68.4% is 1.6% below target. Check glaze % and drip runoff.',
+    mlNote: '"IQF ബ്ലോക്ക് 500 കിലോ, ഗ്ലേസ് % വീണ്ടും ചെക്ക് ചെയ്യണം."'
   }
 ];
 
@@ -101,8 +104,13 @@ const init = checks[0];
 
   <!-- Lot Code & Live Metrics -->
   <div class="space-y-3">
-    <div class="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.06em] text-[#475569]" data-yc="lot">
-      {init.lot}
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+      <div class="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.06em] text-[#475569]" data-yc="lot">
+        {init.lot}
+      </div>
+      <div lang="ml" class="text-[11.5px] text-[#0F766E]" style="font-family: 'Noto Sans Malayalam', sans-serif;" data-yc="ml">
+        {init.mlNote}
+      </div>
     </div>
 
     <div class="grid grid-cols-3 gap-px bg-[#CBD5E1] border border-[#CBD5E1] rounded-[4px] overflow-hidden font-mono">
@@ -178,6 +186,7 @@ const init = checks[0];
 
           const isOk = c.statusTone === 'ok';
           setText('lot', c.lot);
+          setText('ml', c.mlNote);
           setText('raw', `${c.rawKg} kg`);
           setText('final', `${c.finalKg.toFixed(1)} kg`);
           setText('yield', `${c.actualPct.toFixed(1)}%`);

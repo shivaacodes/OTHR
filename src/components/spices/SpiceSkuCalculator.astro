@@ -12,7 +12,8 @@ const skus = [
     filmScrapKg: 1.85,
     netPacks: 4882,
     stamp: 'BATCH #SP-208 | MRP ₹28 | EXP 07/28',
-    alert: '118 packs lost to giveaway + scrap'
+    alert: '118 packs lost to giveaway + scrap',
+    mlNote: '"ഗുണ്ടൂർ 10 ചാക്ക് മുളകുപൊടി, 50g പാക്കിംഗ് തുടങ്ങി."'
   },
   {
     id: '100g',
@@ -24,7 +25,8 @@ const skus = [
     filmScrapKg: 1.4,
     netPacks: 2458,
     stamp: 'BATCH #SP-208 | MRP ₹68 | EXP 07/28',
-    alert: '42 packs lost to giveaway + scrap'
+    alert: '42 packs lost to giveaway + scrap',
+    mlNote: '"ഗുണ്ടൂർ 10 ചാക്ക് മുളകുപൊടി വന്നു, 1 ചാക്ക് ഈർപ്പം ഉണ്ട്."'
   },
   {
     id: '500g',
@@ -36,7 +38,8 @@ const skus = [
     filmScrapKg: 0.9,
     netPacks: 495,
     stamp: 'BATCH #SP-208 | MRP ₹295 | EXP 07/28',
-    alert: '5 packs lost to giveaway + scrap'
+    alert: '5 packs lost to giveaway + scrap',
+    mlNote: '"500g പൗച്ച് റൺ, ഫിലിം റോൾ #19 എടുത്തു."'
   },
   {
     id: '1kg',
@@ -48,7 +51,8 @@ const skus = [
     filmScrapKg: 0.65,
     netPacks: 248,
     stamp: 'BATCH #SP-208 | MRP ₹560 | EXP 07/28',
-    alert: '2 packs lost to giveaway + scrap'
+    alert: '2 packs lost to giveaway + scrap',
+    mlNote: '"1kg ഹോൾസെയിൽ പാക്ക്, ബാച്ച് കോഡ് ok."'
   }
 ];
 
@@ -76,25 +80,31 @@ const init = skus[1]; // Default 100g
   </div>
 
   <!-- 1-Tap SKU Selector -->
-  <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Sample spice SKU sizes">
-    {skus.map((s) => {
-      const active = s.id === init.id;
-      return (
-        <button
-          type="button"
-          role="tab"
-          aria-selected={active ? 'true' : 'false'}
-          data-sc-sku={s.id}
-          class={`sw-press px-4 py-2 rounded-[4px] font-mono text-xs sm:text-[13px] font-medium border cursor-pointer transition-colors ${
-            active
-              ? 'bg-[#1C1917] text-[#FAF8F5] border-[#1C1917]'
-              : 'bg-[#FAF8F5] text-[#44403C] border-[#DFD5C5] hover:border-[#B45309] hover:text-[#1C1917]'
-          }`}
-        >
-          {s.label}
-        </button>
-      );
-    })}
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Sample spice SKU sizes">
+      {skus.map((s) => {
+        const active = s.id === init.id;
+        return (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={active ? 'true' : 'false'}
+            data-sc-sku={s.id}
+            class={`sw-press px-4 py-2 rounded-[4px] font-mono text-xs sm:text-[13px] font-medium border cursor-pointer transition-colors ${
+              active
+                ? 'bg-[#1C1917] text-[#FAF8F5] border-[#1C1917]'
+                : 'bg-[#FAF8F5] text-[#44403C] border-[#DFD5C5] hover:border-[#B45309] hover:text-[#1C1917]'
+            }`}
+          >
+            {s.label}
+          </button>
+        );
+      })}
+    </div>
+
+    <div lang="ml" class="text-[11.5px] text-[#9A3412]" style="font-family: 'Noto Sans Malayalam', sans-serif;" data-sc="ml">
+      {init.mlNote}
+    </div>
   </div>
 
   <!-- Crisp Tabular Ledger Readout -->
@@ -165,6 +175,7 @@ const init = skus[1]; // Default 100g
           if (!sku) return;
 
           setText('stamp', sku.stamp);
+          setText('ml', sku.mlNote);
           setText('expected', sku.expected.toLocaleString('en-IN'));
           setText('overfill', `${sku.overfillKg.toFixed(2)} kg`);
           setText('overfill-pct', `${sku.overfillPct}% of lot`);
