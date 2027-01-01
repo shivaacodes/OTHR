@@ -96,7 +96,7 @@ const directWhatsappUrl = getWhatsappUrl(
         <div class="bg-[#FBFAF6] border border-[#D6D2C4] rounded-[5px] p-5 sm:p-8">
         <div class="flex items-center justify-between pb-3 mb-5 border-b border-[#E4E0D4]">
           <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#0D2E21]">
-            15-min pipeline walkthrough
+            15-min batch walkthrough
           </span>
         </div>
 
@@ -356,7 +356,7 @@ const directWhatsappUrl = getWhatsappUrl(
 
     const showFallback = (reason, payload) => {
       const summary = [
-        'Sanchara Works: 15-Min Pipeline Walkthrough',
+        'Sanchara Works: Batch Walkthrough',
         '',
         `Name: ${payload.name}`,
         `WhatsApp / Phone: ${payload.phone}`,
@@ -379,7 +379,7 @@ const directWhatsappUrl = getWhatsappUrl(
         fallbackEmail.setAttribute(
           'href',
           `mailto:${contactEmail}?subject=${encodeURIComponent(
-            `Pipeline walkthrough: ${payload.industry} (${payload.name})`
+            `Batch walkthrough: ${payload.industry} (${payload.name})`
           )}&body=${encodeURIComponent(summary)}`
         );
       }

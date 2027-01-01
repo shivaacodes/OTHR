@@ -139,7 +139,7 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
         <p style="margin: 6px 0;"><strong>Email:</strong> ${email ? `<a href="mailto:${escapeHtml(email)}" style="color: #17362A;">${escapeHtml(email)}</a>` : 'Not provided'}</p>
         <hr style="border: none; border-top: 1px solid #CFC8B8; margin: 20px 0;" />
         <p style="margin: 0 0 8px 0;"><strong>Batch / Register Note:</strong></p>
-        <p style="white-space: pre-wrap; color: #171B18; background: #FBFAF6; padding: 16px; border: 1px solid #DFD9CC; margin: 0;">${escapeHtml(problem || 'Requested a 15-min pipeline walkthrough.')}</p>
+        <p style="white-space: pre-wrap; color: #171B18; background: #FBFAF6; padding: 16px; border: 1px solid #DFD9CC; margin: 0;">${escapeHtml(problem || 'Requested a 15-min batch walkthrough.')}</p>
       </div>
     `;
 

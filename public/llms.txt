@@ -5,8 +5,8 @@
 ## Key Pages
 - Home: /
 - How It Works: /product
-- Seafood Processing Pipeline: /seafood
-- Spices Repacking Pipeline: /spices
+- Seafood Processing: /seafood
+- Spices Repacking: /spices
 - Industries: /industries
 - About: /about
 - Contact: /contact
