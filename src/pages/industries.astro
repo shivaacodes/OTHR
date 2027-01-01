@@ -6,7 +6,6 @@ const sectors = [
   {
     id: 'seafood',
     num: '01',
-    region: 'Aroor · Chandiroor · Kochi',
     title: 'Seafood Processing, Peeling & Export',
     summary:
       'Built for peeling sheds, pre-processing floors, freezing plants and export units.',
@@ -29,7 +28,6 @@ const sectors = [
   {
     id: 'spices',
     num: '02',
-    region: 'Ernakulam · Idukki',
     title: 'Spices Repacking, Grading & Blending',
     summary:
       'Built for mid-sized spice packers, graders, blenders and wholesale dispatch units.',
@@ -54,7 +52,7 @@ const sectors = [
 
 <BaseLayout
   title="Seafood & Spices Pipelines | Kerala Operational Automation | Sanchara Works"
-  description="Dedicated WhatsApp-to-Excel operational pipelines built specifically for Kerala seafood peeling sheds (Aroor, Chandiroor, Kochi) and spice repacking units (Ernakulam, Idukki)."
+  description="Dedicated WhatsApp-to-Excel operational pipelines built specifically for Kerala seafood processing and spice repacking units."
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Industries', path: '/industries' }
@@ -85,10 +83,8 @@ const sectors = [
             <div class="space-y-5">
               <div class="flex items-start justify-between gap-4">
                 <div class="space-y-2">
-                  <span class={`inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.11em] px-2.5 py-1 rounded-[4px] ${s.badgeClass}`}>
-                    <span>{s.num}</span>
-                    <span>·</span>
-                    <span>{s.region}</span>
+                  <span class={`font-mono text-[11px] font-medium block ${s.checkClass}`}>
+                    {s.num}
                   </span>
                   <h2 class="font-display font-semibold text-2xl sm:text-[1.7rem] text-[#18110E] tracking-[-0.02em] leading-tight">
                     {s.title}

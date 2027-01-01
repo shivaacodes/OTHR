@@ -141,7 +141,7 @@ export const siteConfig = {
       title: 'Seafood Pre-Processing & Peeling Sheds',
       shortLabel: 'Seafood',
       summary:
-        'Built for peeling sheds, harbour landing agents, pre-processing floors and export feeder units across Aroor, Chandiroor and Kochi.',
+        'Built for peeling sheds, harbour landing agents, pre-processing floors and export feeder units.',
       areas: [
         'Raw catch intake, count/kg & ice/temp hold checks',
         'Peeling yield & grade output (PDTO, PUD, HLSO)',
@@ -155,7 +155,7 @@ export const siteConfig = {
       title: 'Spices Repacking, Grading & Blending',
       shortLabel: 'Spices',
       summary:
-        'Built for mid-sized spice packers, graders and blenders across Ernakulam and Idukki.',
+        'Built for mid-sized spice packers, graders and blenders.',
       areas: [
         'Bulk sack intake with ASTA & moisture hold',
         '50g to 1kg pouch runs, film scrap & changeover downtime',

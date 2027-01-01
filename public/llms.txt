@@ -12,8 +12,8 @@
 - Contact: /contact
 
 ## Focused Verticals
-- **Seafood Processing, Peeling & Export** (Aroor, Chandiroor, Kochi): raw catch lot intake, count/grade (PDTO, PUD, HLSO), peeling yield, drip/glaze %, IQF/block freezing, cold-chain logs, master cartons, and export traceability.
-- **Spices Repacking, Grading & Blending** (Ernakulam, Idukki): bulk sack intake with ASTA/moisture hold, 50g to 1kg pouch runs, changeover downtime, film scrap, batch/MRP/expiry/FSSAI coding, and Tally/Vyapar reconciliation.
+- **Seafood Processing, Peeling & Export**: raw catch lot intake, count/grade (PDTO, PUD, HLSO), peeling yield, drip/glaze %, IQF/block freezing, cold-chain logs, master cartons, and export traceability.
+- **Spices Repacking, Grading & Blending**: bulk sack intake with ASTA/moisture hold, 50g to 1kg pouch runs, changeover downtime, film scrap, batch/MRP/expiry/FSSAI coding, and Tally/Vyapar reconciliation.
 
 ## How Adoption Works
 - Staff stay on WhatsApp (Malayalam, English and Manglish voice notes or slip photos) with no complex floor dashboards to type into.

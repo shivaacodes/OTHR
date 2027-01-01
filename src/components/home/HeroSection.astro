@@ -13,229 +13,220 @@ import Icon from '../ui/Icon.astro';
     aria-hidden="true"
   ></div>
 
-  <!-- Desktop full-bleed architectural vessel illustration (calm forest & olive palette) -->
-  <svg
-    viewBox="0 0 1440 900"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    preserveAspectRatio="xMaxYMid slice"
-    class="pointer-events-none hidden lg:block absolute inset-0 w-full h-full"
-    aria-hidden="true"
-  >
-    <defs>
-      <linearGradient id="sw-sea-wash" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#E8EDE1" stop-opacity="0.9" />
-        <stop offset="100%" stop-color="#D9E1D0" stop-opacity="0.65" />
-      </linearGradient>
-      <linearGradient id="sw-stern-wake" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#0D2E21" stop-opacity="0.11" />
-        <stop offset="55%" stop-color="#526356" stop-opacity="0.05" />
-        <stop offset="100%" stop-color="#526356" stop-opacity="0" />
-      </linearGradient>
-      <linearGradient id="sw-hull-shadow" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0D2E21" stop-opacity="0.16" />
-        <stop offset="100%" stop-color="#0D2E21" stop-opacity="0" />
-      </linearGradient>
-      <linearGradient id="sw-hull-deck" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#ECE9DE" />
-        <stop offset="50%" stop-color="#FBFAF6" />
-        <stop offset="100%" stop-color="#E5E2D6" />
-      </linearGradient>
-      <linearGradient id="sw-canvas-fade" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#F5F3EC" stop-opacity="1" />
-        <stop offset="68%" stop-color="#F5F3EC" stop-opacity="0.88" />
-        <stop offset="100%" stop-color="#F5F3EC" stop-opacity="0" />
-      </linearGradient>
-      <linearGradient id="sw-top-fade" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#F5F3EC" stop-opacity="0.92" />
-        <stop offset="45%" stop-color="#F5F3EC" stop-opacity="0.28" />
-        <stop offset="100%" stop-color="#F5F3EC" stop-opacity="0" />
-      </linearGradient>
-      <pattern id="sw-rib-dark" width="6" height="20" patternUnits="userSpaceOnUse">
-        <line x1="3" y1="0" x2="3" y2="20" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1" />
-      </pattern>
-      <pattern id="sw-rib-light" width="6" height="20" patternUnits="userSpaceOnUse">
-        <line x1="3" y1="0" x2="3" y2="20" stroke="#0D2E21" stroke-opacity="0.09" stroke-width="1" />
-      </pattern>
-    </defs>
-
-    <!-- Soft sage backdrop -->
-    <ellipse cx="1130" cy="435" rx="455" ry="375" transform="rotate(-16 1130 435)" fill="url(#sw-sea-wash)" />
-    <circle cx="980" cy="390" r="245" fill="#EFF2E7" opacity="0.72" />
-
-    <!-- Top-down container vessel heading upper-left (subtle ambient glide + scroll parallax) -->
-    <g data-parallax data-parallax-x="-28" data-parallax-y="-16">
-      <g class="sw-vessel-ambient">
-        <g transform="translate(830, 195) rotate(29)">
-          <g stroke="#526356" stroke-opacity="0.15" stroke-width="1">
-            <line x1="-220" y1="-48" x2="720" y2="-48" />
-            <line x1="-180" y1="196" x2="700" y2="196" />
-          </g>
-
-          <!-- Bow wave -->
-          <path d="M-24 72 C-2 52, 42 22, 130 -6" stroke="#0D2E21" stroke-opacity="0.16" stroke-width="1.25" fill="none" />
-          <path d="M-24 72 C-2 92, 42 122, 130 150" stroke="#0D2E21" stroke-opacity="0.16" stroke-width="1.25" fill="none" />
-          <path d="M-6 72 C14 58, 52 34, 108 14" stroke="#6B7E2B" stroke-opacity="0.26" stroke-width="1" fill="none" />
-          <path d="M-6 72 C14 86, 52 110, 108 130" stroke="#6B7E2B" stroke-opacity="0.26" stroke-width="1" fill="none" />
-
-          <!-- Stern wake -->
-          <path d="M518 46 L790 4 L790 140 L518 98 Z" fill="url(#sw-stern-wake)" />
-          <path d="M522 58 L760 32" stroke="#0D2E21" stroke-opacity="0.12" stroke-width="1.2" stroke-dasharray="10 8" />
-          <path d="M522 86 L760 112" stroke="#0D2E21" stroke-opacity="0.12" stroke-width="1.2" stroke-dasharray="10 8" />
-
-          <!-- Directional hull shadow -->
-          <path
-            d="M-8 82 C20 34, 70 18, 128 18 L508 18 C524 18, 534 29, 534 45 L534 117 C534 133, 524 144, 508 144 L128 144 C70 144, 20 128, -8 82 Z"
-            fill="url(#sw-hull-shadow)"
-            opacity="0.7"
-          />
-
-          <!-- Outer tapered ship hull -->
-          <path
-            d="M-16 72 C12 24, 64 8, 126 8 L504 8 C522 8, 532 20, 532 38 L532 106 C532 124, 522 136, 504 136 L126 136 C64 136, 12 120, -16 72 Z"
-            fill="#0D2E21"
-          />
-
-          <!-- Inner deck -->
-          <path
-            d="M-4 72 C20 31, 68 15, 126 15 L501 15 C516 15, 525 25, 525 40 L525 104 C525 119, 516 129, 501 129 L126 129 C68 129, 20 113, -4 72 Z"
-            fill="url(#sw-hull-deck)"
-            stroke="#2C4A3D"
-            stroke-opacity="0.32"
-            stroke-width="1"
-          />
-
-          <!-- Bow details -->
-          <path d="M92 22 L92 122" stroke="#0D2E21" stroke-opacity="0.14" stroke-width="1" />
-          <circle cx="34" cy="72" r="5" fill="#D6D2C4" stroke="#0D2E21" stroke-width="1.25" />
-          <rect x="48" y="49" width="22" height="10" rx="1.5" fill="#8C9E8C" fill-opacity="0.55" />
-          <rect x="48" y="85" width="22" height="10" rx="1.5" fill="#8C9E8C" fill-opacity="0.55" />
-
-          <!-- Bay 1 -->
-          <rect x="102" y="25" width="58" height="18" rx="1.5" fill="#0D2E21" />
-          <rect x="102" y="25" width="58" height="18" rx="1.5" fill="url(#sw-rib-dark)" />
-          <rect x="102" y="46" width="58" height="17" rx="1.5" fill="#6B7E2B" />
-          <rect x="102" y="46" width="58" height="17" rx="1.5" fill="url(#sw-rib-dark)" />
-          <rect x="102" y="66" width="58" height="18" rx="1.5" fill="#1F4A39" />
-          <rect x="102" y="66" width="58" height="18" rx="1.5" fill="url(#sw-rib-dark)" />
-          <rect x="102" y="87" width="58" height="15" rx="1.5" fill="#D2CCB9" />
-          <rect x="102" y="87" width="58" height="15" rx="1.5" fill="url(#sw-rib-light)" />
-          <rect x="102" y="105" width="58" height="14" rx="1.5" fill="#7D917F" />
-
-          <!-- Bay 2 -->
-          <rect x="174" y="25" width="58" height="20" rx="1.5" fill="#8A9B89" />
-          <rect x="174" y="25" width="58" height="20" rx="1.5" fill="url(#sw-rib-light)" />
-          <rect x="174" y="48" width="58" height="18" rx="1.5" fill="#0D2E21" />
-          <rect x="174" y="48" width="58" height="18" rx="1.5" fill="url(#sw-rib-dark)" />
-          <rect x="174" y="69" width="58" height="15" rx="1.5" fill="#C49A6A" />
-          <rect x="174" y="69" width="58" height="15" rx="1.5" fill="url(#sw-rib-light)" />
-          <rect x="174" y="87" width="58" height="17" rx="1.5" fill="#6B7E2B" />
-          <rect x="174" y="87" width="58" height="17" rx="1.5" fill="url(#sw-rib-dark)" />
-          <rect x="174" y="107" width="58" height="12" rx="1.5" fill="#2A5844" />
-
-          <!-- Bay 3 -->
-          <rect x="244" y="25" width="58" height="15" rx="1.5" fill="#6B7E2B" />
-          <rect x="244" y="43" width="58" height="20" rx="1.5" fill="#1F4A39" />
-          <rect x="244" y="43" width="58" height="20" rx="1.5" fill="url(#sw-rib-dark)" />
-          <rect x="244" y="66" width="58" height="18" rx="1.5" fill="#D5D1C1" />
-          <rect x="244" y="66" width="58" height="18" rx="1.5" fill="url(#sw-rib-light)" />
-          <rect x="244" y="87" width="58" height="16" rx="1.5" fill="#0D2E21" />
-          <rect x="244" y="87" width="58" height="16" rx="1.5" fill="url(#sw-rib-dark)" />
-          <rect x="244" y="106" width="58" height="13" rx="1.5" fill="#5D7465" />
-
-          <!-- Bay 4 -->
-          <rect x="314" y="25" width="58" height="18" rx="1.5" fill="#0D2E21" />
-          <rect x="314" y="25" width="58" height="18" rx="1.5" fill="url(#sw-rib-dark)" />
-          <rect x="314" y="46" width="58" height="16" rx="1.5" fill="#C49A6A" />
-          <rect x="314" y="46" width="58" height="16" rx="1.5" fill="url(#sw-rib-light)" />
-          <rect x="314" y="65" width="58" height="20" rx="1.5" fill="#7D917F" />
-          <rect x="314" y="65" width="58" height="20" rx="1.5" fill="url(#sw-rib-light)" />
-          <rect x="314" y="88" width="58" height="15" rx="1.5" fill="#1F4A39" />
-          <rect x="314" y="106" width="58" height="13" rx="1.5" fill="#6B7E2B" />
-
-          <!-- Bridge superstructure -->
-          <rect x="394" y="18" width="16" height="108" rx="2.5" fill="#F5F3EC" stroke="#0D2E21" stroke-width="1.35" />
-          <rect x="404" y="28" width="54" height="88" rx="3" fill="#EAE6D9" stroke="#0D2E21" stroke-width="1.35" />
-          <rect x="412" y="38" width="38" height="68" rx="2" fill="#FBFAF6" stroke="#0D2E21" stroke-opacity="0.45" stroke-width="1" />
-          <line x1="400" y1="30" x2="400" y2="114" stroke="#0D2E21" stroke-opacity="0.55" stroke-width="2" />
-          <rect x="466" y="54" width="24" height="36" rx="4" fill="#0D2E21" />
-          <rect x="470" y="62" width="16" height="20" rx="2.5" fill="#6B7E2B" />
-        </g>
-      </g>
-    </g>
-
-    <!-- Soft left fade behind copy -->
-    <rect x="0" y="0" width="760" height="900" fill="url(#sw-canvas-fade)" />
-    <!-- Soft top fade so hero wash meets the viewport top flowingly -->
-    <rect x="0" y="0" width="1440" height="165" fill="url(#sw-top-fade)" />
-  </svg>
-
   <!-- Top spacer clearing the floating desktop header -->
   <div class="hidden lg:block h-20 shrink-0" aria-hidden="true"></div>
 
-  <!-- Main Focal Block (tight natural rhythm on phones, airy editorial frame on desktop) -->
-  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full relative z-10 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:py-14">
-    <div class="max-w-xl lg:max-w-[40rem] space-y-5 sm:space-y-6">
-      <h1
-        data-hero-headline
-        class="font-display font-semibold text-[2.25rem] sm:text-5xl lg:text-[3.75rem] xl:text-[4.15rem] tracking-[-0.032em] leading-[1.06] text-[#0D261C]"
-      >
-        <span class="hero-word inline-block" data-hero-word="1">Your</span>{' '}
-        <span class="hero-word inline-block" data-hero-word="1">team</span>{' '}
-        <span class="hero-word inline-block" data-hero-word="1">stays</span>{' '}
-        <span class="hero-word inline-block" data-hero-word="1">on</span>{' '}
-        <span class="hero-word inline-block" data-hero-word="1">WhatsApp.</span>{' '}
-        <br class="hidden lg:inline" />
-        <span class="hero-word inline-block" data-hero-word="2">Your</span>{' '}
-        <span class="hero-word inline-block" data-hero-word="2">records</span>{' '}
-        <span class="hero-word inline-block" data-hero-word="2">stay</span>{' '}
-        <span class="hero-word inline-block text-[#6B7E2B]" data-hero-word="accent">clean.</span>
-      </h1>
-
-      <!-- On mobile/tablet, supporting copy + trust reassurance sit right under headline for one clean reading sweep -->
-      <p
-        data-hero-sub
-        class="lg:hidden font-body text-[15px] text-[#3E4C43] leading-[1.6] max-w-md"
-      >
-        Built for Kerala seafood and spice plants too big for paper registers and WhatsApp chaos, and too lean for a bloated ERP.
-      </p>
-
-      <!-- Tight single-line actions on phones too (pick pipeline + low-pressure batch walkthrough) -->
-      <div class="flex flex-nowrap sm:flex-wrap items-center gap-4 sm:gap-6 pt-1">
-        <a
-          href="/#sectors"
-          data-hero-cta
-          class="sw-press inline-flex items-center justify-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-[13.5px] sm:text-[14.5px] font-medium px-4 sm:px-6 py-3 sm:py-3.5 rounded-[5px] whitespace-nowrap shrink-0 group shadow-[0_6px_18px_rgba(13,46,33,0.18)]"
+  <!-- Main Focal Block: True 12-column grid guarantees zero overlap at 1024px+ -->
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full relative z-10 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <!-- Left: Copy & CTAs -->
+      <div class="lg:col-span-6 max-w-xl space-y-5 sm:space-y-6">
+        <h1
+          data-hero-headline
+          class="font-display font-semibold text-[2.25rem] sm:text-5xl lg:text-[3.2rem] xl:text-[3.9rem] tracking-[-0.032em] leading-[1.06] text-[#0D261C]"
         >
-          <span>See Your Pipeline</span>
-          <Icon
-            name="ArrowDown"
-            size={15}
-            class="transition-transform duration-200 group-hover:translate-y-0.5"
-          />
-        </a>
+          <span class="hero-word inline-block" data-hero-word="1">Your</span>{' '}
+          <span class="hero-word inline-block" data-hero-word="1">team</span>{' '}
+          <span class="hero-word inline-block" data-hero-word="1">stays</span>{' '}
+          <span class="hero-word inline-block" data-hero-word="1">on</span>{' '}
+          <span class="hero-word inline-block" data-hero-word="1">WhatsApp.</span>{' '}
+          <br class="hidden lg:inline" />
+          <span class="hero-word inline-block" data-hero-word="2">Your</span>{' '}
+          <span class="hero-word inline-block" data-hero-word="2">records</span>{' '}
+          <span class="hero-word inline-block" data-hero-word="2">stay</span>{' '}
+          <span class="hero-word inline-block text-[#6B7E2B]" data-hero-word="accent">clean.</span>
+        </h1>
 
-        <a
-          href="/#contact"
-          data-hero-cta
-          class="inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14px] font-medium text-[#0E2219] hover:text-[#6B7E2B] transition-colors whitespace-nowrap shrink-0 group py-2"
+        <!-- On mobile/tablet, supporting copy + trust reassurance sit right under headline for one clean reading sweep -->
+        <p
+          data-hero-sub
+          class="lg:hidden font-body text-[15px] text-[#3E4C43] leading-[1.6] max-w-md"
         >
-          <span>Walk Through a Batch</span>
-          <Icon
-            name="ArrowRight"
-            size={14}
-            class="transition-transform duration-200 group-hover:translate-x-0.5"
-          />
-        </a>
+          Built for Kerala seafood and spice plants too big for paper registers and WhatsApp chaos, and too lean for a bloated ERP.
+        </p>
+
+        <!-- Tight single-line actions on phones too (pick pipeline + low-pressure batch walkthrough) -->
+        <div class="flex flex-nowrap sm:flex-wrap items-center gap-4 sm:gap-6 pt-1">
+          <a
+            href="/#sectors"
+            data-hero-cta
+            class="sw-press inline-flex items-center justify-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-[13.5px] sm:text-[14.5px] font-medium px-4 sm:px-6 py-3 sm:py-3.5 rounded-[5px] whitespace-nowrap shrink-0 group shadow-[0_6px_18px_rgba(13,46,33,0.18)]"
+          >
+            <span>See Your Pipeline</span>
+            <Icon
+              name="ArrowDown"
+              size={15}
+              class="transition-transform duration-200 group-hover:translate-y-0.5"
+            />
+          </a>
+
+          <a
+            href="/#contact"
+            data-hero-cta
+            class="inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14px] font-medium text-[#0E2219] hover:text-[#6B7E2B] transition-colors whitespace-nowrap shrink-0 group py-2"
+          >
+            <span>Walk Through a Batch</span>
+            <Icon
+              name="ArrowRight"
+              size={14}
+              class="transition-transform duration-200 group-hover:translate-x-0.5"
+            />
+          </a>
+        </div>
+
+        <!-- Mobile/Tablet trust strip (visible immediately on WhatsApp phone opens) -->
+        <div class="lg:hidden flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-2 font-mono text-[10px] uppercase tracking-[0.09em] text-[#4B574F]">
+          <span data-hero-trust>Malayalam &amp; Manglish</span>
+          <span class="text-[#C9C6B8]" aria-hidden="true">·</span>
+          <span data-hero-trust>No Floor Dashboards</span>
+          <span class="text-[#C9C6B8]" aria-hidden="true">·</span>
+          <span data-hero-trust>Excel, Tally &amp; Vyapar</span>
+        </div>
       </div>
 
-      <!-- Mobile/Tablet trust strip (visible immediately on WhatsApp phone opens) -->
-      <div class="lg:hidden flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-2 font-mono text-[10px] uppercase tracking-[0.09em] text-[#4B574F]">
-        <span data-hero-trust>Malayalam &amp; Manglish</span>
-        <span class="text-[#C9C6B8]" aria-hidden="true">·</span>
-        <span data-hero-trust>No Floor Dashboards</span>
-        <span class="text-[#C9C6B8]" aria-hidden="true">·</span>
-        <span data-hero-trust>Excel, Tally &amp; Vyapar</span>
+      <!-- Right: Live Floor-to-Excel Editorial Stack (desktop only, crisp at 1024px+ with zero overlap) -->
+      <div
+        class="pointer-events-none hidden lg:flex lg:col-span-6 items-center justify-end relative"
+        aria-hidden="true"
+      >
+        <div
+          class="absolute right-0 top-1/2 -translate-y-1/2 w-[480px] h-[480px] rounded-full"
+          style="background: radial-gradient(circle, rgba(217, 225, 208, 0.72) 0%, rgba(232, 237, 225, 0.3) 50%, rgba(245, 243, 236, 0) 75%);"
+        ></div>
+
+        <div
+          class="absolute right-6 top-6 bottom-6 w-[430px] opacity-[0.42]"
+          style="background-image: linear-gradient(to right, #C9C1B0 1px, transparent 1px), linear-gradient(to bottom, #C9C1B0 1px, transparent 1px); background-size: 44px 44px; mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, black 35%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, black 35%, transparent 100%);"
+        ></div>
+
+        <div class="relative w-full max-w-[500px] h-[410px]">
+          <svg
+            viewBox="0 0 500 410"
+            class="absolute inset-0 w-full h-full overflow-visible"
+            fill="none"
+          >
+            <path d="M132 104 C132 128, 198 124, 198 142" stroke="#6B7E2B" stroke-opacity="0.48" stroke-width="1.4" class="sw-packet-line" />
+            <path d="M332 304 C332 326, 356 322, 356 338" stroke="#0D2E21" stroke-opacity="0.38" stroke-width="1.4" class="sw-packet-line" />
+          </svg>
+
+          <!-- 1. Floating WhatsApp Voice Note Card -->
+          <div
+            data-hero-card
+            data-parallax
+            data-parallax-x="-12"
+            data-parallax-y="-22"
+            class="absolute top-0 left-0 w-[262px] rounded-[12px] bg-[#FBFAF6] border border-[#D6D2C4] p-3.5 shadow-[0_18px_38px_-14px_rgba(13,46,33,0.18)]"
+          >
+            <div class="flex items-center justify-between gap-2 pb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-[#0D2E21] text-[#F5F3EC] font-mono text-[9.5px] font-semibold flex items-center justify-center">
+                  W
+                </span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-[#526356]">
+                  Floor voice note
+                </span>
+              </div>
+              <span class="font-mono text-[9.5px] text-[#6B7E2B]">0:05</span>
+            </div>
+
+            <div class="flex items-center gap-[3px] h-7 px-2.5 rounded-[7px] bg-[#E9EDDC]">
+              <span class="w-2 h-2 rounded-full bg-[#6B7E2B] mr-1.5 shrink-0"></span>
+              {[38, 72, 54, 92, 62, 42, 84, 96, 58, 36, 76, 88, 48, 66, 40, 28].map((h, i) => (
+                <span
+                  class={`flex-1 rounded-full ${i < 10 ? 'bg-[#0D2E21]' : 'bg-[#6B7E2B]/40'} ${i % 3 === 0 ? 'sw-bar-1' : i % 3 === 1 ? 'sw-bar-2' : 'sw-bar-3'}`}
+                  style={`height: ${h}%;`}
+                ></span>
+              ))}
+            </div>
+
+            <p class="mt-2 font-mono text-[10px] text-[#4B574F] leading-snug">
+              "Poovalan 12 crate, 60/70, 1.8°C · Guntur 10 sack ok"
+            </p>
+          </div>
+
+          <!-- 2. Main Focal Card: Live Seafood & Spices Register -->
+          <div
+            data-hero-card
+            data-parallax
+            data-parallax-x="-6"
+            data-parallax-y="-10"
+            class="absolute top-[134px] left-[24px] right-0 rounded-[9px] bg-[#FFFFFF] border border-[#C9C1B0] overflow-hidden shadow-[0_26px_58px_-18px_rgba(13,46,33,0.22)]"
+          >
+            <div class="bg-[#0D2E21] px-4 py-2.5 flex items-center justify-between gap-2 text-[#F5F3EC]">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#A8B86A]"></span>
+                <span class="font-mono text-[10.5px] tracking-[0.04em]">Shift_Log.xlsx</span>
+              </div>
+              <span class="font-mono text-[9.5px] uppercase tracking-[0.1em] text-[#C8D4CE]">
+                Verified · Live
+              </span>
+            </div>
+
+            <div class="grid grid-cols-12 px-4 py-2 bg-[#EFECE4] border-b border-[#D6D2C4] font-mono text-[9.5px] uppercase tracking-[0.08em] text-[#526356]">
+              <span class="col-span-3">Lot / Batch</span>
+              <span class="col-span-4">Line</span>
+              <span class="col-span-3">Output</span>
+              <span class="col-span-2 text-right">Status</span>
+            </div>
+
+            <div class="grid grid-cols-12 items-center px-4 py-3 border-b border-[#E4E0D4] text-[11.5px] sw-row-pulse">
+              <span class="col-span-3 font-mono font-medium text-[#0F172A]">SF-104</span>
+              <span class="col-span-4 text-[#334155] truncate">PDTO · 60/70</span>
+              <span class="col-span-3 font-mono text-[#0F766E] tabular-nums">63.1% yield</span>
+              <span class="col-span-2 text-right">
+                <span class="inline-block font-mono text-[9px] font-semibold uppercase tracking-[0.06em] px-1.5 py-0.5 rounded-[3px] bg-[#FEF3C7] text-[#B45309]">
+                  Hold
+                </span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-12 items-center px-4 py-3 text-[11.5px] bg-[#FBFAF6]">
+              <span class="col-span-3 font-mono font-medium text-[#1C1917]">SP-208</span>
+              <span class="col-span-4 text-[#44403C] truncate">Chilli · 100g</span>
+              <span class="col-span-3 font-mono text-[#0D2E21] tabular-nums">2,458 pcs</span>
+              <span class="col-span-2 text-right">
+                <span class="inline-block font-mono text-[9px] font-semibold uppercase tracking-[0.06em] px-1.5 py-0.5 rounded-[3px] bg-[#E9EDDC] text-[#4C5E18]">
+                  Ready
+                </span>
+              </span>
+            </div>
+          </div>
+
+          <!-- 3. Bottom-Right Sync Card: Excel / Tally / Vyapar + trend sparkline -->
+          <div
+            data-hero-card
+            data-parallax
+            data-parallax-x="-14"
+            data-parallax-y="10"
+            class="absolute bottom-0 right-0 w-[282px] rounded-[10px] bg-[#082016] text-[#F5F3EC] border border-white/12 p-4 shadow-[0_22px_44px_-14px_rgba(8,32,22,0.42)]"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="font-mono text-[9.5px] uppercase tracking-[0.1em] text-[#A8B86A]">
+                  Synced for accounts
+                </div>
+                <div class="font-display font-semibold text-sm text-white">
+                  Excel · Tally · Vyapar
+                </div>
+              </div>
+
+              <svg viewBox="0 0 76 28" class="w-[74px] h-[28px] shrink-0" fill="none">
+                <path
+                  d="M2 22 C14 20, 22 14, 34 15 C46 16, 54 8, 74 4"
+                  stroke="#A8B86A"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <circle cx="74" cy="4" r="3" fill="#F5F3EC" />
+              </svg>
+            </div>
+
+            <div class="mt-3 pt-2.5 border-t border-white/12 flex items-center justify-between font-mono text-[10px] text-[#C8D4CE]">
+              <span>2 lots verified</span>
+              <span class="text-[#A8B86A]">0 evening re-typing</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -303,12 +294,13 @@ import Icon from '../ui/Icon.astro';
     const ctas = Array.from(hero.querySelectorAll<HTMLElement>('[data-hero-cta]'));
     const rule = hero.querySelector<HTMLElement>('[data-hero-rule]');
     const trustItems = Array.from(hero.querySelectorAll<HTMLElement>('[data-hero-trust]'));
+    const heroCards = Array.from(hero.querySelectorAll<HTMLElement>('[data-hero-card]'));
 
     const allWords = [...line1Words, ...line2Words, ...(accentWord ? [accentWord] : [])];
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (reduced) {
-      gsap.set([...allWords, ...subs, ...ctas, ...trustItems], { opacity: 1, y: 0, scale: 1 });
+      gsap.set([...allWords, ...subs, ...ctas, ...trustItems, ...heroCards], { opacity: 1, y: 0, scale: 1 });
       if (rule) gsap.set(rule, { scaleX: 1 });
       return;
     }
@@ -317,6 +309,7 @@ import Icon from '../ui/Icon.astro';
     gsap.set(allWords, { opacity: 0, y: 26, scale: 0.9 });
     gsap.set(subs, { opacity: 0, y: 14 });
     gsap.set(ctas, { opacity: 0, y: 16, scale: 0.92 });
+    gsap.set(heroCards, { opacity: 0, y: 22, scale: 0.95 });
     if (rule) gsap.set(rule, { scaleX: 0 });
     gsap.set(trustItems, { opacity: 0, y: 10 });
 
@@ -325,7 +318,24 @@ import Icon from '../ui/Icon.astro';
       const tl = gsap.timeline({ delay: startDelay });
       heroTimeline = tl;
 
-      // 1. "Your team stays on WhatsApp." jumps in word-by-word
+      // 1. Right-side editorial cards glide into place calmly alongside headline
+      if (heroCards.length) {
+        tl.to(
+          heroCards,
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.68,
+            stagger: 0.11,
+            ease: 'power3.out',
+            clearProps: 'transform'
+          },
+          0.12
+        );
+      }
+
+      // 2. "Your team stays on WhatsApp." jumps in word-by-word
       tl.to(
         line1Words,
         {

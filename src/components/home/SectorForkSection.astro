@@ -4,7 +4,6 @@ import Icon from '../ui/Icon.astro';
 const sectors = [
   {
     id: 'seafood',
-    region: 'Aroor · Chandiroor · Kochi',
     title: 'Seafood Processing & Peeling',
     terms: 'Raw catch · peeling yield · glaze % · freezing · master cartons · export traceability',
     href: '/seafood',
@@ -12,12 +11,10 @@ const sectors = [
     image: '/seafood-platter.webp',
     imageAlt: 'Fresh Kerala prawns, peeled shrimp and Indian squid on crushed ice',
     cardClass: 'bg-[#F4F8FA] border-[#D3E3EC] hover:border-[#0284C7]/60',
-    tagClass: 'text-[#0369A1]',
     btnClass: 'bg-[#10171C] hover:bg-[#1E2B34] text-[#FAF6F0]'
   },
   {
     id: 'spices',
-    region: 'Ernakulam · Idukki',
     title: 'Spices Repacking & Blending',
     terms: 'Bulk sacks · pouch runs · changeover downtime · film scrap · FSSAI / expiry · Tally & Vyapar',
     href: '/spices',
@@ -25,7 +22,6 @@ const sectors = [
     image: '/spices-platter.webp',
     imageAlt: 'Overhead platter of turmeric, chilli, coriander, cumin and black pepper',
     cardClass: 'bg-[#FBF3E4] border-[#EAD8B6] hover:border-[#C24A16]/60',
-    tagClass: 'text-[#9A4A10]',
     btnClass: 'bg-[#C24A16] hover:bg-[#A33B0E] text-[#FAF6F0]'
   }
 ];
@@ -51,9 +47,6 @@ const sectors = [
         >
           <div class="flex items-start justify-between gap-4">
             <div class="space-y-2 min-w-0">
-              <div class={`font-mono text-[10.5px] uppercase tracking-[0.1em] ${s.tagClass}`}>
-                {s.region}
-              </div>
               <h3 class="font-display font-semibold text-xl sm:text-[1.35rem] text-[#18110E] tracking-[-0.02em] leading-snug">
                 {s.title}
               </h3>
