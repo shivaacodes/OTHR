@@ -22,91 +22,48 @@ const p = isSpices
   ? {
       bg: 'bg-[#FAF8F5] border-b border-[#DFD5C5]',
       heading: 'text-[#1C1917]',
+      rule: 'border-[#1C1917]',
       divider: 'border-[#DFD5C5]',
       num: 'text-[#B45309]',
-      numAfter: 'text-[#15803D]',
       title: 'text-[#1C1917]',
       meta: 'text-[#78716C]',
-      bodyToday: 'text-[#57534E]',
-      bodyWith: 'text-[#1C1917]',
-      track: 'bg-[#F1EAE0] border-[#DFD5C5]',
-      pillToday: 'bg-[#1C1917] text-[#FAF8F5]',
-      pillWith: 'bg-[#B45309] text-white',
-      idleBtn: 'text-[#57534E] hover:text-[#1C1917]'
+      todayText: 'text-[#57534E]',
+      withText: 'text-[#1C1917]',
+      withLabel: 'text-[#B45309]'
     }
   : {
       bg: 'bg-[#F4F7F9] border-b border-[#CBD5E1]',
       heading: 'text-[#0F172A]',
+      rule: 'border-[#0F172A]',
       divider: 'border-[#CBD5E1]',
       num: 'text-[#0F766E]',
-      numAfter: 'text-[#0F766E]',
       title: 'text-[#0F172A]',
       meta: 'text-[#64748B]',
-      bodyToday: 'text-[#475569]',
-      bodyWith: 'text-[#0F172A]',
-      track: 'bg-[#E6EEF3] border-[#CBD5E1]',
-      pillToday: 'bg-[#0F172A] text-white',
-      pillWith: 'bg-[#0F766E] text-white',
-      idleBtn: 'text-[#475569] hover:text-[#0F172A]'
+      todayText: 'text-[#475569]',
+      withText: 'text-[#0F172A]',
+      withLabel: 'text-[#0F766E]'
     };
 ---
 
-<section class={p.bg} data-floor-compare={theme}>
+<section class={p.bg}>
   <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
-    <!-- Clean heading + ONE crisp global toggle (transforms all 4 rows simultaneously) -->
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-      <h2 class={`font-display font-semibold text-2xl sm:text-4xl tracking-[-0.028em] ${p.heading}`}>
-        {heading}
-      </h2>
+    <h2 class={`font-display font-semibold text-2xl sm:text-4xl tracking-[-0.028em] ${p.heading}`}>
+      {heading}
+    </h2>
 
-      <div
-        class={`inline-grid grid-cols-2 p-1 rounded-[8px] border self-start sm:self-auto ${p.track}`}
-        role="tablist"
-        aria-label="Compare current process with Sanchara"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected="true"
-          data-fc-mode="today"
-          data-active-cls={p.pillToday}
-          data-idle-cls={p.idleBtn}
-          class={`sw-press px-4 py-2 rounded-[6px] font-mono text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap ${p.pillToday}`}
-        >
-          How it runs now
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected="false"
-          data-fc-mode="with"
-          data-active-cls={p.pillWith}
-          data-idle-cls={p.idleBtn}
-          class={`sw-press px-4 py-2 rounded-[6px] font-mono text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap ${p.idleBtn}`}
-        >
-          With Sanchara
-        </button>
-      </div>
-    </div>
-
-    <!-- Borderless Architectural Ledger (4 spacious, hyper-readable rows — zero card clutter) -->
-    <div class={`border-t-2 ${isSpices ? 'border-[#1C1917]' : 'border-[#0F172A]'} divide-y ${p.divider}`}>
+    <!-- Clean borderless ledger showing Now and With Sanchara side by side (no toggle needed) -->
+    <div class={`border-t-2 ${p.rule} divide-y ${p.divider}`}>
       {stages.map((s) => (
         <article
           id={`stage-${theme}-${s.id}`}
-          class="scroll-mt-24 py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline"
+          class="scroll-mt-24 py-6 sm:py-7 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start"
         >
-          <div class="md:col-span-5 flex items-baseline gap-4 min-w-0">
-            <span
-              data-fc-num
-              data-cls-today={p.num}
-              data-cls-with={p.numAfter}
-              class={`font-display font-semibold text-2xl sm:text-[1.7rem] tracking-[-0.03em] shrink-0 transition-colors ${p.num}`}
-            >
+          <div class="lg:col-span-4 flex items-baseline gap-4 min-w-0">
+            <span class={`font-display font-semibold text-2xl sm:text-[1.7rem] tracking-[-0.03em] shrink-0 ${p.num}`}>
               {s.num}
             </span>
             <div class="min-w-0 space-y-0.5">
-              <h3 class={`font-display font-semibold text-lg sm:text-[1.22rem] tracking-[-0.018em] leading-snug ${p.title}`}>
+              <h3 class={`font-display font-semibold text-lg sm:text-[1.18rem] tracking-[-0.018em] leading-snug ${p.title}`}>
                 {s.title}
               </h3>
               <div class={`font-mono text-[11px] ${p.meta}`}>
@@ -115,76 +72,27 @@ const p = isSpices
             </div>
           </div>
 
-          <div class="md:col-span-7 md:pl-4">
-            <p data-fc-panel="today" class={`font-body text-[15px] sm:text-base leading-relaxed max-w-xl ${p.bodyToday}`}>
-              {s.today}
-            </p>
-            <p data-fc-panel="with" class={`hidden font-body text-[15px] sm:text-base leading-relaxed font-medium max-w-xl ${p.bodyWith}`}>
-              {s.sanchara}
-            </p>
+          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8">
+            <div class="space-y-1">
+              <div class={`font-mono text-[10px] uppercase tracking-[0.1em] ${p.meta}`}>
+                Now
+              </div>
+              <p class={`font-body text-sm sm:text-[15px] leading-relaxed ${p.todayText}`}>
+                {s.today}
+              </p>
+            </div>
+
+            <div class="space-y-1">
+              <div class={`font-mono text-[10px] font-medium uppercase tracking-[0.1em] ${p.withLabel}`}>
+                With Sanchara
+              </div>
+              <p class={`font-body text-sm sm:text-[15px] leading-relaxed font-medium ${p.withText}`}>
+                {s.sanchara}
+              </p>
+            </div>
           </div>
         </article>
       ))}
     </div>
   </div>
 </section>
-
-<script>
-  function initFloorCompare() {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelectorAll<HTMLElement>('[data-floor-compare]').forEach((section) => {
-      if (section.getAttribute('data-fc-ready') === 'true') return;
-      section.setAttribute('data-fc-ready', 'true');
-
-      const btns = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-fc-mode]'));
-      const todayPanels = Array.from(section.querySelectorAll<HTMLElement>('[data-fc-panel="today"]'));
-      const withPanels = Array.from(section.querySelectorAll<HTMLElement>('[data-fc-panel="with"]'));
-      const nums = Array.from(section.querySelectorAll<HTMLElement>('[data-fc-num]'));
-
-      btns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const isToday = btn.getAttribute('data-fc-mode') === 'today';
-
-          btns.forEach((b) => {
-            const active = b === btn;
-            b.setAttribute('aria-selected', String(active));
-            const aCls = (b.getAttribute('data-active-cls') || '').split(' ').filter(Boolean);
-            const iCls = (b.getAttribute('data-idle-cls') || '').split(' ').filter(Boolean);
-            b.classList.remove(...aCls, ...iCls);
-            b.classList.add(...(active ? aCls : iCls));
-          });
-
-          todayPanels.forEach((el) => el.classList.toggle('hidden', !isToday));
-          withPanels.forEach((el) => el.classList.toggle('hidden', isToday));
-
-          nums.forEach((n) => {
-            const clsT = n.getAttribute('data-cls-today') || '';
-            const clsW = n.getAttribute('data-cls-with') || '';
-            if (clsT) n.classList.toggle(clsT, isToday);
-            if (clsW) n.classList.toggle(clsW, !isToday);
-          });
-
-          if (!reduced) {
-            const showing = isToday ? todayPanels : withPanels;
-            showing.forEach((el, idx) => {
-              el.animate(
-                [
-                  { opacity: 0, transform: `translateY(${isToday ? -6 : 6}px)` },
-                  { opacity: 1, transform: 'translateY(0)' }
-                ],
-                {
-                  duration: 280,
-                  delay: idx * 35,
-                  easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
-                }
-              );
-            });
-          }
-        });
-      });
-    });
-  }
-
-  initFloorCompare();
-  document.addEventListener('astro:page-load', initFloorCompare);
-</script>
