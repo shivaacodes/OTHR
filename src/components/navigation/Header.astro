@@ -6,24 +6,83 @@ import { siteConfig } from '../../config/site';
 export interface Props {
   minimal?: boolean;
   transparentOverHero?: boolean;
+  pageTheme?: 'default' | 'spices' | 'seafood';
 }
 
-const { minimal = false, transparentOverHero = false } = Astro.props;
+const {
+  minimal = false,
+  transparentOverHero = false,
+  pageTheme = 'default'
+} = Astro.props;
+
+const rawPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const palette =
+  pageTheme === 'spices'
+    ? {
+        bg: '#FAF8F5',
+        pillBg: 'rgba(180, 83, 9, 0.11)',
+        pillDot: '#B45309',
+        activeText: 'text-[#1C1917]',
+        idleText: 'text-[#57534E] hover:text-[#1C1917]',
+        ctaBg: 'bg-[#1C1917] hover:bg-[#9A3412] text-[#FAF8F5]',
+        mobileCtaBg: 'bg-[#B45309] hover:bg-[#92400E] text-white',
+        mobileActiveBg: 'bg-[#F3EDE3] text-[#1C1917]',
+        drawerBorder: 'border-[#DFD5C5]',
+        toggleBorder: 'border-[#DFD5C5] hover:border-[#B45309] text-[#1C1917]',
+        scrim: 'bg-[#1C1917]/50'
+      }
+    : pageTheme === 'seafood'
+      ? {
+          bg: '#F4F7F9',
+          pillBg: 'rgba(15, 118, 110, 0.11)',
+          pillDot: '#0F766E',
+          activeText: 'text-[#0F172A]',
+          idleText: 'text-[#475569] hover:text-[#0F172A]',
+          ctaBg: 'bg-[#0F172A] hover:bg-[#0F766E] text-white',
+          mobileCtaBg: 'bg-[#0F766E] hover:bg-[#115E59] text-white',
+          mobileActiveBg: 'bg-[#E6F4F1] text-[#0F172A]',
+          drawerBorder: 'border-[#CBD5E1]',
+          toggleBorder: 'border-[#CBD5E1] hover:border-[#0F766E] text-[#0F172A]',
+          scrim: 'bg-[#0F172A]/50'
+        }
+      : {
+          bg: '#FAF6F0',
+          pillBg: 'rgba(194, 74, 22, 0.10)',
+          pillDot: '#C24A16',
+          activeText: 'text-[#18110E]',
+          idleText: 'text-[#57483F] hover:text-[#18110E]',
+          ctaBg: 'bg-[#18110E] hover:bg-[#C24A16] text-[#FAF6F0]',
+          mobileCtaBg: 'bg-[#C24A16] hover:bg-[#A33B0E] text-[#FAF6F0]',
+          mobileActiveBg: 'bg-[#F2EAE0] text-[#18110E]',
+          drawerBorder: 'border-[#E0D3C3]',
+          toggleBorder: 'border-[#D9CBB8] hover:border-[#C24A16] text-[#18110E]',
+          scrim: 'bg-[#18110E]/50'
+        };
+
+function isNavActive(href: string): boolean {
+  const cleanHref = href.split('#')[0].replace(/\/$/, '') || '/';
+  if (cleanHref === '/') return rawPath === '/';
+  if (cleanHref === '/product') return rawPath === '/product';
+  return rawPath === cleanHref || rawPath.startsWith(`${cleanHref}/`);
+}
 ---
 
 <header
   id="site-header"
   data-over-hero={transparentOverHero ? 'true' : 'false'}
   data-scrolled="false"
+  data-header-bg={palette.bg}
+  style={`--nav-bg: ${palette.bg};`}
   class={`w-full shrink-0 z-50 pt-[env(safe-area-inset-top)] ${
     transparentOverHero
-      ? 'sticky top-0 bg-[#FAF6F0] lg:fixed lg:top-0 lg:left-0 lg:right-0 lg:transition-[background-color] lg:duration-200 lg:data-[scrolled=false]:bg-transparent lg:data-[scrolled=true]:bg-[#FAF6F0]'
-      : 'sticky top-0 bg-[#FAF6F0]'
+      ? 'sticky top-0 bg-[var(--nav-bg)] lg:fixed lg:top-0 lg:left-0 lg:right-0 lg:transition-[background-color] lg:duration-250 lg:data-[scrolled=false]:bg-transparent lg:data-[scrolled=true]:bg-[var(--nav-bg)]'
+      : 'sticky top-0 bg-[var(--nav-bg)]'
   }`}
 >
   <div class="relative z-30 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-16 sm:h-[78px] flex items-center justify-between gap-4">
-    <!-- Left: Official Logo + Nav -->
-    <div class="flex items-center gap-8 xl:gap-11 min-w-0">
+    <!-- Left: Official Logo + Smooth Sliding-Indicator Nav -->
+    <div class="flex items-center gap-7 xl:gap-10 min-w-0">
       <a
         href="/"
         data-home-link
@@ -35,15 +94,40 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
       </a>
 
       {!minimal && (
-        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6 xl:gap-7">
-          {siteConfig.nav.map((item) => (
-            <a
-              href={item.href}
-              class="text-[13.5px] font-medium text-[#57483F] hover:text-[#C24A16] transition-colors whitespace-nowrap"
-            >
-              {item.label}
-            </a>
-          ))}
+        <nav
+          id="primary-nav"
+          aria-label="Primary navigation"
+          class="relative hidden lg:flex items-center gap-1"
+        >
+          <!-- Framer-style shared-element sliding pill indicator (spring-animated via GSAP) -->
+          <span
+            id="nav-active-pill"
+            aria-hidden="true"
+            class="pointer-events-none absolute top-0 left-0 h-full rounded-full opacity-0 z-0 will-change-transform"
+            style={`background-color: ${palette.pillBg};`}
+          >
+            <span
+              class="absolute left-1/2 -translate-x-1/2 bottom-[3px] w-4 h-[2px] rounded-full"
+              style={`background-color: ${palette.pillDot};`}
+            ></span>
+          </span>
+
+          {siteConfig.nav.map((item) => {
+            const active = isNavActive(item.href);
+            return (
+              <a
+                href={item.href}
+                data-nav-item
+                data-nav-href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class={`relative z-10 px-3.5 py-2 rounded-full text-[13.5px] font-medium transition-colors whitespace-nowrap ${
+                  active ? palette.activeText : palette.idleText
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
       )}
     </div>
@@ -61,7 +145,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
       <div class="flex items-center gap-3 shrink-0">
         <a
           href="/#contact"
-          class="sw-press hidden sm:inline-flex items-center gap-2 bg-[#18110E] hover:bg-[#C24A16] text-[#FAF6F0] text-xs sm:text-[13px] font-medium px-4 sm:px-5 py-2.5 rounded-[5px] whitespace-nowrap"
+          class={`sw-press hidden sm:inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium px-4 sm:px-5 py-2.5 rounded-[5px] whitespace-nowrap ${palette.ctaBg}`}
         >
           <span>Walk Through a Batch</span>
         </a>
@@ -69,7 +153,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
         <button
           type="button"
           id="mobile-menu-toggle"
-          class="sw-press lg:hidden relative inline-flex items-center justify-center w-10 h-10 rounded-[5px] cursor-pointer border border-[#D9CBB8] bg-transparent hover:border-[#C24A16] text-[#18110E] touch-manipulation"
+          class={`sw-press lg:hidden relative inline-flex items-center justify-center w-10 h-10 rounded-[5px] cursor-pointer border bg-transparent touch-manipulation ${palette.toggleBorder}`}
           aria-label="Open navigation menu"
           aria-expanded="false"
           aria-controls="mobile-nav-drawer"
@@ -91,43 +175,59 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
     )}
   </div>
 
-  <!-- Backdrop scrim dimming page content behind open mobile menu (notch-safe, eliminates button confusion) -->
+  <!-- Backdrop scrim dimming page content behind open mobile menu -->
   {!minimal && (
     <div
       id="mobile-nav-backdrop"
       data-open="false"
       aria-hidden="true"
-      class="lg:hidden absolute top-full left-0 right-0 h-[100dvh] z-10 bg-[#18110E]/55 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-250 ease-out"
+      class={`lg:hidden absolute top-full left-0 right-0 h-[100dvh] z-10 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-250 ease-out ${palette.scrim}`}
     ></div>
   )}
 
-  <!-- Solid smooth animated mobile drawer (no nested backdrop-blur compositor bug) -->
+  <!-- Seamless mobile drawer matching current page surface -->
   {!minimal && (
     <div
       id="mobile-nav-drawer"
       data-open="false"
       aria-hidden="true"
-      class="sw-drawer lg:hidden absolute top-full left-0 right-0 z-20 bg-[#FAF6F0] text-[#18110E] border-b border-[#E0D3C3] shadow-[0_18px_42px_rgba(24,17,14,0.2)]"
+      style={`background-color: ${palette.bg};`}
+      class={`sw-drawer lg:hidden absolute top-full left-0 right-0 z-20 text-[#18110E] shadow-[0_18px_42px_rgba(15,23,42,0.16)]`}
       aria-label="Mobile navigation"
     >
       <div class="sw-drawer-inner">
-        <div class="max-w-7xl mx-auto px-5 sm:px-6 pt-3 pb-5 space-y-0.5">
-          {siteConfig.nav.map((item, idx) => (
-            <a
-              href={item.href}
-              data-mobile-nav-link
-              class="flex items-center justify-between py-3.5 border-b border-[#EAE0D2] text-[15px] font-medium text-[#18110E] hover:text-[#C24A16] active:text-[#C24A16]"
-            >
-              <span>{item.label}</span>
-              <span class="font-mono text-[11px] text-[#78655A]">0{idx + 1}</span>
-            </a>
-          ))}
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 pt-2 pb-5 space-y-1">
+          {siteConfig.nav.map((item, idx) => {
+            const active = isNavActive(item.href);
+            return (
+              <a
+                href={item.href}
+                data-mobile-nav-link
+                aria-current={active ? 'page' : undefined}
+                class={`flex items-center justify-between px-3 py-3 rounded-[6px] text-[15px] font-medium transition-colors ${
+                  active ? palette.mobileActiveBg : 'text-[#18110E] hover:opacity-80'
+                }`}
+              >
+                <span class="inline-flex items-center gap-2.5">
+                  {active && (
+                    <span
+                      class="w-1.5 h-1.5 rounded-full shrink-0"
+                      style={`background-color: ${palette.pillDot};`}
+                      aria-hidden="true"
+                    ></span>
+                  )}
+                  <span>{item.label}</span>
+                </span>
+                <span class="font-mono text-[11px] text-[#78716C]">0{idx + 1}</span>
+              </a>
+            );
+          })}
 
-          <div class="sw-drawer-cta pt-4">
+          <div class="sw-drawer-cta pt-3">
             <a
               href="/#contact"
               data-mobile-nav-link
-              class="sw-press w-full inline-flex items-center justify-center gap-2 bg-[#C24A16] hover:bg-[#A33B0E] text-[#FAF6F0] text-sm font-medium px-5 py-3.5 rounded-[5px]"
+              class={`sw-press w-full inline-flex items-center justify-center gap-2 text-sm font-medium px-5 py-3.5 rounded-[5px] ${palette.mobileCtaBg}`}
             >
               <span>Walk Through a Batch</span>
               <Icon name="ArrowRight" size={16} />
@@ -140,6 +240,15 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
 </header>
 
 <script>
+  import gsap from 'gsap';
+
+  type PillRect = { x: number; w: number; path: string };
+  declare global {
+    interface Window {
+      __swNavPill?: PillRect | null;
+    }
+  }
+
   let headerListenersBound = false;
   let scrollRafId = 0;
 
@@ -160,7 +269,6 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
 
     const y = Math.max(0, window.scrollY);
     const currentlyScrolled = header.getAttribute('data-scrolled') === 'true';
-    // Hysteresis prevents rapid flipping near the top during bounce or momentum scroll
     const nextScrolled = isOpen || (currentlyScrolled ? y > 20 : y > 48);
 
     if (nextScrolled !== currentlyScrolled) {
@@ -207,14 +315,93 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
     syncHeaderScroll();
   }
 
+  function initNavIndicator() {
+    const nav = document.getElementById('primary-nav');
+    const pill = document.getElementById('nav-active-pill');
+    if (!nav || !pill) return;
+
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('[data-nav-item]'));
+    const activeLink = nav.querySelector<HTMLAnchorElement>('[aria-current="page"]');
+    const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const getMetrics = (el: HTMLElement) => {
+      const navRect = nav.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      return {
+        x: elRect.left - navRect.left,
+        w: elRect.width
+      };
+    };
+
+    const movePill = (target: HTMLElement | null, immediate = false) => {
+      if (!target) {
+        gsap.to(pill, {
+          opacity: 0,
+          duration: immediate || reduced ? 0 : 0.18,
+          ease: 'power2.out'
+        });
+        return;
+      }
+
+      const { x, w } = getMetrics(target);
+      if (w <= 0) return;
+
+      gsap.killTweensOf(pill);
+      if (immediate || reduced) {
+        gsap.set(pill, { x, width: w, opacity: 1 });
+      } else {
+        gsap.to(pill, {
+          x,
+          width: w,
+          opacity: 1,
+          duration: 0.42,
+          ease: 'power3.out'
+        });
+      }
+    };
+
+    if (activeLink) {
+      const target = getMetrics(activeLink);
+      const prev = window.__swNavPill;
+      if (prev && prev.path !== currentPath && !reduced && target.w > 0) {
+        // Spring glide from previous page's selected nav item (Framer layoutId feel)
+        gsap.set(pill, { x: prev.x, width: prev.w, opacity: 1 });
+        gsap.to(pill, {
+          x: target.x,
+          width: target.w,
+          opacity: 1,
+          duration: 0.48,
+          ease: 'back.out(1.25)'
+        });
+      } else {
+        movePill(activeLink, true);
+      }
+      window.__swNavPill = { x: target.x, w: target.w, path: currentPath };
+    } else {
+      gsap.set(pill, { opacity: 0 });
+    }
+
+    links.forEach((link) => {
+      link.onmouseenter = () => movePill(link, false);
+      link.onfocus = () => movePill(link, false);
+      link.onclick = () => {
+        const { x, w } = getMetrics(link);
+        window.__swNavPill = { x, w, path: currentPath };
+      };
+    });
+
+    nav.onmouseleave = () => movePill(activeLink, false);
+  }
+
   function initHeader() {
     const toggle = document.getElementById('mobile-menu-toggle');
     const drawer = document.getElementById('mobile-nav-drawer');
     const backdrop = document.getElementById('mobile-nav-backdrop');
 
     applyDrawerState(false);
+    initNavIndicator();
 
-    // Clicking the logo while already on Home scrolls smoothly to top without a redundant page swap
     document.querySelectorAll<HTMLAnchorElement>('[data-home-link]').forEach((homeLink) => {
       homeLink.onclick = (e) => {
         const path = window.location.pathname.replace(/\/$/, '') || '/';
@@ -250,9 +437,11 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
     if (!headerListenersBound) {
       headerListenersBound = true;
       window.addEventListener('scroll', scheduleHeaderSync, { passive: true });
-      window.addEventListener('resize', scheduleHeaderSync, { passive: true });
+      window.addEventListener('resize', () => {
+        scheduleHeaderSync();
+        initNavIndicator();
+      }, { passive: true });
 
-      // Close drawer cleanly when tapping anywhere outside the header
       document.addEventListener('click', (e) => {
         const activeDrawer = document.getElementById('mobile-nav-drawer');
         const activeHeader = document.getElementById('site-header');

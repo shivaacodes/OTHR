@@ -23,6 +23,7 @@ export interface Props {
   noindex?: boolean;
   breadcrumbs?: BreadcrumbItem[];
   pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
+  pageTheme?: 'default' | 'spices' | 'seafood';
   extraSchema?: Record<string, unknown>[];
 }
 
@@ -38,8 +39,23 @@ const {
   noindex = false,
   breadcrumbs = [],
   pageType = 'WebPage',
+  pageTheme = 'default',
   extraSchema = []
 } = Astro.props;
+
+const themeSurface =
+  pageTheme === 'spices'
+    ? '#FAF8F5'
+    : pageTheme === 'seafood'
+      ? '#F4F7F9'
+      : '#FAF6F0';
+
+const themeFooterBackdrop =
+  pageTheme === 'spices'
+    ? '#1C1917'
+    : pageTheme === 'seafood'
+      ? '#0F172A'
+      : '#18110E';
 
 const baseUrl = siteConfig.url;
 const resolvedPath = canonicalPath || Astro.url.pathname;
@@ -170,7 +186,7 @@ const structuredDataSchema = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robotsContent} />
-    <meta name="theme-color" content="#FAF6F0" />
+    <meta name="theme-color" content={themeSurface} />
     <meta name="geo.region" content="IN-KL" />
     <meta name="geo.placename" content="Kerala, India" />
     <link rel="canonical" href={canonicalURL} />
@@ -233,7 +249,10 @@ const structuredDataSchema = {
       />
     )}
   </head>
-  <body class="bg-[#FAF6F0] text-[#18110E] font-body antialiased selection:bg-[#C24A16] selection:text-[#FAF6F0] flex flex-col min-h-screen">
+  <body
+    class="text-[#18110E] font-body antialiased selection:bg-[#C24A16] selection:text-[#FAF6F0] flex flex-col min-h-screen"
+    style={`background-color: ${themeSurface};`}
+  >
     {showIntro && <IntroSplash />}
 
     <a
@@ -243,9 +262,9 @@ const structuredDataSchema = {
       Skip to content
     </a>
 
-    <Header minimal={minimalNav} transparentOverHero={transparentHeader} />
+    <Header minimal={minimalNav} transparentOverHero={transparentHeader} pageTheme={pageTheme} />
 
-    <div class="bg-[#FAF6F0] relative z-10 w-full flex-1 overflow-x-clip">
+    <div class="relative z-10 w-full flex-1 overflow-x-clip" style={`background-color: ${themeSurface};`}>
       <main id="main-content">
         <slot />
       </main>
@@ -253,9 +272,10 @@ const structuredDataSchema = {
 
     {!hideFooter && (
       <>
-        <!-- Fixed bottom viewport backdrop: keeps bottom overscroll solid #18110E without adding scroll height -->
+        <!-- Fixed bottom viewport backdrop: keeps bottom overscroll solid without adding scroll height -->
         <div
-          class="pointer-events-none fixed bottom-0 left-0 right-0 h-[50vh] bg-[#18110E] z-0"
+          class="pointer-events-none fixed bottom-0 left-0 right-0 h-[50vh] z-0"
+          style={`background-color: ${themeFooterBackdrop};`}
           aria-hidden="true"
         ></div>
         <Footer />

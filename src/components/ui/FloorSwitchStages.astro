@@ -165,6 +165,16 @@ const palette = isSpices
 
             todayP?.classList.toggle('hidden', !isToday);
             withP?.classList.toggle('hidden', isToday);
+            const activePanel = isToday ? todayP : withP;
+            if (activePanel && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              activePanel.animate(
+                [
+                  { opacity: 0, transform: `translateX(${isToday ? -8 : 8}px)` },
+                  { opacity: 1, transform: 'translateX(0)' }
+                ],
+                { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+              );
+            }
 
             btns.forEach((b) => {
               const active = b === btn;

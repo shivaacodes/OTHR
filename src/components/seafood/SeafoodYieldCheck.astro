@@ -156,11 +156,15 @@ const init = checks[0];
 
 <script define:vars={{ checksData: checks }}>
   function initSeafoodYieldCheck() {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.querySelectorAll('[data-seafood-yield-check]').forEach((root) => {
       if (root.getAttribute('data-yc-ready') === 'true') return;
       root.setAttribute('data-yc-ready', 'true');
 
       const btns = Array.from(root.querySelectorAll('[data-yc-btn]'));
+      const pulseTargets = ['raw', 'final', 'yield', 'status', 'note-wrap']
+        .map((k) => root.querySelector(`[data-yc="${k}"]`))
+        .filter(Boolean);
       const setText = (key, val) => {
         const el = root.querySelector(`[data-yc="${key}"]`);
         if (el) el.textContent = val;
@@ -204,6 +208,22 @@ const init = checks[0];
             noteWrap.className = isOk
               ? 'rounded-[4px] px-3 py-2 text-xs font-mono flex items-start gap-2 bg-[#E6F4F1] border border-[#99D5CC] text-[#0F766E]'
               : 'rounded-[4px] px-3 py-2 text-xs font-mono flex items-start gap-2 bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B]';
+          }
+
+          if (!reduced) {
+            pulseTargets.forEach((el, idx) => {
+              el.animate(
+                [
+                  { opacity: 0.45, transform: 'translateY(5px) scale(0.96)' },
+                  { opacity: 1, transform: 'translateY(0) scale(1)' }
+                ],
+                {
+                  duration: 280,
+                  delay: idx * 24,
+                  easing: 'cubic-bezier(0.22, 1.32, 0.36, 1)'
+                }
+              );
+            });
           }
 
           btns.forEach((b) => {

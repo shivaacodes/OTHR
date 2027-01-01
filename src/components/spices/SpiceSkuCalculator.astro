@@ -144,11 +144,15 @@ const init = skus[1]; // Default 100g
 
 <script define:vars={{ skusData: skus }}>
   function initSpiceSkuCalc() {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.querySelectorAll('[data-spice-sku-calc]').forEach((root) => {
       if (root.getAttribute('data-sc-ready') === 'true') return;
       root.setAttribute('data-sc-ready', 'true');
 
       const btns = Array.from(root.querySelectorAll('[data-sc-sku]'));
+      const pulseTargets = ['expected', 'overfill', 'scrap', 'net', 'stamp']
+        .map((k) => root.querySelector(`[data-sc="${k}"]`))
+        .filter(Boolean);
       const setText = (key, val) => {
         const el = root.querySelector(`[data-sc="${key}"]`);
         if (el) el.textContent = val;
@@ -168,6 +172,22 @@ const init = skus[1]; // Default 100g
           setText('net', sku.netPacks.toLocaleString('en-IN'));
           const alertSpan = root.querySelector('[data-sc="alert"] span');
           if (alertSpan) alertSpan.textContent = sku.alert;
+
+          if (!reduced) {
+            pulseTargets.forEach((el, idx) => {
+              el.animate(
+                [
+                  { opacity: 0.45, transform: 'translateY(5px) scale(0.96)' },
+                  { opacity: 1, transform: 'translateY(0) scale(1)' }
+                ],
+                {
+                  duration: 280,
+                  delay: idx * 24,
+                  easing: 'cubic-bezier(0.22, 1.32, 0.36, 1)'
+                }
+              );
+            });
+          }
 
           btns.forEach((b) => {
             const active = b === btn;
