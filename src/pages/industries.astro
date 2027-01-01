@@ -1,251 +1,136 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/ui/Icon.astro';
-import { siteConfig } from '../config/site';
 
-interface IndustryTheme {
-  icon: string;
-  cardBg: string;
-  chipBg: string;
-  chipText: string;
-  accent: string;
-  divider: string;
-}
-
-const themes: Record<string, IndustryTheme> = {
-  cashew: {
-    icon: 'Sprout',
-    cardBg: 'bg-[#F7F2E8]',
-    chipBg: 'bg-[#EDE0C6]',
-    chipText: 'text-[#734517]',
-    accent: 'text-[#8F5820]',
-    divider: 'border-[#E6DAC2]'
+const sectors = [
+  {
+    id: 'seafood',
+    num: '01',
+    region: 'Aroor · Chandiroor · Kochi',
+    title: 'Seafood Pre-Processing & Peeling Sheds',
+    summary:
+      'Built for peeling sheds, harbour landing agents, pre-processing floors and export feeder units.',
+    href: '/seafood',
+    cta: 'Open Seafood Pipeline',
+    image: '/seafood-platter.webp',
+    imageAlt: 'Fresh Kerala prawns, peeled shrimp and Indian squid on crushed ice',
+    cardClass: 'bg-[#F4F8FA] border-[#D3E3EC]',
+    badgeClass: 'bg-[#E1F1FA] text-[#0369A1]',
+    dividerClass: 'border-[#D7E6EF]',
+    checkClass: 'text-[#0284C7]',
+    ctaClass: 'bg-[#10171C] hover:bg-[#1E2B34] text-[#FAF6F0]',
+    points: [
+      'Harbour landing voice notes with temp & soft-shell hold',
+      'PDTO, PUD, HLSO & squid grade output tracking',
+      'Shift-close meat yield & ice-drip shrink guard',
+      'Exporter-ready Excel log & 2-second tub trace'
+    ]
   },
-  'dry-fruits': {
-    icon: 'Boxes',
-    cardBg: 'bg-[#F6EFEA]',
-    chipBg: 'bg-[#EBDAD0]',
-    chipText: 'text-[#6E3B2B]',
-    accent: 'text-[#864B37]',
-    divider: 'border-[#E4D5CB]'
-  },
-  spices: {
-    icon: 'Leaf',
-    cardBg: 'bg-[#FBF3E4]',
-    chipBg: 'bg-[#F3DFB8]',
-    chipText: 'text-[#9A4A10]',
-    accent: 'text-[#B85D14]',
-    divider: 'border-[#EAD8B6]'
-  },
-  'food-distribution': {
-    icon: 'Warehouse',
-    cardBg: 'bg-[#EEF3F0]',
-    chipBg: 'bg-[#DAE5DF]',
-    chipText: 'text-[#184736]',
-    accent: 'text-[#285E4B]',
-    divider: 'border-[#D5E0DA]'
-  },
-  seafood: {
-    icon: 'Fish',
-    cardBg: 'bg-[#EDF2F3]',
-    chipBg: 'bg-[#D7E3E6]',
-    chipText: 'text-[#1B4A54]',
-    accent: 'text-[#2B616D]',
-    divider: 'border-[#D2DEE1]'
-  },
-  logistics: {
-    icon: 'Truck',
-    cardBg: 'bg-[#F1F2EE]',
-    chipBg: 'bg-[#DDE1D8]',
-    chipText: 'text-[#2A3A32]',
-    accent: 'text-[#475950]',
-    divider: 'border-[#D9DDD4]'
+  {
+    id: 'spices',
+    num: '02',
+    region: 'Ernakulam · Idukki',
+    title: 'Spices Repacking & Trade',
+    summary:
+      'Built for mid-sized spice packers, traders, grading floors and wholesale dispatch units.',
+    href: '/spices',
+    cta: 'Open Spices Pipeline',
+    image: '/spices-platter.webp',
+    imageAlt: 'Overhead platter of turmeric, chilli, coriander, cumin and black pepper',
+    cardClass: 'bg-[#FBF3E4] border-[#EAD8B6]',
+    badgeClass: 'bg-[#F3DFB8] text-[#9A4A10]',
+    dividerClass: 'border-[#EAD8B6]',
+    checkClass: 'text-[#C24A16]',
+    ctaClass: 'bg-[#C24A16] hover:bg-[#A33B0E] text-[#FAF6F0]',
+    points: [
+      'Godown bulk sack intake with ASTA & moisture hold',
+      'Laminate film roll checks & 50g to 1kg SKU splits',
+      'Shift-close yield tolerance & sample/scrap guard',
+      'Tally/billing Excel row & 2-second pouch recall'
+    ]
   }
-};
-
-const logisticsStops = [
-  { step: '01', label: 'Sent out', detail: 'Load details entered from the site.', state: 'done' },
-  { step: '02', label: 'On the way', detail: 'Office gets status updates automatically.', state: 'done' },
-  { step: '03', label: 'Delay alert', detail: 'Supervisor notified right away.', state: 'alert' },
-  { step: '04', label: 'Delivered', detail: 'Signed delivery slip saved with the job.', state: 'pending' }
 ];
 ---
 
 <BaseLayout
-  title="Industries | Seafood, Spices, Cashew & Distribution | Sanchara Works"
-  description="Adaptable operational automation built around seafood peeling sheds and feeder units, spice traders and packers, cashew units, food distribution and logistics in Kerala."
+  title="Seafood & Spices Pipelines | Kerala Operational Automation | Sanchara Works"
+  description="Dedicated WhatsApp-to-Excel operational pipelines built specifically for Kerala seafood peeling sheds (Aroor, Chandiroor, Kochi) and spice repacking units (Ernakulam, Idukki)."
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Industries', path: '/industries' }
   ]}
 >
-  <!-- Opening Header -->
-  <section class="bg-[#FAF6F0] border-b border-[#E0D3C3] pt-12 sm:pt-20 pb-12 sm:pb-16">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-5" data-reveal data-y="12">
-      <h1 class="font-display font-semibold text-[2.1rem] sm:text-5xl lg:text-[3.5rem] tracking-[-0.03em] leading-[1.05] text-[#18110E] max-w-3xl">
-        Built around the realities of different <span class="text-[#C24A16]">industries.</span>
+  <!-- Compact Opening Header -->
+  <section class="bg-[#FAF6F0] border-b border-[#E0D3C3] pt-12 sm:pt-18 pb-10 sm:pb-14">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-4" data-reveal data-y="12">
+      <h1 class="font-display font-semibold text-[2.1rem] sm:text-5xl lg:text-[3.4rem] tracking-[-0.03em] leading-[1.06] text-[#18110E] max-w-3xl">
+        Two sectors. Built deep for <span class="text-[#C24A16]">Kerala floors.</span>
       </h1>
       <p class="font-body text-[15px] sm:text-lg text-[#57483F] leading-relaxed max-w-2xl">
-        Different industries have different operational requirements. We build adaptable software systems around the way each business receives, processes, records and moves information.
+        Instead of generic software for everyone, we focus strictly on seafood pre-processing and spice repacking. Open either live pipeline below.
       </p>
     </div>
   </section>
 
-  <!-- 6 Industry Breakdowns -->
-  <section class="bg-[#F2EAE0] border-b border-[#E0D3C3] py-14 sm:py-20">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-6">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#D8C8B4] border border-[#D8C8B4]" data-reveal-group>
-        {siteConfig.industries.map((ind) => {
-          const theme = themes[ind.id] || themes.logistics;
-          return (
-            <article
-              id={ind.id}
-              data-reveal-item
-              class={`scroll-mt-24 p-6 sm:p-8 ${theme.cardBg} space-y-5 flex flex-col justify-between`}
-            >
-              <div class="space-y-4">
-                <div class="flex items-center justify-between">
-                  <span class={`w-10 h-10 rounded-[5px] ${theme.chipBg} ${theme.chipText} flex items-center justify-center shrink-0`}>
-                    <Icon name={theme.icon} size={18} />
-                  </span>
-                  <span class={`font-mono text-xs ${theme.accent}`}>{ind.number}</span>
-                </div>
-
+  <!-- Dedicated 2-Sector Pipeline Hub (Seafood + Spices ONLY) -->
+  <section class="bg-[#F2EAE0] py-12 sm:py-18">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8" data-reveal-group>
+        {sectors.map((s) => (
+          <article
+            id={s.id}
+            data-reveal-item
+            class={`rounded-[8px] border p-6 sm:p-8 flex flex-col justify-between gap-6 ${s.cardClass}`}
+          >
+            <div class="space-y-5">
+              <div class="flex items-start justify-between gap-4">
                 <div class="space-y-2">
-                  <h2 class="font-display font-semibold text-xl text-[#18110E] tracking-[-0.015em] leading-snug">
-                    {ind.title}
+                  <span class={`inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.11em] px-2.5 py-1 rounded-[4px] ${s.badgeClass}`}>
+                    <span>{s.num}</span>
+                    <span>·</span>
+                    <span>{s.region}</span>
+                  </span>
+                  <h2 class="font-display font-semibold text-2xl sm:text-[1.7rem] text-[#18110E] tracking-[-0.02em] leading-tight">
+                    {s.title}
                   </h2>
-                  <p class="font-body text-sm text-[#57483F] leading-relaxed">
-                    {ind.summary}
-                  </p>
                 </div>
 
-                <ul class={`space-y-2 pt-3 border-t ${theme.divider} text-[13.5px] text-[#18110E]`}>
-                  {ind.areas.map((area) => (
-                    <li class="flex items-start gap-2.5 leading-snug">
-                      <Icon name="Check" size={14} strokeWidth={2.25} class={`${theme.accent} shrink-0 mt-0.5`} />
-                      <span>{area}</span>
-                    </li>
-                  ))}
-                </ul>
+                <img
+                  src={s.image}
+                  alt={s.imageAlt}
+                  width="120"
+                  height="120"
+                  class="w-16 h-16 sm:w-20 sm:h-20 object-contain shrink-0 drop-shadow-[0_8px_14px_rgba(24,17,14,0.16)]"
+                  loading="eager"
+                  decoding="async"
+                />
               </div>
 
-              {ind.id === 'spices' && (
-                <div class={`pt-4 border-t ${theme.divider}`}>
-                  <a
-                    href="/spices"
-                    class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#C24A16] hover:text-[#9A3412] transition-colors group"
-                  >
-                    <span>See Spice Repacking Flow</span>
-                    <Icon name="ArrowRight" size={14} class="transition-transform duration-200 group-hover:translate-x-0.5" />
-                  </a>
-                </div>
-              )}
-            </article>
-          );
-        })}
-      </div>
+              <p class="font-body text-sm sm:text-[15px] text-[#57483F] leading-relaxed">
+                {s.summary}
+              </p>
 
-      <p class="font-body text-xs text-[#78655A]">
-        These represent the sectors Sanchara Works is structured to explore and serve. Each system is scoped and adapted to the individual business's workflow rather than implying pre-existing deployments across every category.
-      </p>
-    </div>
-  </section>
+              <ul class={`space-y-2.5 pt-4 border-t ${s.dividerClass} text-[13.5px] sm:text-sm text-[#18110E]`}>
+                {s.points.map((pt) => (
+                  <li class="flex items-start gap-2.5 leading-snug">
+                    <Icon name="Check" size={15} strokeWidth={2.3} class={`${s.checkClass} shrink-0 mt-0.5`} />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-  <!-- Centered Animated Logistics Route Tracker -->
-  <section class="bg-[#FAF6F0] border-b border-[#E0D3C3] py-14 sm:py-20">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-12">
-      <div class="max-w-2xl mx-auto text-center space-y-3" data-reveal data-y="10">
-        <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] text-[#18110E]">
-          Dispatch to delivery, clearly tracked.
-        </h2>
-        <p class="font-body text-sm sm:text-[15px] text-[#57483F]">
-          An example of how loads, alerts and signed delivery slips stay connected across teams.
-        </p>
-      </div>
-
-      <div class="max-w-sm mx-auto lg:max-w-none">
-        <!-- Mobile / Tablet centered animated vertical timeline -->
-        <div class="lg:hidden flex flex-col items-center text-center" data-reveal-group>
-          {logisticsStops.map((s, idx) => (
-            <div class="flex flex-col items-center w-full" data-reveal-item>
-              <div
-                class={`relative z-10 w-9 h-9 rounded-full flex items-center justify-center font-mono text-[11px] font-medium shrink-0 ${
-                  s.state === 'done'
-                    ? 'bg-[#18110E] text-[#FAF6F0]'
-                    : s.state === 'alert'
-                      ? 'bg-[#C24A16] text-white sw-alert-pulse'
-                      : 'bg-[#FFFDF9] text-[#18110E] border-2 border-[#E5A823]'
-                }`}
+            <div class="pt-1">
+              <a
+                href={s.href}
+                class={`sw-press inline-flex items-center justify-center gap-2 text-sm font-medium px-5 py-3 rounded-[5px] w-full sm:w-auto group ${s.ctaClass}`}
               >
-                {s.state === 'done' ? (
-                  <Icon name="Check" size={14} strokeWidth={2.5} />
-                ) : s.state === 'alert' ? (
-                  <Icon name="CircleAlert" size={14} strokeWidth={2.2} />
-                ) : (
-                  <span>{s.step}</span>
-                )}
-              </div>
-
-              <div class="mt-2.5 space-y-1 max-w-[260px]">
-                <h3 class={`font-display font-semibold text-base ${s.state === 'alert' ? 'text-[#C24A16]' : 'text-[#18110E]'}`}>
-                  {s.label}
-                </h3>
-                <p class="font-body text-[13.5px] text-[#57483F] leading-snug">
-                  {s.detail}
-                </p>
-              </div>
-
-              {idx < logisticsStops.length - 1 && (
-                <svg viewBox="0 0 8 40" class="w-2 h-10 my-2 text-[#C24A16]" fill="none" aria-hidden="true">
-                  <line x1="4" y1="0" x2="4" y2="40" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="sw-packet-down" />
-                </svg>
-              )}
+                <span>{s.cta}</span>
+                <Icon name="ArrowRight" size={15} class="transition-transform duration-200 group-hover:translate-x-0.5" />
+              </a>
             </div>
-          ))}
-        </div>
-
-        <!-- Desktop horizontal animated route rail -->
-        <div class="hidden lg:block relative">
-          <div class="grid grid-cols-4 gap-8 text-center relative" data-reveal-group>
-            <div class="pointer-events-none absolute top-[17px] left-[12.5%] right-[12.5%] h-[2px] bg-[#E0D3C3]" aria-hidden="true">
-              <div
-                data-reveal-line
-                class="absolute inset-0 bg-gradient-to-r from-[#18110E] via-[#C24A16] to-[#E5A823]"
-              ></div>
-              <span class="sw-route-glide absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#C24A16] ring-4 ring-[#FAF6F0]"></span>
-            </div>
-
-            {logisticsStops.map((s) => (
-              <div class="relative z-10 flex flex-col items-center gap-2.5" data-reveal-item>
-                <div
-                  class={`w-9 h-9 rounded-full flex items-center justify-center font-mono text-[11px] font-medium shrink-0 ${
-                    s.state === 'done'
-                      ? 'bg-[#18110E] text-[#FAF6F0] ring-4 ring-[#FAF6F0]'
-                      : s.state === 'alert'
-                        ? 'bg-[#C24A16] text-white ring-4 ring-[#FAF6F0] sw-alert-pulse'
-                        : 'bg-[#FFFDF9] text-[#18110E] border-2 border-[#E5A823] ring-4 ring-[#FAF6F0]'
-                  }`}
-                >
-                  {s.state === 'done' ? (
-                    <Icon name="Check" size={14} strokeWidth={2.5} />
-                  ) : s.state === 'alert' ? (
-                    <Icon name="CircleAlert" size={14} strokeWidth={2.2} />
-                  ) : (
-                    <span>{s.step}</span>
-                  )}
-                </div>
-
-                <h3 class={`font-display font-semibold text-base mt-1 ${s.state === 'alert' ? 'text-[#C24A16]' : 'text-[#18110E]'}`}>
-                  {s.label}
-                </h3>
-                <p class="font-body text-sm text-[#57483F] leading-relaxed max-w-[200px]">
-                  {s.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>

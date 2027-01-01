@@ -1,0 +1,713 @@
+---
+import Icon from '../ui/Icon.astro';
+
+interface GradeRow {
+  grade: string;
+  trays: string;
+  kg: number;
+  pct: number;
+  color: string;
+}
+
+interface ExceptionToggle {
+  id: string;
+  label: string;
+  detail: string;
+  kg: number;
+}
+
+interface SeafoodPipelineData {
+  id: string;
+  tab: string;
+  dotColor: string;
+  meta: string;
+  intake: {
+    voiceNote: string;
+    voiceTime: string;
+    agent: string;
+    slip: string;
+    lotId: string;
+    specs: string;
+    clearedText: string;
+    holdText: string;
+  };
+  peeling: {
+    hall: string;
+    tubTag: string;
+    rawInKg: number;
+    offalKg: number;
+    grades: GradeRow[];
+    peeledKg: number;
+  };
+  yieldCheck: {
+    tolerancePct: number;
+    exceptions: ExceptionToggle[];
+  };
+  output: {
+    dcNum: string;
+    buyer: string;
+    coldStatus: string;
+    excelRow: {
+      lot: string;
+      gradeSummary: string;
+      buyer: string;
+    };
+    trace: {
+      tubCode: string;
+      harbourLot: string;
+      impactScope: string;
+    };
+  };
+}
+
+const pipelines: SeafoodPipelineData[] = [
+  {
+    id: 'poovalan',
+    tab: 'Poovalan',
+    dotColor: '#E87352',
+    meta: 'Thoppumpady · 220 kg',
+    intake: {
+      voiceNote: '"Thoppumpady 12 crate Poovalan vannu, 240 kg. 60/70 count aanu. 1 crate ice kuravu, 6.4 degree."',
+      voiceTime: '0:06 · WhatsApp voice + landing slip',
+      agent: 'Varghese Marine · Thoppumpady',
+      slip: 'Slip #204',
+      lotId: 'LOT-TH204',
+      specs: '60/70 count · Core 1.8°C',
+      clearedText: '11 crates (220 kg) at 1.8°C cleared to peeling',
+      holdText: '1 crate (20 kg) held: 6.4°C soft shell, re-iced'
+    },
+    peeling: {
+      hall: 'Peeling Hall B',
+      tubTag: 'SF-2408',
+      rawInKg: 220.0,
+      offalKg: 85.4,
+      grades: [
+        { grade: 'PDTO 71/90', trays: '37 trays', kg: 74.0, pct: 58, color: '#38BDF8' },
+        { grade: 'PUD 91/110', trays: '21 trays', kg: 42.0, pct: 33, color: '#F4B844' },
+        { grade: 'Broken', trays: '6 trays', kg: 11.0, pct: 9, color: '#FB923C' }
+      ],
+      peeledKg: 127.0
+    },
+    yieldCheck: {
+      tolerancePct: 2.5,
+      exceptions: [
+        { id: 'drip', label: 'Ice melt & thaw drip', detail: 'Crate ice runoff weighed out', kg: 4.2 },
+        { id: 'cull', label: 'Soft / black-spot cull', detail: 'Rejected at grading table', kg: 1.4 }
+      ]
+    },
+    output: {
+      dcNum: 'DC-884',
+      buyer: 'Aroor Marine Exports',
+      coldStatus: 'Dispatch core temp: 1.6°C · Ice ratio 1:1',
+      excelRow: {
+        lot: 'SF-2408',
+        gradeSummary: 'PDTO: 74 · PUD: 42 · Brk: 11 kg',
+        buyer: 'Aroor Marine Exports'
+      },
+      trace: {
+        tubCode: 'SF-2408',
+        harbourLot: 'LOT-TH204 · Varghese Marine, Thoppumpady (1.8°C · Slip #204)',
+        impactScope: '8 iced tubs dispatched: 6 at Aroor Marine Exports, 2 at Chandiroor Cold Chain'
+      }
+    }
+  },
+  {
+    id: 'vannamei',
+    tab: 'Vannamei',
+    dotColor: '#38BDF8',
+    meta: 'Munambam · 300 kg',
+    intake: {
+      voiceNote: '"Munambam 15 crate Vannamei 40/50 irakki, 300 kg. Ellam firm aanu, 1.5 degree check done."',
+      voiceTime: '0:05 · Landing bill photo + voice note',
+      agent: 'Kochi Coastal Agencies',
+      slip: 'Slip #512',
+      lotId: 'LOT-MN512',
+      specs: '40/50 count · Core 1.5°C',
+      clearedText: '15 crates (300 kg) at 1.5°C cleared to peeling',
+      holdText: '0 crates held · Cold-chain passed'
+    },
+    peeling: {
+      hall: 'Peeling Hall A',
+      tubTag: 'VN-2412',
+      rawInKg: 300.0,
+      offalKg: 97.8,
+      grades: [
+        { grade: 'PD 41/50', trays: '56 trays', kg: 112.0, pct: 58, color: '#38BDF8' },
+        { grade: 'HLSO 51/60', trays: '34 trays', kg: 68.0, pct: 35, color: '#F4B844' },
+        { grade: 'Broken', trays: '6 trays', kg: 12.0, pct: 7, color: '#FB923C' }
+      ],
+      peeledKg: 192.0
+    },
+    yieldCheck: {
+      tolerancePct: 2.5,
+      exceptions: [
+        { id: 'drip', label: 'Ice melt & thaw drip', detail: 'Pre-wash meltwater runoff', kg: 5.1 },
+        { id: 'cull', label: 'De-vein trim & culled', detail: 'Damaged tail pieces removed', kg: 1.9 }
+      ]
+    },
+    output: {
+      dcNum: 'DC-891',
+      buyer: 'Chandiroor Sea Foods',
+      coldStatus: 'Dispatch core temp: 1.4°C · Ice ratio 1:1',
+      excelRow: {
+        lot: 'VN-2412',
+        gradeSummary: 'PD: 112 · HLSO: 68 · Brk: 12 kg',
+        buyer: 'Chandiroor Sea Foods'
+      },
+      trace: {
+        tubCode: 'VN-2412',
+        harbourLot: 'LOT-MN512 · Kochi Coastal Agencies, Munambam (1.5°C · Slip #512)',
+        impactScope: '12 iced tubs dispatched: 9 at Chandiroor Sea Foods, 3 in Chill Room 2'
+      }
+    }
+  },
+  {
+    id: 'squid',
+    tab: 'Indian Squid',
+    dotColor: '#F4B844',
+    meta: 'Kochi · 160 kg',
+    intake: {
+      voiceNote: '"Thoppumpady 9 crate Koonthal vannu, 180 kg. 1 crate skin tear und, local grade aakkanam."',
+      voiceTime: '0:07 · WhatsApp voice + crate count',
+      agent: 'Fort Kochi Landing Co.',
+      slip: 'Slip #309',
+      lotId: 'LOT-KC309',
+      specs: 'U/10 Whole · Core 1.9°C',
+      clearedText: '8 crates (160 kg) cleared for export tubes',
+      holdText: '1 crate (20 kg) held: skin tear (local grade)'
+    },
+    peeling: {
+      hall: 'Squid Cleaning Line 1',
+      tubTag: 'SQ-2419',
+      rawInKg: 160.0,
+      offalKg: 49.8,
+      grades: [
+        { grade: 'Whole Cleaned', trays: '32 trays', kg: 64.0, pct: 62, color: '#38BDF8' },
+        { grade: 'Tubes U/10', trays: '13 trays', kg: 26.0, pct: 25, color: '#F4B844' },
+        { grade: 'Tentacles', trays: '7 trays', kg: 14.0, pct: 13, color: '#FB923C' }
+      ],
+      peeledKg: 104.0
+    },
+    yieldCheck: {
+      tolerancePct: 2.5,
+      exceptions: [
+        { id: 'drip', label: 'Ice melt & wash runoff', detail: 'Chilled wash drain weight', kg: 3.1 },
+        { id: 'cull', label: 'Torn mantle trim', detail: 'Wing/skin defects culled', kg: 1.1 }
+      ]
+    },
+    output: {
+      dcNum: 'DC-896',
+      buyer: 'Kochi Export Packers',
+      coldStatus: 'Dispatch core temp: 1.7°C · Chill glaze OK',
+      excelRow: {
+        lot: 'SQ-2419',
+        gradeSummary: 'Cleaned: 64 · Tubes: 26 · Tent: 14 kg',
+        buyer: 'Kochi Export Packers'
+      },
+      trace: {
+        tubCode: 'SQ-2419',
+        harbourLot: 'LOT-KC309 · Fort Kochi Landing Co. (1.9°C · Slip #309)',
+        impactScope: '6 iced tubs dispatched: all 6 delivered to Kochi Export Packers, Aroor'
+      }
+    }
+  }
+];
+
+const initial = pipelines[0];
+const initYieldPct = +((initial.peeling.peeledKg / initial.peeling.rawInKg) * 100).toFixed(1);
+const initRawGap = +(initial.peeling.rawInKg - initial.peeling.peeledKg - initial.peeling.offalKg).toFixed(2);
+const initExcTotal = +initial.yieldCheck.exceptions.reduce((s, e) => s + e.kg, 0).toFixed(2);
+const initNetShrink = +Math.max(0, initRawGap - initExcTotal).toFixed(2);
+const initNetPct = +((initNetShrink / initial.peeling.rawInKg) * 100).toFixed(2);
+---
+
+<div class="space-y-6" data-seafood-pipeline>
+  <!-- Top Bar: Real Kerala Seafood Lot Switcher + Live Reconciliation Pill -->
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Sample seafood lots">
+      {pipelines.map((p, idx) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-sf-tab={p.id}
+          class={`sw-press inline-flex items-center gap-2 px-3.5 py-2 rounded-[5px] text-xs sm:text-[13px] font-medium border transition-colors cursor-pointer ${
+            idx === 0
+              ? 'bg-[#FAF6F0] text-[#18110E] border-[#FAF6F0] shadow-[0_6px_18px_rgba(0,0,0,0.22)]'
+              : 'bg-[#1B242B]/90 text-[#DCE6EC] border-[#38BDF8]/18 hover:bg-[#222E36] hover:border-[#38BDF8]/40 hover:text-white'
+          }`}
+        >
+          <span class="w-2 h-2 rounded-full shrink-0" style={`background-color: ${p.dotColor};`} aria-hidden="true"></span>
+          <span>{p.tab}</span>
+          <span data-tab-meta class={`font-mono text-[10px] ${idx === 0 ? 'text-[#57483F]' : 'text-[#9BB0BE]'}`}>
+            {p.meta}
+          </span>
+        </button>
+      ))}
+    </div>
+
+    <!-- Live Lot Reconciliation Pill (updates live when floor exceptions are toggled) -->
+    <div class="inline-flex flex-wrap lg:flex-nowrap items-center gap-x-2.5 gap-y-1 px-3 py-2 rounded-[5px] bg-[#182128] border border-[#38BDF8]/24 font-mono text-[11px] self-start lg:self-auto whitespace-nowrap">
+      <span class="text-[#AFC2CF]">Raw <strong class="text-white font-medium" data-sf="pill-raw">{initial.peeling.rawInKg.toFixed(1)} kg</strong></span>
+      <span class="text-[#38BDF8]/30" aria-hidden="true">·</span>
+      <span class="text-[#AFC2CF]">Meat <strong class="text-white font-medium" data-sf="pill-peeled">{initial.peeling.peeledKg.toFixed(1)} kg</strong></span>
+      <span class="text-[#38BDF8]/30" aria-hidden="true">·</span>
+      <span data-sf="pill-status" class="text-[#4ADE80] font-medium">
+        Shrink {initNetPct}% ✓
+      </span>
+    </div>
+  </div>
+
+  <!-- Connected 4-Stage Real Peeling Shed Pipeline -->
+  <div class="space-y-4">
+    <!-- Row 1: Stage 01 (Harbour Intake + Temp Hold) -> Stage 02 (Peeling Floor + Grade Output) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+      <!-- STAGE 01: Harbour Intake & Cold-Chain Hold -->
+      <article
+        data-sf-stage="1"
+        class="sf-pipe-card lg:col-span-6 rounded-[7px] bg-[#182128]/95 border border-[#38BDF8]/22 p-5 flex flex-col justify-between gap-4 transition-all duration-300"
+      >
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.11em] text-[#7DD3FC]">01 · Harbour Intake &amp; Temp Hold</span>
+            <span class="font-mono text-[11px] text-[#BAE6FD] bg-[#38BDF8]/12 border border-[#38BDF8]/30 px-2 py-0.5 rounded-[3px]" data-sf="lot-id">
+              {initial.intake.lotId}
+            </span>
+          </div>
+
+          <!-- Realistic Manglish/English 5:30 AM harbour voice note -->
+          <div class="rounded-[6px] bg-[#D9FDD3] text-[#111B21] px-3.5 py-2.5 space-y-1 shadow-[0_6px_16px_rgba(0,0,0,0.22)]">
+            <p class="text-[12.5px] leading-snug font-medium" data-sf="voice-note">
+              {initial.intake.voiceNote}
+            </p>
+            <div class="flex items-center justify-between text-[10px] text-[#54656F] font-mono">
+              <span data-sf="voice-time">{initial.intake.voiceTime}</span>
+              <span class="text-[#00A884] font-semibold">Auto-parsed ✓</span>
+            </div>
+          </div>
+
+          <!-- Structured Landing Agent + Cold-Chain Hold Split -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
+            <div class="rounded-[5px] bg-white/[0.03] border border-white/10 px-3 py-2 space-y-0.5">
+              <div class="font-mono text-[9.5px] uppercase tracking-[0.08em] text-[#9BB0BE]">Harbour Agent &amp; Slip</div>
+              <div class="font-display font-semibold text-sm text-white" data-sf="agent">{initial.intake.agent}</div>
+              <div class="font-mono text-[10.5px] text-[#7DD3FC]" data-sf="specs">{initial.intake.slip} · {initial.intake.specs}</div>
+            </div>
+
+            <div class="rounded-[5px] bg-white/[0.03] border border-white/10 px-3 py-2 space-y-1.5 font-mono text-[10.5px]">
+              <div class="flex items-center gap-1.5 text-[#4ADE80]">
+                <Icon name="Check" size={12} strokeWidth={2.5} class="shrink-0" />
+                <span data-sf="cleared">{initial.intake.clearedText}</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-[#FDBA74]" data-sf="hold-wrap">
+                <Icon name="CircleAlert" size={12} class="shrink-0 text-[#FB923C]" />
+                <span data-sf="hold">{initial.intake.holdText}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STAGE 02: Peeling Shed Floor & Grade Output -->
+      <article
+        data-sf-stage="2"
+        class="sf-pipe-card lg:col-span-6 rounded-[7px] bg-[#182128]/95 border border-[#38BDF8]/22 p-5 flex flex-col justify-between gap-4 transition-all duration-300"
+      >
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.11em] text-[#F4B844]">02 · Peeling Floor &amp; Grade Output</span>
+            <span class="font-mono text-[11px] text-white bg-white/[0.07] border border-white/15 px-2 py-0.5 rounded-[3px]" data-sf="tub-tag">
+              Tub Tag: {initial.peeling.tubTag}
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#CBD8E1] pb-2.5 border-b border-white/10">
+            <span data-sf="hall-info">{initial.peeling.hall} · {initial.peeling.rawInKg.toFixed(1)} kg head-on</span>
+            <span class="text-[#FDE68A]" data-sf="offal-info">Shell &amp; head offal: {initial.peeling.offalKg.toFixed(1)} kg</span>
+          </div>
+
+          <!-- Proportional Peeled Grade Split Bar + Grade Cards -->
+          <div class="space-y-2.5">
+            <div class="h-2.5 w-full rounded-full overflow-hidden bg-white/10 flex gap-[2px]" data-sf-grade-bar>
+              {initial.peeling.grades.map((g) => (
+                <span class="h-full block transition-all duration-300" style={`width: ${g.pct}%; background-color: ${g.color};`}></span>
+              ))}
+            </div>
+
+            <div class="grid grid-cols-3 gap-2" data-sf-grade-grid>
+              {initial.peeling.grades.map((g) => (
+                <div class="rounded-[5px] bg-white/[0.03] border border-white/10 px-2.5 py-2 space-y-0.5 font-mono">
+                  <div class="flex items-center justify-between text-[11px] gap-1">
+                    <span class="inline-flex items-center gap-1.5 text-white font-semibold truncate">
+                      <span class="w-1.5 h-1.5 rounded-full shrink-0" style={`background-color: ${g.color};`}></span>
+                      <span class="truncate">{g.grade}</span>
+                    </span>
+                  </div>
+                  <div class="flex items-center justify-between text-[10px]">
+                    <span class="text-[#9BB0BE]">{g.trays}</span>
+                    <span class="text-[#4ADE80] tabular-nums font-medium">{g.kg.toFixed(1)} kg</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2.5 border-t border-white/10 flex items-center justify-between gap-2 font-mono text-[10.5px] text-[#9BB0BE]">
+          <span>Wet-floor mode: scan crate + weigh meat trays</span>
+          <span class="text-[#4ADE80] font-medium shrink-0" data-sf="peeled-total">
+            {initial.peeling.peeledKg.toFixed(1)} kg meat ({initYieldPct}%)
+          </span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Row 2: Stage 03 (Interactive Live Yield & Drip Guard) -> Stage 04 (Exporter Excel Log + 2-Second Lot Trace) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+      <!-- STAGE 03: Interactive Shift-Close Yield & Drip Guard -->
+      <article
+        data-sf-stage="3"
+        class="sf-pipe-card lg:col-span-6 rounded-[7px] bg-[#182128]/95 border border-[#C24A16]/45 p-5 flex flex-col justify-between gap-4 transition-all duration-300"
+      >
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.11em] text-[#FB923C]">03 · Shift-Close Yield &amp; Drip Guard</span>
+            <span
+              data-sf="yield-badge"
+              class="font-mono text-[10.5px] px-2 py-0.5 rounded-[3px] bg-[#4ADE80]/15 text-[#4ADE80] border border-[#4ADE80]/35"
+            >
+              Within 2.5% limit ✓
+            </span>
+          </div>
+
+          <!-- Live Shrink Tolerance Meter -->
+          <div class="rounded-[5px] bg-[#10161B] border border-white/10 p-3 space-y-2">
+            <div class="flex items-center justify-between font-mono text-[11px]">
+              <span class="text-[#CBD8E1]">Unexplained meat / shrink gap</span>
+              <span data-sf="shrink-readout" class="text-[#4ADE80] font-semibold tabular-nums">
+                {initNetShrink.toFixed(2)} kg ({initNetPct}%)
+              </span>
+            </div>
+            <div class="relative h-2 w-full rounded-full bg-white/10 overflow-hidden">
+              <!-- 2.5% threshold tick mark (scale 0%..5%) -->
+              <span class="absolute top-0 bottom-0 left-1/2 w-[2px] bg-[#F4B844]/85 z-10" title="2.5% shrink tolerance"></span>
+              <span
+                data-sf="shrink-bar"
+                class="block h-full rounded-full bg-[#4ADE80] transition-all duration-300"
+                style={`width: ${Math.min(100, Math.max(6, (initNetPct / 5) * 100))}%;`}
+              ></span>
+            </div>
+            <div class="flex items-center justify-between font-mono text-[9.5px] text-[#8DA2B0]">
+              <span>0%</span>
+              <span class="text-[#F4B844]">2.5% shed tolerance</span>
+              <span>5%+ alert</span>
+            </div>
+          </div>
+
+          <!-- Interactive 2-tap wet-floor exception switches -->
+          <div class="space-y-2">
+            <div class="font-mono text-[10px] uppercase tracking-[0.08em] text-[#AFC2CF]">
+              Tap exceptions logged on peeling floor (test live math):
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" data-sf-exceptions>
+              {initial.yieldCheck.exceptions.map((ex) => (
+                <button
+                  type="button"
+                  data-sf-exc={ex.id}
+                  aria-pressed="true"
+                  class="sw-press text-left rounded-[5px] px-3 py-2 border transition-colors cursor-pointer bg-[#38BDF8]/14 border-[#38BDF8]/45 text-white"
+                >
+                  <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+                    <span class="font-semibold">{ex.label}</span>
+                    <span class="text-[#7DD3FC] tabular-nums">-{ex.kg.toFixed(2)} kg</span>
+                  </div>
+                  <div class="font-mono text-[10px] text-[#CBD8E1] mt-0.5">{ex.detail}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STAGE 04: Exporter Excel Handover + 2-Second Cold-Chain Trace -->
+      <article
+        data-sf-stage="4"
+        class="sf-pipe-card lg:col-span-6 rounded-[7px] bg-[#182128]/95 border border-[#38BDF8]/22 p-5 flex flex-col justify-between gap-4 transition-all duration-300"
+      >
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.11em] text-[#BAE6FD]">04 · Export Dispatch &amp; Cold-Chain Trace</span>
+            <span class="font-mono text-[10.5px] text-[#AFC2CF]" data-sf="dc-tag">{initial.output.dcNum}</span>
+          </div>
+
+          <!-- Sharp 90-degree Excel / EIA-audit-ready handover strip -->
+          <div class="rounded-none bg-white text-[#0E2219] overflow-hidden shadow-[0_10px_24px_rgba(0,0,0,0.3)]">
+            <div class="bg-[#107C41] text-white px-2.5 py-1 flex items-center justify-between font-mono text-[10px]">
+              <span>Dispatch_Log.xlsx</span>
+              <span class="text-white/85">Exporter / EIA Ready ✓</span>
+            </div>
+            <div class="grid grid-cols-12 bg-[#EBF2EC] border-b border-[#CEDDD1] text-[9.5px] font-semibold text-[#1B432C]">
+              <div class="col-span-2 px-2 py-1 border-r border-[#D6E3D9]">Lot</div>
+              <div class="col-span-5 px-2 py-1 border-r border-[#D6E3D9]">Grade Output</div>
+              <div class="col-span-3 px-2 py-1 border-r border-[#D6E3D9]">Buyer</div>
+              <div class="col-span-2 px-2 py-1">Shrink</div>
+            </div>
+            <div class="grid grid-cols-12 bg-white text-[10px] font-mono text-[#0E2219] items-center">
+              <div class="col-span-2 px-2 py-1.5 border-r border-[#E6ECE7] font-semibold" data-sf="xl-lot">{initial.output.excelRow.lot}</div>
+              <div class="col-span-5 px-2 py-1.5 border-r border-[#E6ECE7] truncate" data-sf="xl-grades">{initial.output.excelRow.gradeSummary}</div>
+              <div class="col-span-3 px-2 py-1.5 border-r border-[#E6ECE7] truncate font-sans" data-sf="xl-buyer">{initial.output.excelRow.buyer}</div>
+              <div class="col-span-2 px-2 py-1.5 font-semibold text-[#146C43]" data-sf="xl-shrink">{initNetPct}%</div>
+            </div>
+          </div>
+
+          <!-- 2-Second Export Rejection / Cold-Chain Lookup Box -->
+          <div class="rounded-[5px] bg-[#10161B] border border-[#38BDF8]/28 p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-mono text-[10px] uppercase tracking-[0.08em] text-[#7DD3FC]">
+                Plant rejection lookup (by iced tub tag)
+              </div>
+              <button
+                type="button"
+                data-sf-trace-btn
+                class="sw-press inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[#38BDF8]/18 hover:bg-[#38BDF8]/30 border border-[#38BDF8]/45 text-[#BAE6FD] font-mono text-[10.5px] cursor-pointer transition-colors"
+              >
+                <Icon name="RotateCcw" size={11} />
+                <span data-sf="trace-btn">Trace {initial.output.trace.tubCode}</span>
+              </button>
+            </div>
+
+            <div class="space-y-1 font-mono text-[11px]">
+              <div class="text-white" data-sf="trace-lot">{initial.output.trace.harbourLot}</div>
+              <div class="text-[#FDBA74] text-[10.5px]" data-sf="trace-scope">{initial.output.trace.impactScope}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-white/10 font-mono text-[10.5px] text-[#AFC2CF] flex items-center justify-between gap-2">
+          <span data-sf="cold-status">{initial.output.coldStatus}</span>
+          <span class="text-[#4ADE80]">Zero evening re-keying</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+
+<style>
+  .sf-pipe-card.is-traced {
+    border-color: rgba(56, 189, 248, 0.9);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 16px 36px rgba(0, 0, 0, 0.36);
+  }
+</style>
+
+<script define:vars={{ pipelinesData: pipelines }}>
+  function initSeafoodPipeline() {
+    document.querySelectorAll('[data-seafood-pipeline]').forEach((root) => {
+      if (root.getAttribute('data-sf-ready') === 'true') return;
+      root.setAttribute('data-sf-ready', 'true');
+
+      const tabs = Array.from(root.querySelectorAll('[data-sf-tab]'));
+      const stageCards = Array.from(root.querySelectorAll('[data-sf-stage]'));
+      const traceBtn = root.querySelector('[data-sf-trace-btn]');
+      const excContainer = root.querySelector('[data-sf-exceptions]');
+
+      let current = pipelinesData[0];
+      let activeExcIds = new Set(current.yieldCheck.exceptions.map((e) => e.id));
+      let traceTimers = [];
+
+      const clearTrace = () => {
+        traceTimers.forEach((id) => window.clearTimeout(id));
+        traceTimers = [];
+        stageCards.forEach((c) => c.classList.remove('is-traced'));
+      };
+
+      const setText = (key, text) => {
+        const el = root.querySelector(`[data-sf="${key}"]`);
+        if (el) el.textContent = text;
+      };
+
+      const updateYieldMath = () => {
+        const rawGap = Math.max(0, current.peeling.rawInKg - current.peeling.peeledKg - current.peeling.offalKg);
+        const explained = current.yieldCheck.exceptions.reduce(
+          (sum, ex) => (activeExcIds.has(ex.id) ? sum + ex.kg : sum),
+          0
+        );
+        const netShrink = Math.max(0, rawGap - explained);
+        const netPct = (netShrink / current.peeling.rawInKg) * 100;
+        const ok = netPct <= current.yieldCheck.tolerancePct;
+
+        const readoutEl = root.querySelector('[data-sf="shrink-readout"]');
+        const badgeEl = root.querySelector('[data-sf="yield-badge"]');
+        const barEl = root.querySelector('[data-sf="shrink-bar"]');
+        const pillEl = root.querySelector('[data-sf="pill-status"]');
+        const xlShrinkEl = root.querySelector('[data-sf="xl-shrink"]');
+
+        const pctStr = `${netPct.toFixed(2)}%`;
+        const readoutStr = `${netShrink.toFixed(2)} kg (${pctStr})`;
+
+        if (readoutEl) {
+          readoutEl.textContent = readoutStr;
+          readoutEl.className = `font-semibold tabular-nums ${ok ? 'text-[#4ADE80]' : 'text-[#FB923C]'}`;
+        }
+        if (badgeEl) {
+          badgeEl.textContent = ok
+            ? `Within ${current.yieldCheck.tolerancePct}% limit ✓`
+            : `Over ${current.yieldCheck.tolerancePct}% limit · Flagged ⚠`;
+          badgeEl.className = ok
+            ? 'font-mono text-[10.5px] px-2 py-0.5 rounded-[3px] bg-[#4ADE80]/15 text-[#4ADE80] border border-[#4ADE80]/35'
+            : 'font-mono text-[10.5px] px-2 py-0.5 rounded-[3px] bg-[#EA580C]/20 text-[#FDBA74] border border-[#EA580C]/50';
+        }
+        if (barEl) {
+          barEl.style.width = `${Math.min(100, Math.max(6, (netPct / 5) * 100))}%`;
+          barEl.className = `block h-full rounded-full transition-all duration-300 ${ok ? 'bg-[#4ADE80]' : 'bg-[#FB923C]'}`;
+        }
+        if (pillEl) {
+          pillEl.textContent = ok ? `Shrink ${pctStr} ✓` : `Unexplained ${pctStr} ⚠`;
+          pillEl.className = `font-medium ${ok ? 'text-[#4ADE80]' : 'text-[#FDBA74]'}`;
+        }
+        if (xlShrinkEl) {
+          xlShrinkEl.textContent = pctStr;
+          xlShrinkEl.className = `col-span-2 px-2 py-1.5 font-semibold ${ok ? 'text-[#146C43]' : 'text-[#B45309]'}`;
+        }
+      };
+
+      const renderExceptionButtons = () => {
+        if (!excContainer) return;
+        excContainer.innerHTML = current.yieldCheck.exceptions
+          .map((ex) => {
+            const on = activeExcIds.has(ex.id);
+            return (
+              `<button type="button" data-sf-exc="${ex.id}" aria-pressed="${on}" class="sw-press text-left rounded-[5px] px-3 py-2 border transition-colors cursor-pointer ${
+                on
+                  ? 'bg-[#38BDF8]/14 border-[#38BDF8]/45 text-white'
+                  : 'bg-white/[0.02] border-white/12 text-[#8DA2B0] hover:border-white/25'
+              }">` +
+              `<div class="flex items-center justify-between gap-2 font-mono text-[11px]">` +
+              `<span class="font-semibold">${ex.label}</span>` +
+              `<span class="${on ? 'text-[#7DD3FC]' : 'text-[#6B808E]'} tabular-nums">-${ex.kg.toFixed(2)} kg</span>` +
+              `</div>` +
+              `<div class="font-mono text-[10px] ${on ? 'text-[#CBD8E1]' : 'text-[#6B808E]'} mt-0.5">${ex.detail}</div>` +
+              `</button>`
+            );
+          })
+          .join('');
+
+        excContainer.querySelectorAll('[data-sf-exc]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-sf-exc');
+            if (!id) return;
+            if (activeExcIds.has(id)) activeExcIds.delete(id);
+            else activeExcIds.add(id);
+            renderExceptionButtons();
+            updateYieldMath();
+          });
+        });
+      };
+
+      const renderPipeline = (p) => {
+        clearTrace();
+        current = p;
+        activeExcIds = new Set(p.yieldCheck.exceptions.map((e) => e.id));
+        const yieldPct = ((p.peeling.peeledKg / p.peeling.rawInKg) * 100).toFixed(1);
+
+        setText('pill-raw', `${p.peeling.rawInKg.toFixed(1)} kg`);
+        setText('pill-peeled', `${p.peeling.peeledKg.toFixed(1)} kg`);
+
+        setText('lot-id', p.intake.lotId);
+        setText('voice-note', p.intake.voiceNote);
+        setText('voice-time', p.intake.voiceTime);
+        setText('agent', p.intake.agent);
+        setText('specs', `${p.intake.slip} · ${p.intake.specs}`);
+        setText('cleared', p.intake.clearedText);
+        setText('hold', p.intake.holdText);
+
+        setText('tub-tag', `Tub Tag: ${p.peeling.tubTag}`);
+        setText('hall-info', `${p.peeling.hall} · ${p.peeling.rawInKg.toFixed(1)} kg head-on`);
+        setText('offal-info', `Shell & head offal: ${p.peeling.offalKg.toFixed(1)} kg`);
+        setText('peeled-total', `${p.peeling.peeledKg.toFixed(1)} kg meat (${yieldPct}%)`);
+
+        const gradeBar = root.querySelector('[data-sf-grade-bar]');
+        if (gradeBar) {
+          gradeBar.innerHTML = p.peeling.grades
+            .map((g) => `<span class="h-full block transition-all duration-300" style="width:${g.pct}%;background-color:${g.color};"></span>`)
+            .join('');
+        }
+        const gradeGrid = root.querySelector('[data-sf-grade-grid]');
+        if (gradeGrid) {
+          gradeGrid.innerHTML = p.peeling.grades
+            .map(
+              (g) =>
+                `<div class="rounded-[5px] bg-white/[0.03] border border-white/10 px-2.5 py-2 space-y-0.5 font-mono">` +
+                `<div class="flex items-center justify-between text-[11px] gap-1">` +
+                `<span class="inline-flex items-center gap-1.5 text-white font-semibold truncate">` +
+                `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color:${g.color};"></span>` +
+                `<span class="truncate">${g.grade}</span></span></div>` +
+                `<div class="flex items-center justify-between text-[10px]">` +
+                `<span class="text-[#9BB0BE]">${g.trays}</span>` +
+                `<span class="text-[#4ADE80] tabular-nums font-medium">${g.kg.toFixed(1)} kg</span></div></div>`
+            )
+            .join('');
+        }
+
+        setText('dc-tag', p.output.dcNum);
+        setText('xl-lot', p.output.excelRow.lot);
+        setText('xl-grades', p.output.excelRow.gradeSummary);
+        setText('xl-buyer', p.output.excelRow.buyer);
+        setText('trace-btn', `Trace ${p.output.trace.tubCode}`);
+        setText('trace-lot', p.output.trace.harbourLot);
+        setText('trace-scope', p.output.trace.impactScope);
+        setText('cold-status', p.output.coldStatus);
+
+        tabs.forEach((tab) => {
+          const active = tab.getAttribute('data-sf-tab') === p.id;
+          tab.setAttribute('aria-selected', String(active));
+          tab.className = `sw-press inline-flex items-center gap-2 px-3.5 py-2 rounded-[5px] text-xs sm:text-[13px] font-medium border transition-colors cursor-pointer ${
+            active
+              ? 'bg-[#FAF6F0] text-[#18110E] border-[#FAF6F0] shadow-[0_6px_18px_rgba(0,0,0,0.22)]'
+              : 'bg-[#1B242B]/90 text-[#DCE6EC] border-[#38BDF8]/18 hover:bg-[#222E36] hover:border-[#38BDF8]/40 hover:text-white'
+          }`;
+          const meta = tab.querySelector('[data-tab-meta]');
+          if (meta) meta.className = `font-mono text-[10px] ${active ? 'text-[#57483F]' : 'text-[#9BB0BE]'}`;
+        });
+
+        renderExceptionButtons();
+        updateYieldMath();
+      };
+
+      const runReverseTrace = () => {
+        clearTrace();
+        ['4', '2', '1'].forEach((stageNum, idx) => {
+          const id = window.setTimeout(() => {
+            const card = root.querySelector(`[data-sf-stage="${stageNum}"]`);
+            if (card) {
+              card.classList.add('is-traced');
+              card.animate(
+                [
+                  { transform: 'translateY(0) scale(1)' },
+                  { transform: 'translateY(-4px) scale(1.01)' },
+                  { transform: 'translateY(0) scale(1)' }
+                ],
+                { duration: 300, easing: 'cubic-bezier(0.22, 1.3, 0.36, 1)' }
+              );
+            }
+          }, idx * 200);
+          traceTimers.push(id);
+        });
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const id = tab.getAttribute('data-sf-tab');
+          const found = pipelinesData.find((p) => p.id === id);
+          if (found) renderPipeline(found);
+        });
+      });
+
+      traceBtn?.addEventListener('click', runReverseTrace);
+      renderExceptionButtons();
+      updateYieldMath();
+    });
+  }
+
+  initSeafoodPipeline();
+  document.addEventListener('astro:page-load', initSeafoodPipeline);
+</script>

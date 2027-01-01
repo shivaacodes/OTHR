@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+import SeafoodLotPipeline from '../components/seafood/SeafoodLotPipeline.astro';
+import { getWhatsappUrl } from '../config/site';
+---
+
+<BaseLayout
+  title="Seafood & Peeling Shed Pipeline | Cold-Chain Intake, Yield Guard & Traceability | Sanchara Works"
+  description="Real-world operational pipeline for Kerala seafood peeling sheds and export feeder units across Aroor, Chandiroor and Kochi: WhatsApp harbour intake with temp hold, PDTO/PUD grade tracking, live drip/shrink guard, and 2-second cold-chain trace."
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Industries', path: '/industries' },
+    { name: 'Seafood Pre-Processing', path: '/seafood' }
+  ]}
+>
+  <!-- Section 1: Compact Coastal-Industrial Seafood Hero -->
+  <section
+    id="seafood-hero"
+    class="relative bg-[#FAF6F0] border-b border-[#E0D3C3] pt-8 sm:pt-12 pb-9 sm:pb-12 overflow-hidden"
+    style="background: radial-gradient(54% 78% at 78% 48%, rgba(56, 189, 248, 0.14) 0%, rgba(194, 74, 22, 0.06) 48%, rgba(250, 246, 240, 0) 76%), #FAF6F0;"
+  >
+    <div
+      class="pointer-events-none absolute top-0 left-0 right-0 h-[3px]"
+      style="background: linear-gradient(90deg, #0284C7 0%, #38BDF8 38%, #C24A16 74%, #18110E 100%);"
+      aria-hidden="true"
+    ></div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.12em] text-[#0369A1]">
+            <span class="inline-flex items-center gap-1" aria-hidden="true">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0284C7]"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#C24A16]"></span>
+            </span>
+            <span>Seafood &amp; Peeling Sheds · Aroor · Kochi</span>
+          </div>
+
+          <h1
+            data-seafood-headline
+            class="font-display font-semibold text-[2.1rem] sm:text-5xl lg:text-[3.35rem] tracking-[-0.03em] leading-[1.06] text-[#18110E]"
+          >
+            <span class="sf-word inline-block" data-sf-word="1">From</span>{' '}
+            <span class="sf-word inline-block" data-sf-word="1">harbour</span>{' '}
+            <span class="sf-word inline-block" data-sf-word="1">crate</span>{' '}
+            <span class="sf-word inline-block" data-sf-word="1">to</span>{' '}
+            <span class="sf-word inline-block" data-sf-word="1">export</span>{' '}
+            <span class="sf-word inline-block" data-sf-word="1">tub.</span>{' '}
+            <br class="hidden sm:inline" />
+            <span class="sf-word inline-block text-[#C24A16]" data-sf-word="accent">Zero</span>{' '}
+            <span class="sf-word inline-block text-[#C24A16]" data-sf-word="accent">wet-floor</span>{' '}
+            <span class="sf-word inline-block text-[#C24A16]" data-sf-word="accent">typing.</span>
+          </h1>
+
+          <p class="font-body text-[15px] text-[#57483F] leading-relaxed max-w-lg" data-sf-sub>
+            How one peeling shift actually runs: harbour temp holds at intake, PDTO/PUD meat splits, live shrink tolerance checks, and 2-second lot trace.
+          </p>
+
+          <div class="flex flex-nowrap sm:flex-wrap items-center gap-4 sm:gap-6 pt-1">
+            <a
+              href="#pipeline"
+              data-sf-cta
+              class="sw-press inline-flex items-center justify-center gap-2 bg-[#18110E] hover:bg-[#2C1E18] text-[#FAF6F0] text-[13.5px] sm:text-[14.5px] font-medium px-4 sm:px-6 py-3 rounded-[5px] whitespace-nowrap shrink-0 group shadow-[0_10px_24px_rgba(24,17,14,0.16)]"
+            >
+              <span>Walk Through Pipeline</span>
+              <Icon name="ArrowDown" size={15} class="text-[#38BDF8] transition-transform duration-200 group-hover:translate-y-0.5" />
+            </a>
+
+            <a
+              href="/spices"
+              data-sf-cta
+              class="inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14px] font-medium text-[#18110E] hover:text-[#C24A16] transition-colors whitespace-nowrap shrink-0 group py-2"
+            >
+              <span>Spices Pipeline</span>
+              <Icon name="ArrowRight" size={14} class="transition-transform duration-200 group-hover:translate-x-0.5" />
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex items-center justify-center">
+          <div class="relative w-full max-w-[240px] sm:max-w-[310px] lg:max-w-[360px] aspect-square flex items-center justify-center">
+            <div class="pointer-events-none absolute inset-3 rounded-full border border-[#0284C7]/20" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute -inset-1 rounded-full border border-dashed border-[#C24A16]/18 sf-ring-spin" aria-hidden="true"></div>
+
+            <img
+              data-sf-visual
+              src="/seafood-platter.webp"
+              alt="Overhead stainless platter of fresh Kerala tiger prawns, peeled shrimp, Indian squid and crushed ice"
+              width="800"
+              height="800"
+              class="relative z-10 w-[94%] h-[94%] object-contain drop-shadow-[0_20px_32px_rgba(16,25,30,0.22)] select-none pointer-events-none"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: ONE Unified, Deeply Engineered Interactive Seafood Peeling Pipeline -->
+  <section
+    id="pipeline"
+    class="dark-band bg-[#10171C] text-[#FAF6F0] py-12 sm:py-16 overflow-hidden"
+    style="background: radial-gradient(60% 85% at 86% 20%, rgba(56, 189, 248, 0.16) 0%, rgba(194, 74, 22, 0.08) 44%, rgba(16, 23, 28, 0) 74%), #10171C;"
+  >
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-6">
+      <SeafoodLotPipeline />
+
+      <!-- Quiet 1-line closing strip (zero extra sections, zero bloat) -->
+      <div class="pt-4 border-t border-[#38BDF8]/16 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px]">
+        <span class="text-[#AFC2CF]">
+          Adapted to your real species, count grades, yield targets and exporter logs.
+        </span>
+        <a
+          href={getWhatsappUrl("Hi Sanchara Works, I run a seafood peeling/pre-processing unit and would like to share a sample lot register.")}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-[#7DD3FC] hover:text-[#BAE6FD] font-medium transition-colors shrink-0"
+        >
+          <span>Send a sample peeling sheet on WhatsApp</span>
+          <Icon name="ArrowUpRight" size={14} />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sf-ring-spin {
+    animation: sfSlowOrbit 48s linear infinite;
+  }
+
+  @keyframes sfSlowOrbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sf-ring-spin { animation: none; }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+
+  let seafoodTl: gsap.core.Timeline | null = null;
+
+  function initSeafoodHero() {
+    seafoodTl?.kill();
+    const hero = document.getElementById('seafood-hero');
+    if (!hero) return;
+
+    const w1 = Array.from(hero.querySelectorAll<HTMLElement>('[data-sf-word="1"]'));
+    const accent = Array.from(hero.querySelectorAll<HTMLElement>('[data-sf-word="accent"]'));
+    const sub = hero.querySelector<HTMLElement>('[data-sf-sub]');
+    const ctas = Array.from(hero.querySelectorAll<HTMLElement>('[data-sf-cta]'));
+    const visual = hero.querySelector<HTMLElement>('[data-sf-visual]');
+
+    const allWords = [...w1, ...accent];
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set([...allWords, ...(sub ? [sub] : []), ...ctas, ...(visual ? [visual] : [])], {
+        opacity: 1,
+        y: 0,
+        scale: 1
+      });
+      return;
+    }
+
+    gsap.set(allWords, { opacity: 0, y: 20, scale: 0.9 });
+    if (sub) gsap.set(sub, { opacity: 0, y: 10 });
+    gsap.set(ctas, { opacity: 0, y: 12, scale: 0.92 });
+    if (visual) gsap.set(visual, { opacity: 0, scale: 0.9, rotation: -4 });
+
+    const tl = gsap.timeline({ delay: 0.04 });
+    seafoodTl = tl;
+
+    tl.to(w1, { opacity: 1, y: 0, scale: 1, duration: 0.38, stagger: 0.045, ease: 'back.out(2.1)', clearProps: 'transform' }, 0);
+    tl.to(accent, { opacity: 1, y: 0, scale: 1, duration: 0.44, stagger: 0.055, ease: 'back.out(2.6)', clearProps: 'transform' }, 0.28);
+    if (sub) tl.to(sub, { opacity: 1, y: 0, duration: 0.38, ease: 'power3.out', clearProps: 'transform' }, 0.42);
+    tl.to(ctas, { opacity: 1, y: 0, scale: 1, duration: 0.38, stagger: 0.08, ease: 'back.out(2.0)', clearProps: 'transform' }, 0.5);
+    if (visual) tl.to(visual, { opacity: 1, scale: 1, rotation: 0, duration: 0.68, ease: 'back.out(1.5)', clearProps: 'transform' }, 0.12);
+  }
+
+  initSeafoodHero();
+  document.addEventListener('astro:before-swap', () => seafoodTl?.kill());
+  document.addEventListener('astro:page-load', initSeafoodHero);
+</script>
