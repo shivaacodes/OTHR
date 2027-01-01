@@ -47,17 +47,17 @@ const palette =
           scrim: 'bg-[#0F172A]/50'
         }
       : {
-          bg: '#FAF6F0',
-          pillBg: 'rgba(194, 74, 22, 0.10)',
-          pillDot: '#C24A16',
-          activeText: 'text-[#18110E]',
-          idleText: 'text-[#57483F] hover:text-[#18110E]',
-          ctaBg: 'bg-[#18110E] hover:bg-[#C24A16] text-[#FAF6F0]',
-          mobileCtaBg: 'bg-[#C24A16] hover:bg-[#A33B0E] text-[#FAF6F0]',
-          mobileActiveBg: 'bg-[#F2EAE0] text-[#18110E]',
-          drawerBorder: 'border-[#E0D3C3]',
-          toggleBorder: 'border-[#D9CBB8] hover:border-[#C24A16] text-[#18110E]',
-          scrim: 'bg-[#18110E]/50'
+          bg: '#F5F3EC',
+          pillBg: 'rgba(107, 126, 43, 0.12)',
+          pillDot: '#6B7E2B',
+          activeText: 'text-[#0D261C]',
+          idleText: 'text-[#4B574F] hover:text-[#0D2E21]',
+          ctaBg: 'bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC]',
+          mobileCtaBg: 'bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC]',
+          mobileActiveBg: 'bg-[#E9EDDC] text-[#0D261C]',
+          drawerBorder: 'border-[#D6D2C4]',
+          toggleBorder: 'border-[#CFCBC0] hover:border-[#0D2E21] text-[#0E2219]',
+          scrim: 'bg-[#082016]/50'
         };
 
 function isNavActive(href: string): boolean {
@@ -136,7 +136,7 @@ function isNavActive(href: string): boolean {
     {minimal ? (
       <a
         href="/"
-        class="sw-press inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#18110E] hover:text-[#C24A16] border border-[#E0D3C3] hover:border-[#C24A16] bg-[#FFFDF9] px-3.5 py-2 rounded-[4px] shrink-0"
+        class="sw-press inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#0E2219] hover:text-[#0D2E21] border border-[#D6D2C4] hover:border-[#0D2E21] bg-[#FBFAF6] px-3.5 py-2 rounded-[4px] shrink-0"
       >
         <Icon name="ArrowLeft" size={14} />
         <span>Back to home</span>

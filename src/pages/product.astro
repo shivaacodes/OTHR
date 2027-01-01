@@ -81,14 +81,14 @@ const workspaceFeatures = [
   ]}
 >
   <!-- Opening Header -->
-  <section class="bg-[#FAF6F0] border-b border-[#E0D3C3] pt-12 sm:pt-20 pb-12 sm:pb-16">
+  <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] pt-12 sm:pt-20 pb-12 sm:pb-16">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-5" data-reveal data-y="12">
-      <h1 class="font-display font-semibold text-[2.1rem] sm:text-5xl lg:text-[3.5rem] tracking-[-0.03em] leading-[1.05] text-[#18110E] max-w-3xl">
+      <h1 class="font-display font-semibold text-[2.1rem] sm:text-5xl lg:text-[3.5rem] tracking-[-0.03em] leading-[1.05] text-[#0D261C] max-w-3xl">
         WhatsApp notes.<br />
-        Clean <span class="text-[#C24A16]">records.</span>
+        Clean <span class="text-[#6B7E2B]">records.</span>
       </h1>
 
-      <p class="font-body text-[15px] sm:text-lg text-[#57483F] leading-relaxed max-w-2xl">
+      <p class="font-body text-[15px] sm:text-lg text-[#4B574F] leading-relaxed max-w-2xl">
         One floor-ready intake pipeline built specifically for Kerala seafood peeling sheds and spice repacking units. Every uncertain weight, count or lot stays flagged for staff confirmation before it saves.
       </p>
 
@@ -97,7 +97,7 @@ const workspaceFeatures = [
           href={getWhatsappUrl("Hi Sanchara Works, I'd like to walk you through one of our batches (15-min walkthrough).")}
           target="_blank"
           rel="noopener noreferrer"
-          class="sw-press inline-flex items-center justify-center gap-2 bg-[#C24A16] hover:bg-[#A33B0E] text-[#FAF6F0] text-sm font-medium px-6 py-3.5 rounded-[5px] w-full sm:w-auto"
+          class="sw-press inline-flex items-center justify-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-sm font-medium px-6 py-3.5 rounded-[5px] w-full sm:w-auto"
         >
           <span>Walk us through one batch</span>
           <Icon name="ArrowUpRight" size={15} />
@@ -107,27 +107,27 @@ const workspaceFeatures = [
   </section>
 
   <!-- 6-Step Workflow Detail -->
-  <section class="bg-[#F2EAE0] border-b border-[#E0D3C3] py-14 sm:py-22">
+  <section class="bg-[#EFECE4] border-b border-[#D6D2C4] py-14 sm:py-22">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
-      <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] text-[#18110E]" data-reveal data-y="10">
+      <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] text-[#0D261C]" data-reveal data-y="10">
         Six steps, from message to record.
       </h2>
 
-      <div class="border-t border-[#D8C8B4] divide-y divide-[#D8C8B4]" data-reveal-group>
+      <div class="border-t border-[#C9C1B0] divide-y divide-[#C9C1B0]" data-reveal-group>
         {pipeline.map((step) => (
           <div
             data-reveal-item
             class="py-5 sm:py-6 grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-8 items-start"
           >
             <div class="md:col-span-5 flex items-baseline gap-4">
-              <span class="font-display font-semibold text-2xl text-[#C24A16] tracking-[-0.03em] shrink-0">
+              <span class="font-display font-semibold text-2xl text-[#6B7E2B] tracking-[-0.03em] shrink-0">
                 {step.num}
               </span>
-              <h3 class="font-display font-semibold text-lg text-[#18110E]">
+              <h3 class="font-display font-semibold text-lg text-[#0D261C]">
                 {step.title}
               </h3>
             </div>
-            <p class="md:col-span-7 font-body text-sm sm:text-[15px] text-[#57483F] leading-relaxed max-w-2xl">
+            <p class="md:col-span-7 font-body text-sm sm:text-[15px] text-[#4B574F] leading-relaxed max-w-2xl">
               {step.detail}
             </p>
           </div>
@@ -138,8 +138,8 @@ const workspaceFeatures = [
 
   <!-- Generalised Voice Note -> Auto-Mapping Demo -->
   <section
-    class="dark-band bg-[#18110E] text-[#FAF6F0] py-14 sm:py-22"
-    style="background: radial-gradient(62% 100% at 88% 48%, rgba(194, 74, 22, 0.2) 0%, rgba(244, 184, 68, 0.06) 38%, rgba(24, 17, 14, 0) 72%), #18110E;"
+    class="dark-band bg-[#082016] text-[#F5F3EC] py-14 sm:py-22"
+    style="background: radial-gradient(62% 100% at 88% 48%, rgba(107, 126, 43, 0.22) 0%, rgba(22, 68, 50, 0.14) 38%, rgba(8, 32, 22, 0) 72%), #082016;"
   >
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-8">
       <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] text-white" data-reveal data-y="10">
@@ -150,22 +150,22 @@ const workspaceFeatures = [
         <VoiceToRecordDemo layout="split" />
       </div>
 
-      <p class="font-body text-xs text-[#C8B7AB]">
+      <p class="font-body text-xs text-[#C8D4CE]">
         Fields are mapped to match your actual register or sheet, with uncertain values flagged for staff confirmation before saving.
       </p>
     </div>
   </section>
 
   <!-- One Workspace: What You Get -->
-  <section class="bg-[#FAF6F0] border-b border-[#E0D3C3] py-14 sm:py-20">
+  <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] py-14 sm:py-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
-      <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] text-[#18110E] max-w-2xl" data-reveal data-y="10">
+      <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] text-[#0D261C] max-w-2xl" data-reveal data-y="10">
         One workspace. Your business records, organised.
       </h2>
 
       <!-- Real Configured Dashboard Preview -->
       <figure class="space-y-3" data-reveal-card>
-        <div class="border border-[#D8C8B4] rounded-[6px] overflow-hidden bg-white shadow-[0_14px_36px_rgba(24,17,14,0.08)]">
+        <div class="border border-[#C9C1B0] rounded-[6px] overflow-hidden bg-white shadow-[0_14px_36px_rgba(13,46,33,0.08)]">
           <img
             src="/sanchara-dashboard.png"
             alt="Sanchara Works configured dashboard showing submissions received, awaiting review, approved records, items needing attention, activity chart and one-click Download Excel Sheet export"
@@ -174,22 +174,22 @@ const workspaceFeatures = [
             decoding="async"
           />
         </div>
-        <figcaption class="font-mono text-[11px] text-[#78655A]">
+        <figcaption class="font-mono text-[11px] text-[#526356]">
           Illustrative dashboard layout configured around your business name, plant categories and Excel register columns.
         </figcaption>
       </figure>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#E0D3C3] border border-[#E0D3C3]" data-reveal-group>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#D6D2C4] border border-[#D6D2C4]" data-reveal-group>
         {workspaceFeatures.map((feat) => (
           <div
             data-reveal-item
-            class="p-6 bg-[#FFFDF9] space-y-3"
+            class="p-6 bg-[#FBFAF6] space-y-3"
           >
-            <span class="font-mono text-[11px] text-[#C24A16] block">{feat.num}</span>
-            <h3 class="font-display font-semibold text-lg text-[#18110E] tracking-[-0.015em]">
+            <span class="font-mono text-[11px] text-[#6B7E2B] block">{feat.num}</span>
+            <h3 class="font-display font-semibold text-lg text-[#0D261C] tracking-[-0.015em]">
               {feat.title}
             </h3>
-            <p class="font-body text-sm text-[#57483F] leading-relaxed">
+            <p class="font-body text-sm text-[#4B574F] leading-relaxed">
               {feat.detail}
             </p>
           </div>
@@ -199,16 +199,16 @@ const workspaceFeatures = [
   </section>
 
   <!-- Deliverables -->
-  <section class="bg-[#F2EAE0] border-b border-[#E0D3C3] py-14 sm:py-22">
+  <section class="bg-[#EFECE4] border-b border-[#D6D2C4] py-14 sm:py-22">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-8" data-reveal data-y="10">
-      <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] text-[#18110E]">
+      <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] text-[#0D261C]">
         Adapted to your business.
       </h2>
 
-      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-4 text-sm text-[#18110E] pt-4 border-t border-[#D8C8B4]">
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-4 text-sm text-[#0E2219] pt-4 border-t border-[#C9C1B0]">
         {deliverables.map((item) => (
           <li class="flex items-start gap-2.5">
-            <Icon name="Check" size={15} strokeWidth={2.25} class="text-[#C24A16] shrink-0 mt-0.5" />
+            <Icon name="Check" size={15} strokeWidth={2.25} class="text-[#6B7E2B] shrink-0 mt-0.5" />
             <span class="leading-snug">{item}</span>
           </li>
         ))}
