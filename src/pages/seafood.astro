@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FloorFlowDiagram from '../components/ui/FloorFlowDiagram.astro';
 import SeafoodYieldCheck from '../components/seafood/SeafoodYieldCheck.astro';
+import MediaPreviewSlot from '../components/ui/MediaPreviewSlot.astro';
 import FloorSwitchStages from '../components/ui/FloorSwitchStages.astro';
 
 const stages = [
@@ -111,15 +112,35 @@ const stages = [
 
       <!-- Right under the diagram: 1-tap Yield Leak Tap-Check -->
       <SeafoodYieldCheck />
+
+      <!-- Reserved slot for actual Seafood dashboard screenshot -->
+      <MediaPreviewSlot
+        kind="dashboard"
+        theme="seafood"
+        title="Seafood dashboard preview"
+        subtitle="Real dashboard screenshot coming soon"
+      />
     </div>
   </section>
 
-  <!-- Section 2: Sticky Progress Bar + 4 Tappable Floor Switch Cards -->
+  <!-- Section 2: Clean zero-bloat ledger with one global [How it runs now | With Sanchara] toggle -->
   <FloorSwitchStages
     theme="seafood"
     heading="How a shift runs, unloading to loading."
     stages={stages}
   />
+
+  <!-- Section 3: Reserved demo video slot -->
+  <section class="bg-[#F4F7F9] py-12 sm:py-16">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+      <MediaPreviewSlot
+        kind="video"
+        theme="seafood"
+        title="Seafood floor demo video"
+        subtitle="Short Malayalam walkthrough coming soon"
+      />
+    </div>
+  </section>
 </BaseLayout>
 
 <script>

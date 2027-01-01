@@ -18,115 +18,108 @@ export interface Props {
 const { theme, heading, stages } = Astro.props;
 const isSpices = theme === 'spices';
 
-const palette = isSpices
+const p = isSpices
   ? {
       bg: 'bg-[#FAF8F5] border-b border-[#DFD5C5]',
-      barBg: 'bg-[#FAF8F5]/95 border-b border-[#DFD5C5]',
       heading: 'text-[#1C1917]',
-      stepActive: 'text-[#9A3412] border-[#B45309]',
-      stepIdle: 'text-[#78716C] border-transparent hover:text-[#1C1917]',
-      card: 'bg-white border-[#DFD5C5]',
+      divider: 'border-[#DFD5C5]',
       num: 'text-[#B45309]',
+      numAfter: 'text-[#15803D]',
       title: 'text-[#1C1917]',
       meta: 'text-[#78716C]',
-      trackBg: 'bg-[#F3EDE3] border-[#E4DACB]',
-      todayActive: 'bg-[#1C1917] text-[#FAF8F5]',
-      withActive: 'bg-[#B45309] text-white',
-      idleBtn: 'text-[#57534E] hover:text-[#1C1917]',
-      body: 'text-[#44403C]'
+      bodyToday: 'text-[#57534E]',
+      bodyWith: 'text-[#1C1917]',
+      track: 'bg-[#F1EAE0] border-[#DFD5C5]',
+      pillToday: 'bg-[#1C1917] text-[#FAF8F5]',
+      pillWith: 'bg-[#B45309] text-white',
+      idleBtn: 'text-[#57534E] hover:text-[#1C1917]'
     }
   : {
       bg: 'bg-[#F4F7F9] border-b border-[#CBD5E1]',
-      barBg: 'bg-[#F4F7F9]/95 border-b border-[#CBD5E1]',
       heading: 'text-[#0F172A]',
-      stepActive: 'text-[#0F766E] border-[#0F766E]',
-      stepIdle: 'text-[#64748B] border-transparent hover:text-[#0F172A]',
-      card: 'bg-white border-[#CBD5E1]',
+      divider: 'border-[#CBD5E1]',
       num: 'text-[#0F766E]',
+      numAfter: 'text-[#0F766E]',
       title: 'text-[#0F172A]',
       meta: 'text-[#64748B]',
-      trackBg: 'bg-[#E9EFF4] border-[#CBD5E1]',
-      todayActive: 'bg-[#0F172A] text-white',
-      withActive: 'bg-[#0F766E] text-white',
-      idleBtn: 'text-[#475569] hover:text-[#0F172A]',
-      body: 'text-[#334155]'
+      bodyToday: 'text-[#475569]',
+      bodyWith: 'text-[#0F172A]',
+      track: 'bg-[#E6EEF3] border-[#CBD5E1]',
+      pillToday: 'bg-[#0F172A] text-white',
+      pillWith: 'bg-[#0F766E] text-white',
+      idleBtn: 'text-[#475569] hover:text-[#0F172A]'
     };
 ---
 
-<section class={palette.bg} data-floor-flow={theme}>
-  <!-- Sleek Sticky 4-Stage Shift Progress Bar -->
-  <div class={`sticky top-16 sm:top-[78px] z-30 backdrop-blur-sm ${palette.barBg}`}>
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex items-center gap-1 sm:gap-4 overflow-x-auto no-scrollbar">
-      {stages.map((s, idx) => (
-        <a
-          href={`#stage-${theme}-${s.id}`}
-          data-stage-nav={s.id}
-          class={`shrink-0 py-3 px-1.5 sm:px-2 border-b-2 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.08em] transition-colors whitespace-nowrap flex items-center gap-1.5 ${
-            idx === 0 ? palette.stepActive : palette.stepIdle
-          }`}
+<section class={p.bg} data-floor-compare={theme}>
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+    <!-- Clean heading + ONE crisp global toggle (transforms all 4 rows simultaneously) -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <h2 class={`font-display font-semibold text-2xl sm:text-4xl tracking-[-0.028em] ${p.heading}`}>
+        {heading}
+      </h2>
+
+      <div
+        class={`inline-grid grid-cols-2 p-1 rounded-[8px] border self-start sm:self-auto ${p.track}`}
+        role="tablist"
+        aria-label="Compare current process with Sanchara"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-fc-mode="today"
+          data-active-cls={p.pillToday}
+          data-idle-cls={p.idleBtn}
+          class={`sw-press px-4 py-2 rounded-[6px] font-mono text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap ${p.pillToday}`}
         >
-          <span>{s.num}</span>
-          <span>{s.short}</span>
-        </a>
-      ))}
+          How it runs now
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-fc-mode="with"
+          data-active-cls={p.pillWith}
+          data-idle-cls={p.idleBtn}
+          class={`sw-press px-4 py-2 rounded-[6px] font-mono text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap ${p.idleBtn}`}
+        >
+          With Sanchara
+        </button>
+      </div>
     </div>
-  </div>
 
-  <!-- 4 Tappable Floor Switch Stage Cards -->
-  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-6">
-    <h2 class={`font-display font-semibold text-xl sm:text-3xl tracking-[-0.025em] ${palette.heading}`} data-reveal data-y="10">
-      {heading}
-    </h2>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5" data-reveal-group>
+    <!-- Borderless Architectural Ledger (4 spacious, hyper-readable rows — zero card clutter) -->
+    <div class={`border-t-2 ${isSpices ? 'border-[#1C1917]' : 'border-[#0F172A]'} divide-y ${p.divider}`}>
       {stages.map((s) => (
         <article
           id={`stage-${theme}-${s.id}`}
-          data-stage-card={s.id}
-          data-reveal-item
-          class={`scroll-mt-36 rounded-[7px] border p-5 sm:p-6 space-y-4 flex flex-col justify-between ${palette.card}`}
+          class="scroll-mt-24 py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline"
         >
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2 font-mono text-[10.5px]">
-              <span class={`font-semibold ${palette.num}`}>{s.num} · {s.short}</span>
-              <span class={palette.meta}>{s.meta}</span>
+          <div class="md:col-span-5 flex items-baseline gap-4 min-w-0">
+            <span
+              data-fc-num
+              data-cls-today={p.num}
+              data-cls-with={p.numAfter}
+              class={`font-display font-semibold text-2xl sm:text-[1.7rem] tracking-[-0.03em] shrink-0 transition-colors ${p.num}`}
+            >
+              {s.num}
+            </span>
+            <div class="min-w-0 space-y-0.5">
+              <h3 class={`font-display font-semibold text-lg sm:text-[1.22rem] tracking-[-0.018em] leading-snug ${p.title}`}>
+                {s.title}
+              </h3>
+              <div class={`font-mono text-[11px] ${p.meta}`}>
+                {s.short} · {s.meta}
+              </div>
             </div>
-            <h3 class={`font-display font-semibold text-lg sm:text-[1.18rem] tracking-[-0.015em] leading-snug ${palette.title}`}>
-              {s.title}
-            </h3>
           </div>
 
-          <!-- Floor Switch Toggle -->
-          <div class="space-y-3" data-floor-switch>
-            <div class={`inline-grid grid-cols-2 p-0.5 rounded-[5px] border w-full sm:w-auto ${palette.trackBg}`} role="tablist" aria-label={`Compare ${s.title}`}>
-              <button
-                type="button"
-                role="tab"
-                aria-selected="true"
-                data-fs-btn="today"
-                data-active-cls={palette.todayActive}
-                data-idle-cls={palette.idleBtn}
-                class={`px-3 py-1.5 rounded-[3px] font-mono text-[10px] sm:text-[10.5px] font-medium transition-colors cursor-pointer whitespace-nowrap ${palette.todayActive}`}
-              >
-                How it runs now
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected="false"
-                data-fs-btn="with"
-                data-active-cls={palette.withActive}
-                data-idle-cls={palette.idleBtn}
-                class={`px-3 py-1.5 rounded-[3px] font-mono text-[10px] sm:text-[10.5px] font-medium transition-colors cursor-pointer whitespace-nowrap ${palette.idleBtn}`}
-              >
-                With Sanchara
-              </button>
-            </div>
-
-            <p data-fs-panel="today" class={`font-body text-sm leading-relaxed ${palette.body}`}>
+          <div class="md:col-span-7 md:pl-4">
+            <p data-fc-panel="today" class={`font-body text-[15px] sm:text-base leading-relaxed max-w-xl ${p.bodyToday}`}>
               {s.today}
             </p>
-            <p data-fs-panel="with" class={`hidden font-body text-sm leading-relaxed font-medium ${palette.title}`}>
+            <p data-fc-panel="with" class={`hidden font-body text-[15px] sm:text-base leading-relaxed font-medium max-w-xl ${p.bodyWith}`}>
               {s.sanchara}
             </p>
           </div>
@@ -137,87 +130,61 @@ const palette = isSpices
 </section>
 
 <script>
-  function initFloorFlows() {
-    document.querySelectorAll<HTMLElement>('[data-floor-flow]').forEach((flow) => {
-      if (flow.getAttribute('data-ff-ready') === 'true') return;
-      flow.setAttribute('data-ff-ready', 'true');
+  function initFloorCompare() {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll<HTMLElement>('[data-floor-compare]').forEach((section) => {
+      if (section.getAttribute('data-fc-ready') === 'true') return;
+      section.setAttribute('data-fc-ready', 'true');
 
-      const theme = flow.getAttribute('data-floor-flow');
-      const activeClasses =
-        theme === 'spices'
-          ? ['text-[#9A3412]', 'border-[#B45309]']
-          : ['text-[#0F766E]', 'border-[#0F766E]'];
-      const idleClasses =
-        theme === 'spices'
-          ? ['text-[#78716C]', 'border-transparent']
-          : ['text-[#64748B]', 'border-transparent'];
+      const btns = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-fc-mode]'));
+      const todayPanels = Array.from(section.querySelectorAll<HTMLElement>('[data-fc-panel="today"]'));
+      const withPanels = Array.from(section.querySelectorAll<HTMLElement>('[data-fc-panel="with"]'));
+      const nums = Array.from(section.querySelectorAll<HTMLElement>('[data-fc-num]'));
 
-      // Floor switches inside each card
-      flow.querySelectorAll<HTMLElement>('[data-floor-switch]').forEach((sw) => {
-        const btns = Array.from(sw.querySelectorAll<HTMLButtonElement>('[data-fs-btn]'));
-        const todayP = sw.querySelector<HTMLElement>('[data-fs-panel="today"]');
-        const withP = sw.querySelector<HTMLElement>('[data-fs-panel="with"]');
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isToday = btn.getAttribute('data-fc-mode') === 'today';
 
-        btns.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const target = btn.getAttribute('data-fs-btn');
-            const isToday = target === 'today';
-
-            todayP?.classList.toggle('hidden', !isToday);
-            withP?.classList.toggle('hidden', isToday);
-            const activePanel = isToday ? todayP : withP;
-            if (activePanel && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-              activePanel.animate(
-                [
-                  { opacity: 0, transform: `translateX(${isToday ? -8 : 8}px)` },
-                  { opacity: 1, transform: 'translateX(0)' }
-                ],
-                { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
-              );
-            }
-
-            btns.forEach((b) => {
-              const active = b === btn;
-              b.setAttribute('aria-selected', String(active));
-              const activeCls = (b.getAttribute('data-active-cls') || '').split(' ').filter(Boolean);
-              const idleCls = (b.getAttribute('data-idle-cls') || '').split(' ').filter(Boolean);
-              b.classList.remove(...activeCls, ...idleCls);
-              b.classList.add(...(active ? activeCls : idleCls));
-            });
+          btns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            const aCls = (b.getAttribute('data-active-cls') || '').split(' ').filter(Boolean);
+            const iCls = (b.getAttribute('data-idle-cls') || '').split(' ').filter(Boolean);
+            b.classList.remove(...aCls, ...iCls);
+            b.classList.add(...(active ? aCls : iCls));
           });
+
+          todayPanels.forEach((el) => el.classList.toggle('hidden', !isToday));
+          withPanels.forEach((el) => el.classList.toggle('hidden', isToday));
+
+          nums.forEach((n) => {
+            const clsT = n.getAttribute('data-cls-today') || '';
+            const clsW = n.getAttribute('data-cls-with') || '';
+            if (clsT) n.classList.toggle(clsT, isToday);
+            if (clsW) n.classList.toggle(clsW, !isToday);
+          });
+
+          if (!reduced) {
+            const showing = isToday ? todayPanels : withPanels;
+            showing.forEach((el, idx) => {
+              el.animate(
+                [
+                  { opacity: 0, transform: `translateY(${isToday ? -6 : 6}px)` },
+                  { opacity: 1, transform: 'translateY(0)' }
+                ],
+                {
+                  duration: 280,
+                  delay: idx * 35,
+                  easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+                }
+              );
+            });
+          }
         });
       });
-
-      // Scroll-synced sticky stage tracker
-      const navItems = Array.from(flow.querySelectorAll<HTMLAnchorElement>('[data-stage-nav]'));
-      const cards = Array.from(flow.querySelectorAll<HTMLElement>('[data-stage-card]'));
-      if (!navItems.length || !cards.length) return;
-
-      const setActiveNav = (id: string) => {
-        navItems.forEach((item) => {
-          const match = item.getAttribute('data-stage-nav') === id;
-          item.classList.remove(...activeClasses, ...idleClasses);
-          item.classList.add(...(match ? activeClasses : idleClasses));
-        });
-      };
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          const visible = entries
-            .filter((e) => e.isIntersecting)
-            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-          if (visible[0]) {
-            const id = visible[0].target.getAttribute('data-stage-card');
-            if (id) setActiveNav(id);
-          }
-        },
-        { rootMargin: '-28% 0px -52% 0px', threshold: 0 }
-      );
-
-      cards.forEach((card) => observer.observe(card));
     });
   }
 
-  initFloorFlows();
-  document.addEventListener('astro:page-load', initFloorFlows);
+  initFloorCompare();
+  document.addEventListener('astro:page-load', initFloorCompare);
 </script>
