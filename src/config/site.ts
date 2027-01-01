@@ -36,9 +36,9 @@ export const siteConfig = {
   name: 'Sanchara Works',
   legalName: 'Sanchara Works',
   tagline: 'We build systems that make business operations work better.',
-  title: 'Sanchara Works | Business Systems & Operational Automation',
+  title: 'Sanchara Works | WhatsApp-to-Excel Ops for Seafood & Spices in Kerala',
   description:
-    'Sanchara Works builds practical WhatsApp-to-Excel workflow automation for seafood pre-processing and peeling units (Aroor, Chandiroor, Kochi) and spice repacking and trading units (Ernakulam, Idukki) in Kerala, India.',
+    'Built for Kerala seafood processing and spice repacking plants too busy for WhatsApp and paper registers, and too lean for a heavy ERP. Zero floor retraining, works with Excel, Tally and Vyapar.',
   category: 'Business Systems & Operational Automation',
 
   // Set PUBLIC_SITE_URL in Cloudflare when your Pages or custom domain is attached.
@@ -143,24 +143,24 @@ export const siteConfig = {
       summary:
         'Built for peeling sheds, harbour landing agents, pre-processing floors and export feeder units across Aroor, Chandiroor and Kochi.',
       areas: [
-        'Harbour landing intake & ice/temp hold checks',
-        'Species, count/kg & peeled grade output (PDTO, PUD, HLSO)',
-        'Shift-close meat yield & drip shrink guard',
-        'Export plant dispatch log & 2-second lot trace'
+        'Raw catch intake, count/kg & ice/temp hold checks',
+        'Peeling yield & grade output (PDTO, PUD, HLSO)',
+        'Glaze %, freezing & master carton packing logs',
+        'Export traceability & 2-second lot recall'
       ]
     },
     {
       id: 'spices',
       number: '02',
-      title: 'Spices Repacking & Trade',
+      title: 'Spices Repacking, Grading & Blending',
       shortLabel: 'Spices',
       summary:
-        'Built for mid-sized spice packers, traders and grading units across Ernakulam and Idukki.',
+        'Built for mid-sized spice packers, graders and blenders across Ernakulam and Idukki.',
       areas: [
-        'Godown bulk sack intake with moisture hold',
-        'Film roll usage & 50g to 1kg multi-SKU splits',
-        'Shift-close yield tolerance & sample/scrap guard',
-        'Tally/billing Excel export & 2-second pouch recall'
+        'Bulk sack intake with ASTA & moisture hold',
+        '50g to 1kg pouch runs, film scrap & changeover downtime',
+        'Batch, MRP, expiry & FSSAI coding records',
+        'Tally & Vyapar reconciliation + 2-second pouch recall'
       ]
     }
   ] as IndustryItem[],

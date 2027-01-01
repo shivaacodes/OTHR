@@ -8,13 +8,15 @@ export interface Props {
 
 const { compactHeading = false } = Astro.props;
 
-const industryOptions = [
-  'Seafood Pre-Processing & Peeling Sheds',
-  'Spices Repacking & Trade',
-  'Other'
+const plantTypes = [
+  { value: 'Seafood', label: 'Seafood' },
+  { value: 'Spices', label: 'Spices' },
+  { value: 'Both / Other', label: 'Both / Other' }
 ];
 
-const directWhatsappUrl = getWhatsappUrl();
+const directWhatsappUrl = getWhatsappUrl(
+  "Hi Sanchara Works, I'd like a quick 15-min walkthrough for one of our batches."
+);
 ---
 
 <section id="contact" class="bg-[#F2EAE0] py-14 sm:py-22">
@@ -25,16 +27,16 @@ const directWhatsappUrl = getWhatsappUrl();
       <div class="lg:col-span-5 space-y-6" data-reveal data-y="12">
         {compactHeading ? (
           <h1 class="font-display font-semibold text-[2rem] sm:text-4xl lg:text-[2.75rem] tracking-[-0.025em] leading-[1.08] text-[#18110E]">
-            Let’s look at your workflow.
+            Walk us through one batch.
           </h1>
         ) : (
           <h2 class="font-display font-semibold text-[2rem] sm:text-4xl lg:text-[2.75rem] tracking-[-0.025em] leading-[1.08] text-[#18110E]">
-            Let’s look at your workflow.
+            Walk us through one batch.
           </h2>
         )}
 
         <p class="font-body text-[15px] text-[#57483F] leading-relaxed">
-          Send us a quick WhatsApp message or short note. You speak directly with the engineer building your system in Kochi, with no middlemen.
+          A quick 15-minute walkthrough on WhatsApp or phone. No commitment and no pitch deck. You speak directly with Shiva Sajay in Kerala.
         </p>
 
         <!-- Direct Contact Channels -->
@@ -94,15 +96,39 @@ const directWhatsappUrl = getWhatsappUrl();
         <div class="bg-[#FFFDF9] border border-[#E0D3C3] rounded-[5px] p-5 sm:p-8">
         <div class="flex items-center justify-between pb-3 mb-5 border-b border-[#EAE0D2]">
           <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#C24A16]">
-            Tell us about your work
+            15-min pipeline walkthrough
           </span>
         </div>
 
           <form id="sanchara-inquiry-form" class="space-y-5" novalidate>
+            <!-- Quick 1-tap Plant Type selection -->
+            <fieldset class="space-y-2">
+              <legend class="block text-xs font-medium text-[#18110E]">
+                Plant type <span class="text-[#C24A16]">*</span>
+              </legend>
+              <div class="grid grid-cols-3 gap-2">
+                {plantTypes.map((pt, idx) => (
+                  <label class="cursor-pointer">
+                    <input
+                      type="radio"
+                      name="industry"
+                      value={pt.value}
+                      checked={idx === 0}
+                      required
+                      class="peer sr-only"
+                    />
+                    <span class="block text-center px-3 py-2.5 rounded-[4px] border border-[#E0D3C3] bg-[#FAF6F0] text-xs sm:text-[13px] font-medium text-[#57483F] peer-checked:bg-[#18110E] peer-checked:text-[#FAF6F0] peer-checked:border-[#18110E] peer-focus-visible:ring-2 peer-focus-visible:ring-[#C24A16] transition-colors">
+                      {pt.label}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="inq-name" class="block text-xs font-medium text-[#18110E] mb-1.5">
-                  Name <span class="text-[#C24A16]">*</span>
+                  Your name <span class="text-[#C24A16]">*</span>
                 </label>
                 <input
                   type="text"
@@ -117,47 +143,14 @@ const directWhatsappUrl = getWhatsappUrl();
               </div>
 
               <div>
-                <label for="inq-business" class="block text-xs font-medium text-[#18110E] mb-1.5">
-                  Business name <span class="text-[#C24A16]">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="inq-business"
-                  name="businessName"
-                  required
-                  autocomplete="organization"
-                  maxlength="140"
-                  placeholder="Company or unit name"
-                  class="w-full px-3.5 py-2.5 bg-[#FAF6F0] border border-[#E0D3C3] focus:border-[#C24A16] focus:bg-white rounded-[4px] text-base sm:text-sm text-[#18110E] placeholder:text-[#8E7B6E] focus:outline-none transition-colors"
-                />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="inq-email" class="block text-xs font-medium text-[#18110E] mb-1.5">
-                  Email <span class="text-[#C24A16]">*</span>
-                </label>
-                <input
-                  type="email"
-                  id="inq-email"
-                  name="email"
-                  required
-                  autocomplete="email"
-                  maxlength="150"
-                  placeholder="you@company.com"
-                  class="w-full px-3.5 py-2.5 bg-[#FAF6F0] border border-[#E0D3C3] focus:border-[#C24A16] focus:bg-white rounded-[4px] text-base sm:text-sm text-[#18110E] placeholder:text-[#8E7B6E] focus:outline-none transition-colors"
-                />
-              </div>
-
-              <div>
                 <label for="inq-phone" class="block text-xs font-medium text-[#18110E] mb-1.5">
-                  Phone number <span class="text-[#78655A] font-normal">(optional)</span>
+                  WhatsApp / Phone <span class="text-[#C24A16]">*</span>
                 </label>
                 <input
                   type="tel"
                   id="inq-phone"
                   name="phone"
+                  required
                   autocomplete="tel"
                   maxlength="30"
                   placeholder="+91 98765 43210"
@@ -166,35 +159,48 @@ const directWhatsappUrl = getWhatsappUrl();
               </div>
             </div>
 
-            <div>
-              <label for="inq-industry" class="block text-xs font-medium text-[#18110E] mb-1.5">
-                Industry <span class="text-[#C24A16]">*</span>
-              </label>
-              <select
-                id="inq-industry"
-                name="industry"
-                required
-                class="w-full px-3.5 py-2.5 bg-[#FAF6F0] border border-[#E0D3C3] focus:border-[#C24A16] focus:bg-white rounded-[4px] text-base sm:text-sm text-[#18110E] focus:outline-none transition-colors"
-              >
-                <option value="">Select an industry</option>
-                {industryOptions.map((opt) => (
-                  <option value={opt}>{opt}</option>
-                ))}
-              </select>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inq-business" class="block text-xs font-medium text-[#18110E] mb-1.5">
+                  Plant / unit name <span class="text-[#78655A] font-normal">(optional)</span>
+                </label>
+                <input
+                  type="text"
+                  id="inq-business"
+                  name="businessName"
+                  autocomplete="organization"
+                  maxlength="140"
+                  placeholder="Company or unit name"
+                  class="w-full px-3.5 py-2.5 bg-[#FAF6F0] border border-[#E0D3C3] focus:border-[#C24A16] focus:bg-white rounded-[4px] text-base sm:text-sm text-[#18110E] placeholder:text-[#8E7B6E] focus:outline-none transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="inq-email" class="block text-xs font-medium text-[#18110E] mb-1.5">
+                  Email <span class="text-[#78655A] font-normal">(optional)</span>
+                </label>
+                <input
+                  type="email"
+                  id="inq-email"
+                  name="email"
+                  autocomplete="email"
+                  maxlength="150"
+                  placeholder="you@company.com"
+                  class="w-full px-3.5 py-2.5 bg-[#FAF6F0] border border-[#E0D3C3] focus:border-[#C24A16] focus:bg-white rounded-[4px] text-base sm:text-sm text-[#18110E] placeholder:text-[#8E7B6E] focus:outline-none transition-colors"
+                />
+              </div>
             </div>
 
             <div>
               <label for="inq-problem" class="block text-xs font-medium text-[#18110E] mb-1.5">
-                What takes too much manual work right now? <span class="text-[#C24A16]">*</span>
+                Which register or batch takes too much manual work? <span class="text-[#78655A] font-normal">(optional)</span>
               </label>
               <textarea
                 id="inq-problem"
                 name="problem"
-                required
-                minlength="15"
                 maxlength="3000"
-                rows={4}
-                placeholder="Tell us where details get stuck, retyped, delayed or chased on calls and WhatsApp..."
+                rows={3}
+                placeholder="e.g. peeling yield sheet, bulk sack to pouch log, glaze %, Tally reconciliation..."
                 class="w-full px-3.5 py-2.5 bg-[#FAF6F0] border border-[#E0D3C3] focus:border-[#C24A16] focus:bg-white rounded-[4px] text-base sm:text-sm text-[#18110E] placeholder:text-[#8E7B6E] focus:outline-none transition-colors resize-y leading-relaxed"
               ></textarea>
             </div>
@@ -350,16 +356,16 @@ const directWhatsappUrl = getWhatsappUrl();
 
     const showFallback = (reason, payload) => {
       const summary = [
-        'Sanchara Works: Workflow Enquiry',
+        'Sanchara Works: 15-Min Pipeline Walkthrough',
         '',
         `Name: ${payload.name}`,
-        `Business: ${payload.businessName}`,
-        `Email: ${payload.email}`,
-        `Phone: ${payload.phone || 'Not provided'}`,
-        `Industry: ${payload.industry}`,
+        `WhatsApp / Phone: ${payload.phone}`,
+        `Plant Type: ${payload.industry}`,
+        `Unit Name: ${payload.businessName || 'Not provided'}`,
+        `Email: ${payload.email || 'Not provided'}`,
         '',
-        'Operational problem:',
-        payload.problem
+        'Batch / register note:',
+        payload.problem || 'Would like to walk through one batch.'
       ].join('\n');
 
       if (fallbackReason) fallbackReason.textContent = reason;
@@ -373,7 +379,7 @@ const directWhatsappUrl = getWhatsappUrl();
         fallbackEmail.setAttribute(
           'href',
           `mailto:${contactEmail}?subject=${encodeURIComponent(
-            `Workflow enquiry: ${payload.businessName}`
+            `Pipeline walkthrough: ${payload.industry} (${payload.name})`
           )}&body=${encodeURIComponent(summary)}`
         );
       }
@@ -412,12 +418,11 @@ const directWhatsappUrl = getWhatsappUrl();
       };
 
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!payload.industry) return showError('Please select your plant type.');
       if (!payload.name) return showError('Please enter your name.');
-      if (!payload.businessName) return showError('Please enter your business name.');
-      if (!emailRegex.test(payload.email)) return showError('Please enter a valid email address.');
-      if (!payload.industry) return showError('Please select your industry.');
-      if (payload.problem.length < 15) {
-        return showError('Please briefly describe the operational problem (at least 15 characters).');
+      if (!payload.phone) return showError('Please enter your WhatsApp or phone number.');
+      if (payload.email && !emailRegex.test(payload.email)) {
+        return showError('Please enter a valid email address, or leave it blank.');
       }
       if (!payload.consent) {
         return showError('Please confirm that we may use your details to reply to this enquiry.');

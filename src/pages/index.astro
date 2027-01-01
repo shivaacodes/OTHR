@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSection from '../components/home/HeroSection.astro';
+import SectorForkSection from '../components/home/SectorForkSection.astro';
 import FeaturedSolutionSection from '../components/home/FeaturedSolutionSection.astro';
 import WhatWeAutomateSection from '../components/home/WhatWeAutomateSection.astro';
 import ContactSection from '../components/home/ContactSection.astro';
@@ -11,9 +12,10 @@ import { siteConfig } from '../config/site';
   title={siteConfig.title}
   description={siteConfig.description}
   transparentHeader={true}
-  showIntro={true}
+  showIntro={false}
 >
   <HeroSection />
+  <SectorForkSection />
   <FeaturedSolutionSection />
   <WhatWeAutomateSection />
   <ContactSection />

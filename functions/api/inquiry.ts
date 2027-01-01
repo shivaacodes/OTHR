@@ -35,7 +35,7 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
     const consent = Boolean(body.consent);
     const turnstileToken = typeof body.turnstileToken === 'string' ? body.turnstileToken : '';
 
-    // Server-side validation
+    // Server-side validation (WhatsApp/Phone-first for Kerala plant owners)
     if (!name || name.length > 100) {
       return new Response(
         JSON.stringify({ error: 'Please provide your name (maximum 100 characters).' }),
@@ -43,32 +43,32 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
       );
     }
 
-    if (!businessName || businessName.length > 140) {
+    if (!phone || phone.length > 30) {
       return new Response(
-        JSON.stringify({ error: 'Please provide your business name (maximum 140 characters).' }),
+        JSON.stringify({ error: 'Please provide a valid WhatsApp or phone number.' }),
+        { status: 400, headers: JSON_HEADERS }
+      );
+    }
+
+    if (businessName && businessName.length > 140) {
+      return new Response(
+        JSON.stringify({ error: 'Business name is too long (maximum 140 characters).' }),
         { status: 400, headers: JSON_HEADERS }
       );
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email || !emailRegex.test(email) || email.length > 150) {
+    if (email && (!emailRegex.test(email) || email.length > 150)) {
       return new Response(
         JSON.stringify({ error: 'Please provide a valid email address.' }),
         { status: 400, headers: JSON_HEADERS }
       );
     }
 
-    if (phone && phone.length > 30) {
-      return new Response(
-        JSON.stringify({ error: 'Please provide a valid phone number.' }),
-        { status: 400, headers: JSON_HEADERS }
-      );
-    }
-
-    if (!problem || problem.length < 15 || problem.length > 3000) {
+    if (problem && problem.length > 3000) {
       return new Response(
         JSON.stringify({
-          error: 'Please briefly describe the operational problem (at least 15 characters).'
+          error: 'Please shorten your note to under 3,000 characters.'
         }),
         { status: 400, headers: JSON_HEADERS }
       );
@@ -133,15 +133,23 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
           <div style="color: #525B54; font-size: 12px; margin-top: 4px;">Reference: ${escapeHtml(referenceId)}</div>
         </div>
         <p style="margin: 6px 0;"><strong>Name:</strong> ${escapeHtml(name)}</p>
-        <p style="margin: 6px 0;"><strong>Business:</strong> ${escapeHtml(businessName)}</p>
-        <p style="margin: 6px 0;"><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}" style="color: #17362A;">${escapeHtml(email)}</a></p>
-        <p style="margin: 6px 0;"><strong>Phone:</strong> ${escapeHtml(phone || 'Not provided')}</p>
-        <p style="margin: 6px 0;"><strong>Industry:</strong> ${escapeHtml(industry || 'Not specified')}</p>
+        <p style="margin: 6px 0;"><strong>WhatsApp / Phone:</strong> ${escapeHtml(phone)}</p>
+        <p style="margin: 6px 0;"><strong>Plant Type:</strong> ${escapeHtml(industry || 'Not specified')}</p>
+        <p style="margin: 6px 0;"><strong>Business:</strong> ${escapeHtml(businessName || 'Not provided')}</p>
+        <p style="margin: 6px 0;"><strong>Email:</strong> ${email ? `<a href="mailto:${escapeHtml(email)}" style="color: #17362A;">${escapeHtml(email)}</a>` : 'Not provided'}</p>
         <hr style="border: none; border-top: 1px solid #CFC8B8; margin: 20px 0;" />
-        <p style="margin: 0 0 8px 0;"><strong>Operational Problem:</strong></p>
-        <p style="white-space: pre-wrap; color: #171B18; background: #FBFAF6; padding: 16px; border: 1px solid #DFD9CC; margin: 0;">${escapeHtml(problem)}</p>
+        <p style="margin: 0 0 8px 0;"><strong>Batch / Register Note:</strong></p>
+        <p style="white-space: pre-wrap; color: #171B18; background: #FBFAF6; padding: 16px; border: 1px solid #DFD9CC; margin: 0;">${escapeHtml(problem || 'Requested a 15-min pipeline walkthrough.')}</p>
       </div>
     `;
+
+    const resendPayload: Record<string, unknown> = {
+      from: env.CONTACT_EMAIL_FROM,
+      to: env.CONTACT_EMAIL_TO,
+      subject: `[Sanchara Works] Walkthrough request: ${industry || 'Plant'} - ${businessName || name} (${referenceId})`,
+      html: emailHtml
+    };
+    if (email) resendPayload.reply_to = email;
 
     const resendRes = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -149,13 +157,7 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
         Authorization: `Bearer ${env.RESEND_API_KEY}`,
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({
-        from: env.CONTACT_EMAIL_FROM,
-        to: env.CONTACT_EMAIL_TO,
-        reply_to: email,
-        subject: `[Sanchara Works] Workflow enquiry: ${businessName} (${referenceId})`,
-        html: emailHtml
-      })
+      body: JSON.stringify(resendPayload)
     });
 
     if (!resendRes.ok) {

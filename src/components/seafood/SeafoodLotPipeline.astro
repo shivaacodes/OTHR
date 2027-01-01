@@ -91,14 +91,14 @@ const pipelines: SeafoodPipelineData[] = [
     yieldCheck: {
       tolerancePct: 2.5,
       exceptions: [
-        { id: 'drip', label: 'Ice melt & thaw drip', detail: 'Crate ice runoff weighed out', kg: 4.2 },
+        { id: 'drip', label: 'Drip & glaze % variance', detail: 'Pre-freeze drip & glaze check', kg: 4.2 },
         { id: 'cull', label: 'Soft / black-spot cull', detail: 'Rejected at grading table', kg: 1.4 }
       ]
     },
     output: {
       dcNum: 'DC-884',
       buyer: 'Aroor Marine Exports',
-      coldStatus: 'Dispatch core temp: 1.6°C · Ice ratio 1:1',
+      coldStatus: 'IQF freezing · Glaze 10% · 12 master cartons',
       excelRow: {
         lot: 'SF-2408',
         gradeSummary: 'PDTO: 74 · PUD: 42 · Brk: 11 kg',
@@ -148,7 +148,7 @@ const pipelines: SeafoodPipelineData[] = [
     output: {
       dcNum: 'DC-891',
       buyer: 'Chandiroor Sea Foods',
-      coldStatus: 'Dispatch core temp: 1.4°C · Ice ratio 1:1',
+      coldStatus: 'IQF freezing · Glaze 10% · 16 master cartons',
       excelRow: {
         lot: 'VN-2412',
         gradeSummary: 'PD: 112 · HLSO: 68 · Brk: 12 kg',
@@ -198,7 +198,7 @@ const pipelines: SeafoodPipelineData[] = [
     output: {
       dcNum: 'DC-896',
       buyer: 'Kochi Export Packers',
-      coldStatus: 'Dispatch core temp: 1.7°C · Chill glaze OK',
+      coldStatus: 'Block freezing · Glaze 12% · 10 master cartons',
       excelRow: {
         lot: 'SQ-2419',
         gradeSummary: 'Cleaned: 64 · Tubes: 26 · Tent: 14 kg',
@@ -354,7 +354,7 @@ const initNetPct = +((initNetShrink / initial.peeling.rawInKg) * 100).toFixed(2)
         </div>
 
         <div class="pt-2.5 border-t border-white/10 flex items-center justify-between gap-2 font-mono text-[10.5px] text-[#9BB0BE]">
-          <span>Wet-floor mode: scan crate + weigh meat trays</span>
+          <span>Wet-floor mode: minimal taps + cold-chain logs</span>
           <span class="text-[#4ADE80] font-medium shrink-0" data-sf="peeled-total">
             {initial.peeling.peeledKg.toFixed(1)} kg meat ({initYieldPct}%)
           </span>
@@ -436,7 +436,7 @@ const initNetPct = +((initNetShrink / initial.peeling.rawInKg) * 100).toFixed(2)
       >
         <div class="space-y-3.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-[10.5px] uppercase tracking-[0.11em] text-[#BAE6FD]">04 · Export Dispatch &amp; Cold-Chain Trace</span>
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.11em] text-[#BAE6FD]">04 · Freezing, Cartons &amp; Export Traceability</span>
             <span class="font-mono text-[10.5px] text-[#AFC2CF]" data-sf="dc-tag">{initial.output.dcNum}</span>
           </div>
 
@@ -464,7 +464,7 @@ const initNetPct = +((initNetShrink / initial.peeling.rawInKg) * 100).toFixed(2)
           <div class="rounded-[5px] bg-[#10161B] border border-[#38BDF8]/28 p-3 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="font-mono text-[10px] uppercase tracking-[0.08em] text-[#7DD3FC]">
-                Plant rejection lookup (by iced tub tag)
+                Export traceability lookup (tub / master carton)
               </div>
               <button
                 type="button"

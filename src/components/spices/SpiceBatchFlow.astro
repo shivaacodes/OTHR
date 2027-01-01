@@ -96,7 +96,7 @@ const pipelines: SpicePipelineData[] = [
       tolerancePct: 2.5,
       exceptions: [
         { id: 'samples', label: 'Distributor samples', detail: '4 x 100g promo packs', kg: 0.4 },
-        { id: 'scrap', label: 'Seal & misprint rejects', detail: 'Batch stamp misalignment', kg: 0.18 }
+        { id: 'scrap', label: 'Film scrap & rejects', detail: 'Batch/MRP/expiry misprints', kg: 0.18 }
       ]
     },
     output: {
@@ -148,7 +148,7 @@ const pipelines: SpicePipelineData[] = [
       tolerancePct: 2.5,
       exceptions: [
         { id: 'samples', label: 'Buyer test samples', detail: '6 x 100g trade samples', kg: 0.6 },
-        { id: 'scrap', label: 'Pouch print rejects', detail: 'Smudged MRP / batch code', kg: 0.45 }
+        { id: 'scrap', label: 'Film scrap & rejects', detail: 'Smudged FSSAI / MRP / expiry', kg: 0.45 }
       ]
     },
     output: {
@@ -200,7 +200,7 @@ const pipelines: SpicePipelineData[] = [
       tolerancePct: 2.5,
       exceptions: [
         { id: 'samples', label: 'HORECA buyer samples', detail: '5 x 100g sample packs', kg: 0.5 },
-        { id: 'scrap', label: 'Sieve & seal waste', detail: 'Broken dust + film trim', kg: 0.14 }
+        { id: 'scrap', label: 'Film scrap & sieve waste', detail: 'Blending dust + film trim', kg: 0.14 }
       ]
     },
     output: {
@@ -323,7 +323,7 @@ const initNetPct = +((initNetLoss / initial.packing.openedKg) * 100).toFixed(2);
       >
         <div class="space-y-3.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-[10.5px] uppercase tracking-[0.11em] text-[#F59E0B]">02 · Packing Floor &amp; Film Issue</span>
+            <span class="font-mono text-[10.5px] uppercase tracking-[0.11em] text-[#F59E0B]">02 · Pouch Runs, Blending &amp; Film Scrap</span>
             <span class="font-mono text-[11px] text-[#FFF9F0] bg-white/[0.07] border border-white/15 px-2 py-0.5 rounded-[3px]" data-pf="batch-stamp">
               Stamp: {initial.packing.batchStamp}
             </span>
@@ -360,7 +360,7 @@ const initNetPct = +((initNetLoss / initial.packing.openedKg) * 100).toFixed(2);
         </div>
 
         <div class="pt-2.5 border-t border-[#F4B844]/12 flex items-center justify-between font-mono text-[10.5px] text-[#C2AB94]">
-          <span>Operators only scan lot + weigh film roll</span>
+          <span>Changeover downtime logged in 1 tap · FSSAI / expiry ready</span>
           <span class="text-[#A3E635] font-medium" data-pf="good-total">{initial.packing.goodKg.toFixed(1)} kg packed</span>
         </div>
       </article>
@@ -448,7 +448,7 @@ const initNetPct = +((initNetLoss / initial.packing.openedKg) * 100).toFixed(2);
           <div class="rounded-none bg-white text-[#0E2219] overflow-hidden shadow-[0_10px_24px_rgba(0,0,0,0.3)]">
             <div class="bg-[#107C41] text-white px-2.5 py-1 flex items-center justify-between font-mono text-[10px]">
               <span>Dispatch_Register.xlsx</span>
-              <span class="text-white/85">Tally / Billing Ready ✓</span>
+              <span class="text-white/85">Tally / Vyapar Ready ✓</span>
             </div>
             <div class="grid grid-cols-12 bg-[#EBF2EC] border-b border-[#CEDDD1] text-[9.5px] font-semibold text-[#1B432C]">
               <div class="col-span-2 px-2 py-1 border-r border-[#D6E3D9]">Batch</div>

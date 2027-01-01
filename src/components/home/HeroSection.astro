@@ -192,22 +192,22 @@ import Icon from '../ui/Icon.astro';
         <span class="hero-word inline-block text-[#C24A16]" data-hero-word="accent">clean.</span>
       </h1>
 
-      <!-- On mobile/tablet, supporting copy sits right under headline for one clean reading sweep -->
+      <!-- On mobile/tablet, supporting copy + trust reassurance sit right under headline for one clean reading sweep -->
       <p
         data-hero-sub
         class="lg:hidden font-body text-[15px] text-[#57483F] leading-[1.6] max-w-md"
       >
-        Voice notes, bills and paper slips from your floor, checked by staff, mapped straight to Excel, and tracked in one live dashboard.
+        Built for Kerala seafood and spice plants too big for paper registers and WhatsApp chaos, and too lean for a bloated ERP.
       </p>
 
-      <!-- Tight single-line actions on phones too (primary workflow jump + sector exploration) -->
+      <!-- Tight single-line actions on phones too (pick pipeline + low-pressure batch walkthrough) -->
       <div class="flex flex-nowrap sm:flex-wrap items-center gap-4 sm:gap-6 pt-1">
         <a
-          href="/#featured-solution"
+          href="/#sectors"
           data-hero-cta
           class="sw-press inline-flex items-center justify-center gap-2 bg-[#C24A16] hover:bg-[#A33B0E] text-[#FAF6F0] text-[13.5px] sm:text-[14.5px] font-medium px-4 sm:px-6 py-3 sm:py-3.5 rounded-[5px] whitespace-nowrap shrink-0 group shadow-[0_6px_18px_rgba(194,74,22,0.22)]"
         >
-          <span>See Live Workflow</span>
+          <span>See Your Pipeline</span>
           <Icon
             name="ArrowDown"
             size={15}
@@ -216,17 +216,26 @@ import Icon from '../ui/Icon.astro';
         </a>
 
         <a
-          href="/industries"
+          href="/#contact"
           data-hero-cta
           class="inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14px] font-medium text-[#18110E] hover:text-[#C24A16] transition-colors whitespace-nowrap shrink-0 group py-2"
         >
-          <span>Seafood &amp; Spices</span>
+          <span>Walk Through a Batch</span>
           <Icon
             name="ArrowRight"
             size={14}
             class="transition-transform duration-200 group-hover:translate-x-0.5"
           />
         </a>
+      </div>
+
+      <!-- Mobile/Tablet trust strip (visible immediately on WhatsApp phone opens) -->
+      <div class="lg:hidden flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-2 font-mono text-[10px] uppercase tracking-[0.09em] text-[#6B5A4E]">
+        <span data-hero-trust>Malayalam &amp; Manglish</span>
+        <span class="text-[#D4C3B0]" aria-hidden="true">·</span>
+        <span data-hero-trust>No Floor Dashboards</span>
+        <span class="text-[#D4C3B0]" aria-hidden="true">·</span>
+        <span data-hero-trust>Excel, Tally &amp; Vyapar</span>
       </div>
     </div>
   </div>
@@ -238,15 +247,15 @@ import Icon from '../ui/Icon.astro';
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
         <!-- Desktop supporting copy stays anchored bottom-left -->
         <p data-hero-sub class="hidden lg:block font-body text-[15px] text-[#57483F] leading-[1.6] max-w-md">
-          Voice notes, bills and paper slips from your floor, checked by staff, mapped straight to Excel, and tracked in one live dashboard.
+          Built for Kerala seafood and spice plants too big for paper registers and WhatsApp chaos, and too lean for a bloated ERP.
         </p>
 
         <div class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.11em] text-[#6B5A4E]">
-          <span data-hero-trust class="inline-block">Malayalam, English &amp; Manglish</span>
+          <span data-hero-trust class="inline-block">Malayalam &amp; Manglish</span>
           <span data-hero-trust class="inline-block text-[#D4C3B0]" aria-hidden="true">·</span>
-          <span data-hero-trust class="inline-block">Zero Floor Retraining</span>
+          <span data-hero-trust class="inline-block">No Complex Floor Dashboards</span>
           <span data-hero-trust class="inline-block text-[#D4C3B0]" aria-hidden="true">·</span>
-          <span data-hero-trust class="inline-block">Works With Your Excel</span>
+          <span data-hero-trust class="inline-block">Excel, Tally &amp; Vyapar</span>
         </div>
       </div>
     </div>
