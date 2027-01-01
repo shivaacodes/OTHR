@@ -22,20 +22,24 @@ const p = isSpices
   ? {
       bg: 'bg-[#FAF8F5] border-b border-[#DFD5C5]',
       heading: 'text-[#1C1917]',
-      rule: 'border-[#1C1917]',
-      divider: 'border-[#DFD5C5]',
+      border: 'border-[#CFC1AC]',
+      headerBg: 'bg-[#F3EDE3]',
+      rowBg: 'bg-white',
+      withBg: 'bg-[#FDF6E9]',
       num: 'text-[#B45309]',
       title: 'text-[#1C1917]',
       meta: 'text-[#78716C]',
       todayText: 'text-[#57534E]',
       withText: 'text-[#1C1917]',
-      withLabel: 'text-[#B45309]'
+      withLabel: 'text-[#9A3412]'
     }
   : {
       bg: 'bg-[#F4F7F9] border-b border-[#CBD5E1]',
       heading: 'text-[#0F172A]',
-      rule: 'border-[#0F172A]',
-      divider: 'border-[#CBD5E1]',
+      border: 'border-[#B6C4D4]',
+      headerBg: 'bg-[#E9EFF4]',
+      rowBg: 'bg-white',
+      withBg: 'bg-[#EDF7F5]',
       num: 'text-[#0F766E]',
       title: 'text-[#0F172A]',
       meta: 'text-[#64748B]',
@@ -46,50 +50,63 @@ const p = isSpices
 ---
 
 <section class={p.bg}>
-  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-6">
     <h2 class={`font-display font-semibold text-2xl sm:text-4xl tracking-[-0.028em] ${p.heading}`}>
       {heading}
     </h2>
 
-    <!-- Clean borderless ledger showing Now and With Sanchara side by side (no toggle needed) -->
-    <div class={`border-t-2 ${p.rule} divide-y ${p.divider}`}>
-      {stages.map((s) => (
+    <!-- Clean Dotted Box Table (3-col on desktop, clean stacked dotted cells on mobile) -->
+    <div class={`rounded-[8px] border border-dashed ${p.border} overflow-hidden ${p.rowBg}`}>
+      <!-- Desktop Column Header Row -->
+      <div class={`hidden md:grid md:grid-cols-12 border-b border-dashed ${p.border} ${p.headerBg} font-mono text-[10.5px] uppercase tracking-[0.11em]`}>
+        <div class={`md:col-span-4 px-5 py-3 border-r border-dashed ${p.border} ${p.meta}`}>
+          Step
+        </div>
+        <div class={`md:col-span-4 px-5 py-3 border-r border-dashed ${p.border} ${p.meta}`}>
+          Now
+        </div>
+        <div class={`md:col-span-4 px-5 py-3 font-medium ${p.withLabel}`}>
+          With Sanchara
+        </div>
+      </div>
+
+      <!-- Table Rows -->
+      {stages.map((s, idx) => (
         <article
           id={`stage-${theme}-${s.id}`}
-          class="scroll-mt-24 py-6 sm:py-7 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start"
+          class={`scroll-mt-24 grid grid-cols-1 md:grid-cols-12 ${
+            idx < stages.length - 1 ? `border-b border-dashed ${p.border}` : ''
+          }`}
         >
-          <div class="lg:col-span-4 flex items-baseline gap-4 min-w-0">
-            <span class={`font-display font-semibold text-2xl sm:text-[1.7rem] tracking-[-0.03em] shrink-0 ${p.num}`}>
-              {s.num}
-            </span>
-            <div class="min-w-0 space-y-0.5">
-              <h3 class={`font-display font-semibold text-lg sm:text-[1.18rem] tracking-[-0.018em] leading-snug ${p.title}`}>
-                {s.title}
-              </h3>
-              <div class={`font-mono text-[11px] ${p.meta}`}>
-                {s.short} · {s.meta}
-              </div>
+          <!-- Column 1: Step -->
+          <div class={`md:col-span-4 p-5 sm:p-6 md:border-r md:border-dashed border-b md:border-b-0 border-dashed ${p.border} space-y-2`}>
+            <div class="flex items-center gap-2 font-mono text-[10.5px]">
+              <span class={`font-semibold ${p.num}`}>{s.num}</span>
+              <span class={p.meta}>· {s.short} · {s.meta}</span>
             </div>
+            <h3 class={`font-display font-semibold text-[1.06rem] sm:text-[1.15rem] tracking-[-0.015em] leading-snug ${p.title}`}>
+              {s.title}
+            </h3>
           </div>
 
-          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8">
-            <div class="space-y-1">
-              <div class={`font-mono text-[10px] uppercase tracking-[0.1em] ${p.meta}`}>
-                Now
-              </div>
-              <p class={`font-body text-sm sm:text-[15px] leading-relaxed ${p.todayText}`}>
-                {s.today}
-              </p>
+          <!-- Column 2: Now -->
+          <div class={`md:col-span-4 p-5 sm:p-6 md:border-r md:border-dashed border-b md:border-b-0 border-dashed ${p.border} space-y-1.5`}>
+            <div class={`md:hidden font-mono text-[10px] uppercase tracking-[0.1em] ${p.meta}`}>
+              Now
             </div>
+            <p class={`font-body text-sm sm:text-[14.5px] leading-relaxed ${p.todayText}`}>
+              {s.today}
+            </p>
+          </div>
 
-            <div class="space-y-1">
-              <div class={`font-mono text-[10px] font-medium uppercase tracking-[0.1em] ${p.withLabel}`}>
-                With Sanchara
-              </div>
-              <p class={`font-body text-sm sm:text-[15px] leading-relaxed font-medium ${p.withText}`}>
-                {s.sanchara}
-              </p>
+          <!-- Column 3: With Sanchara (subtle tinted column) -->
+          <div class={`md:col-span-4 p-5 sm:p-6 ${p.withBg} space-y-1.5`}>
+            <div class={`md:hidden font-mono text-[10px] font-medium uppercase tracking-[0.1em] ${p.withLabel}`}>
+              With Sanchara
             </div>
+            <p class={`font-body text-sm sm:text-[14.5px] leading-relaxed font-medium ${p.withText}`}>
+              {s.sanchara}
+            </p>
           </div>
         </article>
       ))}

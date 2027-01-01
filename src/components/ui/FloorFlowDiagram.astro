@@ -45,14 +45,9 @@ const cfg = isSpices
 ---
 
 <div class="space-y-6 pt-2" data-floor-map={theme}>
-  <div class="flex flex-wrap items-baseline justify-between gap-2">
-    <h2 class={`font-display font-semibold text-lg sm:text-xl tracking-[-0.02em] ${cfg.title}`}>
-      {cfg.heading}
-    </h2>
-    <span class={`font-mono text-[10px] uppercase tracking-[0.11em] ${cfg.subtle}`}>
-      Tap any step
-    </span>
-  </div>
+  <h2 class={`font-display font-semibold text-lg sm:text-xl tracking-[-0.02em] ${cfg.title}`}>
+    {cfg.heading}
+  </h2>
 
   <!-- Frameless open-canvas 2×2 illustrated steps (larger SVG art directly on ground, zero outer card box) -->
   <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-20 gap-y-8 sm:gap-y-10 py-2">

@@ -63,13 +63,12 @@ const resolvedSubtitle =
   ) : (
     <div class={`rounded-[10px] overflow-hidden border ${c.border} ${c.shell} shadow-[0_12px_28px_-14px_rgba(15,23,42,0.1)]`}>
       <!-- Clean minimal window chrome -->
-      <div class={`px-4 py-2.5 flex items-center justify-between ${c.topbar}`}>
+      <div class={`px-4 py-2.5 flex items-center ${c.topbar}`}>
         <div class="flex items-center gap-1.5" aria-hidden="true">
           <span class="w-2.5 h-2.5 rounded-full bg-black/15"></span>
           <span class="w-2.5 h-2.5 rounded-full bg-black/15"></span>
           <span class="w-2.5 h-2.5 rounded-full bg-black/15"></span>
         </div>
-        <span class={`font-mono text-[10px] ${c.muted}`}>Dashboard preview</span>
       </div>
 
       <!-- Subtle clean skeleton grid framing the reserved screenshot slot -->
@@ -80,14 +79,8 @@ const resolvedSubtitle =
           aria-hidden="true"
         ></div>
 
-        <div class="relative z-10 space-y-1.5">
-          <span
-            class="inline-block font-mono text-[10px] font-medium uppercase tracking-[0.12em] px-2.5 py-1 rounded-[4px]"
-            style={`background-color: ${c.accentSoft}; color: ${c.accent};`}
-          >
-            Dashboard slot
-          </span>
-          <div class={`font-display font-semibold text-base sm:text-lg ${c.ink}`}>
+        <div class="relative z-10 space-y-1">
+          <div class={`font-display font-medium text-base sm:text-lg ${c.ink}`}>
             {resolvedTitle}
           </div>
           <p class={`font-mono text-[11px] ${c.muted}`}>
