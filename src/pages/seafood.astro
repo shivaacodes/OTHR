@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/ui/Icon.astro';
 import SeafoodYieldCheck from '../components/seafood/SeafoodYieldCheck.astro';
 import FloorSwitchStages from '../components/ui/FloorSwitchStages.astro';
-import { getWhatsappUrl } from '../config/site';
 
 const stages = [
   {
@@ -129,29 +128,6 @@ const stages = [
     heading="One cold-chain shift, dock to container."
     stages={stages}
   />
-
-  <!-- Compact Direct CTA Strip -->
-  <section class="dark-band bg-[#0F172A] text-[#F4F7F9] py-10 sm:py-12">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="space-y-1">
-        <h2 class="font-display font-semibold text-lg sm:text-xl text-white">
-          Have a sample lot sheet?
-        </h2>
-        <p class="font-body text-sm text-[#CBD5E1]">
-          Send a photo on WhatsApp and we will walk through one shift together.
-        </p>
-      </div>
-      <a
-        href={getWhatsappUrl("Hi Sanchara Works, I run a seafood processing/peeling unit and would like to walk you through one of our lots.")}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="sw-press inline-flex items-center justify-center gap-2 bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-medium px-5 py-3 rounded-[5px] shrink-0"
-      >
-        <span>Send a sample lot sheet</span>
-        <Icon name="ArrowUpRight" size={15} />
-      </a>
-    </div>
-  </section>
 </BaseLayout>
 
 <script>

@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/ui/Icon.astro';
 import SpiceSkuCalculator from '../components/spices/SpiceSkuCalculator.astro';
 import FloorSwitchStages from '../components/ui/FloorSwitchStages.astro';
-import { getWhatsappUrl } from '../config/site';
 
 const stages = [
   {
@@ -131,29 +130,6 @@ const stages = [
     heading="One packing shift, side by side."
     stages={stages}
   />
-
-  <!-- Compact Direct CTA Strip -->
-  <section class="dark-band bg-[#1C1917] text-[#FAF8F5] py-10 sm:py-12">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="space-y-1">
-        <h2 class="font-display font-semibold text-lg sm:text-xl text-white">
-          Have a sample batch register?
-        </h2>
-        <p class="font-body text-sm text-[#D6D3D1]">
-          Send a photo on WhatsApp and we will walk through one shift together.
-        </p>
-      </div>
-      <a
-        href={getWhatsappUrl("Hi Sanchara Works, I run a spice repacking/blending unit and would like to walk you through one of our batches.")}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="sw-press inline-flex items-center justify-center gap-2 bg-[#B45309] hover:bg-[#92400E] text-white text-sm font-medium px-5 py-3 rounded-[5px] shrink-0"
-      >
-        <span>Send a sample register</span>
-        <Icon name="ArrowUpRight" size={15} />
-      </a>
-    </div>
-  </section>
 </BaseLayout>
 
 <script>
