@@ -12,8 +12,8 @@ const p = isSpices
   ? {
       bg: 'bg-[#FAF8F5] border-t border-[#DFD5C5]',
       title: 'text-[#1C1917]',
-      rule: 'border-[#1C1917]',
-      divider: 'border-[#DFD5C5]',
+      card: 'bg-white border-[#DFD5C5] hover:border-[#B45309] hover:shadow-[0_14px_30px_-14px_rgba(180,83,9,0.22)]',
+      iconBg: 'bg-[#FEF3C7] text-[#B45309] group-hover:bg-[#B45309] group-hover:text-white',
       num: 'text-[#B45309]',
       body: 'text-[#57534E]',
       items: [
@@ -26,8 +26,8 @@ const p = isSpices
   : {
       bg: 'bg-[#F4F7F9] border-t border-[#CBD5E1]',
       title: 'text-[#0F172A]',
-      rule: 'border-[#0F172A]',
-      divider: 'border-[#CBD5E1]',
+      card: 'bg-white border-[#CBD5E1] hover:border-[#0F766E] hover:shadow-[0_14px_30px_-14px_rgba(15,118,110,0.22)]',
+      iconBg: 'bg-[#E6F4F1] text-[#0F766E] group-hover:bg-[#0F766E] group-hover:text-white',
       num: 'text-[#0F766E]',
       body: 'text-[#475569]',
       items: [
@@ -40,29 +40,32 @@ const p = isSpices
 ---
 
 <section class={p.bg}>
-  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-7">
     <h2 class={`font-display font-semibold text-2xl sm:text-3xl tracking-[-0.025em] ${p.title}`}>
       What you get.
     </h2>
 
-    <div class={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t-2 ${p.rule}`}>
-      {p.items.map((item, idx) => (
-        <div
-          class={`py-6 sm:py-7 border-b ${p.divider} ${idx >= 2 ? 'sm:border-b-0' : ''} lg:border-b-0 space-y-2 ${
-            idx % 2 === 0 ? `sm:pr-6 sm:border-r ${p.divider}` : 'sm:pl-6'
-          } ${idx === 0 ? 'lg:pl-0' : 'lg:pl-6'} ${idx === 3 ? 'lg:pr-0 lg:border-r-0' : `lg:pr-6 lg:border-r ${p.divider}`}`}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      {p.items.map((item) => (
+        <article
+          class={`group rounded-[10px] border p-5 sm:p-6 transition-all duration-200 hover:-translate-y-0.5 space-y-4 ${p.card}`}
         >
           <div class="flex items-center justify-between gap-2">
+            <span class={`w-8 h-8 rounded-[6px] flex items-center justify-center transition-colors duration-200 ${p.iconBg}`}>
+              <Icon name="Check" size={15} strokeWidth={2.4} />
+            </span>
             <span class={`font-mono text-xs font-medium ${p.num}`}>{item.num}</span>
-            <Icon name="Check" size={14} strokeWidth={2.25} class={p.num} />
           </div>
-          <h3 class={`font-display font-semibold text-[1.05rem] sm:text-lg tracking-[-0.015em] leading-snug ${p.title}`}>
-            {item.title}
-          </h3>
-          <p class={`font-body text-sm leading-relaxed ${p.body}`}>
-            {item.detail}
-          </p>
-        </div>
+
+          <div class="space-y-1.5">
+            <h3 class={`font-display font-semibold text-[1.06rem] sm:text-lg tracking-[-0.015em] leading-snug ${p.title}`}>
+              {item.title}
+            </h3>
+            <p class={`font-body text-sm leading-relaxed ${p.body}`}>
+              {item.detail}
+            </p>
+          </div>
+        </article>
       ))}
     </div>
   </div>

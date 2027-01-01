@@ -66,16 +66,9 @@ import WhatYouGetStrip from '../components/ui/WhatYouGetStrip.astro';
     </div>
   </section>
 
-  <!-- Section 2: Dashboard preview + Demo video slots -->
-  <section class="bg-[#FAF8F5] py-12 sm:py-16">
-    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
-      <MediaPreviewSlot
-        kind="dashboard"
-        theme="spices"
-        title="Spices dashboard preview"
-        subtitle="Real dashboard screenshot coming soon"
-      />
-
+  <!-- Section 2: Demo video slot -->
+  <section class="bg-[#FAF8F5] py-12 sm:py-14">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
       <MediaPreviewSlot
         kind="video"
         theme="spices"
@@ -85,8 +78,20 @@ import WhatYouGetStrip from '../components/ui/WhatYouGetStrip.astro';
     </div>
   </section>
 
-  <!-- Section 4: What you get -->
+  <!-- Section 3: What you get (boxy hoverable cards) -->
   <WhatYouGetStrip theme="spices" />
+
+  <!-- Section 4 (Last): Dashboard preview -->
+  <section class="bg-[#FAF8F5] pt-2 pb-14 sm:pb-20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+      <MediaPreviewSlot
+        kind="dashboard"
+        theme="spices"
+        title="Spices dashboard preview"
+        subtitle="Real dashboard screenshot coming soon"
+      />
+    </div>
+  </section>
 </BaseLayout>
 
 <script>
