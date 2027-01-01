@@ -6,28 +6,28 @@ import { siteConfig, getWhatsappUrl } from '../../config/site';
 const whatsappHref = getWhatsappUrl();
 ---
 
-<footer id="footer" class="dark-band relative z-10 bg-[#082016] text-[#F5F3EC] border-t border-white/10 pb-[env(safe-area-inset-bottom)]">
+<footer id="footer" class="dark-band relative z-10 bg-[#18110E] text-[#FAF6F0] border-t border-white/10 pb-[env(safe-area-inset-bottom)]">
   <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-14">
     <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-white/12">
       <div class="space-y-3.5">
         <a href="/" data-home-link data-astro-prefetch="load" aria-label="Sanchara Works Home" class="inline-flex">
           <BrandMark variant="light" size="lg" />
         </a>
-        <p class="font-body text-sm text-[#C8D4CE] max-w-xs">
+        <p class="font-body text-sm text-[#D6C7BC] max-w-xs">
           Simple software and automation. Based in {siteConfig.location}.
         </p>
       </div>
 
       <div class="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8 text-sm">
-        <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-6 gap-y-2 text-[#D1D8D2]">
+        <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-6 gap-y-2 text-[#D6C7BC]">
           {siteConfig.nav.map((item) => (
-            <a href={item.href} class="hover:text-white transition-colors">{item.label}</a>
+            <a href={item.href} class="hover:text-[#F4B844] transition-colors">{item.label}</a>
           ))}
         </nav>
 
         <div class="flex flex-wrap items-center gap-4 text-xs font-mono">
           {siteConfig.contactEmail && (
-            <a href={`mailto:${siteConfig.contactEmail}`} class="text-[#DCE3DD] hover:text-white transition-colors break-all">
+            <a href={`mailto:${siteConfig.contactEmail}`} class="text-[#E6D9CE] hover:text-[#F4B844] transition-colors break-all">
               {siteConfig.contactEmail}
             </a>
           )}
@@ -36,7 +36,7 @@ const whatsappHref = getWhatsappUrl();
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 text-[#F4F1EA] hover:text-white transition-colors"
+              class="inline-flex items-center gap-1 text-[#F4B844] hover:text-[#FDE68A] transition-colors"
             >
               <span>WhatsApp</span>
               <Icon name="ArrowUpRight" size={12} />
@@ -46,7 +46,7 @@ const whatsappHref = getWhatsappUrl();
       </div>
     </div>
 
-    <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#9FB0A4]">
+    <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#A69488]">
       <div class="font-mono">© {siteConfig.copyrightYear} {siteConfig.name} · {siteConfig.location}</div>
       <div class="flex items-center gap-5">
         <a href="/privacy" class="hover:text-white transition-colors">Privacy</a>

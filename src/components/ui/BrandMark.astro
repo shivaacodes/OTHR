@@ -20,9 +20,9 @@ const imgHeight =
 ---
 
 {variant === 'light' ? (
-  <!-- Preserves the official deep forest & olive green logo colors on dark backgrounds -->
+  <!-- Preserves the official roasted charcoal & chilli-orange logo colors on dark backgrounds -->
   <span
-    class={`inline-flex items-center bg-[#FBFAF6] rounded-[4px] border border-white/15 select-none shadow-xs ${
+    class={`inline-flex items-center bg-[#FAF6F0] rounded-[4px] border border-white/15 select-none shadow-xs ${
       size === 'lg' ? 'px-4 py-2.5' : 'px-2.5 py-1.5'
     } ${className}`}
   >
@@ -37,14 +37,14 @@ const imgHeight =
     />
   </span>
 ) : (
-  <!-- Dissolves white logo ground cleanly onto warm ivory canvases -->
+  <!-- Transparent RGBA logo renders crisply onto warm cream canvases -->
   <span class={`inline-flex items-center select-none ${className}`}>
     <img
       src="/sanchara-logo.png"
       alt="Sanchara Works"
       width="300"
       height="100"
-      class={`${imgHeight} w-auto object-contain block mix-blend-multiply`}
+      class={`${imgHeight} w-auto object-contain block`}
       loading="eager"
       decoding="async"
     />

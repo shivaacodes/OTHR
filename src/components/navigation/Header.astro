@@ -17,8 +17,8 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
   data-scrolled="false"
   class={`w-full shrink-0 z-50 pt-[env(safe-area-inset-top)] ${
     transparentOverHero
-      ? 'sticky top-0 bg-[#F5F3EC] lg:fixed lg:top-0 lg:left-0 lg:right-0 lg:transition-[background-color] lg:duration-200 lg:data-[scrolled=false]:bg-transparent lg:data-[scrolled=true]:bg-[#F5F3EC]'
-      : 'sticky top-0 bg-[#F5F3EC]'
+      ? 'sticky top-0 bg-[#FAF6F0] lg:fixed lg:top-0 lg:left-0 lg:right-0 lg:transition-[background-color] lg:duration-200 lg:data-[scrolled=false]:bg-transparent lg:data-[scrolled=true]:bg-[#FAF6F0]'
+      : 'sticky top-0 bg-[#FAF6F0]'
   }`}
 >
   <div class="relative z-30 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-16 sm:h-[78px] flex items-center justify-between gap-4">
@@ -39,7 +39,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
           {siteConfig.nav.map((item) => (
             <a
               href={item.href}
-              class="text-[13.5px] font-medium text-[#3D4B42] hover:text-[#0D2E21] transition-colors whitespace-nowrap"
+              class="text-[13.5px] font-medium text-[#57483F] hover:text-[#C24A16] transition-colors whitespace-nowrap"
             >
               {item.label}
             </a>
@@ -52,7 +52,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
     {minimal ? (
       <a
         href="/"
-        class="sw-press inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#0E2219] hover:text-[#0D2E21] border border-[#D6D2C4] hover:border-[#0D2E21] bg-[#FBFAF6] px-3.5 py-2 rounded-[4px] shrink-0"
+        class="sw-press inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#18110E] hover:text-[#C24A16] border border-[#E0D3C3] hover:border-[#C24A16] bg-[#FFFDF9] px-3.5 py-2 rounded-[4px] shrink-0"
       >
         <Icon name="ArrowLeft" size={14} />
         <span>Back to home</span>
@@ -61,7 +61,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
       <div class="flex items-center gap-3 shrink-0">
         <a
           href="/#contact"
-          class="sw-press hidden sm:inline-flex items-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-xs sm:text-[13px] font-medium px-4 sm:px-5 py-2.5 rounded-[5px] whitespace-nowrap"
+          class="sw-press hidden sm:inline-flex items-center gap-2 bg-[#18110E] hover:bg-[#C24A16] text-[#FAF6F0] text-xs sm:text-[13px] font-medium px-4 sm:px-5 py-2.5 rounded-[5px] whitespace-nowrap"
         >
           <span>Talk to Us</span>
         </a>
@@ -69,7 +69,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
         <button
           type="button"
           id="mobile-menu-toggle"
-          class="sw-press lg:hidden relative inline-flex items-center justify-center w-10 h-10 rounded-[5px] cursor-pointer border border-[#CFCBC0]/85 bg-transparent hover:border-[#0D2E21] text-[#0E2219] touch-manipulation"
+          class="sw-press lg:hidden relative inline-flex items-center justify-center w-10 h-10 rounded-[5px] cursor-pointer border border-[#D9CBB8] bg-transparent hover:border-[#C24A16] text-[#18110E] touch-manipulation"
           aria-label="Open navigation menu"
           aria-expanded="false"
           aria-controls="mobile-nav-drawer"
@@ -97,7 +97,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
       id="mobile-nav-backdrop"
       data-open="false"
       aria-hidden="true"
-      class="lg:hidden absolute top-full left-0 right-0 h-[100dvh] z-10 bg-[#082016]/52 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-250 ease-out"
+      class="lg:hidden absolute top-full left-0 right-0 h-[100dvh] z-10 bg-[#18110E]/55 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-250 ease-out"
     ></div>
   )}
 
@@ -107,7 +107,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
       id="mobile-nav-drawer"
       data-open="false"
       aria-hidden="true"
-      class="sw-drawer lg:hidden absolute top-full left-0 right-0 z-20 bg-[#F5F3EC] text-[#0E2219] border-b border-[#D6D2C4] shadow-[0_18px_42px_rgba(8,32,22,0.18)]"
+      class="sw-drawer lg:hidden absolute top-full left-0 right-0 z-20 bg-[#FAF6F0] text-[#18110E] border-b border-[#E0D3C3] shadow-[0_18px_42px_rgba(24,17,14,0.2)]"
       aria-label="Mobile navigation"
     >
       <div class="sw-drawer-inner">
@@ -116,10 +116,10 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
             <a
               href={item.href}
               data-mobile-nav-link
-              class="flex items-center justify-between py-3.5 border-b border-[#E4E0D4] text-[15px] font-medium text-[#0E2219] hover:text-[#6B7E2B] active:text-[#6B7E2B]"
+              class="flex items-center justify-between py-3.5 border-b border-[#EAE0D2] text-[15px] font-medium text-[#18110E] hover:text-[#C24A16] active:text-[#C24A16]"
             >
               <span>{item.label}</span>
-              <span class="font-mono text-[11px] text-[#6B766E]">0{idx + 1}</span>
+              <span class="font-mono text-[11px] text-[#78655A]">0{idx + 1}</span>
             </a>
           ))}
 
@@ -127,7 +127,7 @@ const { minimal = false, transparentOverHero = false } = Astro.props;
             <a
               href="/#contact"
               data-mobile-nav-link
-              class="sw-press w-full inline-flex items-center justify-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-sm font-medium px-5 py-3.5 rounded-[5px]"
+              class="sw-press w-full inline-flex items-center justify-center gap-2 bg-[#C24A16] hover:bg-[#A33B0E] text-[#FAF6F0] text-sm font-medium px-5 py-3.5 rounded-[5px]"
             >
               <span>Talk to Us</span>
               <Icon name="ArrowRight" size={16} />

@@ -31,41 +31,41 @@ const phases = [
 
 <section
   id="approach"
-  class={`${surface === 'stone' ? 'bg-[#EFECE4]' : 'bg-[#F5F3EC]'} border-b border-[#D6D2C4] py-14 sm:py-22`}
+  class={`${surface === 'stone' ? 'bg-[#F2EAE0]' : 'bg-[#FAF6F0]'} border-b border-[#E0D3C3] py-14 sm:py-22`}
 >
   <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
 
     <div data-reveal data-y="10">
-      <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl lg:text-[2.65rem] tracking-[-0.025em] leading-[1.08] text-[#0D261C] max-w-2xl">
+      <h2 class="font-display font-semibold text-[1.9rem] sm:text-4xl lg:text-[2.65rem] tracking-[-0.025em] leading-[1.08] text-[#18110E] max-w-2xl">
         From operational challenges to working systems.
       </h2>
     </div>
 
-    <div class="border-t-2 border-[#0D2E21]" data-reveal-group>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x divide-[#D6D2C4]">
+    <div class="border-t-2 border-[#18110E]" data-reveal-group>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x divide-[#E0D3C3]">
         {phases.map((p, idx) => (
           <div
-            class={`py-6 sm:py-8 lg:px-6 first:lg:pl-0 last:lg:pr-0 border-b border-[#D6D2C4] lg:border-b-0 space-y-2.5 ${
-              idx % 2 === 0 ? 'sm:pr-6 sm:border-r sm:border-r-[#D6D2C4] lg:border-r-0' : 'sm:pl-6'
+            class={`py-6 sm:py-8 lg:px-6 first:lg:pl-0 last:lg:pr-0 border-b border-[#E0D3C3] lg:border-b-0 space-y-2.5 ${
+              idx % 2 === 0 ? 'sm:pr-6 sm:border-r sm:border-r-[#E0D3C3] lg:border-r-0' : 'sm:pl-6'
             }`}
             data-reveal-item
           >
             <div class="flex items-center justify-between">
-              <span class="font-display font-semibold text-2xl text-[#0D2E21] tracking-[-0.03em]">
+              <span class="font-display font-semibold text-2xl text-[#C24A16] tracking-[-0.03em]">
                 {p.number}
               </span>
-              <span class="w-1.5 h-1.5 rounded-full bg-[#6B7E2B]" aria-hidden="true"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#E5A823]" aria-hidden="true"></span>
             </div>
-            <h3 class="font-display font-semibold text-lg text-[#0E2219] tracking-[-0.015em]">
+            <h3 class="font-display font-semibold text-lg text-[#18110E] tracking-[-0.015em]">
               {p.title}
             </h3>
-            <p class="font-body text-sm text-[#4B574F] leading-relaxed">
+            <p class="font-body text-sm text-[#57483F] leading-relaxed">
               {p.text}
             </p>
           </div>
         ))}
       </div>
-      <div class="hidden lg:block border-b border-[#D6D2C4]"></div>
+      <div class="hidden lg:block border-b border-[#E0D3C3]"></div>
     </div>
 
   </div>

@@ -174,7 +174,7 @@ const structuredDataSchema = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robotsContent} />
-    <meta name="theme-color" content="#F5F3EC" />
+    <meta name="theme-color" content="#FAF6F0" />
     <meta name="geo.region" content="IN-KL" />
     <meta name="geo.placename" content="Kerala, India" />
     <link rel="canonical" href={canonicalURL} />
@@ -237,19 +237,19 @@ const structuredDataSchema = {
       />
     )}
   </head>
-  <body class="bg-[#F5F3EC] text-[#0E2219] font-body antialiased selection:bg-[#0D2E21] selection:text-[#F5F3EC] flex flex-col min-h-screen">
+  <body class="bg-[#FAF6F0] text-[#18110E] font-body antialiased selection:bg-[#C24A16] selection:text-[#FAF6F0] flex flex-col min-h-screen">
     {showIntro && <IntroSplash />}
 
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#0D2E21] focus:text-[#F5F3EC] focus:px-4 focus:py-2 focus:rounded-[4px] focus:text-sm"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#18110E] focus:text-[#FAF6F0] focus:px-4 focus:py-2 focus:rounded-[4px] focus:text-sm"
     >
       Skip to content
     </a>
 
     <Header minimal={minimalNav} transparentOverHero={transparentHeader} />
 
-    <div class="bg-[#F5F3EC] relative z-10 w-full flex-1 overflow-x-clip">
+    <div class="bg-[#FAF6F0] relative z-10 w-full flex-1 overflow-x-clip">
       <main id="main-content">
         <slot />
       </main>
@@ -257,9 +257,9 @@ const structuredDataSchema = {
 
     {!hideFooter && (
       <>
-        <!-- Fixed bottom viewport backdrop: keeps bottom overscroll solid #082016 without adding scroll height -->
+        <!-- Fixed bottom viewport backdrop: keeps bottom overscroll solid #18110E without adding scroll height -->
         <div
-          class="pointer-events-none fixed bottom-0 left-0 right-0 h-[50vh] bg-[#082016] z-0"
+          class="pointer-events-none fixed bottom-0 left-0 right-0 h-[50vh] bg-[#18110E] z-0"
           aria-hidden="true"
         ></div>
         <Footer />

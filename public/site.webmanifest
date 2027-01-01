@@ -4,8 +4,8 @@
   "description": "Practical software, workflow automation and business systems for import-export, logistics and retail operations in Kerala, India.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#F5F3EC",
-  "theme_color": "#0D2E21",
+  "background_color": "#FAF6F0",
+  "theme_color": "#18110E",
   "icons": [
     {
       "src": "/favicon.svg",

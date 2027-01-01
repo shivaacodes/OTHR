@@ -80,21 +80,21 @@ const logisticsStops = [
   ]}
 >
   <!-- Opening Header -->
-  <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] pt-12 sm:pt-20 pb-12 sm:pb-16">
+  <section class="bg-[#FAF6F0] border-b border-[#E0D3C3] pt-12 sm:pt-20 pb-12 sm:pb-16">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-5" data-reveal data-y="12">
-      <h1 class="font-display font-semibold text-[2.1rem] sm:text-5xl lg:text-[3.5rem] tracking-[-0.03em] leading-[1.05] text-[#0D261C] max-w-3xl">
-        Built around the realities of different <span class="text-[#6B7E2B]">industries.</span>
+      <h1 class="font-display font-semibold text-[2.1rem] sm:text-5xl lg:text-[3.5rem] tracking-[-0.03em] leading-[1.05] text-[#18110E] max-w-3xl">
+        Built around the realities of different <span class="text-[#C24A16]">industries.</span>
       </h1>
-      <p class="font-body text-[15px] sm:text-lg text-[#4B574F] leading-relaxed max-w-2xl">
+      <p class="font-body text-[15px] sm:text-lg text-[#57483F] leading-relaxed max-w-2xl">
         Different industries have different operational requirements. We build adaptable software systems around the way each business receives, processes, records and moves information.
       </p>
     </div>
   </section>
 
   <!-- 6 Industry Breakdowns -->
-  <section class="bg-[#EFECE4] border-b border-[#D6D2C4] py-14 sm:py-20">
+  <section class="bg-[#F2EAE0] border-b border-[#E0D3C3] py-14 sm:py-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-6">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#C9C1B0] border border-[#C9C1B0]" data-reveal-group>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#D8C8B4] border border-[#D8C8B4]" data-reveal-group>
         {siteConfig.industries.map((ind) => {
           const theme = themes[ind.id] || themes.logistics;
           return (
@@ -112,15 +112,15 @@ const logisticsStops = [
                 </div>
 
                 <div class="space-y-2">
-                  <h2 class="font-display font-semibold text-xl text-[#0D261C] tracking-[-0.015em] leading-snug">
+                  <h2 class="font-display font-semibold text-xl text-[#18110E] tracking-[-0.015em] leading-snug">
                     {ind.title}
                   </h2>
-                  <p class="font-body text-sm text-[#4B574F] leading-relaxed">
+                  <p class="font-body text-sm text-[#57483F] leading-relaxed">
                     {ind.summary}
                   </p>
                 </div>
 
-                <ul class={`space-y-2 pt-3 border-t ${theme.divider} text-[13.5px] text-[#0E2219]`}>
+                <ul class={`space-y-2 pt-3 border-t ${theme.divider} text-[13.5px] text-[#18110E]`}>
                   {ind.areas.map((area) => (
                     <li class="flex items-start gap-2.5 leading-snug">
                       <Icon name="Check" size={14} strokeWidth={2.25} class={`${theme.accent} shrink-0 mt-0.5`} />
@@ -134,7 +134,7 @@ const logisticsStops = [
                 <div class={`pt-4 border-t ${theme.divider}`}>
                   <a
                     href="/spices"
-                    class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0D2E21] hover:text-[#5C7020] transition-colors group"
+                    class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#C24A16] hover:text-[#9A3412] transition-colors group"
                   >
                     <span>See Spice Repacking Flow</span>
                     <Icon name="ArrowRight" size={14} class="transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -146,20 +146,20 @@ const logisticsStops = [
         })}
       </div>
 
-      <p class="font-body text-xs text-[#526356]">
+      <p class="font-body text-xs text-[#78655A]">
         These represent the sectors Sanchara Works is structured to explore and serve. Each system is scoped and adapted to the individual business's workflow rather than implying pre-existing deployments across every category.
       </p>
     </div>
   </section>
 
   <!-- Centered Animated Logistics Route Tracker -->
-  <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] py-14 sm:py-20">
+  <section class="bg-[#FAF6F0] border-b border-[#E0D3C3] py-14 sm:py-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-12">
       <div class="max-w-2xl mx-auto text-center space-y-3" data-reveal data-y="10">
-        <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] text-[#0D261C]">
+        <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] text-[#18110E]">
           Dispatch to delivery, clearly tracked.
         </h2>
-        <p class="font-body text-sm sm:text-[15px] text-[#4B574F]">
+        <p class="font-body text-sm sm:text-[15px] text-[#57483F]">
           An example of how loads, alerts and signed delivery slips stay connected across teams.
         </p>
       </div>
@@ -172,10 +172,10 @@ const logisticsStops = [
               <div
                 class={`relative z-10 w-9 h-9 rounded-full flex items-center justify-center font-mono text-[11px] font-medium shrink-0 ${
                   s.state === 'done'
-                    ? 'bg-[#0D2E21] text-[#F5F3EC]'
+                    ? 'bg-[#18110E] text-[#FAF6F0]'
                     : s.state === 'alert'
-                      ? 'bg-[#B56E2C] text-white sw-alert-pulse'
-                      : 'bg-[#FBFAF6] text-[#0D2E21] border-2 border-[#6B7E2B]'
+                      ? 'bg-[#C24A16] text-white sw-alert-pulse'
+                      : 'bg-[#FFFDF9] text-[#18110E] border-2 border-[#E5A823]'
                 }`}
               >
                 {s.state === 'done' ? (
@@ -188,16 +188,16 @@ const logisticsStops = [
               </div>
 
               <div class="mt-2.5 space-y-1 max-w-[260px]">
-                <h3 class={`font-display font-semibold text-base ${s.state === 'alert' ? 'text-[#8B4F18]' : 'text-[#0D261C]'}`}>
+                <h3 class={`font-display font-semibold text-base ${s.state === 'alert' ? 'text-[#C24A16]' : 'text-[#18110E]'}`}>
                   {s.label}
                 </h3>
-                <p class="font-body text-[13.5px] text-[#4B574F] leading-snug">
+                <p class="font-body text-[13.5px] text-[#57483F] leading-snug">
                   {s.detail}
                 </p>
               </div>
 
               {idx < logisticsStops.length - 1 && (
-                <svg viewBox="0 0 8 40" class="w-2 h-10 my-2 text-[#6B7E2B]" fill="none" aria-hidden="true">
+                <svg viewBox="0 0 8 40" class="w-2 h-10 my-2 text-[#C24A16]" fill="none" aria-hidden="true">
                   <line x1="4" y1="0" x2="4" y2="40" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="sw-packet-down" />
                 </svg>
               )}
@@ -208,12 +208,12 @@ const logisticsStops = [
         <!-- Desktop horizontal animated route rail -->
         <div class="hidden lg:block relative">
           <div class="grid grid-cols-4 gap-8 text-center relative" data-reveal-group>
-            <div class="pointer-events-none absolute top-[17px] left-[12.5%] right-[12.5%] h-[2px] bg-[#D6D2C4]" aria-hidden="true">
+            <div class="pointer-events-none absolute top-[17px] left-[12.5%] right-[12.5%] h-[2px] bg-[#E0D3C3]" aria-hidden="true">
               <div
                 data-reveal-line
-                class="absolute inset-0 bg-gradient-to-r from-[#0D2E21] via-[#B56E2C] to-[#6B7E2B]"
+                class="absolute inset-0 bg-gradient-to-r from-[#18110E] via-[#C24A16] to-[#E5A823]"
               ></div>
-              <span class="sw-route-glide absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#0D2E21] ring-4 ring-[#F5F3EC]"></span>
+              <span class="sw-route-glide absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#C24A16] ring-4 ring-[#FAF6F0]"></span>
             </div>
 
             {logisticsStops.map((s) => (
@@ -221,10 +221,10 @@ const logisticsStops = [
                 <div
                   class={`w-9 h-9 rounded-full flex items-center justify-center font-mono text-[11px] font-medium shrink-0 ${
                     s.state === 'done'
-                      ? 'bg-[#0D2E21] text-[#F5F3EC] ring-4 ring-[#F5F3EC]'
+                      ? 'bg-[#18110E] text-[#FAF6F0] ring-4 ring-[#FAF6F0]'
                       : s.state === 'alert'
-                        ? 'bg-[#B56E2C] text-white ring-4 ring-[#F5F3EC] sw-alert-pulse'
-                        : 'bg-[#FBFAF6] text-[#0D2E21] border-2 border-[#6B7E2B] ring-4 ring-[#F5F3EC]'
+                        ? 'bg-[#C24A16] text-white ring-4 ring-[#FAF6F0] sw-alert-pulse'
+                        : 'bg-[#FFFDF9] text-[#18110E] border-2 border-[#E5A823] ring-4 ring-[#FAF6F0]'
                   }`}
                 >
                   {s.state === 'done' ? (
@@ -236,10 +236,10 @@ const logisticsStops = [
                   )}
                 </div>
 
-                <h3 class={`font-display font-semibold text-base mt-1 ${s.state === 'alert' ? 'text-[#8B4F18]' : 'text-[#0D261C]'}`}>
+                <h3 class={`font-display font-semibold text-base mt-1 ${s.state === 'alert' ? 'text-[#C24A16]' : 'text-[#18110E]'}`}>
                   {s.label}
                 </h3>
-                <p class="font-body text-sm text-[#4B574F] leading-relaxed max-w-[200px]">
+                <p class="font-body text-sm text-[#57483F] leading-relaxed max-w-[200px]">
                   {s.detail}
                 </p>
               </div>
