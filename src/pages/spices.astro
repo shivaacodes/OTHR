@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FloorFlowDiagram from '../components/ui/FloorFlowDiagram.astro';
-import SpiceSkuCalculator from '../components/spices/SpiceSkuCalculator.astro';
 import MediaPreviewSlot from '../components/ui/MediaPreviewSlot.astro';
 import FloorSwitchStages from '../components/ui/FloorSwitchStages.astro';
+import WhatYouGetStrip from '../components/ui/WhatYouGetStrip.astro';
 
 const stages = [
   {
@@ -109,32 +109,28 @@ const stages = [
         </div>
       </div>
 
-      <!-- High-detail schematic diagram + demo video slot above calculator -->
+      <!-- High-detail frameless schematic diagram -->
       <FloorFlowDiagram theme="spices" />
-
-      <!-- Right under the diagram: 1-tap SKU Batch Reconciliation Calculator -->
-      <SpiceSkuCalculator />
-
-      <!-- Reserved slot for actual Spices dashboard screenshot -->
-      <MediaPreviewSlot
-        kind="dashboard"
-        theme="spices"
-        title="Spices dashboard preview"
-        subtitle="Real dashboard screenshot coming soon"
-      />
     </div>
   </section>
 
-  <!-- Section 2: Clean zero-bloat ledger with one global [How it runs now | With Sanchara] toggle -->
+  <!-- Section 2: Clean zero-bloat ledger directly after how spices move -->
   <FloorSwitchStages
     theme="spices"
     heading="How a packing day runs."
     stages={stages}
   />
 
-  <!-- Section 3: Reserved demo video slot -->
+  <!-- Section 3: Dashboard preview + Demo video slots -->
   <section class="bg-[#FAF8F5] py-12 sm:py-16">
-    <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+      <MediaPreviewSlot
+        kind="dashboard"
+        theme="spices"
+        title="Spices dashboard preview"
+        subtitle="Real dashboard screenshot coming soon"
+      />
+
       <MediaPreviewSlot
         kind="video"
         theme="spices"
@@ -143,6 +139,9 @@ const stages = [
       />
     </div>
   </section>
+
+  <!-- Section 4: What you get -->
+  <WhatYouGetStrip theme="spices" />
 </BaseLayout>
 
 <script>

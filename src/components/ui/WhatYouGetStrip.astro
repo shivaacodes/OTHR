@@ -1,0 +1,69 @@
+---
+import Icon from './Icon.astro';
+
+export interface Props {
+  theme: 'spices' | 'seafood';
+}
+
+const { theme } = Astro.props;
+const isSpices = theme === 'spices';
+
+const p = isSpices
+  ? {
+      bg: 'bg-[#FAF8F5] border-t border-[#DFD5C5]',
+      title: 'text-[#1C1917]',
+      rule: 'border-[#1C1917]',
+      divider: 'border-[#DFD5C5]',
+      num: 'text-[#B45309]',
+      body: 'text-[#57534E]',
+      items: [
+        { num: '01', title: 'Dedicated WhatsApp number', detail: 'Staff send slip photos or Malayalam voice notes to one clean number.' },
+        { num: '02', title: 'Your own dashboard', detail: 'See daily batches, packing output and flagged items on phone or laptop.' },
+        { num: '03', title: 'Ready Excel, Tally & Vyapar', detail: 'Clean rows matched to your real stock and billing columns anytime.' },
+        { num: '04', title: 'Direct local support', detail: 'Daily backups, separate logins and direct help in Malayalam or English.' }
+      ]
+    }
+  : {
+      bg: 'bg-[#F4F7F9] border-t border-[#CBD5E1]',
+      title: 'text-[#0F172A]',
+      rule: 'border-[#0F172A]',
+      divider: 'border-[#CBD5E1]',
+      num: 'text-[#0F766E]',
+      body: 'text-[#475569]',
+      items: [
+        { num: '01', title: 'Dedicated WhatsApp number', detail: 'Staff send wet slip photos or Malayalam voice notes to one clean number.' },
+        { num: '02', title: 'Your own dashboard', detail: 'Check daily weight, yield drops, glaze % and freezer logs on phone or laptop.' },
+        { num: '03', title: 'Ready Excel sheets', detail: 'Clean lot records and carton bills matched to your real sheet columns.' },
+        { num: '04', title: 'Direct local support', detail: 'Daily backups, separate logins and direct help in Malayalam or English.' }
+      ]
+    };
+---
+
+<section class={p.bg}>
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-8">
+    <h2 class={`font-display font-semibold text-2xl sm:text-3xl tracking-[-0.025em] ${p.title}`}>
+      What you get.
+    </h2>
+
+    <div class={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t-2 ${p.rule}`}>
+      {p.items.map((item, idx) => (
+        <div
+          class={`py-6 sm:py-7 border-b ${p.divider} ${idx >= 2 ? 'sm:border-b-0' : ''} lg:border-b-0 space-y-2 ${
+            idx % 2 === 0 ? `sm:pr-6 sm:border-r ${p.divider}` : 'sm:pl-6'
+          } ${idx === 0 ? 'lg:pl-0' : 'lg:pl-6'} ${idx === 3 ? 'lg:pr-0 lg:border-r-0' : `lg:pr-6 lg:border-r ${p.divider}`}`}
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class={`font-mono text-xs font-medium ${p.num}`}>{item.num}</span>
+            <Icon name="Check" size={14} strokeWidth={2.25} class={p.num} />
+          </div>
+          <h3 class={`font-display font-semibold text-[1.05rem] sm:text-lg tracking-[-0.015em] leading-snug ${p.title}`}>
+            {item.title}
+          </h3>
+          <p class={`font-body text-sm leading-relaxed ${p.body}`}>
+            {item.detail}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

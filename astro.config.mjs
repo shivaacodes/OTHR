@@ -5,7 +5,8 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   output: 'static',
   prefetch: {
-    defaultStrategy: 'hover'
+    prefetchAll: true,
+    defaultStrategy: 'load'
   },
   vite: {
     plugins: [tailwindcss()],

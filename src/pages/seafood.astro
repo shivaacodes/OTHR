@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FloorFlowDiagram from '../components/ui/FloorFlowDiagram.astro';
-import SeafoodYieldCheck from '../components/seafood/SeafoodYieldCheck.astro';
 import MediaPreviewSlot from '../components/ui/MediaPreviewSlot.astro';
 import FloorSwitchStages from '../components/ui/FloorSwitchStages.astro';
+import WhatYouGetStrip from '../components/ui/WhatYouGetStrip.astro';
 
 const stages = [
   {
@@ -107,32 +107,28 @@ const stages = [
         </div>
       </div>
 
-      <!-- High-detail schematic diagram + demo video slot above calculator -->
+      <!-- High-detail frameless schematic diagram -->
       <FloorFlowDiagram theme="seafood" />
-
-      <!-- Right under the diagram: 1-tap Yield Leak Tap-Check -->
-      <SeafoodYieldCheck />
-
-      <!-- Reserved slot for actual Seafood dashboard screenshot -->
-      <MediaPreviewSlot
-        kind="dashboard"
-        theme="seafood"
-        title="Seafood dashboard preview"
-        subtitle="Real dashboard screenshot coming soon"
-      />
     </div>
   </section>
 
-  <!-- Section 2: Clean zero-bloat ledger with one global [How it runs now | With Sanchara] toggle -->
+  <!-- Section 2: Clean zero-bloat ledger directly after how seafood moves -->
   <FloorSwitchStages
     theme="seafood"
     heading="How a shift runs, unloading to loading."
     stages={stages}
   />
 
-  <!-- Section 3: Reserved demo video slot -->
+  <!-- Section 3: Dashboard preview + Demo video slots -->
   <section class="bg-[#F4F7F9] py-12 sm:py-16">
-    <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+      <MediaPreviewSlot
+        kind="dashboard"
+        theme="seafood"
+        title="Seafood dashboard preview"
+        subtitle="Real dashboard screenshot coming soon"
+      />
+
       <MediaPreviewSlot
         kind="video"
         theme="seafood"
@@ -141,6 +137,9 @@ const stages = [
       />
     </div>
   </section>
+
+  <!-- Section 4: What you get -->
+  <WhatYouGetStrip theme="seafood" />
 </BaseLayout>
 
 <script>
