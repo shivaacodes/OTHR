@@ -1,76 +1,120 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/ui/Icon.astro';
+import SpiceSkuCalculator from '../components/spices/SpiceSkuCalculator.astro';
+import FloorSwitchStages from '../components/ui/FloorSwitchStages.astro';
 import SpiceBatchFlow from '../components/spices/SpiceBatchFlow.astro';
 import { getWhatsappUrl } from '../config/site';
+
+const stages = [
+  {
+    id: 'sack',
+    num: '01',
+    short: 'Sack',
+    title: 'Stop hunting for where 4% of your chili lot disappeared.',
+    meta: 'Bulk sack intake',
+    today:
+      'Moisture checks and missing-weight claims sit in supplier WhatsApp chats and handwritten challans until month-end.',
+    sanchara:
+      'Staff send one slip photo or Malayalam voice note. Damaged or high-moisture sacks stay flagged before entering the packing room.'
+  },
+  {
+    id: 'blend',
+    num: '02',
+    short: 'Blend',
+    title: 'Track blending runs and changeover downtime cleanly.',
+    meta: 'Batch & downtime',
+    today:
+      'Line changeovers between 50g, 100g and 500g pouches eat hours silently with zero record of why output dipped.',
+    sanchara:
+      'Operators log batch start and line changeover in one quick tap, separating blending loss from actual machine downtime.'
+  },
+  {
+    id: 'pack',
+    num: '03',
+    short: 'Pack',
+    title: 'One wrong MRP print costs more than a week of profit.',
+    meta: 'FSSAI / MRP / EXP',
+    today:
+      'Smudged batch codes, film scrap and overfill giveaway get bundled into a rough estimate at the end of the week.',
+    sanchara:
+      'Batch stamp, MRP, expiry and FSSAI code tie straight to film roll issue, flagging scrap and overfill giveaway per SKU.'
+  },
+  {
+    id: 'accounts',
+    num: '04',
+    short: 'Tally / Vyapar',
+    title: 'Know what left the godown before accounts asks.',
+    meta: 'Reconciliation',
+    today:
+      'Accounts spends Friday nights matching godown registers against distributor returns, Excel sheets and Vyapar entries.',
+    sanchara:
+      'Verified carton counts export straight to Tally or Vyapar-ready Excel rows, with 2-second recall lookup by pouch stamp.'
+  }
+];
 ---
 
 <BaseLayout
-  title="Spices & Repacking Pipeline | Lot QC, Yield Guard & Traceability | Sanchara Works"
-  description="Real-world operational pipeline for Kerala spice repacking, grading and blending units: bulk sack intake, 50g to 1kg pouch runs, changeover downtime, film scrap, FSSAI/batch/expiry coding, and Tally/Vyapar reconciliation."
+  title="Spices & Repacking Pipeline | Batch Reconciliation, FSSAI & Tally/Vyapar | Sanchara Works"
+  description="Built for Kerala spice repacking, grading and blending units: bulk sack intake, 50g to 1kg pouch runs, film scrap, changeover downtime, FSSAI/MRP/expiry coding, and Tally/Vyapar reconciliation."
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Industries', path: '/industries' },
-    { name: 'Spices & Repacking', path: '/spices' }
+    { name: 'Spices & Blending', path: '/spices' }
   ]}
 >
-  <!-- Section 1: Compact Warm-Spice Hero -->
+  <!-- Section 1: Warm, Organized & Margin-Tight Spices Hero -->
   <section
     id="spices-hero"
-    class="relative bg-[#FBF6EE] border-b border-[#E5D5BE] pt-8 sm:pt-12 pb-9 sm:pb-12 overflow-hidden"
-    style="background: radial-gradient(54% 78% at 78% 48%, rgba(235, 162, 36, 0.17) 0%, rgba(217, 75, 43, 0.06) 46%, rgba(251, 246, 238, 0) 76%), #FBF6EE;"
+    class="relative bg-[#FAF8F5] border-b border-[#DFD5C5] pt-8 sm:pt-12 pb-10 sm:pb-14 overflow-hidden"
+    style="background: radial-gradient(54% 78% at 78% 46%, rgba(180, 83, 9, 0.1) 0%, rgba(154, 52, 18, 0.04) 48%, rgba(250, 248, 245, 0) 76%), #FAF8F5;"
   >
     <div
       class="pointer-events-none absolute top-0 left-0 right-0 h-[3px]"
-      style="background: linear-gradient(90deg, #E5A823 0%, #D94B2B 38%, #C26B1F 70%, #2A160C 100%);"
+      style="background: linear-gradient(90deg, #B45309 0%, #9A3412 52%, #1C1917 100%);"
       aria-hidden="true"
     ></div>
 
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10 space-y-8 sm:space-y-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
         <div class="lg:col-span-7 space-y-4">
-          <div class="inline-flex items-center gap-2 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.12em] text-[#8A4A14]">
-            <span class="inline-flex items-center gap-1" aria-hidden="true">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#E5A823]"></span>
-              <span class="w-1.5 h-1.5 rounded-full bg-[#D94B2B]"></span>
-            </span>
-            <span>Spices, Grading &amp; Blending · Kerala</span>
+          <div class="inline-flex items-center gap-2 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.11em] text-[#9A3412]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#B45309]" aria-hidden="true"></span>
+            <span>Spices, Grading &amp; Blending · Ernakulam · Idukki</span>
           </div>
 
           <h1
             data-spices-headline
-            class="font-display font-semibold text-[2.1rem] sm:text-5xl lg:text-[3.35rem] tracking-[-0.03em] leading-[1.06] text-[#24140B]"
+            class="font-display font-semibold text-[2.05rem] sm:text-5xl lg:text-[3.3rem] tracking-[-0.03em] leading-[1.06] text-[#1C1917]"
           >
-            <span class="sp-word inline-block" data-sp-word="1">From</span>{' '}
-            <span class="sp-word inline-block" data-sp-word="1">bulk</span>{' '}
-            <span class="sp-word inline-block" data-sp-word="1">sack</span>{' '}
-            <span class="sp-word inline-block" data-sp-word="1">to</span>{' '}
-            <span class="sp-word inline-block" data-sp-word="1">100g</span>{' '}
-            <span class="sp-word inline-block" data-sp-word="1">pouch.</span>{' '}
-            <br class="hidden sm:inline" />
-            <span class="sp-word inline-block text-[#C24A16]" data-sp-word="accent">Zero</span>{' '}
-            <span class="sp-word inline-block text-[#C24A16]" data-sp-word="accent">floor</span>{' '}
-            <span class="sp-word inline-block text-[#C24A16]" data-sp-word="accent">typing.</span>
+            <span class="sp-word inline-block" data-sp-word="1">Stop</span>{' '}
+            <span class="sp-word inline-block" data-sp-word="1">hunting</span>{' '}
+            <span class="sp-word inline-block" data-sp-word="1">where</span>{' '}
+            <span class="sp-word inline-block text-[#9A3412]" data-sp-word="accent">4%</span>{' '}
+            <span class="sp-word inline-block" data-sp-word="1">of</span>{' '}
+            <span class="sp-word inline-block" data-sp-word="1">your</span>{' '}
+            <span class="sp-word inline-block" data-sp-word="1">lot</span>{' '}
+            <span class="sp-word inline-block" data-sp-word="1">went.</span>
           </h1>
 
-          <p class="font-body text-[15px] text-[#5C4535] leading-relaxed max-w-lg" data-sp-sub>
-            How one spice shift runs from bulk sacks and blending to pouch runs, changeover downtime, film scrap, FSSAI/expiry coding and Tally/Vyapar reconciliation.
+          <p class="font-body text-[15px] text-[#57534E] leading-relaxed max-w-lg" data-sp-sub>
+            Film scrap, overfill giveaway, changeover downtime and godown vs. Vyapar mismatches. Built to keep your packing ledger calm and margin-tight.
           </p>
 
-          <div class="flex flex-nowrap sm:flex-wrap items-center gap-4 sm:gap-6 pt-1">
+          <div class="flex flex-wrap items-center gap-4 sm:gap-6 pt-1">
             <a
               href="#pipeline"
               data-sp-cta
-              class="sw-press inline-flex items-center justify-center gap-2 bg-[#2A160C] hover:bg-[#422313] text-[#FBF6EE] text-[13.5px] sm:text-[14.5px] font-medium px-4 sm:px-6 py-3 rounded-[5px] whitespace-nowrap shrink-0 group shadow-[0_10px_24px_rgba(42,22,12,0.16)]"
+              class="sw-press inline-flex items-center justify-center gap-2 bg-[#1C1917] hover:bg-[#2E2926] text-[#FAF8F5] text-[13.5px] sm:text-[14.5px] font-medium px-5 sm:px-6 py-3 rounded-[5px] whitespace-nowrap shrink-0 group"
             >
-              <span>Walk Through Pipeline</span>
-              <Icon name="ArrowDown" size={15} class="text-[#F4B844] transition-transform duration-200 group-hover:translate-y-0.5" />
+              <span>Inspect Live Batch</span>
+              <Icon name="ArrowDown" size={15} class="text-[#F59E0B] transition-transform duration-200 group-hover:translate-y-0.5" />
             </a>
 
             <a
               href="/seafood"
               data-sp-cta
-              class="inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14px] font-medium text-[#24140B] hover:text-[#C24A16] transition-colors whitespace-nowrap shrink-0 group py-2"
+              class="inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14px] font-medium text-[#1C1917] hover:text-[#9A3412] transition-colors whitespace-nowrap shrink-0 group py-2"
             >
               <span>Seafood Pipeline</span>
               <Icon name="ArrowRight" size={14} class="transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -79,45 +123,52 @@ import { getWhatsappUrl } from '../config/site';
         </div>
 
         <div class="lg:col-span-5 flex items-center justify-center">
-          <div class="relative w-full max-w-[240px] sm:max-w-[310px] lg:max-w-[360px] aspect-square flex items-center justify-center">
-            <div class="pointer-events-none absolute inset-3 rounded-full border border-[#D98A16]/20" aria-hidden="true"></div>
-            <div class="pointer-events-none absolute -inset-1 rounded-full border border-dashed border-[#C24A16]/15 sp-ring-spin" aria-hidden="true"></div>
-
+          <div class="relative w-full max-w-[230px] sm:max-w-[290px] lg:max-w-[330px] aspect-square flex items-center justify-center">
+            <div class="pointer-events-none absolute inset-3 rounded-full border border-[#B45309]/20" aria-hidden="true"></div>
             <img
               data-sp-visual
               src="/spices-platter.webp"
               alt="Overhead platter of ground turmeric, Kashmiri chilli, coriander, cumin, garam masala and black pepper"
               width="800"
               height="800"
-              class="relative z-10 w-[94%] h-[94%] object-contain drop-shadow-[0_20px_32px_rgba(68,32,10,0.2)] select-none pointer-events-none"
+              class="relative z-10 w-[94%] h-[94%] object-contain drop-shadow-[0_18px_28px_rgba(28,25,23,0.16)] select-none pointer-events-none"
               decoding="async"
               fetchpriority="high"
             />
           </div>
         </div>
       </div>
+
+      <!-- Right under the hero: 1-tap SKU Batch Reconciliation Calculator -->
+      <SpiceSkuCalculator />
     </div>
   </section>
 
-  <!-- Section 2: ONE Unified, Deeply Engineered Interactive Spice Repacking Pipeline -->
+  <!-- Section 2: Sticky Progress Bar + 4 Tappable Floor Switch Cards -->
+  <FloorSwitchStages
+    theme="spices"
+    heading="One packing shift, side by side."
+    stages={stages}
+  />
+
+  <!-- Section 3: Deep Interactive Spice Batch Flow -->
   <section
     id="pipeline"
-    class="dark-band bg-[#1B110B] text-[#FBF6EE] py-12 sm:py-16 overflow-hidden"
-    style="background: radial-gradient(60% 85% at 86% 20%, rgba(229, 168, 35, 0.2) 0%, rgba(217, 75, 43, 0.08) 42%, rgba(27, 17, 11, 0) 74%), #1B110B;"
+    class="dark-band bg-[#1C1917] text-[#FAF8F5] py-12 sm:py-16 overflow-hidden"
+    style="background: radial-gradient(60% 85% at 86% 20%, rgba(180, 83, 9, 0.22) 0%, rgba(154, 52, 18, 0.08) 42%, rgba(28, 25, 23, 0) 74%), #1C1917;"
   >
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-6">
       <SpiceBatchFlow />
 
-      <!-- Quiet 1-line closing strip (zero extra sections, zero bloat) -->
-      <div class="pt-4 border-t border-[#F4B844]/14 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px]">
-        <span class="text-[#CBB59F]">
-          Adapted to your real pack sizes, film rolls and billing sheets.
+      <div class="pt-4 border-t border-white/12 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px]">
+        <span class="text-[#D6D3D1]">
+          Adapted to your real pack sizes, film rolls and Tally / Vyapar sheets.
         </span>
         <a
-          href={getWhatsappUrl("Hi Sanchara Works, I run a spice repacking/trading unit and would like to share a sample batch register.")}
+          href={getWhatsappUrl("Hi Sanchara Works, I run a spice repacking/blending unit and would like to walk you through one of our batches.")}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 text-[#F4B844] hover:text-[#FDE68A] font-medium transition-colors shrink-0"
+          class="inline-flex items-center gap-1.5 text-[#FBBF24] hover:text-[#FDE68A] font-medium transition-colors shrink-0"
         >
           <span>Send a sample register on WhatsApp</span>
           <Icon name="ArrowUpRight" size={14} />
@@ -126,21 +177,6 @@ import { getWhatsappUrl } from '../config/site';
     </div>
   </section>
 </BaseLayout>
-
-<style>
-  .sp-ring-spin {
-    animation: spSlowOrbit 48s linear infinite;
-  }
-
-  @keyframes spSlowOrbit {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .sp-ring-spin { animation: none; }
-  }
-</style>
 
 <script>
   import gsap from 'gsap';
@@ -168,19 +204,19 @@ import { getWhatsappUrl } from '../config/site';
       return;
     }
 
-    gsap.set(allWords, { opacity: 0, y: 20, scale: 0.9 });
+    gsap.set(allWords, { opacity: 0, y: 18, scale: 0.92 });
     if (sub) gsap.set(sub, { opacity: 0, y: 10 });
-    gsap.set(ctas, { opacity: 0, y: 12, scale: 0.92 });
-    if (visual) gsap.set(visual, { opacity: 0, scale: 0.9, rotation: -4 });
+    gsap.set(ctas, { opacity: 0, y: 12, scale: 0.94 });
+    if (visual) gsap.set(visual, { opacity: 0, scale: 0.92, rotation: -3 });
 
     const tl = gsap.timeline({ delay: 0.04 });
     spicesTl = tl;
 
-    tl.to(w1, { opacity: 1, y: 0, scale: 1, duration: 0.38, stagger: 0.045, ease: 'back.out(2.1)', clearProps: 'transform' }, 0);
-    tl.to(accent, { opacity: 1, y: 0, scale: 1, duration: 0.44, stagger: 0.055, ease: 'back.out(2.6)', clearProps: 'transform' }, 0.28);
-    if (sub) tl.to(sub, { opacity: 1, y: 0, duration: 0.38, ease: 'power3.out', clearProps: 'transform' }, 0.42);
-    tl.to(ctas, { opacity: 1, y: 0, scale: 1, duration: 0.38, stagger: 0.08, ease: 'back.out(2.0)', clearProps: 'transform' }, 0.5);
-    if (visual) tl.to(visual, { opacity: 1, scale: 1, rotation: 0, duration: 0.68, ease: 'back.out(1.5)', clearProps: 'transform' }, 0.12);
+    tl.to(w1, { opacity: 1, y: 0, scale: 1, duration: 0.36, stagger: 0.04, ease: 'back.out(2.0)', clearProps: 'transform' }, 0);
+    tl.to(accent, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: 'back.out(2.5)', clearProps: 'transform' }, 0.2);
+    if (sub) tl.to(sub, { opacity: 1, y: 0, duration: 0.36, ease: 'power3.out', clearProps: 'transform' }, 0.36);
+    tl.to(ctas, { opacity: 1, y: 0, scale: 1, duration: 0.36, stagger: 0.08, ease: 'back.out(2.0)', clearProps: 'transform' }, 0.44);
+    if (visual) tl.to(visual, { opacity: 1, scale: 1, rotation: 0, duration: 0.62, ease: 'back.out(1.4)', clearProps: 'transform' }, 0.1);
   }
 
   initSpicesHero();

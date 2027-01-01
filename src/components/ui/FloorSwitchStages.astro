@@ -1,0 +1,213 @@
+---
+export interface FloorStage {
+  id: string;
+  num: string;
+  short: string;
+  title: string;
+  today: string;
+  sanchara: string;
+  meta: string;
+}
+
+export interface Props {
+  theme: 'spices' | 'seafood';
+  heading: string;
+  stages: FloorStage[];
+}
+
+const { theme, heading, stages } = Astro.props;
+const isSpices = theme === 'spices';
+
+const palette = isSpices
+  ? {
+      bg: 'bg-[#FAF8F5] border-b border-[#DFD5C5]',
+      barBg: 'bg-[#FAF8F5]/95 border-b border-[#DFD5C5]',
+      heading: 'text-[#1C1917]',
+      stepActive: 'text-[#9A3412] border-[#B45309]',
+      stepIdle: 'text-[#78716C] border-transparent hover:text-[#1C1917]',
+      card: 'bg-white border-[#DFD5C5]',
+      num: 'text-[#B45309]',
+      title: 'text-[#1C1917]',
+      meta: 'text-[#78716C]',
+      trackBg: 'bg-[#F3EDE3] border-[#E4DACB]',
+      todayActive: 'bg-[#1C1917] text-[#FAF8F5]',
+      withActive: 'bg-[#B45309] text-white',
+      idleBtn: 'text-[#57534E] hover:text-[#1C1917]',
+      body: 'text-[#44403C]'
+    }
+  : {
+      bg: 'bg-[#F4F7F9] border-b border-[#CBD5E1]',
+      barBg: 'bg-[#F4F7F9]/95 border-b border-[#CBD5E1]',
+      heading: 'text-[#0F172A]',
+      stepActive: 'text-[#0F766E] border-[#0F766E]',
+      stepIdle: 'text-[#64748B] border-transparent hover:text-[#0F172A]',
+      card: 'bg-white border-[#CBD5E1]',
+      num: 'text-[#0F766E]',
+      title: 'text-[#0F172A]',
+      meta: 'text-[#64748B]',
+      trackBg: 'bg-[#E9EFF4] border-[#CBD5E1]',
+      todayActive: 'bg-[#0F172A] text-white',
+      withActive: 'bg-[#0F766E] text-white',
+      idleBtn: 'text-[#475569] hover:text-[#0F172A]',
+      body: 'text-[#334155]'
+    };
+---
+
+<section class={palette.bg} data-floor-flow={theme}>
+  <!-- Sleek Sticky 4-Stage Shift Progress Bar -->
+  <div class={`sticky top-16 sm:top-[78px] z-30 backdrop-blur-sm ${palette.barBg}`}>
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex items-center gap-1 sm:gap-4 overflow-x-auto no-scrollbar">
+      {stages.map((s, idx) => (
+        <a
+          href={`#stage-${theme}-${s.id}`}
+          data-stage-nav={s.id}
+          class={`shrink-0 py-3 px-1.5 sm:px-2 border-b-2 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.08em] transition-colors whitespace-nowrap flex items-center gap-1.5 ${
+            idx === 0 ? palette.stepActive : palette.stepIdle
+          }`}
+        >
+          <span>{s.num}</span>
+          <span>{s.short}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <!-- 4 Tappable Floor Switch Stage Cards -->
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-6">
+    <h2 class={`font-display font-semibold text-xl sm:text-3xl tracking-[-0.025em] ${palette.heading}`} data-reveal data-y="10">
+      {heading}
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5" data-reveal-group>
+      {stages.map((s) => (
+        <article
+          id={`stage-${theme}-${s.id}`}
+          data-stage-card={s.id}
+          data-reveal-item
+          class={`scroll-mt-36 rounded-[7px] border p-5 sm:p-6 space-y-4 flex flex-col justify-between ${palette.card}`}
+        >
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2 font-mono text-[10.5px]">
+              <span class={`font-semibold ${palette.num}`}>{s.num} · {s.short}</span>
+              <span class={palette.meta}>{s.meta}</span>
+            </div>
+            <h3 class={`font-display font-semibold text-lg sm:text-[1.18rem] tracking-[-0.015em] leading-snug ${palette.title}`}>
+              {s.title}
+            </h3>
+          </div>
+
+          <!-- Floor Switch Toggle -->
+          <div class="space-y-3" data-floor-switch>
+            <div class={`inline-grid grid-cols-2 p-0.5 rounded-[5px] border w-full sm:w-auto ${palette.trackBg}`} role="tablist" aria-label={`Compare ${s.title}`}>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-fs-btn="today"
+                data-active-cls={palette.todayActive}
+                data-idle-cls={palette.idleBtn}
+                class={`px-3 py-1.5 rounded-[3px] font-mono text-[10px] sm:text-[10.5px] font-medium transition-colors cursor-pointer whitespace-nowrap ${palette.todayActive}`}
+              >
+                How It Happens Today
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-fs-btn="with"
+                data-active-cls={palette.withActive}
+                data-idle-cls={palette.idleBtn}
+                class={`px-3 py-1.5 rounded-[3px] font-mono text-[10px] sm:text-[10.5px] font-medium transition-colors cursor-pointer whitespace-nowrap ${palette.idleBtn}`}
+              >
+                With Sanchara
+              </button>
+            </div>
+
+            <p data-fs-panel="today" class={`font-body text-sm leading-relaxed ${palette.body}`}>
+              {s.today}
+            </p>
+            <p data-fs-panel="with" class={`hidden font-body text-sm leading-relaxed font-medium ${palette.title}`}>
+              {s.sanchara}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  function initFloorFlows() {
+    document.querySelectorAll<HTMLElement>('[data-floor-flow]').forEach((flow) => {
+      if (flow.getAttribute('data-ff-ready') === 'true') return;
+      flow.setAttribute('data-ff-ready', 'true');
+
+      const theme = flow.getAttribute('data-floor-flow');
+      const activeClasses =
+        theme === 'spices'
+          ? ['text-[#9A3412]', 'border-[#B45309]']
+          : ['text-[#0F766E]', 'border-[#0F766E]'];
+      const idleClasses =
+        theme === 'spices'
+          ? ['text-[#78716C]', 'border-transparent']
+          : ['text-[#64748B]', 'border-transparent'];
+
+      // Floor switches inside each card
+      flow.querySelectorAll<HTMLElement>('[data-floor-switch]').forEach((sw) => {
+        const btns = Array.from(sw.querySelectorAll<HTMLButtonElement>('[data-fs-btn]'));
+        const todayP = sw.querySelector<HTMLElement>('[data-fs-panel="today"]');
+        const withP = sw.querySelector<HTMLElement>('[data-fs-panel="with"]');
+
+        btns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-fs-btn');
+            const isToday = target === 'today';
+
+            todayP?.classList.toggle('hidden', !isToday);
+            withP?.classList.toggle('hidden', isToday);
+
+            btns.forEach((b) => {
+              const active = b === btn;
+              b.setAttribute('aria-selected', String(active));
+              const activeCls = (b.getAttribute('data-active-cls') || '').split(' ').filter(Boolean);
+              const idleCls = (b.getAttribute('data-idle-cls') || '').split(' ').filter(Boolean);
+              b.classList.remove(...activeCls, ...idleCls);
+              b.classList.add(...(active ? activeCls : idleCls));
+            });
+          });
+        });
+      });
+
+      // Scroll-synced sticky stage tracker
+      const navItems = Array.from(flow.querySelectorAll<HTMLAnchorElement>('[data-stage-nav]'));
+      const cards = Array.from(flow.querySelectorAll<HTMLElement>('[data-stage-card]'));
+      if (!navItems.length || !cards.length) return;
+
+      const setActiveNav = (id: string) => {
+        navItems.forEach((item) => {
+          const match = item.getAttribute('data-stage-nav') === id;
+          item.classList.remove(...activeClasses, ...idleClasses);
+          item.classList.add(...(match ? activeClasses : idleClasses));
+        });
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible[0]) {
+            const id = visible[0].target.getAttribute('data-stage-card');
+            if (id) setActiveNav(id);
+          }
+        },
+        { rootMargin: '-28% 0px -52% 0px', threshold: 0 }
+      );
+
+      cards.forEach((card) => observer.observe(card));
+    });
+  }
+
+  initFloorFlows();
+  document.addEventListener('astro:page-load', initFloorFlows);
+</script>

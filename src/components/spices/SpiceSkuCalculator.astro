@@ -1,0 +1,188 @@
+---
+import Icon from '../ui/Icon.astro';
+
+const skus = [
+  {
+    id: '50g',
+    label: '50g',
+    lotKg: 250,
+    expected: 5000,
+    overfillPct: 1.6,
+    overfillKg: 4.0,
+    filmScrapKg: 1.85,
+    netPacks: 4882,
+    stamp: 'BATCH #SP-208 | MRP ₹28 | EXP 07/28',
+    alert: '118 packs lost to giveaway + scrap'
+  },
+  {
+    id: '100g',
+    label: '100g',
+    lotKg: 250,
+    expected: 2500,
+    overfillPct: 1.1,
+    overfillKg: 2.75,
+    filmScrapKg: 1.4,
+    netPacks: 2458,
+    stamp: 'BATCH #SP-208 | MRP ₹68 | EXP 07/28',
+    alert: '42 packs lost to giveaway + scrap'
+  },
+  {
+    id: '500g',
+    label: '500g',
+    lotKg: 250,
+    expected: 500,
+    overfillPct: 0.6,
+    overfillKg: 1.5,
+    filmScrapKg: 0.9,
+    netPacks: 495,
+    stamp: 'BATCH #SP-208 | MRP ₹295 | EXP 07/28',
+    alert: '5 packs lost to giveaway + scrap'
+  },
+  {
+    id: '1kg',
+    label: '1kg',
+    lotKg: 250,
+    expected: 250,
+    overfillPct: 0.4,
+    overfillKg: 1.0,
+    filmScrapKg: 0.65,
+    netPacks: 248,
+    stamp: 'BATCH #SP-208 | MRP ₹560 | EXP 07/28',
+    alert: '2 packs lost to giveaway + scrap'
+  }
+];
+
+const init = skus[1]; // Default 100g
+---
+
+<div class="rounded-[8px] border border-[#DFD5C5] bg-white p-5 sm:p-6 shadow-[0_10px_26px_rgba(28,25,23,0.06)] space-y-5" data-spice-sku-calc>
+  <!-- Header & Stamp -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#EAE3D8]">
+    <div class="space-y-0.5">
+      <div class="font-display font-semibold text-base sm:text-lg text-[#1C1917] tracking-[-0.015em]">
+        Batch reconciliation check
+      </div>
+      <p class="font-body text-xs sm:text-[13px] text-[#57534E]">
+        Tap a pouch size on a sample 250 kg bulk sack lot.
+      </p>
+    </div>
+
+    <span
+      data-sc="stamp"
+      class="font-mono text-[10px] sm:text-[10.5px] uppercase tracking-[0.06em] px-2.5 py-1 rounded-[3px] bg-[#FEF3C7] text-[#92400E] border border-[#F3D58D] self-start sm:self-auto"
+    >
+      {init.stamp}
+    </span>
+  </div>
+
+  <!-- 1-Tap SKU Selector -->
+  <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Sample spice SKU sizes">
+    {skus.map((s) => {
+      const active = s.id === init.id;
+      return (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={active ? 'true' : 'false'}
+          data-sc-sku={s.id}
+          class={`sw-press px-4 py-2 rounded-[4px] font-mono text-xs sm:text-[13px] font-medium border cursor-pointer transition-colors ${
+            active
+              ? 'bg-[#1C1917] text-[#FAF8F5] border-[#1C1917]'
+              : 'bg-[#FAF8F5] text-[#44403C] border-[#DFD5C5] hover:border-[#B45309] hover:text-[#1C1917]'
+          }`}
+        >
+          {s.label}
+        </button>
+      );
+    })}
+  </div>
+
+  <!-- Crisp Tabular Ledger Readout -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[#DFD5C5] border border-[#DFD5C5] rounded-[4px] overflow-hidden font-mono">
+    <div class="bg-[#FAF8F5] p-3.5 space-y-1">
+      <div class="text-[10px] uppercase tracking-[0.08em] text-[#78716C]">Expected pouches</div>
+      <div class="text-lg sm:text-xl font-semibold text-[#1C1917] tabular-nums" data-sc="expected">
+        {init.expected.toLocaleString('en-IN')}
+      </div>
+    </div>
+
+    <div class="bg-[#FAF8F5] p-3.5 space-y-1">
+      <div class="text-[10px] uppercase tracking-[0.08em] text-[#78716C]">Overfill giveaway</div>
+      <div class="text-lg sm:text-xl font-semibold text-[#B45309] tabular-nums" data-sc="overfill">
+        {init.overfillKg.toFixed(2)} kg
+      </div>
+      <div class="text-[10px] text-[#78716C]" data-sc="overfill-pct">{init.overfillPct}% of lot</div>
+    </div>
+
+    <div class="bg-[#FAF8F5] p-3.5 space-y-1">
+      <div class="text-[10px] uppercase tracking-[0.08em] text-[#78716C]">Film scrap</div>
+      <div class="text-lg sm:text-xl font-semibold text-[#9A3412] tabular-nums" data-sc="scrap">
+        {init.filmScrapKg.toFixed(2)} kg
+      </div>
+    </div>
+
+    <div class="bg-[#F5EFE6] p-3.5 space-y-1">
+      <div class="text-[10px] uppercase tracking-[0.08em] text-[#78716C]">Net sellable</div>
+      <div class="text-lg sm:text-xl font-semibold text-[#1C1917] tabular-nums" data-sc="net">
+        {init.netPacks.toLocaleString('en-IN')}
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiet Tally/Vyapar Sync + Alert Line -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono">
+    <span class="inline-flex items-center gap-1.5 text-[#9A3412]" data-sc="alert">
+      <Icon name="CircleAlert" size={13} class="shrink-0" />
+      <span>{init.alert}</span>
+    </span>
+    <span class="inline-flex items-center gap-1.5 text-[#44403C]">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#15803D]" aria-hidden="true"></span>
+      <span>Tally / Vyapar sync row ready</span>
+    </span>
+  </div>
+</div>
+
+<script define:vars={{ skusData: skus }}>
+  function initSpiceSkuCalc() {
+    document.querySelectorAll('[data-spice-sku-calc]').forEach((root) => {
+      if (root.getAttribute('data-sc-ready') === 'true') return;
+      root.setAttribute('data-sc-ready', 'true');
+
+      const btns = Array.from(root.querySelectorAll('[data-sc-sku]'));
+      const setText = (key, val) => {
+        const el = root.querySelector(`[data-sc="${key}"]`);
+        if (el) el.textContent = val;
+      };
+
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-sc-sku');
+          const sku = skusData.find((s) => s.id === id);
+          if (!sku) return;
+
+          setText('stamp', sku.stamp);
+          setText('expected', sku.expected.toLocaleString('en-IN'));
+          setText('overfill', `${sku.overfillKg.toFixed(2)} kg`);
+          setText('overfill-pct', `${sku.overfillPct}% of lot`);
+          setText('scrap', `${sku.filmScrapKg.toFixed(2)} kg`);
+          setText('net', sku.netPacks.toLocaleString('en-IN'));
+          const alertSpan = root.querySelector('[data-sc="alert"] span');
+          if (alertSpan) alertSpan.textContent = sku.alert;
+
+          btns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.className = `sw-press px-4 py-2 rounded-[4px] font-mono text-xs sm:text-[13px] font-medium border cursor-pointer transition-colors ${
+              active
+                ? 'bg-[#1C1917] text-[#FAF8F5] border-[#1C1917]'
+                : 'bg-[#FAF8F5] text-[#44403C] border-[#DFD5C5] hover:border-[#B45309] hover:text-[#1C1917]'
+            }`;
+          });
+        });
+      });
+    });
+  }
+
+  initSpiceSkuCalc();
+  document.addEventListener('astro:page-load', initSpiceSkuCalc);
+</script>

@@ -1,76 +1,118 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/ui/Icon.astro';
+import SeafoodYieldCheck from '../components/seafood/SeafoodYieldCheck.astro';
+import FloorSwitchStages from '../components/ui/FloorSwitchStages.astro';
 import SeafoodLotPipeline from '../components/seafood/SeafoodLotPipeline.astro';
 import { getWhatsappUrl } from '../config/site';
+
+const stages = [
+  {
+    id: 'dock',
+    num: '01',
+    short: 'Dock',
+    title: 'No more reading ink off wet weight slips at 9 PM.',
+    meta: 'Raw catch intake',
+    today:
+      'Harbour landing slips arrive damp, half-legible and scattered across driver phones and crate tallies.',
+    sanchara:
+      'One Malayalam voice note or slip photo at unloading logs species, count/kg, boat agent and temp holds right away.'
+  },
+  {
+    id: 'peel',
+    num: '02',
+    short: 'Peel',
+    title: 'Catch a 3% peeling drop on this shift, not next Tuesday.',
+    meta: 'Peeling yield',
+    today:
+      'Table weights get totalled after the shift ends. By the time a peeling yield drop shows up, the lot is already gone.',
+    sanchara:
+      'Raw-to-meat ratio calculates live across PDTO, PUD and HLSO trays so supervisors catch a drop while the batch is still running.'
+  },
+  {
+    id: 'freeze',
+    num: '03',
+    short: 'Freeze',
+    title: 'Drip loss and glaze % stay logged, not guessed.',
+    meta: 'Cold-chain logs',
+    today:
+      'Pre-freeze drip, glaze % checks and freezer temperatures sit in separate clipboards across shifts.',
+    sanchara:
+      'Every tub and IQF or block freeze run ties core temp, drip variance and glaze % straight to its source lot.'
+  },
+  {
+    id: 'export',
+    num: '04',
+    short: 'Export',
+    title: 'Container closes? Export traceability is already done.',
+    meta: 'Master cartons',
+    today:
+      'When an export buyer or audit asks for lot history, staff spend hours matching cartons back to harbour bills.',
+    sanchara:
+      'Every master carton traces back to the exact landing slip, peeling shift and cold-chain log in seconds.'
+  }
+];
 ---
 
 <BaseLayout
-  title="Seafood & Peeling Shed Pipeline | Cold-Chain Intake, Yield Guard & Traceability | Sanchara Works"
-  description="Real-world operational pipeline for Kerala seafood processing, peeling sheds and export units across Aroor, Chandiroor and Kochi: raw catch intake, peeling yield, drip/glaze %, freezing, master cartons and export traceability."
+  title="Seafood Processing & Export Pipeline | Yield Check, Glaze % & Traceability | Sanchara Works"
+  description="Built for Kerala seafood processing, peeling sheds and export units across Aroor, Chandiroor and Kochi: raw catch intake, peeling yield alerts, drip/glaze %, freezing logs, master cartons and MPEDA/EU traceability."
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Industries', path: '/industries' },
-    { name: 'Seafood Pre-Processing', path: '/seafood' }
+    { name: 'Seafood Processing', path: '/seafood' }
   ]}
 >
-  <!-- Section 1: Compact Coastal-Industrial Seafood Hero -->
+  <!-- Section 1: Cold, Fast & Zero-Margin-for-Error Seafood Hero -->
   <section
     id="seafood-hero"
-    class="relative bg-[#FAF6F0] border-b border-[#E0D3C3] pt-8 sm:pt-12 pb-9 sm:pb-12 overflow-hidden"
-    style="background: radial-gradient(54% 78% at 78% 48%, rgba(56, 189, 248, 0.14) 0%, rgba(194, 74, 22, 0.06) 48%, rgba(250, 246, 240, 0) 76%), #FAF6F0;"
+    class="relative bg-[#F4F7F9] border-b border-[#CBD5E1] pt-8 sm:pt-12 pb-10 sm:pb-14 overflow-hidden"
+    style="background: radial-gradient(54% 78% at 78% 46%, rgba(15, 118, 110, 0.1) 0%, rgba(29, 78, 216, 0.05) 48%, rgba(244, 247, 249, 0) 76%), #F4F7F9;"
   >
     <div
       class="pointer-events-none absolute top-0 left-0 right-0 h-[3px]"
-      style="background: linear-gradient(90deg, #0284C7 0%, #38BDF8 38%, #C24A16 74%, #18110E 100%);"
+      style="background: linear-gradient(90deg, #0F766E 0%, #1D4ED8 55%, #0F172A 100%);"
       aria-hidden="true"
     ></div>
 
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10 space-y-8 sm:space-y-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
         <div class="lg:col-span-7 space-y-4">
-          <div class="inline-flex items-center gap-2 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.12em] text-[#0369A1]">
-            <span class="inline-flex items-center gap-1" aria-hidden="true">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#0284C7]"></span>
-              <span class="w-1.5 h-1.5 rounded-full bg-[#C24A16]"></span>
-            </span>
-            <span>Seafood &amp; Peeling Sheds · Aroor · Kochi</span>
+          <div class="inline-flex items-center gap-2 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.11em] text-[#0F766E]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#0F766E]" aria-hidden="true"></span>
+            <span>Seafood Processing &amp; Export · Aroor · Chandiroor · Kochi</span>
           </div>
 
           <h1
             data-seafood-headline
-            class="font-display font-semibold text-[2.1rem] sm:text-5xl lg:text-[3.35rem] tracking-[-0.03em] leading-[1.06] text-[#18110E]"
+            class="font-display font-semibold text-[2.05rem] sm:text-5xl lg:text-[3.3rem] tracking-[-0.03em] leading-[1.06] text-[#0F172A]"
           >
-            <span class="sf-word inline-block" data-sf-word="1">From</span>{' '}
-            <span class="sf-word inline-block" data-sf-word="1">harbour</span>{' '}
-            <span class="sf-word inline-block" data-sf-word="1">crate</span>{' '}
-            <span class="sf-word inline-block" data-sf-word="1">to</span>{' '}
-            <span class="sf-word inline-block" data-sf-word="1">export</span>{' '}
-            <span class="sf-word inline-block" data-sf-word="1">tub.</span>{' '}
-            <br class="hidden sm:inline" />
-            <span class="sf-word inline-block text-[#C24A16]" data-sf-word="accent">Zero</span>{' '}
-            <span class="sf-word inline-block text-[#C24A16]" data-sf-word="accent">wet-floor</span>{' '}
-            <span class="sf-word inline-block text-[#C24A16]" data-sf-word="accent">typing.</span>
+            <span class="sf-word inline-block" data-sf-word="1">Catch</span>{' '}
+            <span class="sf-word inline-block" data-sf-word="1">yield</span>{' '}
+            <span class="sf-word inline-block" data-sf-word="1">drops</span>{' '}
+            <span class="sf-word inline-block text-[#0F766E]" data-sf-word="accent">on</span>{' '}
+            <span class="sf-word inline-block text-[#0F766E]" data-sf-word="accent">this</span>{' '}
+            <span class="sf-word inline-block text-[#0F766E]" data-sf-word="accent">shift.</span>
           </h1>
 
-          <p class="font-body text-[15px] text-[#57483F] leading-relaxed max-w-lg" data-sf-sub>
-            How one shift runs from raw catch intake and peeling yield to drip/glaze %, freezing logs, master cartons and export traceability.
+          <p class="font-body text-[15px] text-[#475569] leading-relaxed max-w-lg" data-sf-sub>
+            Perishable catch, wet floors and tight export deadlines. Track raw catch intake, peeling yield, glaze %, freezing logs and master cartons without slow floor typing.
           </p>
 
-          <div class="flex flex-nowrap sm:flex-wrap items-center gap-4 sm:gap-6 pt-1">
+          <div class="flex flex-wrap items-center gap-4 sm:gap-6 pt-1">
             <a
               href="#pipeline"
               data-sf-cta
-              class="sw-press inline-flex items-center justify-center gap-2 bg-[#18110E] hover:bg-[#2C1E18] text-[#FAF6F0] text-[13.5px] sm:text-[14.5px] font-medium px-4 sm:px-6 py-3 rounded-[5px] whitespace-nowrap shrink-0 group shadow-[0_10px_24px_rgba(24,17,14,0.16)]"
+              class="sw-press inline-flex items-center justify-center gap-2 bg-[#0F172A] hover:bg-[#1E293B] text-white text-[13.5px] sm:text-[14.5px] font-medium px-5 sm:px-6 py-3 rounded-[5px] whitespace-nowrap shrink-0 group"
             >
-              <span>Walk Through Pipeline</span>
-              <Icon name="ArrowDown" size={15} class="text-[#38BDF8] transition-transform duration-200 group-hover:translate-y-0.5" />
+              <span>Inspect Live Lot Board</span>
+              <Icon name="ArrowDown" size={15} class="text-[#2DD4BF] transition-transform duration-200 group-hover:translate-y-0.5" />
             </a>
 
             <a
               href="/spices"
               data-sf-cta
-              class="inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14px] font-medium text-[#18110E] hover:text-[#C24A16] transition-colors whitespace-nowrap shrink-0 group py-2"
+              class="inline-flex items-center gap-1.5 text-[13.5px] sm:text-[14px] font-medium text-[#0F172A] hover:text-[#0F766E] transition-colors whitespace-nowrap shrink-0 group py-2"
             >
               <span>Spices Pipeline</span>
               <Icon name="ArrowRight" size={14} class="transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -79,68 +121,60 @@ import { getWhatsappUrl } from '../config/site';
         </div>
 
         <div class="lg:col-span-5 flex items-center justify-center">
-          <div class="relative w-full max-w-[240px] sm:max-w-[310px] lg:max-w-[360px] aspect-square flex items-center justify-center">
-            <div class="pointer-events-none absolute inset-3 rounded-full border border-[#0284C7]/20" aria-hidden="true"></div>
-            <div class="pointer-events-none absolute -inset-1 rounded-full border border-dashed border-[#C24A16]/18 sf-ring-spin" aria-hidden="true"></div>
-
+          <div class="relative w-full max-w-[230px] sm:max-w-[290px] lg:max-w-[330px] aspect-square flex items-center justify-center">
+            <div class="pointer-events-none absolute inset-3 rounded-full border border-[#0F766E]/20" aria-hidden="true"></div>
             <img
               data-sf-visual
               src="/seafood-platter.webp"
               alt="Overhead stainless platter of fresh Kerala tiger prawns, peeled shrimp, Indian squid and crushed ice"
               width="800"
               height="800"
-              class="relative z-10 w-[94%] h-[94%] object-contain drop-shadow-[0_20px_32px_rgba(16,25,30,0.22)] select-none pointer-events-none"
+              class="relative z-10 w-[94%] h-[94%] object-contain drop-shadow-[0_18px_28px_rgba(15,23,42,0.18)] select-none pointer-events-none"
               decoding="async"
               fetchpriority="high"
             />
           </div>
         </div>
       </div>
+
+      <!-- Right under the hero: 1-tap Yield Leak Tap-Check -->
+      <SeafoodYieldCheck />
     </div>
   </section>
 
-  <!-- Section 2: ONE Unified, Deeply Engineered Interactive Seafood Peeling Pipeline -->
+  <!-- Section 2: Sticky Progress Bar + 4 Tappable Floor Switch Cards -->
+  <FloorSwitchStages
+    theme="seafood"
+    heading="One cold-chain shift, dock to container."
+    stages={stages}
+  />
+
+  <!-- Section 3: Deep Interactive Seafood Lot Pipeline -->
   <section
     id="pipeline"
-    class="dark-band bg-[#10171C] text-[#FAF6F0] py-12 sm:py-16 overflow-hidden"
-    style="background: radial-gradient(60% 85% at 86% 20%, rgba(56, 189, 248, 0.16) 0%, rgba(194, 74, 22, 0.08) 44%, rgba(16, 23, 28, 0) 74%), #10171C;"
+    class="dark-band bg-[#0F172A] text-[#F4F7F9] py-12 sm:py-16 overflow-hidden"
+    style="background: radial-gradient(60% 85% at 86% 20%, rgba(15, 118, 110, 0.25) 0%, rgba(29, 78, 216, 0.1) 44%, rgba(15, 23, 42, 0) 74%), #0F172A;"
   >
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-6">
       <SeafoodLotPipeline />
 
-      <!-- Quiet 1-line closing strip (zero extra sections, zero bloat) -->
-      <div class="pt-4 border-t border-[#38BDF8]/16 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px]">
-        <span class="text-[#AFC2CF]">
-          Adapted to your real species, count grades, yield targets and exporter logs.
+      <div class="pt-4 border-t border-white/12 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px]">
+        <span class="text-[#CBD5E1]">
+          Adapted to your real species, count grades, glaze % limits and exporter logs.
         </span>
         <a
-          href={getWhatsappUrl("Hi Sanchara Works, I run a seafood peeling/pre-processing unit and would like to share a sample lot register.")}
+          href={getWhatsappUrl("Hi Sanchara Works, I run a seafood processing/peeling unit and would like to walk you through one of our lots.")}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 text-[#7DD3FC] hover:text-[#BAE6FD] font-medium transition-colors shrink-0"
+          class="inline-flex items-center gap-1.5 text-[#5EEAD4] hover:text-[#99F6E4] font-medium transition-colors shrink-0"
         >
-          <span>Send a sample peeling sheet on WhatsApp</span>
+          <span>Send a sample lot sheet on WhatsApp</span>
           <Icon name="ArrowUpRight" size={14} />
         </a>
       </div>
     </div>
   </section>
 </BaseLayout>
-
-<style>
-  .sf-ring-spin {
-    animation: sfSlowOrbit 48s linear infinite;
-  }
-
-  @keyframes sfSlowOrbit {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .sf-ring-spin { animation: none; }
-  }
-</style>
 
 <script>
   import gsap from 'gsap';
@@ -168,19 +202,19 @@ import { getWhatsappUrl } from '../config/site';
       return;
     }
 
-    gsap.set(allWords, { opacity: 0, y: 20, scale: 0.9 });
+    gsap.set(allWords, { opacity: 0, y: 18, scale: 0.92 });
     if (sub) gsap.set(sub, { opacity: 0, y: 10 });
-    gsap.set(ctas, { opacity: 0, y: 12, scale: 0.92 });
-    if (visual) gsap.set(visual, { opacity: 0, scale: 0.9, rotation: -4 });
+    gsap.set(ctas, { opacity: 0, y: 12, scale: 0.94 });
+    if (visual) gsap.set(visual, { opacity: 0, scale: 0.92, rotation: -3 });
 
     const tl = gsap.timeline({ delay: 0.04 });
     seafoodTl = tl;
 
-    tl.to(w1, { opacity: 1, y: 0, scale: 1, duration: 0.38, stagger: 0.045, ease: 'back.out(2.1)', clearProps: 'transform' }, 0);
-    tl.to(accent, { opacity: 1, y: 0, scale: 1, duration: 0.44, stagger: 0.055, ease: 'back.out(2.6)', clearProps: 'transform' }, 0.28);
-    if (sub) tl.to(sub, { opacity: 1, y: 0, duration: 0.38, ease: 'power3.out', clearProps: 'transform' }, 0.42);
-    tl.to(ctas, { opacity: 1, y: 0, scale: 1, duration: 0.38, stagger: 0.08, ease: 'back.out(2.0)', clearProps: 'transform' }, 0.5);
-    if (visual) tl.to(visual, { opacity: 1, scale: 1, rotation: 0, duration: 0.68, ease: 'back.out(1.5)', clearProps: 'transform' }, 0.12);
+    tl.to(w1, { opacity: 1, y: 0, scale: 1, duration: 0.36, stagger: 0.045, ease: 'back.out(2.0)', clearProps: 'transform' }, 0);
+    tl.to(accent, { opacity: 1, y: 0, scale: 1, duration: 0.42, stagger: 0.05, ease: 'back.out(2.5)', clearProps: 'transform' }, 0.16);
+    if (sub) tl.to(sub, { opacity: 1, y: 0, duration: 0.36, ease: 'power3.out', clearProps: 'transform' }, 0.34);
+    tl.to(ctas, { opacity: 1, y: 0, scale: 1, duration: 0.36, stagger: 0.08, ease: 'back.out(2.0)', clearProps: 'transform' }, 0.42);
+    if (visual) tl.to(visual, { opacity: 1, scale: 1, rotation: 0, duration: 0.62, ease: 'back.out(1.4)', clearProps: 'transform' }, 0.1);
   }
 
   initSeafoodHero();

@@ -1,0 +1,225 @@
+---
+import Icon from '../ui/Icon.astro';
+
+const checks = [
+  {
+    id: 'pd',
+    label: 'Peeled & Deveined',
+    lot: 'LOT #SF-104 | 40FT REEFER | -18°C LOGGED',
+    rawKg: 500,
+    finalKg: 315.5,
+    targetPct: 66.0,
+    actualPct: 63.1,
+    gapPct: -2.9,
+    gapKg: -14.5,
+    status: 'HOLD',
+    statusTone: 'warn',
+    progressPct: 72,
+    note: 'Yield 63.1% is 2.9% below target (14.5 kg missing on this shift).'
+  },
+  {
+    id: 'hlso',
+    label: 'Headless Shell-On',
+    lot: 'LOT #SF-108 | 40FT REEFER | -18°C LOGGED',
+    rawKg: 500,
+    finalKg: 368.0,
+    targetPct: 72.5,
+    actualPct: 73.6,
+    gapPct: 1.1,
+    gapKg: 5.5,
+    status: 'PASSED',
+    statusTone: 'ok',
+    progressPct: 86,
+    note: 'Yield 73.6% clears target by 1.1%. Cleared for master cartons.'
+  },
+  {
+    id: 'iqf',
+    label: 'IQF Block',
+    lot: 'LOT #SF-112 | 40FT REEFER | -19°C LOGGED',
+    rawKg: 500,
+    finalKg: 342.0,
+    targetPct: 70.0,
+    actualPct: 68.4,
+    gapPct: -1.6,
+    gapKg: -8.0,
+    status: 'HOLD',
+    statusTone: 'warn',
+    progressPct: 64,
+    note: 'Yield 68.4% is 1.6% below target. Check glaze % and drip runoff.'
+  }
+];
+
+const init = checks[0];
+---
+
+<div class="rounded-[8px] border border-[#CBD5E1] bg-white p-5 sm:p-6 shadow-[0_10px_26px_rgba(15,23,42,0.07)] space-y-5" data-seafood-yield-check>
+  <!-- Header & Compliance Chip -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#E2E8F0]">
+    <div class="space-y-0.5">
+      <div class="font-display font-semibold text-base sm:text-lg text-[#0F172A] tracking-[-0.015em]">
+        Yield leak tap-check
+      </div>
+      <p class="font-body text-xs sm:text-[13px] text-[#475569]">
+        Catch a shift drop before the container seals. Sample 500 kg lot.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="font-mono text-[10px] uppercase tracking-[0.06em] px-2 py-1 rounded-[3px] bg-[#E6F4F1] text-[#0F766E] border border-[#99D5CC]">
+        MPEDA / EU TRACEABLE
+      </span>
+      <span
+        data-yc="status"
+        class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] px-2.5 py-1 rounded-[3px] bg-[#FEF2F2] text-[#B91C1C] border border-[#FECACA]"
+      >
+        {init.status}
+      </span>
+    </div>
+  </div>
+
+  <!-- 1-Tap Cut Selector -->
+  <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Sample seafood yield cuts">
+    {checks.map((c) => {
+      const active = c.id === init.id;
+      return (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={active ? 'true' : 'false'}
+          data-yc-btn={c.id}
+          class={`sw-press px-3.5 py-2 rounded-[4px] font-mono text-xs font-medium border cursor-pointer transition-colors ${
+            active
+              ? 'bg-[#0F172A] text-white border-[#0F172A]'
+              : 'bg-[#F4F7F9] text-[#334155] border-[#CBD5E1] hover:border-[#0F766E] hover:text-[#0F172A]'
+          }`}
+        >
+          {c.label}
+        </button>
+      );
+    })}
+  </div>
+
+  <!-- Lot Code & Live Metrics -->
+  <div class="space-y-3">
+    <div class="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.06em] text-[#475569]" data-yc="lot">
+      {init.lot}
+    </div>
+
+    <div class="grid grid-cols-3 gap-px bg-[#CBD5E1] border border-[#CBD5E1] rounded-[4px] overflow-hidden font-mono">
+      <div class="bg-[#F4F7F9] p-3.5 space-y-0.5">
+        <div class="text-[10px] uppercase tracking-[0.08em] text-[#64748B]">Raw in</div>
+        <div class="text-lg sm:text-xl font-semibold text-[#0F172A] tabular-nums" data-yc="raw">{init.rawKg} kg</div>
+      </div>
+
+      <div class="bg-[#F4F7F9] p-3.5 space-y-0.5">
+        <div class="text-[10px] uppercase tracking-[0.08em] text-[#64748B]">Final out</div>
+        <div class="text-lg sm:text-xl font-semibold text-[#0F766E] tabular-nums" data-yc="final">{init.finalKg.toFixed(1)} kg</div>
+      </div>
+
+      <div class="bg-[#F4F7F9] p-3.5 space-y-0.5">
+        <div class="text-[10px] uppercase tracking-[0.08em] text-[#64748B]">Yield vs target</div>
+        <div class="text-lg sm:text-xl font-semibold text-[#B91C1C] tabular-nums" data-yc="yield">
+          {init.actualPct.toFixed(1)}%
+        </div>
+        <div class="text-[10px] text-[#64748B]" data-yc="target">Target {init.targetPct.toFixed(1)}%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dock-to-Container Progress Bar + Alert -->
+  <div class="space-y-2.5">
+    <div class="space-y-1">
+      <div class="flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.08em] text-[#64748B]">
+        <span>Dock</span>
+        <span>Peel</span>
+        <span>Freeze</span>
+        <span>Container</span>
+      </div>
+      <div class="h-2 w-full rounded-full bg-[#E2E8F0] overflow-hidden">
+        <div
+          data-yc="bar"
+          class="h-full rounded-full bg-[#B91C1C] transition-all duration-300"
+          style={`width: ${init.progressPct}%;`}
+        ></div>
+      </div>
+    </div>
+
+    <div
+      data-yc="note-wrap"
+      class="rounded-[4px] px-3 py-2 text-xs font-mono flex items-start gap-2 bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B]"
+    >
+      <Icon name="CircleAlert" size={14} class="shrink-0 mt-0.5" />
+      <span data-yc="note">{init.note}</span>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ checksData: checks }}>
+  function initSeafoodYieldCheck() {
+    document.querySelectorAll('[data-seafood-yield-check]').forEach((root) => {
+      if (root.getAttribute('data-yc-ready') === 'true') return;
+      root.setAttribute('data-yc-ready', 'true');
+
+      const btns = Array.from(root.querySelectorAll('[data-yc-btn]'));
+      const setText = (key, val) => {
+        const el = root.querySelector(`[data-yc="${key}"]`);
+        if (el) el.textContent = val;
+      };
+
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-yc-btn');
+          const c = checksData.find((item) => item.id === id);
+          if (!c) return;
+
+          const isOk = c.statusTone === 'ok';
+          setText('lot', c.lot);
+          setText('raw', `${c.rawKg} kg`);
+          setText('final', `${c.finalKg.toFixed(1)} kg`);
+          setText('yield', `${c.actualPct.toFixed(1)}%`);
+          setText('target', `Target ${c.targetPct.toFixed(1)}%`);
+          setText('status', c.status);
+          setText('note', c.note);
+
+          const statusEl = root.querySelector('[data-yc="status"]');
+          if (statusEl) {
+            statusEl.className = isOk
+              ? 'font-mono text-[10px] font-semibold uppercase tracking-[0.08em] px-2.5 py-1 rounded-[3px] bg-[#E6F4F1] text-[#0F766E] border border-[#99D5CC]'
+              : 'font-mono text-[10px] font-semibold uppercase tracking-[0.08em] px-2.5 py-1 rounded-[3px] bg-[#FEF2F2] text-[#B91C1C] border border-[#FECACA]';
+          }
+
+          const yieldEl = root.querySelector('[data-yc="yield"]');
+          if (yieldEl) {
+            yieldEl.className = `text-lg sm:text-xl font-semibold tabular-nums ${isOk ? 'text-[#0F766E]' : 'text-[#B91C1C]'}`;
+          }
+
+          const barEl = root.querySelector('[data-yc="bar"]');
+          if (barEl) {
+            barEl.style.width = `${c.progressPct}%`;
+            barEl.className = `h-full rounded-full transition-all duration-300 ${isOk ? 'bg-[#0F766E]' : 'bg-[#B91C1C]'}`;
+          }
+
+          const noteWrap = root.querySelector('[data-yc="note-wrap"]');
+          if (noteWrap) {
+            noteWrap.className = isOk
+              ? 'rounded-[4px] px-3 py-2 text-xs font-mono flex items-start gap-2 bg-[#E6F4F1] border border-[#99D5CC] text-[#0F766E]'
+              : 'rounded-[4px] px-3 py-2 text-xs font-mono flex items-start gap-2 bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B]';
+          }
+
+          btns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.className = `sw-press px-3.5 py-2 rounded-[4px] font-mono text-xs font-medium border cursor-pointer transition-colors ${
+              active
+                ? 'bg-[#0F172A] text-white border-[#0F172A]'
+                : 'bg-[#F4F7F9] text-[#334155] border-[#CBD5E1] hover:border-[#0F766E] hover:text-[#0F172A]'
+            }`;
+          });
+        });
+      });
+    });
+  }
+
+  initSeafoodYieldCheck();
+  document.addEventListener('astro:page-load', initSeafoodYieldCheck);
+</script>
