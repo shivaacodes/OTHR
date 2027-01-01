@@ -635,22 +635,27 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
 </div>
 
 <style>
+  /* Reserve full height for all 4 stages from initial paint so section height never grows or shifts between stages */
   .vd-drawer {
-    display: grid;
-    grid-template-rows: 0fr;
     opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
     transition:
-      grid-template-rows 0.4s cubic-bezier(0.22, 1.06, 0.36, 1),
-      opacity 0.24s ease;
+      opacity 0.2s ease,
+      visibility 0s linear 0.2s;
   }
 
   .vd-drawer[data-open="true"] {
-    grid-template-rows: 1fr;
     opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity 0.2s ease,
+      visibility 0s linear 0s;
   }
 
   .vd-drawer-inner {
-    overflow: hidden;
+    overflow: visible;
     padding: 0 2px 3px 2px;
   }
 
