@@ -1,6 +1,4 @@
 ---
-import Icon from './Icon.astro';
-
 export interface Props {
   theme: 'spices' | 'seafood';
 }
@@ -12,61 +10,371 @@ const p = isSpices
   ? {
       bg: 'bg-[#FAF8F5] border-t border-[#DFD5C5]',
       title: 'text-[#1C1917]',
-      card: 'bg-white border-[#DFD5C5] hover:border-[#B45309] hover:shadow-[0_14px_30px_-14px_rgba(180,83,9,0.22)]',
-      iconBg: 'bg-[#FEF3C7] text-[#B45309] group-hover:bg-[#B45309] group-hover:text-white',
+      sub: 'text-[#57534E]',
+      card: 'bg-white border-[#DFD5C5] hover:border-[#B45309] hover:shadow-[0_18px_36px_-18px_rgba(180,83,9,0.28)]',
       num: 'text-[#B45309]',
-      body: 'text-[#57534E]',
+      accent: '#B45309',
+      accentDark: '#9A3412',
+      accentSoft: '#FEF3C7',
+      accentText: 'text-[#9A3412]',
+      darkCard: 'bg-[#1C1917] text-[#FAF8F5] border-[#292524] hover:border-[#B45309]/70 hover:shadow-[0_18px_36px_-18px_rgba(28,25,23,0.45)]',
+      darkMuted: 'text-[#D6D3D1]',
+      darkChip: 'bg-white/10 text-[#FDE68A] border-white/12',
+      darkDot: 'bg-[#F59E0B]',
+      waBubble: 'bg-[#FAF5EB] border-[#E7DCC8]',
+      waBarActive: 'bg-[#B45309]',
+      waBarMuted: 'bg-[#D6C7B2]',
+      waMsg: '“നട്ട്മെഗ് 8 ചാക്ക്, 420 kg. ഈർപ്പം ok.”',
+      waTag: 'Slip + voice',
+      waChip: 'Saved → SP-209',
+      dashLot: 'SP-208 · Live',
+      dashKpis: [
+        { label: 'Input', val: '250 kg', tone: 'text-[#1C1917]' },
+        { label: 'Yield', val: '96.4%', tone: 'text-[#B45309]' },
+        { label: 'Flagged', val: '1', tone: 'text-[#9A3412]' }
+      ],
+      sparkPath: 'M4 34 C24 31, 42 22, 64 24 C86 26, 108 14, 130 16 C152 18, 174 8, 196 10',
+      sparkDotCx: 196,
+      sparkDotCy: 10,
+      sheetName: 'Batch_Summary.xlsx',
+      sheetBadge: 'Tally · Vyapar',
+      sheetHeaderBg: 'bg-[#F5EFE6] border-[#DFD5C5]',
+      sheetRowHover: 'hover:bg-[#FAF6EE]',
+      sheetRows: [
+        { lot: 'SP-208', input: 'Chilli 250 kg', output: '2,458 pouches', status: 'Ready', cls: 'bg-[#E9EDDC] text-[#3F6212]' },
+        { lot: 'SP-209', input: 'Nutmeg 420 kg', output: '4 drums · COA', status: 'Linked', cls: 'bg-[#FEF3C7] text-[#9A3412]' }
+      ],
       items: [
-        { num: '01', title: 'Dedicated WhatsApp number', detail: 'Staff send slip photos or Malayalam voice notes to one clean number.' },
-        { num: '02', title: 'Your own dashboard', detail: 'See daily batches, packing output and flagged items on phone or laptop.' },
-        { num: '03', title: 'Ready Excel, Tally & Vyapar', detail: 'Clean rows matched to your real stock and billing columns anytime.' },
-        { num: '04', title: 'Direct local support', detail: 'Daily backups, separate logins and direct help in Malayalam or English.' }
+        {
+          num: '01',
+          title: 'Dedicated WhatsApp number',
+          detail: 'Staff send slip photos or Malayalam voice notes to one clean number.'
+        },
+        {
+          num: '02',
+          title: 'Your own dashboard',
+          detail: 'Check daily batches, yield drops and flagged items on phone or laptop.'
+        },
+        {
+          num: '03',
+          title: 'Ready Excel sheets',
+          detail: 'Clean batch summaries matched for Excel, Tally or Vyapar columns.'
+        },
+        {
+          num: '04',
+          title: 'Direct local support',
+          detail: 'Daily backups, separate logins and direct help in Malayalam or English.'
+        }
       ]
     }
   : {
       bg: 'bg-[#F4F7F9] border-t border-[#CBD5E1]',
       title: 'text-[#0F172A]',
-      card: 'bg-white border-[#CBD5E1] hover:border-[#0F766E] hover:shadow-[0_14px_30px_-14px_rgba(15,118,110,0.22)]',
-      iconBg: 'bg-[#E6F4F1] text-[#0F766E] group-hover:bg-[#0F766E] group-hover:text-white',
+      sub: 'text-[#475569]',
+      card: 'bg-white border-[#CBD5E1] hover:border-[#0F766E] hover:shadow-[0_18px_36px_-18px_rgba(15,118,110,0.28)]',
       num: 'text-[#0F766E]',
-      body: 'text-[#475569]',
+      accent: '#0F766E',
+      accentDark: '#1D4ED8',
+      accentSoft: '#E6F4F1',
+      accentText: 'text-[#0F766E]',
+      darkCard: 'bg-[#0F172A] text-[#F4F7F9] border-[#1E293B] hover:border-[#0F766E]/80 hover:shadow-[0_18px_36px_-18px_rgba(15,23,42,0.45)]',
+      darkMuted: 'text-[#CBD5E1]',
+      darkChip: 'bg-white/10 text-[#99F6E4] border-white/12',
+      darkDot: 'bg-[#2DD4BF]',
+      waBubble: 'bg-[#EEF5F4] border-[#CBE0DC]',
+      waBarActive: 'bg-[#0F766E]',
+      waBarMuted: 'bg-[#B8D0CC]',
+      waMsg: '“പൂവാലൻ 12 ക്രേറ്റ്, 60/70, 1.8°C.”',
+      waTag: 'Wet slip + voice',
+      waChip: 'Saved → SF-104',
+      dashLot: 'SF-104 · Live',
+      dashKpis: [
+        { label: 'Raw in', val: '500 kg', tone: 'text-[#0F172A]' },
+        { label: 'Yield', val: '63.1%', tone: 'text-[#0F766E]' },
+        { label: 'Alert', val: '1', tone: 'text-[#B91C1C]' }
+      ],
+      sparkPath: 'M4 12 C28 14, 48 18, 72 15 C96 12, 118 26, 142 28 C164 30, 182 22, 196 20',
+      sparkDotCx: 196,
+      sparkDotCy: 20,
+      sheetName: 'Lot_Summary.xlsx',
+      sheetBadge: 'Excel Ready',
+      sheetHeaderBg: 'bg-[#ECF2F6] border-[#CBD5E1]',
+      sheetRowHover: 'hover:bg-[#F3F8FA]',
+      sheetRows: [
+        { lot: 'SF-104', input: 'Catch 500 kg', output: '315.5 kg PDTO', status: 'Hold', cls: 'bg-[#FEF3C7] text-[#B45309]' },
+        { lot: 'SF-105', input: 'Catch 300 kg', output: '218 kg HLSO', status: 'Ready', cls: 'bg-[#E6F4F1] text-[#0F766E]' }
+      ],
       items: [
-        { num: '01', title: 'Dedicated WhatsApp number', detail: 'Staff send wet slip photos or Malayalam voice notes to one clean number.' },
-        { num: '02', title: 'Your own dashboard', detail: 'Check daily weight, yield drops, glaze % and freezer logs on phone or laptop.' },
-        { num: '03', title: 'Ready Excel sheets', detail: 'Clean lot records and carton bills matched to your real sheet columns.' },
-        { num: '04', title: 'Direct local support', detail: 'Daily backups, separate logins and direct help in Malayalam or English.' }
+        {
+          num: '01',
+          title: 'Dedicated WhatsApp number',
+          detail: 'Staff send wet slip photos or Malayalam voice notes to one clean number.'
+        },
+        {
+          num: '02',
+          title: 'Your own dashboard',
+          detail: 'Check daily weight, yield drops, glaze % and freezer logs on phone or laptop.'
+        },
+        {
+          num: '03',
+          title: 'Ready Excel sheets',
+          detail: 'Clean lot records and carton bills matched to your real sheet columns.'
+        },
+        {
+          num: '04',
+          title: 'Direct local support',
+          detail: 'Daily backups, separate logins and direct help in Malayalam or English.'
+        }
       ]
     };
+
+const waveHeights = [34, 68, 48, 92, 58, 38, 86, 98, 62, 42, 78, 52, 36, 66, 30];
 ---
 
-<section class={p.bg}>
-  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-7">
-    <h2 class={`font-display font-semibold text-2xl sm:text-3xl tracking-[-0.025em] ${p.title}`}>
+<section class={p.bg} data-wyg={theme}>
+  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-8">
+    <h2 class={`font-display font-semibold text-2xl sm:text-3xl lg:text-[2.15rem] tracking-[-0.025em] ${p.title}`}>
       What you get.
     </h2>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-      {p.items.map((item) => (
-        <article
-          class={`group rounded-[10px] border p-5 sm:p-6 transition-all duration-200 hover:-translate-y-0.5 space-y-4 ${p.card}`}
-        >
-          <div class="flex items-center justify-between gap-2">
-            <span class={`w-8 h-8 rounded-[6px] flex items-center justify-center transition-colors duration-200 ${p.iconBg}`}>
-              <Icon name="Check" size={15} strokeWidth={2.4} />
+    <!-- Engineered 12-column asymmetric Bento showcase (each deliverable shows its real artifact) -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+      <!-- 01: Dedicated WhatsApp number (col-span-5) -->
+      <article class={`group md:col-span-5 relative rounded-[12px] border p-5 sm:p-6 flex flex-col justify-between gap-6 transition-all duration-300 hover:-translate-y-0.5 overflow-hidden ${p.card}`}>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class={`font-mono text-[11px] font-semibold ${p.num}`}>{p.items[0].num}</span>
+            <span class="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#15803D]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#16A34A] wyg-pulse" aria-hidden="true"></span>
+              {p.waTag}
             </span>
-            <span class={`font-mono text-xs font-medium ${p.num}`}>{item.num}</span>
+          </div>
+          <h3 class={`font-display font-semibold text-[1.15rem] sm:text-xl tracking-[-0.02em] leading-snug ${p.title}`}>
+            {p.items[0].title}
+          </h3>
+          <p class={`font-body text-sm leading-relaxed ${p.sub}`}>
+            {p.items[0].detail}
+          </p>
+        </div>
+
+        <!-- Micro WhatsApp voice note UI artifact -->
+        <div class={`rounded-[10px] border p-3.5 space-y-2.5 transition-transform duration-300 group-hover:scale-[1.01] ${p.waBubble}`}>
+          <div class="flex items-center gap-2">
+            <span
+              class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-white"
+              style={`background-color: ${p.accent};`}
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 translate-x-[0.5px]" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+
+            <div class="flex items-center gap-[3px] h-6 flex-1 min-w-0" aria-hidden="true">
+              {waveHeights.map((h, i) => (
+                <span
+                  class={`flex-1 rounded-full ${i < 9 ? p.waBarActive : p.waBarMuted} ${i % 3 === 0 ? 'wyg-bar-a' : i % 3 === 1 ? 'wyg-bar-b' : 'wyg-bar-c'}`}
+                  style={`height: ${h}%;`}
+                ></span>
+              ))}
+            </div>
+
+            <span class={`font-mono text-[10px] tabular-nums shrink-0 ${p.sub}`}>0:05</span>
           </div>
 
-          <div class="space-y-1.5">
-            <h3 class={`font-display font-semibold text-[1.06rem] sm:text-lg tracking-[-0.015em] leading-snug ${p.title}`}>
-              {item.title}
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-black/5">
+            <p lang="ml" class={`text-[11px] truncate ${p.title}`} style="font-family: 'Noto Sans Malayalam', sans-serif;">
+              {p.waMsg}
+            </p>
+            <span
+              class="font-mono text-[9.5px] font-semibold px-2 py-0.5 rounded-[4px] shrink-0"
+              style={`background-color: ${p.accentSoft}; color: ${p.accentDark};`}
+            >
+              {p.waChip}
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02: Your own dashboard (col-span-7) -->
+      <article class={`group md:col-span-7 relative rounded-[12px] border p-5 sm:p-6 flex flex-col justify-between gap-6 transition-all duration-300 hover:-translate-y-0.5 overflow-hidden ${p.card}`}>
+        <div
+          class="pointer-events-none absolute -top-12 -right-12 w-56 h-56 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+          style={`background: radial-gradient(circle, ${p.accentSoft} 0%, transparent 70%);`}
+          aria-hidden="true"
+        ></div>
+
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div class="space-y-2 max-w-md">
+            <div class="flex items-center gap-2.5">
+              <span class={`font-mono text-[11px] font-semibold ${p.num}`}>{p.items[1].num}</span>
+              <span class={`font-mono text-[10px] px-2 py-0.5 rounded-[4px] ${p.accentText}`} style={`background-color: ${p.accentSoft};`}>
+                {p.dashLot}
+              </span>
+            </div>
+            <h3 class={`font-display font-semibold text-[1.15rem] sm:text-xl tracking-[-0.02em] leading-snug ${p.title}`}>
+              {p.items[1].title}
             </h3>
-            <p class={`font-body text-sm leading-relaxed ${p.body}`}>
-              {item.detail}
+            <p class={`font-body text-sm leading-relaxed ${p.sub}`}>
+              {p.items[1].detail}
             </p>
           </div>
-        </article>
-      ))}
+          <span class={`font-mono text-[10px] ${p.sub} shrink-0 sm:pt-0.5`}>Phone &amp; laptop</span>
+        </div>
+
+        <!-- Micro dashboard readout + live trend curve -->
+        <div class="relative z-10 rounded-[10px] border border-black/8 bg-black/[0.015] p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+          <div class="sm:col-span-7 grid grid-cols-3 gap-2.5">
+            {p.dashKpis.map((k) => (
+              <div class="rounded-[7px] bg-white border border-black/7 px-3 py-2.5 space-y-0.5">
+                <div class={`font-mono text-[9.5px] uppercase tracking-[0.06em] ${p.sub}`}>{k.label}</div>
+                <div class={`font-display font-semibold text-[1.05rem] sm:text-lg tabular-nums tracking-[-0.02em] ${k.tone}`}>{k.val}</div>
+              </div>
+            ))}
+          </div>
+
+          <div class="sm:col-span-5 flex flex-col gap-1.5">
+            <svg viewBox="0 0 200 42" class="w-full h-10 overflow-visible" fill="none" aria-hidden="true">
+              <line x1="4" y1="36" x2="196" y2="36" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 3" />
+              <path
+                d={p.sparkPath}
+                stroke={p.accent}
+                stroke-width="2.4"
+                stroke-linecap="round"
+                class="wyg-spark"
+              />
+              <circle cx={p.sparkDotCx} cy={p.sparkDotCy} r="4.5" fill={p.accent} class="wyg-pulse" />
+              <circle cx={p.sparkDotCx} cy={p.sparkDotCy} r="2" fill="white" />
+            </svg>
+            <div class="flex items-center justify-between font-mono text-[9.5px] text-black/45">
+              <span>Shift trend</span>
+              <span style={`color: ${p.accent};`}>Updated live</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03: Ready Excel sheets (col-span-7) -->
+      <article class={`group md:col-span-7 relative rounded-[12px] border p-5 sm:p-6 flex flex-col justify-between gap-6 transition-all duration-300 hover:-translate-y-0.5 overflow-hidden ${p.card}`}>
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div class="space-y-2 max-w-md">
+            <div class="flex items-center gap-2.5">
+              <span class={`font-mono text-[11px] font-semibold ${p.num}`}>{p.items[2].num}</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded-[4px] bg-[#E9EDDC] text-[#3F6212]">
+                {p.sheetBadge}
+              </span>
+            </div>
+            <h3 class={`font-display font-semibold text-[1.15rem] sm:text-xl tracking-[-0.02em] leading-snug ${p.title}`}>
+              {p.items[2].title}
+            </h3>
+            <p class={`font-body text-sm leading-relaxed ${p.sub}`}>
+              {p.items[2].detail}
+            </p>
+          </div>
+          <span class={`font-mono text-[10px] ${p.sub} shrink-0 sm:pt-0.5`}>{p.sheetName}</span>
+        </div>
+
+        <!-- Crisp miniature spreadsheet artifact -->
+        <div class="rounded-[9px] border border-black/10 overflow-hidden bg-white">
+          <div class={`grid grid-cols-12 px-3.5 py-2 border-b font-mono text-[9.5px] uppercase tracking-[0.07em] ${p.sheetHeaderBg} ${p.sub}`}>
+            <span class="col-span-3 sm:col-span-2">Lot</span>
+            <span class="col-span-4 sm:col-span-4">Input</span>
+            <span class="col-span-3 sm:col-span-4">Output</span>
+            <span class="col-span-2 text-right">Status</span>
+          </div>
+          {p.sheetRows.map((row, idx) => (
+            <div
+              class={`grid grid-cols-12 items-center px-3.5 py-2.5 text-[11.5px] sm:text-[12px] transition-colors ${p.sheetRowHover} ${idx === 0 ? 'border-b border-black/6' : ''}`}
+            >
+              <span class={`col-span-3 sm:col-span-2 font-mono font-semibold ${p.title}`}>{row.lot}</span>
+              <span class={`col-span-4 sm:col-span-4 truncate pr-2 ${p.sub}`}>{row.input}</span>
+              <span class={`col-span-3 sm:col-span-4 truncate pr-2 font-mono text-[11px] ${p.title}`}>{row.output}</span>
+              <span class="col-span-2 text-right">
+                <span class={`inline-block font-mono text-[9px] font-semibold px-1.5 py-0.5 rounded-[3px] ${row.cls}`}>
+                  {row.status}
+                </span>
+              </span>
+            </div>
+          ))}
+        </div>
+      </article>
+
+      <!-- 04: Direct local support (col-span-5 — rich dark contrast anchor) -->
+      <article class={`group md:col-span-5 relative rounded-[12px] border p-5 sm:p-6 flex flex-col justify-between gap-6 transition-all duration-300 hover:-translate-y-0.5 overflow-hidden ${p.darkCard}`}>
+        <div
+          class="pointer-events-none absolute -bottom-10 -right-10 w-44 h-44 rounded-full opacity-20 group-hover:opacity-35 transition-opacity duration-500"
+          style={`background: radial-gradient(circle, ${p.accent} 0%, transparent 72%);`}
+          aria-hidden="true"
+        ></div>
+
+        <div class="relative z-10 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] font-semibold opacity-80">{p.items[3].num}</span>
+            <span class="inline-flex items-center gap-1.5 font-mono text-[10px] text-white/75">
+              <span class={`w-1.5 h-1.5 rounded-full wyg-pulse ${p.darkDot}`} aria-hidden="true"></span>
+              Direct line
+            </span>
+          </div>
+          <h3 class="font-display font-semibold text-[1.15rem] sm:text-xl tracking-[-0.02em] leading-snug text-white">
+            {p.items[3].title}
+          </h3>
+          <p class={`font-body text-sm leading-relaxed ${p.darkMuted}`}>
+            {p.items[3].detail}
+          </p>
+        </div>
+
+        <!-- Tactile capability chips -->
+        <div class="relative z-10 flex flex-wrap gap-2">
+          <span class={`font-mono text-[10.5px] px-2.5 py-1.5 rounded-[6px] border ${p.darkChip}`}>
+            Daily backups
+          </span>
+          <span class={`font-mono text-[10.5px] px-2.5 py-1.5 rounded-[6px] border ${p.darkChip}`}>
+            Separate logins
+          </span>
+          <span
+            lang="ml"
+            class="text-[11px] px-2.5 py-1.5 rounded-[6px] border border-white/15 bg-white/8 text-white"
+            style="font-family: 'Noto Sans Malayalam', sans-serif;"
+          >
+            മലയാളം / English
+          </span>
+        </div>
+      </article>
     </div>
   </div>
 </section>
+
+<style>
+  .wyg-pulse {
+    animation: wygPulse 2.4s ease-in-out infinite;
+  }
+
+  .group:hover .wyg-bar-a {
+    animation: wygWave 0.9s ease-in-out infinite;
+  }
+  .group:hover .wyg-bar-b {
+    animation: wygWave 0.9s ease-in-out infinite 0.18s;
+  }
+  .group:hover .wyg-bar-c {
+    animation: wygWave 0.9s ease-in-out infinite 0.36s;
+  }
+
+  @keyframes wygPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.88); }
+  }
+
+  @keyframes wygWave {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.55); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wyg-pulse,
+    .group:hover .wyg-bar-a,
+    .group:hover .wyg-bar-b,
+    .group:hover .wyg-bar-c {
+      animation: none !important;
+    }
+  }
+</style>

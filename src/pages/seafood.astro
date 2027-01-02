@@ -7,7 +7,7 @@ import WhatYouGetStrip from '../components/ui/WhatYouGetStrip.astro';
 
 <BaseLayout
   title="Seafood Processing & Export | Yield Check, Glaze % & Traceability | Sanchara Works"
-  description="Built for Kerala seafood processing, peeling sheds and export units: raw catch intake, peeling yield alerts, drip/glaze %, freezing logs, master cartons and MPEDA/EU traceability."
+  description="Built for Kerala seafood processing, peeling sheds and IQF/export units: raw catch intake, peeling yield alerts, drip/glaze %, freezing logs, master cartons and export traceability."
   pageTheme="seafood"
   breadcrumbs={[
     { name: 'Home', path: '/' },
@@ -38,7 +38,7 @@ import WhatYouGetStrip from '../components/ui/WhatYouGetStrip.astro';
           </h1>
 
           <p class="font-body text-[15px] text-[#475569] leading-relaxed max-w-lg" data-sf-sub>
-            Keep track of fish coming in, peeling weight, glaze %, freezer logs and cartons, without staff typing into a computer.
+            Track raw catch, peeling weight, glaze %, freezer logs and master cartons from unloading to export, without staff typing into a computer.
           </p>
         </div>
 
@@ -76,20 +76,8 @@ import WhatYouGetStrip from '../components/ui/WhatYouGetStrip.astro';
     </div>
   </section>
 
-  <!-- Section 3: What you get (boxy hoverable cards) -->
+  <!-- Section 3 (Last): What you get (asymmetric bento showcase) -->
   <WhatYouGetStrip theme="seafood" />
-
-  <!-- Section 4 (Last): Dashboard preview -->
-  <section class="bg-[#F4F7F9] pt-2 pb-14 sm:pb-20">
-    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
-      <MediaPreviewSlot
-        kind="dashboard"
-        theme="seafood"
-        title="Seafood dashboard preview"
-        subtitle="Real dashboard screenshot coming soon"
-      />
-    </div>
-  </section>
 </BaseLayout>
 
 <script>

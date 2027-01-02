@@ -38,7 +38,7 @@ export const siteConfig = {
   tagline: 'We build systems that make business operations work better.',
   title: 'Sanchara Works | WhatsApp-to-Excel Ops for Seafood & Spices in Kerala',
   description:
-    'Built for Kerala seafood processing and spice repacking plants too busy for WhatsApp and paper registers, and too lean for a heavy ERP. Zero floor retraining, works with Excel, Tally and Vyapar.',
+    'Built for Kerala seafood processing and spice blending, repacking or extract plants too busy for WhatsApp and paper registers, and too lean for a heavy ERP. Zero floor retraining, works with Excel, Tally and Vyapar.',
   category: 'Business Systems & Operational Automation',
 
   // Set PUBLIC_SITE_URL in Cloudflare when your Pages or custom domain is attached.
@@ -152,15 +152,15 @@ export const siteConfig = {
     {
       id: 'spices',
       number: '02',
-      title: 'Spices Repacking, Grading & Blending',
+      title: 'Spices, Blending & Extracts',
       shortLabel: 'Spices',
       summary:
-        'Built for mid-sized spice packers, graders and blenders.',
+        'Built for mid-sized spice repackers, graders, blenders and oil or oleoresin extractors.',
       areas: [
-        'Bulk sack intake with ASTA & moisture hold',
-        '50g to 1kg pouch runs, film scrap & changeover downtime',
-        'Batch, MRP, expiry & FSSAI coding records',
-        'Tally & Vyapar reconciliation + 2-second pouch recall'
+        'Raw lot & bulk sack intake locked to one Lot ID',
+        'Input vs output yield & recovery % for blending or extraction',
+        'Pouches or drums tied to COA/QC, MRP, expiry & FSSAI',
+        'Tally & Vyapar reconciliation + 2-second batch recall'
       ]
     }
   ] as IndustryItem[],

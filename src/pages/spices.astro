@@ -6,8 +6,8 @@ import WhatYouGetStrip from '../components/ui/WhatYouGetStrip.astro';
 ---
 
 <BaseLayout
-  title="Spices & Repacking | Batch Reconciliation, FSSAI & Tally/Vyapar | Sanchara Works"
-  description="Built for Kerala spice repacking, grading and blending units: bulk sack intake, 50g to 1kg pouch runs, film scrap, changeover downtime, FSSAI/MRP/expiry coding, and Tally/Vyapar reconciliation."
+  title="Spices, Blending & Extracts | Batch Yield, COA & Tally/Vyapar | Sanchara Works"
+  description="Built for Kerala spice repacking, blending and oil or oleoresin extraction units: raw lots and bulk sacks, yield and recovery %, pouches or drums, COA/MRP/expiry linkage, and Tally/Vyapar reconciliation."
   pageTheme="spices"
   breadcrumbs={[
     { name: 'Home', path: '/' },
@@ -40,7 +40,7 @@ import WhatYouGetStrip from '../components/ui/WhatYouGetStrip.astro';
           </h1>
 
           <p class="font-body text-[15px] text-[#57534E] leading-relaxed max-w-lg" data-sp-sub>
-            Keep track of bulk sacks, pouches packed, film waste, changeover time and stock differences with Tally or Vyapar.
+            Track raw lots and bulk sacks, blending or extraction yield, pouches or drums, COA and MRP details, ready for Tally or Vyapar.
           </p>
         </div>
 
@@ -78,20 +78,8 @@ import WhatYouGetStrip from '../components/ui/WhatYouGetStrip.astro';
     </div>
   </section>
 
-  <!-- Section 3: What you get (boxy hoverable cards) -->
+  <!-- Section 3 (Last): What you get (asymmetric bento showcase) -->
   <WhatYouGetStrip theme="spices" />
-
-  <!-- Section 4 (Last): Dashboard preview -->
-  <section class="bg-[#FAF8F5] pt-2 pb-14 sm:pb-20">
-    <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
-      <MediaPreviewSlot
-        kind="dashboard"
-        theme="spices"
-        title="Spices dashboard preview"
-        subtitle="Real dashboard screenshot coming soon"
-      />
-    </div>
-  </section>
 </BaseLayout>
 
 <script>
