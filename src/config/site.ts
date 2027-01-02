@@ -65,9 +65,9 @@ export const siteConfig = {
   // Only list verified, live Sanchara Works social URLs here.
   socials: [] as SocialLink[],
 
-  // Primary navigation focused directly on workflow + our two core sectors (Seafood & Spices)
+  // Primary navigation focused directly on product + our two core sectors (Seafood & Spices)
   nav: [
-    { label: 'How It Works', href: '/product' },
+    { label: 'Product', href: '/product' },
     { label: 'Seafood', href: '/seafood' },
     { label: 'Spices', href: '/spices' },
     { label: 'About', href: '/about' }
