@@ -8,12 +8,6 @@ export interface Props {
 
 const { compactHeading = false } = Astro.props;
 
-const plantTypes = [
-  { value: 'Spices', label: 'Spices' },
-  { value: 'Seafood', label: 'Seafood' },
-  { value: 'Both / Other', label: 'Both' }
-];
-
 const directWhatsappUrl = getWhatsappUrl(
   "Hi Shiva, I'd like to start the 3-slip test or do a quick 10-min chat about our floor."
 );
@@ -67,27 +61,6 @@ const directWhatsappUrl = getWhatsappUrl(
       <div class="lg:col-span-7" data-reveal data-y="12" data-delay="0.05">
         <div class="border border-[#D6D2C4] bg-[#F5F3EC] p-5 sm:p-6">
           <form id="sanchara-inquiry-form" class="space-y-4" novalidate>
-            <fieldset>
-              <legend class="sr-only">Plant type</legend>
-              <div class="grid grid-cols-3 gap-2">
-                {plantTypes.map((pt, idx) => (
-                  <label class="cursor-pointer">
-                    <input
-                      type="radio"
-                      name="industry"
-                      value={pt.value}
-                      checked={idx === 0}
-                      required
-                      class="peer sr-only"
-                    />
-                    <span class="block text-center px-3 py-2 border border-[#D6D2C4] text-xs sm:text-[13px] font-medium text-[#4B574F] peer-checked:bg-[#0D2E21] peer-checked:text-[#F5F3EC] peer-checked:border-[#0D2E21] peer-focus-visible:ring-2 peer-focus-visible:ring-[#6B7E2B] transition-colors">
-                      {pt.label}
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <input
                 type="text"
@@ -245,7 +218,6 @@ const directWhatsappUrl = getWhatsappUrl(
         'Sanchara Works: 3-slip test / quick chat',
         `Name: ${payload.name}`,
         `WhatsApp / Phone: ${payload.phone}`,
-        `Plant Type: ${payload.industry}`,
         payload.problem ? `Note: ${payload.problem}` : ''
       ].filter(Boolean).join('\n');
 
@@ -260,7 +232,7 @@ const directWhatsappUrl = getWhatsappUrl(
         fallbackEmail.setAttribute(
           'href',
           `mailto:${contactEmail}?subject=${encodeURIComponent(
-            `Sanchara enquiry: ${payload.industry} (${payload.name})`
+            `Sanchara enquiry (${payload.name})`
           )}&body=${encodeURIComponent(summary)}`
         );
       }
@@ -278,12 +250,10 @@ const directWhatsappUrl = getWhatsappUrl(
       const payload = {
         name: String(data.get('name') || '').trim(),
         phone: String(data.get('phone') || '').trim(),
-        industry: String(data.get('industry') || '').trim(),
         problem: String(data.get('problem') || '').trim(),
         consent: data.get('consent') === 'on'
       };
 
-      if (!payload.industry) return showError('Select your plant type.');
       if (!payload.name) return showError('Enter your name.');
       if (!payload.phone) return showError('Enter your WhatsApp or phone number.');
       if (!payload.consent) return showError('Tick the box so we can reply.');
