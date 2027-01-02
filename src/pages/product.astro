@@ -48,6 +48,29 @@ const deliverables = [
   'Direct setup and onboarding in Malayalam or English'
 ];
 
+const floorVsBooks = [
+  {
+    label: 'Where it lives',
+    tally: 'Accountant desk & PC billing',
+    sanchara: 'Floor staff on WhatsApp, zero retraining'
+  },
+  {
+    label: 'Input format',
+    tally: 'Printed GST invoices & typed entries',
+    sanchara: 'Handwritten slips, boat bills, voice notes & photos'
+  },
+  {
+    label: 'Yield logic',
+    tally: 'Fixed recipes (BOM)',
+    sanchara: 'Yield that changes every lot (peeling %, recovery %)'
+  },
+  {
+    label: 'Proof & timing',
+    tally: 'Entered after the shift closes',
+    sanchara: 'Temps, moisture & COA linked on the same shift'
+  }
+];
+
 const workspaceFeatures = [
   {
     num: '01',
@@ -194,6 +217,45 @@ const workspaceFeatures = [
             <p class="font-body text-sm text-[#4B574F] leading-relaxed">
               {feat.detail}
             </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Fits Alongside Tally, Vyapar & ERPs -->
+  <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] py-14 sm:py-20">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 space-y-8" data-reveal data-y="10">
+      <div class="space-y-2.5 max-w-2xl">
+        <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] leading-[1.08] text-[#0D261C]">
+          Keep Tally &amp; Vyapar.<br />
+          Fill the gap <span class="text-[#6B7E2B]">before them.</span>
+        </h2>
+        <p class="font-body text-[15px] text-[#4B574F] leading-relaxed">
+          Tally and Vyapar already handle GST billing, basic batches and printed bill OCR. Sanchara handles the messy floor work that happens before accounts ever sees a number.
+        </p>
+      </div>
+
+      <div class="border border-[#D6D2C4] bg-[#F5F3EC] divide-y divide-[#D6D2C4]">
+        <div class="hidden sm:grid sm:grid-cols-12 px-5 py-3 bg-[#EFECE4] font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#526356]">
+          <span class="sm:col-span-3">Area</span>
+          <span class="sm:col-span-4">Tally / Vyapar</span>
+          <span class="sm:col-span-5 text-[#0D2E21]">Sanchara Works</span>
+        </div>
+
+        {floorVsBooks.map((row) => (
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-y-1.5 sm:gap-x-4 px-5 py-4 items-center text-sm">
+            <span class="sm:col-span-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[#6B7E2B]">
+              {row.label}
+            </span>
+            <span class="sm:col-span-4 text-[#526356] leading-snug">
+              <span class="sm:hidden font-mono text-[10px] uppercase tracking-[0.06em] text-[#787F76] mr-1.5">Tally/Vyapar:</span>
+              {row.tally}
+            </span>
+            <span class="sm:col-span-5 font-medium text-[#0D261C] leading-snug">
+              <span class="sm:hidden font-mono text-[10px] uppercase tracking-[0.06em] text-[#6B7E2B] mr-1.5">Sanchara:</span>
+              {row.sanchara}
+            </span>
           </div>
         ))}
       </div>
