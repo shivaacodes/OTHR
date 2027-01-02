@@ -62,8 +62,21 @@ export const siteConfig = {
   region: 'Kochi, Kerala, India',
   copyrightYear: 2026,
 
-  // Only list verified, live Sanchara Works social URLs here.
-  socials: [] as SocialLink[],
+  // Verified social profiles
+  socials: [
+    {
+      platform: 'instagram',
+      label: 'Instagram',
+      url: 'https://www.instagram.com/shiva_sajay/',
+      handle: '@shiva_sajay'
+    },
+    {
+      platform: 'linkedin',
+      label: 'LinkedIn',
+      url: 'https://www.linkedin.com/in/shivasajay/',
+      handle: 'shivasajay'
+    }
+  ] as SocialLink[],
 
   // Primary navigation focused directly on product + our two core sectors (Seafood & Spices)
   nav: [
