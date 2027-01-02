@@ -1,22 +1,22 @@
 # Sanchara Works
 
-> WhatsApp-to-Excel workflow automation built for mid-sized Kerala seafood processing and spice repacking plants (too big for WhatsApp and paper registers, too lean for a heavy ERP).
+> Lightweight floor-to-Excel workflow layer built for mid-sized Kerala spice, extract and seafood plants (too big for WhatsApp and paper registers, too lean for a heavy ERP).
 
 ## Key Pages
 - Home: /
-- How It Works: /product
+- Product: /product
+- Spices, Blending & Extracts: /spices
 - Seafood Processing: /seafood
-- Spices Repacking: /spices
 - Industries: /industries
 - About: /about
 - Contact: /contact
 
 ## Focused Verticals
+- **Spices, Blending & Extracts**: raw lot and bulk sack intake locked to one Lot ID, input vs output yield and recovery % for blending or extraction, pouches or drums tied to COA/QC, MRP, expiry and FSSAI, and Tally/Vyapar reconciliation.
 - **Seafood Processing, Peeling & Export**: raw catch lot intake, count/grade (PDTO, PUD, HLSO), peeling yield, drip/glaze %, IQF/block freezing, cold-chain logs, master cartons, and export traceability.
-- **Spices Repacking, Grading & Blending**: bulk sack intake with ASTA/moisture hold, 50g to 1kg pouch runs, changeover downtime, film scrap, batch/MRP/expiry/FSSAI coding, and Tally/Vyapar reconciliation.
 
 ## How Adoption Works
-- Staff stay on WhatsApp (Malayalam, English and Manglish voice notes or slip photos) with no complex floor dashboards to type into.
+- Staff stay on WhatsApp (Malayalam, English and Manglish slip photos or voice notes) with no complex floor dashboards to type into.
 - Unclear weights, counts or codes stay flagged for human verification before saving.
-- Confirmed rows export cleanly into existing Excel, Tally and Vyapar workflows.
-- Start with a 15-minute walkthrough of one real batch or register. No rigid list pricing on the site.
+- Confirmed batch summaries export cleanly into existing Excel, Tally and Vyapar workflows.
+- Built and supported directly by Shiva Sajay in Kerala, India. No rigid list pricing on the site.
