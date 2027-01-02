@@ -48,6 +48,44 @@ const deliverables = [
   'Direct setup and onboarding in Malayalam or English'
 ];
 
+const optionalAddons = [
+  {
+    num: '01',
+    title: 'Input-to-Output Yield Tracking',
+    tag: 'Spices & Seafood',
+    detail:
+      'Compare raw batch weight going in against finished drums, pouches or peeled output on the same shift to catch recovery drops before month-end.'
+  },
+  {
+    num: '02',
+    title: 'Lab COA & Batch Document Linking',
+    tag: 'Spices & Extracts',
+    detail:
+      'Attach lab reports, COA PDFs, moisture sheets and expiry details directly to each batch ID so buyer audits take seconds, not hours.'
+  },
+  {
+    num: '03',
+    title: 'Multi-Line Bill & Slip Capture',
+    tag: 'All Plants',
+    detail:
+      'Extract multiple grades or line items from a single supplier bill or weighbridge slip photo into separate reconciled rows.'
+  },
+  {
+    num: '04',
+    title: 'Custom Tally / Vyapar Export Formats',
+    tag: 'Accounts Hand-off',
+    detail:
+      "Map approved batch summaries directly to your accountant's existing Excel column layout without replacing Tally or Vyapar."
+  },
+  {
+    num: '05',
+    title: 'Shift Exception Alerts & Daily Owner Digest',
+    tag: 'Management',
+    detail:
+      'Get instant WhatsApp flags for moisture, temperature, weight mismatches or duplicate lots, plus a concise end-of-day weight and exception summary.'
+  }
+];
+
 const floorVsBooks = [
   {
     label: 'Where it lives',
@@ -178,6 +216,58 @@ const workspaceFeatures = [
       <p class="font-body text-xs text-[#C8D4CE]">
         Fields are mapped to match your actual register or sheet, with uncertain values flagged for staff confirmation before saving.
       </p>
+    </div>
+  </section>
+
+  <!-- Optional Add-ons (Scoped Per Plant) -->
+  <section class="bg-[#EFECE4] border-b border-[#D6D2C4] py-14 sm:py-20">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 space-y-8" data-reveal data-y="10">
+      <div class="space-y-2.5 max-w-2xl">
+        <h2 class="font-display font-semibold text-2xl sm:text-4xl tracking-[-0.025em] leading-[1.08] text-[#0D261C]">
+          Optional add-ons, built around your floor.
+        </h2>
+        <p class="font-body text-[15px] text-[#4B574F] leading-relaxed">
+          Start with Day 1 intake and proof tracking (WhatsApp voice or photo, checks, human approval, Excel). Add only what your plant needs during the 2-week pilot.
+        </p>
+      </div>
+
+      <div class="border border-[#D6D2C4] divide-y divide-[#D6D2C4]">
+        {optionalAddons.map((addon) => (
+          <div class="bg-[#EFECE4] p-5 sm:px-6 sm:py-5 grid grid-cols-1 md:grid-cols-12 gap-y-2 md:gap-x-6 items-start">
+            <div class="md:col-span-5 flex items-start gap-3.5">
+              <span class="font-mono text-[11px] font-medium text-[#6B7E2B] pt-1 shrink-0">
+                {addon.num}
+              </span>
+              <div class="space-y-0.5">
+                <h3 class="font-display font-semibold text-[1.04rem] text-[#0D261C] tracking-[-0.015em] leading-snug">
+                  {addon.title}
+                </h3>
+                <span class="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#526356] block">
+                  {addon.tag}
+                </span>
+              </div>
+            </div>
+            <p class="md:col-span-7 pl-7 md:pl-0 font-body text-sm text-[#4B574F] leading-relaxed">
+              {addon.detail}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p class="font-body text-sm text-[#3E4C43] leading-relaxed max-w-xl">
+          Not sure which add-on fits your floor? Send 3 real slips or voice notes on WhatsApp and we will map it before you commit.
+        </p>
+        <a
+          href={getWhatsappUrl("Hi Shiva, I'd like to start the 3-slip test. Here are 3 slips/notes from our floor.")}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sw-press inline-flex items-center justify-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-sm font-medium px-5 py-3 rounded-[5px] whitespace-nowrap shrink-0"
+        >
+          <span>Start the 3-slip test</span>
+          <Icon name="ArrowUpRight" size={14} />
+        </a>
+      </div>
     </div>
   </section>
 
