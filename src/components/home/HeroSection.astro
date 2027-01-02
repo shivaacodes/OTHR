@@ -1,10 +1,9 @@
 ---
-import Icon from '../ui/Icon.astro';
 ---
 
 <section
   id="hero"
-  class="relative lg:min-h-[88vh] lg:max-h-[920px] w-full flex flex-col justify-between overflow-hidden bg-[#F5F3EC] text-[#0E2219] border-b border-[#D6D2C4]"
+  class="relative lg:min-h-[68vh] lg:max-h-[700px] w-full flex flex-col justify-center overflow-hidden bg-[#F5F3EC] text-[#0E2219] border-b border-[#D6D2C4]"
 >
   <!-- Soft flowy sage atmosphere on mobile/tablet (dissolves cleanly into #F5F3EC at top & bottom) -->
   <div
@@ -36,57 +35,6 @@ import Icon from '../ui/Icon.astro';
           <span class="hero-word inline-block" data-hero-word="2">stay</span>{' '}
           <span class="hero-word inline-block text-[#6B7E2B]" data-hero-word="accent">clean.</span>
         </h1>
-
-        <!-- On mobile/tablet, supporting copy + trust reassurance sit right under headline for one clean reading sweep -->
-        <p
-          data-hero-sub
-          class="lg:hidden font-body text-[15px] text-[#3E4C43] leading-[1.6] max-w-md"
-        >
-          Built for Kerala seafood and spice plants too big for paper registers and WhatsApp chaos, and too lean for a bloated ERP.
-        </p>
-
-        <!-- Two direct, modern sector buttons on start page -->
-        <div class="flex flex-wrap items-center gap-3 sm:gap-3.5 pt-1">
-          <a
-            href="/spices"
-            data-hero-cta
-            class="sw-press inline-flex items-center justify-center gap-2 bg-[#9A3412] hover:bg-[#7C2D12] text-[#FAF8F5] text-[14px] sm:text-[14.5px] font-medium px-6 py-3 sm:py-3.5 rounded-[7px] min-w-[136px] whitespace-nowrap shrink-0 group shadow-[0_8px_20px_-8px_rgba(154,52,18,0.45)] transition-colors"
-          >
-            <span>Spices</span>
-            <Icon
-              name="ArrowRight"
-              size={15}
-              class="transition-transform duration-200 group-hover:translate-x-0.5"
-            />
-          </a>
-
-          <a
-            href="/seafood"
-            data-hero-cta
-            class="sw-press inline-flex items-center justify-center gap-2 bg-[#0F766E] hover:bg-[#115E59] text-[#F4F7F9] text-[14px] sm:text-[14.5px] font-medium px-6 py-3 sm:py-3.5 rounded-[7px] min-w-[136px] whitespace-nowrap shrink-0 group shadow-[0_8px_20px_-8px_rgba(15,118,110,0.45)] transition-colors"
-          >
-            <span>Seafood</span>
-            <Icon
-              name="ArrowRight"
-              size={15}
-              class="transition-transform duration-200 group-hover:translate-x-0.5"
-            />
-          </a>
-        </div>
-
-        <!-- Mobile/Tablet trust strip (visible immediately on WhatsApp phone opens) -->
-        <div class="lg:hidden space-y-2 pt-2">
-          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[10px] uppercase tracking-[0.09em] text-[#4B574F]">
-            <span data-hero-trust>Malayalam &amp; Manglish</span>
-            <span class="text-[#C9C6B8]" aria-hidden="true">·</span>
-            <span data-hero-trust>No Floor Dashboards</span>
-            <span class="text-[#C9C6B8]" aria-hidden="true">·</span>
-            <span data-hero-trust>Excel, Tally &amp; Vyapar</span>
-          </div>
-          <p lang="ml" class="text-[12px] text-[#526356] leading-relaxed" style="font-family: 'Noto Sans Malayalam', sans-serif;">
-            മലയാളത്തിലും സംസാരിക്കാം · നേരിട്ടുള്ള സപ്പോർട്ട്
-          </p>
-        </div>
       </div>
 
       <!-- Right: Live Floor-to-Excel Editorial Stack (desktop only, crisp at 1024px+ with zero overlap) -->
@@ -231,32 +179,6 @@ import Icon from '../ui/Icon.astro';
               <span class="text-[#A8B86A]">0 evening re-typing</span>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Bottom Anchored Quiet Trust Strip (desktop only: answers top buyer objections immediately) -->
-  <div class="hidden lg:block max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 w-full relative z-10 pb-12 pt-2">
-    <div class="relative pt-4 sm:pt-5">
-      <div data-hero-rule class="absolute top-0 left-0 right-0 h-px bg-[#D6D2C4] origin-left"></div>
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
-        <!-- Desktop supporting copy stays anchored bottom-left -->
-        <p data-hero-sub class="hidden lg:block font-body text-[15px] text-[#3E4C43] leading-[1.6] max-w-md">
-          Built for Kerala seafood and spice plants too big for paper registers and WhatsApp chaos, and too lean for a bloated ERP.
-        </p>
-
-        <div class="space-y-1.5 text-left md:text-right">
-          <div class="flex flex-wrap md:justify-end items-center gap-x-4 sm:gap-x-5 gap-y-1.5 font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.11em] text-[#4B574F]">
-            <span data-hero-trust class="inline-block">Malayalam &amp; Manglish</span>
-            <span data-hero-trust class="inline-block text-[#C9C6B8]" aria-hidden="true">·</span>
-            <span data-hero-trust class="inline-block">No Complex Floor Dashboards</span>
-            <span data-hero-trust class="inline-block text-[#C9C6B8]" aria-hidden="true">·</span>
-            <span data-hero-trust class="inline-block">Excel, Tally &amp; Vyapar</span>
-          </div>
-          <p lang="ml" data-hero-trust class="text-[12px] text-[#526356]" style="font-family: 'Noto Sans Malayalam', sans-serif;">
-            മലയാളത്തിലും സംസാരിക്കാം · നേരിട്ടുള്ള സപ്പോർട്ട്
-          </p>
         </div>
       </div>
     </div>
