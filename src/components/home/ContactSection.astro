@@ -9,103 +9,66 @@ export interface Props {
 const { compactHeading = false } = Astro.props;
 
 const plantTypes = [
-  { value: 'Seafood', label: 'Seafood' },
   { value: 'Spices', label: 'Spices' },
-  { value: 'Both / Other', label: 'Both / Other' }
+  { value: 'Seafood', label: 'Seafood' },
+  { value: 'Both / Other', label: 'Both' }
 ];
 
 const directWhatsappUrl = getWhatsappUrl(
-  "Hi Sanchara Works, I'd like a quick 15-min walkthrough for one of our batches."
+  "Hi Shiva, I'd like to start the 3-slip test or do a quick 10-min chat about our floor."
 );
 ---
 
-<section id="contact" class="bg-[#EFECE4] py-14 sm:py-22">
-  <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+<section id="contact" class="bg-[#F5F3EC] py-14 sm:py-20">
+  <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
-      <!-- Left: Context & Direct Options -->
-      <div class="lg:col-span-5 space-y-6" data-reveal data-y="12">
+      <!-- Left: Short & direct -->
+      <div class="lg:col-span-5 space-y-4" data-reveal data-y="10">
         {compactHeading ? (
-          <h1 class="font-display font-semibold text-[2rem] sm:text-4xl lg:text-[2.75rem] tracking-[-0.025em] leading-[1.08] text-[#0D261C]">
-            Walk us through one batch.
+          <h1 class="font-display font-semibold text-[1.95rem] sm:text-4xl tracking-[-0.025em] leading-[1.08] text-[#0D261C]">
+            Start with 3 slips.
           </h1>
         ) : (
-          <h2 class="font-display font-semibold text-[2rem] sm:text-4xl lg:text-[2.75rem] tracking-[-0.025em] leading-[1.08] text-[#0D261C]">
-            Walk us through one batch.
+          <h2 class="font-display font-semibold text-[1.95rem] sm:text-4xl tracking-[-0.025em] leading-[1.08] text-[#0D261C]">
+            Start with 3 slips.
           </h2>
         )}
 
         <p class="font-body text-[15px] text-[#4B574F] leading-relaxed">
-          A quick 15-minute walkthrough on WhatsApp or phone. No commitment and no pitch deck. You speak directly with Shiva Sajay in Kerala.
+          Send 3 slips on WhatsApp or leave your number. Quick 10-minute chat, no pitch deck.
         </p>
 
-        <!-- Direct Contact Channels -->
-        <div class="space-y-3 pt-1">
+        <div class="pt-1 flex flex-col items-start gap-2.5">
           {siteConfig.whatsappNumber && (
             <a
               href={directWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="p-4 sm:p-5 bg-[#082016] hover:bg-[#0D2E21] text-[#F5F3EC] rounded-[4px] flex items-center justify-between gap-4 transition-colors group"
+              class="sw-press inline-flex items-center gap-2.5 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-sm font-medium px-5 py-3 rounded-[5px]"
             >
-              <div class="space-y-0.5 min-w-0">
-                <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#A8B86A]">
-                  Fastest reply · WhatsApp
-                </div>
-                <div class="font-display font-semibold text-base text-white">
-                  Message on WhatsApp
-                </div>
-                <div class="font-mono text-xs text-[#C8D4CE]">
-                  {siteConfig.contactPhoneDisplay}
-                </div>
-              </div>
-              <span class="w-9 h-9 rounded-[3px] bg-white/10 group-hover:bg-[#F5F3EC] group-hover:text-[#082016] flex items-center justify-center text-[#F5F3EC] transition-colors shrink-0">
-                <Icon name="ArrowUpRight" size={16} />
-              </span>
+              <Icon name="MessageCircle" size={16} />
+              <span>WhatsApp · {siteConfig.contactPhoneDisplay}</span>
             </a>
           )}
 
           {siteConfig.contactEmail && (
             <a
               href={`mailto:${siteConfig.contactEmail}`}
-              class="py-3.5 px-1 border-b border-[#C9C1B0] flex items-center justify-between gap-4 group"
+              class="font-mono text-xs text-[#4B574F] hover:text-[#0D261C] transition-colors"
             >
-              <div class="space-y-0.5 min-w-0">
-                <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#526356]">
-                  Email
-                </div>
-                <div class="font-display font-medium text-[15px] text-[#0E2219] group-hover:text-[#0D2E21] transition-colors break-all">
-                  {siteConfig.contactEmail}
-                </div>
-              </div>
-              <Icon name="Mail" size={16} class="text-[#526356] group-hover:text-[#0D2E21] shrink-0" />
+              {siteConfig.contactEmail}
             </a>
           )}
-
-          <div class="py-2 px-1 flex items-center justify-between gap-4">
-            <div class="font-mono text-xs text-[#4B574F]">
-              {siteConfig.location}
-            </div>
-            <Icon name="MapPin" size={14} class="text-[#587265] shrink-0" />
-          </div>
         </div>
       </div>
 
-      <!-- Right: Validated Workflow Enquiry Form -->
-      <div class="lg:col-span-7" data-reveal data-y="14" data-delay="0.06">
-        <div class="bg-[#FBFAF6] border border-[#D6D2C4] rounded-[5px] p-5 sm:p-8">
-        <div class="flex items-center justify-between pb-3 mb-5 border-b border-[#E4E0D4]">
-          <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#0D2E21]">
-            15-min batch walkthrough
-          </span>
-        </div>
-
-          <form id="sanchara-inquiry-form" class="space-y-5" novalidate>
-            <!-- Quick 1-tap Plant Type selection -->
-            <fieldset class="space-y-2">
-              <legend class="block text-xs font-medium text-[#0E2219]">
-                Plant type <span class="text-[#B56E2C]">*</span>
-              </legend>
+      <!-- Right: Fast, minimal 3-input form -->
+      <div class="lg:col-span-7" data-reveal data-y="12" data-delay="0.05">
+        <div class="border border-[#D6D2C4] bg-[#F5F3EC] p-5 sm:p-6">
+          <form id="sanchara-inquiry-form" class="space-y-4" novalidate>
+            <fieldset>
+              <legend class="sr-only">Plant type</legend>
               <div class="grid grid-cols-3 gap-2">
                 {plantTypes.map((pt, idx) => (
                   <label class="cursor-pointer">
@@ -117,7 +80,7 @@ const directWhatsappUrl = getWhatsappUrl(
                       required
                       class="peer sr-only"
                     />
-                    <span class="block text-center px-3 py-2.5 rounded-[4px] border border-[#D6D2C4] bg-[#F5F3EC] text-xs sm:text-[13px] font-medium text-[#4B574F] peer-checked:bg-[#0D2E21] peer-checked:text-[#F5F3EC] peer-checked:border-[#0D2E21] peer-focus-visible:ring-2 peer-focus-visible:ring-[#6B7E2B] transition-colors">
+                    <span class="block text-center px-3 py-2 border border-[#D6D2C4] text-xs sm:text-[13px] font-medium text-[#4B574F] peer-checked:bg-[#0D2E21] peer-checked:text-[#F5F3EC] peer-checked:border-[#0D2E21] peer-focus-visible:ring-2 peer-focus-visible:ring-[#6B7E2B] transition-colors">
                       {pt.label}
                     </span>
                   </label>
@@ -125,195 +88,120 @@ const directWhatsappUrl = getWhatsappUrl(
               </div>
             </fieldset>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="inq-name" class="block text-xs font-medium text-[#0E2219] mb-1.5">
-                  Your name <span class="text-[#B56E2C]">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="inq-name"
-                  name="name"
-                  required
-                  autocomplete="name"
-                  maxlength="100"
-                  placeholder="Your full name"
-                  class="w-full px-3.5 py-2.5 bg-[#F5F3EC] border border-[#D6D2C4] focus:border-[#0D2E21] focus:bg-white rounded-[4px] text-base sm:text-sm text-[#0E2219] placeholder:text-[#7D857E] focus:outline-none transition-colors"
-                />
-              </div>
-
-              <div>
-                <label for="inq-phone" class="block text-xs font-medium text-[#0E2219] mb-1.5">
-                  WhatsApp / Phone <span class="text-[#B56E2C]">*</span>
-                </label>
-                <input
-                  type="tel"
-                  id="inq-phone"
-                  name="phone"
-                  required
-                  autocomplete="tel"
-                  maxlength="30"
-                  placeholder="+91 98765 43210"
-                  class="w-full px-3.5 py-2.5 bg-[#F5F3EC] border border-[#D6D2C4] focus:border-[#0D2E21] focus:bg-white rounded-[4px] text-base sm:text-sm font-mono text-[#0E2219] placeholder:text-[#7D857E] focus:outline-none transition-colors"
-                />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="inq-business" class="block text-xs font-medium text-[#0E2219] mb-1.5">
-                  Plant / unit name <span class="text-[#6F7871] font-normal">(optional)</span>
-                </label>
-                <input
-                  type="text"
-                  id="inq-business"
-                  name="businessName"
-                  autocomplete="organization"
-                  maxlength="140"
-                  placeholder="Company or unit name"
-                  class="w-full px-3.5 py-2.5 bg-[#F5F3EC] border border-[#D6D2C4] focus:border-[#0D2E21] focus:bg-white rounded-[4px] text-base sm:text-sm text-[#0E2219] placeholder:text-[#7D857E] focus:outline-none transition-colors"
-                />
-              </div>
-
-              <div>
-                <label for="inq-email" class="block text-xs font-medium text-[#0E2219] mb-1.5">
-                  Email <span class="text-[#6F7871] font-normal">(optional)</span>
-                </label>
-                <input
-                  type="email"
-                  id="inq-email"
-                  name="email"
-                  autocomplete="email"
-                  maxlength="150"
-                  placeholder="you@company.com"
-                  class="w-full px-3.5 py-2.5 bg-[#F5F3EC] border border-[#D6D2C4] focus:border-[#0D2E21] focus:bg-white rounded-[4px] text-base sm:text-sm text-[#0E2219] placeholder:text-[#7D857E] focus:outline-none transition-colors"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label for="inq-problem" class="block text-xs font-medium text-[#0E2219] mb-1.5">
-                Which register or batch takes too much manual work? <span class="text-[#6F7871] font-normal">(optional)</span>
-              </label>
-              <textarea
-                id="inq-problem"
-                name="problem"
-                maxlength="3000"
-                rows={3}
-                placeholder="e.g. peeling yield sheet, bulk sack to pouch log, glaze %, Tally reconciliation..."
-                class="w-full px-3.5 py-2.5 bg-[#F5F3EC] border border-[#D6D2C4] focus:border-[#0D2E21] focus:bg-white rounded-[4px] text-base sm:text-sm text-[#0E2219] placeholder:text-[#7D857E] focus:outline-none transition-colors resize-y leading-relaxed"
-              ></textarea>
-            </div>
-
-            <label class="flex items-start gap-2.5 cursor-pointer select-none">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <input
-                type="checkbox"
-                id="inq-consent"
-                name="consent"
+                type="text"
+                id="inq-name"
+                name="name"
                 required
-                class="mt-0.5 w-4 h-4 shrink-0 accent-[#0D2E21] rounded-[2px] border border-[#D6D2C4]"
+                autocomplete="name"
+                maxlength="100"
+                aria-label="Your name"
+                placeholder="Your name *"
+                class="w-full px-3.5 py-2.5 bg-white border border-[#D6D2C4] focus:border-[#0D2E21] text-base sm:text-sm text-[#0E2219] placeholder:text-[#7D857E] focus:outline-none transition-colors"
               />
-              <span class="text-xs text-[#4B574F] leading-relaxed">
-                I agree that Sanchara Works may use these details to respond to this enquiry. See our <a href="/privacy" class="underline text-[#0D2E21] hover:text-[#6B7E2B]">Privacy Policy</a>.
-              </span>
-            </label>
 
-            <!-- Inline Error State -->
-            <div
-              id="inq-error-box"
-              role="alert"
-              class="sw-panel-enter hidden px-4 py-3 bg-[#F3E6D8] border border-[#B56E2C]/50 rounded-[4px] text-xs sm:text-[13px] text-[#7A4414] leading-relaxed"
-            ></div>
+              <input
+                type="tel"
+                id="inq-phone"
+                name="phone"
+                required
+                autocomplete="tel"
+                maxlength="30"
+                aria-label="WhatsApp or phone number"
+                placeholder="WhatsApp / Phone *"
+                class="w-full px-3.5 py-2.5 bg-white border border-[#D6D2C4] focus:border-[#0D2E21] text-base sm:text-sm font-mono text-[#0E2219] placeholder:text-[#7D857E] focus:outline-none transition-colors"
+              />
+            </div>
 
-            <!-- Action Row -->
-            <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-3">
+            <input
+              type="text"
+              id="inq-problem"
+              name="problem"
+              maxlength="1000"
+              aria-label="Optional note"
+              placeholder="Short note (optional)"
+              class="w-full px-3.5 py-2.5 bg-white border border-[#D6D2C4] focus:border-[#0D2E21] text-base sm:text-sm text-[#0E2219] placeholder:text-[#7D857E] focus:outline-none transition-colors"
+            />
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <label class="flex items-center gap-2 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  id="inq-consent"
+                  name="consent"
+                  required
+                  class="w-4 h-4 shrink-0 accent-[#0D2E21] border border-[#D6D2C4]"
+                />
+                <span class="text-xs text-[#4B574F]">
+                  Okay to reply to this enquiry. <a href="/privacy" class="underline text-[#0D2E21] hover:text-[#6B7E2B]">Privacy</a>
+                </span>
+              </label>
+
               <button
                 type="submit"
                 id="inq-submit-btn"
-                class="sw-press w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#0D2E21] hover:bg-[#164432] disabled:opacity-60 disabled:cursor-not-allowed text-[#F5F3EC] text-sm font-medium px-6 py-3 rounded-[4px] cursor-pointer"
+                class="sw-press w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#0D2E21] hover:bg-[#164432] disabled:opacity-60 disabled:cursor-not-allowed text-[#F5F3EC] text-sm font-medium px-6 py-2.5 rounded-[4px] cursor-pointer shrink-0"
               >
-                <span id="inq-submit-label">Send Message</span>
-                <Icon name="ArrowRight" size={15} />
+                <span id="inq-submit-label">Send</span>
+                <Icon name="ArrowRight" size={14} />
               </button>
-
-              {siteConfig.whatsappNumber && (
-                <a
-                  href={directWhatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="sw-press w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-transparent hover:bg-[#EFECE4] text-[#0E2219] border border-[#D6D2C4] text-sm font-medium px-5 py-3 rounded-[4px]"
-                >
-                  <Icon name="MessageSquare" size={15} class="text-[#0D2E21]" />
-                  <span>Or use WhatsApp</span>
-                </a>
-              )}
             </div>
+
+            <div
+              id="inq-error-box"
+              role="alert"
+              class="sw-panel-enter hidden px-3.5 py-2.5 bg-[#F3E6D8] border border-[#B56E2C]/50 text-xs text-[#7A4414]"
+            ></div>
           </form>
 
           <!-- Verified Server Success State -->
-          <div id="inq-success-panel" class="sw-panel-enter hidden space-y-4 py-4" role="status" aria-live="polite">
-            <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#0D2E21] bg-[#E3E7DC] px-2.5 py-1 rounded-[3px]">
-              <Icon name="CircleCheck" size={13} />
-              <span>Enquiry sent</span>
+          <div id="inq-success-panel" class="sw-panel-enter hidden space-y-3 py-2" role="status" aria-live="polite">
+            <div class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#0D2E21]">
+              <Icon name="CircleCheck" size={14} />
+              <span>Sent</span>
             </div>
-            <h3 class="font-display font-semibold text-2xl text-[#0D261C]">
-              Thank you. Your enquiry has been received.
-            </h3>
-            <p class="font-body text-sm text-[#4B574F] leading-relaxed">
-              Reference ID: <span id="inq-success-ref" class="font-mono text-[#0D261C]"></span>. We'll review your workflow description and get back to you directly.
+            <p class="font-body text-sm text-[#3E4C43]">
+              Got it. Ref: <span id="inq-success-ref" class="font-mono text-[#0D261C]"></span>. Shiva will reply directly on WhatsApp or phone.
             </p>
             <button
               type="button"
               id="inq-reset-btn"
-              class="text-xs font-mono uppercase tracking-wider text-[#0D2E21] underline hover:text-[#6B7E2B] cursor-pointer pt-2"
+              class="text-xs font-mono uppercase tracking-wider text-[#0D2E21] underline hover:text-[#6B7E2B] cursor-pointer"
             >
-              Submit another enquiry
+              Send another
             </button>
           </div>
 
-          <!-- Honest Fallback Panel (when email backend isn't configured / reachable) -->
-          <div id="inq-fallback-panel" class="sw-panel-enter hidden space-y-4 py-2" role="status" aria-live="polite">
-            <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#8B4F18] bg-[#F3E6D8] border border-[#DEC3A6] px-2.5 py-1 rounded-[3px]">
-              <Icon name="CircleAlert" size={13} />
-              <span>Send directly</span>
-            </div>
-            <h3 class="font-display font-semibold text-xl sm:text-2xl text-[#0D261C]">
-              Your details are ready to send.
-            </h3>
-            <p id="inq-fallback-reason" class="font-body text-sm text-[#4B574F] leading-relaxed"></p>
-            <div class="flex flex-col sm:flex-row flex-wrap gap-2.5 pt-2">
+          <!-- Honest Fallback Panel -->
+          <div id="inq-fallback-panel" class="sw-panel-enter hidden space-y-3 py-2" role="status" aria-live="polite">
+            <p id="inq-fallback-reason" class="font-body text-sm text-[#3E4C43] leading-relaxed"></p>
+            <div class="flex flex-wrap gap-2.5">
               <a
                 id="inq-fallback-whatsapp"
                 href={directWhatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="sw-press inline-flex items-center justify-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-xs sm:text-sm font-medium px-5 py-2.5 rounded-[4px]"
+                class="sw-press inline-flex items-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] text-xs font-medium px-4 py-2.5 rounded-[4px]"
               >
                 <span>Send via WhatsApp</span>
-                <Icon name="ArrowUpRight" size={14} />
+                <Icon name="ArrowUpRight" size={13} />
               </a>
               <a
                 id="inq-fallback-email"
                 href={`mailto:${siteConfig.contactEmail}`}
-                class="sw-press inline-flex items-center justify-center gap-2 bg-[#F5F3EC] hover:bg-[#EFECE4] text-[#0E2219] border border-[#D6D2C4] text-xs sm:text-sm font-medium px-5 py-2.5 rounded-[4px]"
+                class="sw-press inline-flex items-center gap-2 border border-[#D6D2C4] text-[#0E2219] text-xs font-medium px-4 py-2.5 rounded-[4px]"
               >
-                <span>Open in Email App</span>
-                <Icon name="Mail" size={14} />
+                <span>Email</span>
+                <Icon name="Mail" size={13} />
               </a>
-              <button
-                type="button"
-                id="inq-fallback-copy"
-                class="sw-press inline-flex items-center justify-center gap-2 bg-transparent hover:bg-[#F5F3EC] text-[#0E2219] border border-[#D6D2C4] text-xs sm:text-sm font-medium px-4 py-2.5 rounded-[4px] cursor-pointer"
-              >
-                <span id="inq-fallback-copy-label">Copy Details</span>
-              </button>
             </div>
             <button
               type="button"
               id="inq-fallback-back"
-              class="block text-xs font-mono uppercase tracking-wider text-[#4B574F] underline hover:text-[#0D261C] cursor-pointer pt-2"
+              class="block text-xs font-mono uppercase tracking-wider text-[#4B574F] underline hover:text-[#0D261C] cursor-pointer"
             >
-              ← Edit form
+              ← Edit
             </button>
           </div>
         </div>
@@ -338,8 +226,6 @@ const directWhatsappUrl = getWhatsappUrl(
     const fallbackReason = document.getElementById('inq-fallback-reason');
     const fallbackWhatsapp = document.getElementById('inq-fallback-whatsapp');
     const fallbackEmail = document.getElementById('inq-fallback-email');
-    const fallbackCopy = document.getElementById('inq-fallback-copy');
-    const fallbackCopyLabel = document.getElementById('inq-fallback-copy-label');
     const fallbackBack = document.getElementById('inq-fallback-back');
 
     const showError = (message) => {
@@ -356,17 +242,12 @@ const directWhatsappUrl = getWhatsappUrl(
 
     const showFallback = (reason, payload) => {
       const summary = [
-        'Sanchara Works: Batch Walkthrough',
-        '',
+        'Sanchara Works: 3-slip test / quick chat',
         `Name: ${payload.name}`,
         `WhatsApp / Phone: ${payload.phone}`,
         `Plant Type: ${payload.industry}`,
-        `Unit Name: ${payload.businessName || 'Not provided'}`,
-        `Email: ${payload.email || 'Not provided'}`,
-        '',
-        'Batch / register note:',
-        payload.problem || 'Would like to walk through one batch.'
-      ].join('\n');
+        payload.problem ? `Note: ${payload.problem}` : ''
+      ].filter(Boolean).join('\n');
 
       if (fallbackReason) fallbackReason.textContent = reason;
       if (fallbackWhatsapp && whatsappNumber) {
@@ -379,22 +260,9 @@ const directWhatsappUrl = getWhatsappUrl(
         fallbackEmail.setAttribute(
           'href',
           `mailto:${contactEmail}?subject=${encodeURIComponent(
-            `Batch walkthrough: ${payload.industry} (${payload.name})`
+            `Sanchara enquiry: ${payload.industry} (${payload.name})`
           )}&body=${encodeURIComponent(summary)}`
         );
-      }
-      if (fallbackCopy && fallbackCopyLabel) {
-        fallbackCopy.onclick = async () => {
-          try {
-            await navigator.clipboard.writeText(summary);
-            fallbackCopyLabel.textContent = 'Copied';
-            setTimeout(() => {
-              fallbackCopyLabel.textContent = 'Copy Details';
-            }, 2500);
-          } catch {
-            fallbackCopyLabel.textContent = 'Copy manually';
-          }
-        };
       }
 
       form.classList.add('hidden');
@@ -409,24 +277,16 @@ const directWhatsappUrl = getWhatsappUrl(
       const data = new FormData(form);
       const payload = {
         name: String(data.get('name') || '').trim(),
-        businessName: String(data.get('businessName') || '').trim(),
-        email: String(data.get('email') || '').trim(),
         phone: String(data.get('phone') || '').trim(),
         industry: String(data.get('industry') || '').trim(),
         problem: String(data.get('problem') || '').trim(),
         consent: data.get('consent') === 'on'
       };
 
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!payload.industry) return showError('Please select your plant type.');
-      if (!payload.name) return showError('Please enter your name.');
-      if (!payload.phone) return showError('Please enter your WhatsApp or phone number.');
-      if (payload.email && !emailRegex.test(payload.email)) {
-        return showError('Please enter a valid email address, or leave it blank.');
-      }
-      if (!payload.consent) {
-        return showError('Please confirm that we may use your details to reply to this enquiry.');
-      }
+      if (!payload.industry) return showError('Select your plant type.');
+      if (!payload.name) return showError('Enter your name.');
+      if (!payload.phone) return showError('Enter your WhatsApp or phone number.');
+      if (!payload.consent) return showError('Tick the box so we can reply.');
 
       if (submitBtn) submitBtn.setAttribute('disabled', 'true');
       if (submitLabel) submitLabel.textContent = 'Sending...';
@@ -447,26 +307,17 @@ const directWhatsappUrl = getWhatsappUrl(
           fallbackPanel?.classList.add('hidden');
           successPanel?.classList.remove('hidden');
         } else if (res.status === 503 && result?.unconfigured) {
-          showFallback(
-            'Online form email is not turned on yet. Tap WhatsApp or Email below to send your message straight to us.',
-            payload
-          );
+          showFallback('Tap WhatsApp or Email below to send your details straight to Shiva.', payload);
         } else if (res.status === 404 || !result) {
-          showFallback(
-            'Online form delivery is not connected on this preview. Tap WhatsApp or Email below to send your message straight to us.',
-            payload
-          );
+          showFallback('Tap WhatsApp or Email below to send your details straight to Shiva.', payload);
         } else {
-          showError(result?.error || 'Could not send your message right now. Please try WhatsApp or email.');
+          showError(result?.error || 'Could not send right now. Try WhatsApp.');
         }
       } catch {
-        showFallback(
-          'Could not connect right now. Tap WhatsApp or Email below to send your message straight to us.',
-          payload
-        );
+        showFallback('Could not connect. Tap WhatsApp or Email below to send your details straight to Shiva.', payload);
       } finally {
         if (submitBtn) submitBtn.removeAttribute('disabled');
-        if (submitLabel) submitLabel.textContent = 'Send Message';
+        if (submitLabel) submitLabel.textContent = 'Send';
       }
     };
 

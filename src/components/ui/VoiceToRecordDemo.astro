@@ -4,11 +4,14 @@ export interface Props {
   audioSrc?: string;
   /** Split layout pairs minimal synchronized step captions on desktop (/product) vs standalone flow (homepage). */
   layout?: 'stacked' | 'split';
+  /** Controls replay button contrast for light vs dark section backgrounds. */
+  surface?: 'dark' | 'light';
 }
 
 const {
   audioSrc = '',
-  layout = 'stacked'
+  layout = 'stacked',
+  surface = 'dark'
 } = Astro.props;
 
 // Complex 2-phrase noisy-yard vocal cadence waveform (40 thin bars: phrase 1 lot 14 -> brief yard dip -> phrase 2 lot 15)
@@ -129,7 +132,11 @@ const dashAreaPath = `${dashTrendPath} L 170 54 L 12 54 Z`;
       <button
         type="button"
         data-vd-replay
-        class="mb-1 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/[0.12] flex items-center justify-center text-[#F4D5A6] hover:text-white transition-all active:scale-90 cursor-pointer shrink-0"
+        class={`mb-1 w-6 h-6 sm:w-7 sm:h-7 rounded-full border flex items-center justify-center transition-all active:scale-90 cursor-pointer shrink-0 ${
+          surface === 'light'
+            ? 'bg-[#0D2E21]/[0.06] hover:bg-[#0D2E21]/[0.12] border-[#0D2E21]/[0.14] text-[#0D2E21]'
+            : 'bg-white/[0.06] hover:bg-white/[0.14] border-white/[0.12] text-[#F4D5A6] hover:text-white'
+        }`}
         aria-label="Replay flow"
         title="Replay"
       >
