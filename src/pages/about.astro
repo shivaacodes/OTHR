@@ -16,7 +16,7 @@ import { siteConfig, getWhatsappUrl } from '../config/site';
   ]}
 >
   <!-- Opening Header: honest, personal intro -->
-  <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] pt-12 sm:pt-20 pb-12 sm:pb-16">
+  <section class="bg-[#F5F3EC] pt-12 sm:pt-20 pb-8 sm:pb-12">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center" data-reveal data-y="12">
       <div class="lg:col-span-7 space-y-5">
         <h1 class="font-display font-semibold text-[2.1rem] sm:text-5xl lg:text-[3.35rem] tracking-[-0.03em] leading-[1.06] text-[#0D261C] max-w-3xl">
@@ -62,21 +62,17 @@ import { siteConfig, getWhatsappUrl } from '../config/site';
             </a>
           </div>
 
-          <div class="flex items-center gap-3 pt-1">
+          <div class="flex items-center gap-4 pt-1">
             <a
               href="https://www.linkedin.com/in/shivasajay/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Shiva Sajay on LinkedIn"
               title="LinkedIn"
-              class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110"
+              class="inline-flex items-center justify-center text-[#0A66C2] hover:opacity-75 transition-opacity"
             >
-              <svg viewBox="0 0 24 24" class="w-7 h-7 block" aria-hidden="true">
-                <rect width="24" height="24" rx="4.5" fill="#0A66C2" />
-                <path
-                  fill="#FFFFFF"
-                  d="M7.65 9.6H5.15V18h2.5V9.6ZM6.4 5.7a1.48 1.48 0 1 0 0 2.96 1.48 1.48 0 0 0 0-2.96ZM19 13.06c0-2.66-1.42-3.9-3.32-3.9-1.53 0-2.21.84-2.6 1.43V9.6H10.6c.03.8 0 8.4 0 8.4h2.48v-4.69c0-.25.02-.5.1-.68.2-.5.66-1.02 1.43-1.02 1.01 0 1.41.77 1.41 1.9V18H19v-4.94Z"
-                />
+              <svg viewBox="0 0 24 24" class="w-6 h-6 block" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
               </svg>
             </a>
 
@@ -86,22 +82,12 @@ import { siteConfig, getWhatsappUrl } from '../config/site';
               rel="noopener noreferrer"
               aria-label="Shiva Sajay on Instagram"
               title="Instagram"
-              class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110"
+              class="inline-flex items-center justify-center text-[#E1306C] hover:opacity-75 transition-opacity"
             >
-              <svg viewBox="0 0 24 24" class="w-7 h-7 block" aria-hidden="true">
-                <defs>
-                  <linearGradient id="sw-ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#FEDA75" />
-                    <stop offset="28%" stop-color="#FA7E1E" />
-                    <stop offset="56%" stop-color="#D62976" />
-                    <stop offset="82%" stop-color="#962FBF" />
-                    <stop offset="100%" stop-color="#4F5BD5" />
-                  </linearGradient>
-                </defs>
-                <rect width="24" height="24" rx="5.5" fill="url(#sw-ig-grad)" />
-                <rect x="4.5" y="4.5" width="15" height="15" rx="4.2" fill="none" stroke="#FFFFFF" stroke-width="2" />
-                <circle cx="12" cy="12" r="3.4" fill="none" stroke="#FFFFFF" stroke-width="2" />
-                <circle cx="16.3" cy="7.7" r="1.15" fill="#FFFFFF" />
+              <svg viewBox="0 0 24 24" class="w-6 h-6 block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
               </svg>
             </a>
           </div>
@@ -123,7 +109,7 @@ import { siteConfig, getWhatsappUrl } from '../config/site';
   </section>
 
   <!-- How We Work (01 - 04) -->
-  <ApproachSection surface="stone" />
+  <ApproachSection surface="ivory" />
 
   <!-- Principles & Approach Ledger -->
   <WhySection />
