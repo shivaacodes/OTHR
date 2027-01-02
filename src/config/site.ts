@@ -78,11 +78,11 @@ export const siteConfig = {
     }
   ] as SocialLink[],
 
-  // Primary navigation focused directly on product + our two core sectors (Seafood & Spices)
+  // Primary navigation focused directly on product + our two core sectors (Spices & Seafood)
   nav: [
     { label: 'Product', href: '/product' },
-    { label: 'Seafood', href: '/seafood' },
     { label: 'Spices', href: '/spices' },
+    { label: 'Seafood', href: '/seafood' },
     { label: 'About', href: '/about' }
   ],
 
@@ -149,22 +149,8 @@ export const siteConfig = {
   // Two deeply focused Kerala sectors, each with its own live interactive pipeline
   industries: [
     {
-      id: 'seafood',
-      number: '01',
-      title: 'Seafood Pre-Processing & Peeling Sheds',
-      shortLabel: 'Seafood',
-      summary:
-        'Built for peeling sheds, harbour landing agents, pre-processing floors and export feeder units.',
-      areas: [
-        'Raw catch intake, count/kg & ice/temp hold checks',
-        'Peeling yield & grade output (PDTO, PUD, HLSO)',
-        'Glaze %, freezing & master carton packing logs',
-        'Export traceability & 2-second lot recall'
-      ]
-    },
-    {
       id: 'spices',
-      number: '02',
+      number: '01',
       title: 'Spices, Blending & Extracts',
       shortLabel: 'Spices',
       summary:
@@ -174,6 +160,20 @@ export const siteConfig = {
         'Input vs output yield & recovery % for blending or extraction',
         'Pouches or drums tied to COA/QC, MRP, expiry & FSSAI',
         'Tally & Vyapar reconciliation + 2-second batch recall'
+      ]
+    },
+    {
+      id: 'seafood',
+      number: '02',
+      title: 'Seafood Pre-Processing & Peeling Sheds',
+      shortLabel: 'Seafood',
+      summary:
+        'Built for peeling sheds, harbour landing agents, pre-processing floors and export feeder units.',
+      areas: [
+        'Raw catch intake, count/kg & ice/temp hold checks',
+        'Peeling yield & grade output (PDTO, PUD, HLSO)',
+        'Glaze %, freezing & master carton packing logs',
+        'Export traceability & 2-second lot recall'
       ]
     }
   ] as IndustryItem[],
