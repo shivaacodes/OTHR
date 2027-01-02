@@ -24,6 +24,8 @@ export interface Props {
   breadcrumbs?: BreadcrumbItem[];
   pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
   pageTheme?: 'default' | 'spices' | 'seafood';
+  footerMatchPage?: boolean;
+  footerBg?: string;
   extraSchema?: Record<string, unknown>[];
 }
 
@@ -40,6 +42,8 @@ const {
   breadcrumbs = [],
   pageType = 'WebPage',
   pageTheme = 'default',
+  footerMatchPage = false,
+  footerBg,
   extraSchema = []
 } = Astro.props;
 
@@ -50,7 +54,7 @@ const themeSurface =
       ? '#F4F7F9'
       : '#F5F3EC';
 
-const themeFooterBackdrop = '#082016';
+const themeFooterBackdrop = footerMatchPage ? footerBg || themeSurface : '#082016';
 
 const baseUrl = siteConfig.url;
 const resolvedPath = canonicalPath || Astro.url.pathname;
@@ -273,7 +277,7 @@ const structuredDataSchema = {
           style={`background-color: ${themeFooterBackdrop};`}
           aria-hidden="true"
         ></div>
-        <Footer />
+        <Footer light={footerMatchPage} pageTheme={pageTheme} customBg={footerBg} />
       </>
     )}
 

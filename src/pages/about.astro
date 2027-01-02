@@ -2,41 +2,79 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ApproachSection from '../components/home/ApproachSection.astro';
 import WhySection from '../components/home/WhySection.astro';
+import Icon from '../components/ui/Icon.astro';
+import { siteConfig, getWhatsappUrl } from '../config/site';
 ---
 
 <BaseLayout
-  title="About & Approach | Sanchara Works"
-  description="Sanchara Works builds practical software and automation for traditional and growing businesses in Kerala, India."
+  title="About Shiva Sajay | Sanchara Works"
+  description="Sanchara Works is built personally by Shiva Sajay, Solutions Architect at Nippon Toyota, Kalamassery, helping Kerala plants replace messy registers with simple operational tools."
   pageType="AboutPage"
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' }
   ]}
 >
-  <!-- Opening Header -->
-  <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] pt-12 sm:pt-20 pb-10 sm:pb-16">
+  <!-- Opening Header: honest, personal intro -->
+  <section class="bg-[#F5F3EC] border-b border-[#D6D2C4] pt-12 sm:pt-20 pb-12 sm:pb-16">
     <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center" data-reveal data-y="12">
       <div class="lg:col-span-7 space-y-5">
-        <h1 class="font-display font-semibold text-[2.1rem] sm:text-5xl lg:text-[3.5rem] tracking-[-0.03em] leading-[1.05] text-[#0D261C] max-w-3xl">
-          Practical software built for real daily <span class="text-[#6B7E2B]">work.</span>
+        <h1 class="font-display font-semibold text-[2.1rem] sm:text-5xl lg:text-[3.35rem] tracking-[-0.03em] leading-[1.06] text-[#0D261C] max-w-3xl">
+          Not a big agency. Just practical tools built <span class="text-[#6B7E2B]">personally.</span>
         </h1>
-        <p class="font-body text-[15px] sm:text-lg text-[#4B574F] leading-relaxed max-w-xl">
-          Built and run by Shiva Sajay in Kerala. You talk straight to the person building your tool.
-        </p>
+
+        <div class="space-y-3 font-body text-[15px] sm:text-[16.5px] text-[#3E4C43] leading-relaxed max-w-xl">
+          <p>
+            Hi, I'm <strong class="font-semibold text-[#0D261C]">Shiva Sajay</strong>. I work as a Solutions Architect at Nippon Toyota, Kalamassery.
+          </p>
+          <p>
+            I started Sanchara Works because too many good Kerala plants still lose hours every evening to wet weight slips, WhatsApp messages and messy registers. I build small, dependable setups one plant at a time, and you always deal straight with me.
+          </p>
+        </div>
+
+        <!-- Direct personal contact strip -->
+        <div class="pt-2 flex flex-wrap items-center gap-x-5 gap-y-3 text-[13.5px] font-medium">
+          <a
+            href={getWhatsappUrl("Hi Shiva, I saw Sanchara Works and wanted to talk about our plant workflow.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sw-press inline-flex items-center gap-2 bg-[#0D2E21] hover:bg-[#164432] text-[#F5F3EC] px-4 py-2.5 rounded-[5px]"
+          >
+            <Icon name="MessageCircle" size={15} />
+            <span>Message on WhatsApp</span>
+          </a>
+
+          <a
+            href={siteConfig.contactPhoneTel}
+            class="inline-flex items-center gap-1.5 font-mono text-[13px] text-[#0D261C] hover:text-[#6B7E2B] transition-colors"
+          >
+            <Icon name="Phone" size={14} />
+            <span>{siteConfig.contactPhoneDisplay}</span>
+          </a>
+
+          <a
+            href={`mailto:${siteConfig.contactEmail}`}
+            class="inline-flex items-center gap-1.5 font-mono text-[13px] text-[#4B574F] hover:text-[#0D261C] transition-colors"
+          >
+            <Icon name="Mail" size={14} />
+            <span>{siteConfig.contactEmail}</span>
+          </a>
+        </div>
       </div>
 
       <figure class="lg:col-span-5 flex flex-col items-start lg:items-end gap-2.5">
         <img
           src="/shiva-sajay.jpg"
-          alt="Shiva Sajay, founder of Sanchara Works, in Kerala"
+          alt="Shiva Sajay, Solutions Architect at Nippon Toyota Kalamassery and builder of Sanchara Works"
           width="900"
           height="1200"
           class="w-full max-w-[280px] sm:max-w-[320px] h-auto rounded-[6px] block"
           loading="eager"
           decoding="async"
         />
-        <figcaption class="font-mono text-[11px] text-[#526356]">
-          Shiva Sajay · Kerala, India
+        <figcaption class="font-mono text-[11px] text-[#526356] lg:text-right leading-snug">
+          Shiva Sajay · Solutions Architect<br />
+          Nippon Toyota, Kalamassery
         </figcaption>
       </figure>
     </div>

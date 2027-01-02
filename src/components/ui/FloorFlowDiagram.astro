@@ -55,20 +55,6 @@ const cfg = isSpices
       <div
         class="group relative flex items-center gap-4 sm:gap-6 py-1"
       >
-        <!-- Subtle gutter arrow strictly between left & right columns -->
-        {(idx === 0 || idx === 2) && (
-          <span
-            class="hidden md:flex items-center justify-center absolute -right-8 lg:-right-12 top-1/2 -translate-y-1/2 pointer-events-none"
-            style={`color: ${cfg.accent};`}
-            aria-hidden="true"
-          >
-            <svg viewBox="0 0 24 24" class="w-4 h-4 opacity-45 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="4" y1="12" x2="20" y2="12" />
-              <polyline points="14 6 20 12 14 18" />
-            </svg>
-          </span>
-        )}
-
         <!-- Larger frameless SVG illustration directly on the page background -->
         <div class="w-[108px] h-[96px] sm:w-[132px] sm:h-[116px] flex items-center justify-center shrink-0 transition-transform duration-300 ease-out group-hover:scale-[1.04]">
           {/* SPICES */}
