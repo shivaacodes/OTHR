@@ -62,39 +62,53 @@ import { siteConfig, getWhatsappUrl } from '../config/site';
             </a>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
+          <div class="flex items-center gap-3 pt-1">
             <a
               href="https://www.linkedin.com/in/shivasajay/"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#0D261C] border border-[#C9C1B0] hover:border-[#0D2E21] bg-[#FBFAF6] hover:bg-white px-3.5 py-2 rounded-[5px] transition-colors"
+              aria-label="Shiva Sajay on LinkedIn"
+              title="LinkedIn"
+              class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110"
             >
-              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
-                <rect x="2" y="9" width="4" height="12" />
-                <circle cx="4" cy="4" r="2" />
+              <svg viewBox="0 0 24 24" class="w-7 h-7 block" aria-hidden="true">
+                <rect width="24" height="24" rx="4.5" fill="#0A66C2" />
+                <path
+                  fill="#FFFFFF"
+                  d="M7.65 9.6H5.15V18h2.5V9.6ZM6.4 5.7a1.48 1.48 0 1 0 0 2.96 1.48 1.48 0 0 0 0-2.96ZM19 13.06c0-2.66-1.42-3.9-3.32-3.9-1.53 0-2.21.84-2.6 1.43V9.6H10.6c.03.8 0 8.4 0 8.4h2.48v-4.69c0-.25.02-.5.1-.68.2-.5.66-1.02 1.43-1.02 1.01 0 1.41.77 1.41 1.9V18H19v-4.94Z"
+                />
               </svg>
-              <span>LinkedIn</span>
             </a>
 
             <a
               href="https://www.instagram.com/shiva_sajay/"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#0D261C] border border-[#C9C1B0] hover:border-[#0D2E21] bg-[#FBFAF6] hover:bg-white px-3.5 py-2 rounded-[5px] transition-colors"
+              aria-label="Shiva Sajay on Instagram"
+              title="Instagram"
+              class="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110"
             >
-              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              <svg viewBox="0 0 24 24" class="w-7 h-7 block" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sw-ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#FEDA75" />
+                    <stop offset="28%" stop-color="#FA7E1E" />
+                    <stop offset="56%" stop-color="#D62976" />
+                    <stop offset="82%" stop-color="#962FBF" />
+                    <stop offset="100%" stop-color="#4F5BD5" />
+                  </linearGradient>
+                </defs>
+                <rect width="24" height="24" rx="5.5" fill="url(#sw-ig-grad)" />
+                <rect x="4.5" y="4.5" width="15" height="15" rx="4.2" fill="none" stroke="#FFFFFF" stroke-width="2" />
+                <circle cx="12" cy="12" r="3.4" fill="none" stroke="#FFFFFF" stroke-width="2" />
+                <circle cx="16.3" cy="7.7" r="1.15" fill="#FFFFFF" />
               </svg>
-              <span>Instagram</span>
             </a>
           </div>
         </div>
       </div>
 
-      <figure class="lg:col-span-5 flex flex-col items-start lg:items-end gap-2.5">
+      <div class="lg:col-span-5 flex items-start lg:justify-end">
         <img
           src="/shiva-sajay.jpg"
           alt="Shiva Sajay, Solutions Architect at Nippon Toyota Kalamassery and builder of Sanchara Works"
@@ -104,10 +118,7 @@ import { siteConfig, getWhatsappUrl } from '../config/site';
           loading="eager"
           decoding="async"
         />
-        <figcaption class="font-mono text-[11px] text-[#526356] lg:text-right leading-snug">
-          Shiva Sajay · Kerala, India
-        </figcaption>
-      </figure>
+      </div>
     </div>
   </section>
 
